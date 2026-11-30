@@ -20471,7 +20471,7 @@ var composeTag = '';    // الفئة المختارة للملاحظة اللي
     <div class="fsec fsec-tools" id="fsec-tools">
     <div class="fsec-title" data-ar="🛠️ أدوات وخدمات" data-en="🛠️ Tools & Services" data-fr="🛠️ Outils et services" data-es="🛠️ Herramientas y servicios" data-sv="🛠️ Verktyg och tjänster" data-nl="🛠️ Tools en diensten" data-ga="🛠️ Uirlisí agus seirbhísí" data-de="🛠️ Werkzeuge und Dienste" data-ru="🛠️ Инструменты и сервисы" data-tr="🛠️ Araçlar ve hizmetler" data-pt="🛠️ Ferramentas e serviços" data-zh="🛠️ 工具与服务" data-ur="🛠️ ٹولز اور خدمات">🛠️ أدوات وخدمات</div>
     <div class="footer-icons-scroll" id="footerIconsScroll">
-            <span id="flagToggle" style="cursor:pointer; user-select:none; font-size:16px; opacity:0.5;" title="اضغط 3 مرات لإظهار إحصائيات الزوار">📊</span>
+            <span id="flagToggle" style="cursor:pointer; user-select:none; font-size:16px; opacity:0.5;">📊</span>
             <button id="footerListenStatsBtn" class="footer-listen-stats-btn" onclick="openListenStats()" title="إحصائيات الاستماع / Listening Stats" aria-label="Listening Stats">
                 <span class="footer-listen-stats-icon">📈</span>
             </button>
@@ -20626,16 +20626,18 @@ var composeTag = '';    // الفئة المختارة للملاحظة اللي
         
           <div><a class="footer-privacy-link" href="privacy.html" target="_blank" rel="noopener" id="privacyPolicyFooterLink">🔒 سياسة الخصوصية · Privacy Policy</a></div>
         </div>
-        <div class="flag-counter-container" id="flagContainer" style="display:none; margin-top:10px;">
-            <a href="http://s01.flagcounter.com/more/Qgi">
+    </div>
+
+    <div class="flag-counter-container" id="flagContainer" style="display:none;">
+    <div class="flag-modal-card">
+    <button type="button" id="flagModalClose" aria-label="إغلاق">✕</button>
+<a href="http://s01.flagcounter.com/more/Qgi">
                 <img src="https://s01.flagcounter.com/count2/Qgi/bg_FFFFFF/txt_000000/border_CCCCCC/columns_9/maxflags_100/viewers_Visitors/labels_1/pageviews_1/flags_0/percent_0/"
                      alt="Flag Counter" class="flag-counter" border="0">
             </a>
-        </div>
     </div>
 
 </div>
-
 <style>
 /* ===== تطوير شكل أسفل الصفحة: أقسام منظمة في بطاقات، أزرار متساوية العرض (كمبيوتر/تابلت/موبايل) ===== */
 .footer-share { padding: 16px 12px 14px; }
@@ -20734,6 +20736,23 @@ body.dark-mode .footer-share #flagToggle {
   background: linear-gradient(135deg, rgba(var(--theme-g1-rgb),0.22), rgba(var(--theme-g1-rgb),0.08));
 }
 
+#flagContainer {
+  position: fixed; inset: 0; z-index: 2147483000;
+  background: rgba(0,0,0,.55); backdrop-filter: blur(3px);
+  align-items: center; justify-content: center; padding: 16px; margin: 0;
+}
+#flagContainer .flag-modal-card {
+  position: relative; background: #fff; border-radius: 14px; padding: 42px 12px 12px;
+  max-width: min(92vw, 720px); max-height: 85vh; overflow: auto; text-align: center;
+  box-shadow: 0 12px 44px rgba(0,0,0,.35);
+}
+#flagContainer img { max-width: 100%; height: auto; border-radius: 8px; display: inline-block; }
+#flagModalClose {
+  position: absolute; top: 6px; inset-inline-end: 6px; width: 30px; height: 30px;
+  border-radius: 50%; border: none; background: rgba(0,0,0,.08); color: #333;
+  font-size: 14px; cursor: pointer; line-height: 1; padding: 0;
+}
+#flagModalClose:hover { background: rgba(0,0,0,.16); }
 /* التقييم: العنوان والنجوم في سطر واحد */
 .footer-share .footer-rating-row { flex-direction: row; justify-content: center; align-items: center; gap: 10px; margin: 0; }
 
@@ -30736,28 +30755,26 @@ const requiredClicks = 3;
 
 let longPressTimer;
 
+function __flagStatsToggle() {
+  container.style.display = (container.style.display === 'none' || container.style.display === '') ? 'flex' : 'none';
+}
+
 toggle.addEventListener('click', () => {
   clickCount++;
   if (clickCount >= requiredClicks) {
-    container.style.display = (container.style.display === 'none' || container.style.display === '') ?
-      'block' :
-      'none';
-
-    toggle.textContent = container.style.display === 'none' ? '📊' : '🙈';
+    __flagStatsToggle();
 
     clickCount = 0;
   }
 });
 
 toggle.addEventListener('touchstart', () => {
-  longPressTimer = setTimeout(() => {
-    container.style.display = (container.style.display === 'none' || container.style.display === '') ?
-      'block' :
-      'none';
-
-    toggle.textContent = container.style.display === 'none' ? '📊' : '🙈';
-  }, 2000);
+  longPressTimer = setTimeout(__flagStatsToggle, 2000);
 });
+
+container.addEventListener('click', (e) => { if (e.target === container) container.style.display = 'none'; });
+document.getElementById('flagModalClose').addEventListener('click', () => { container.style.display = 'none'; });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') container.style.display = 'none'; });
 
 toggle.addEventListener('touchend', () => {
   clearTimeout(longPressTimer);
