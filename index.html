@@ -47123,14 +47123,17 @@ document.addEventListener('keydown',function(e){ if(e.key==='Escape'){var m=docu
 #settings-panel .lbl-tip-btn{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;min-width:20px;margin-inline:6px;padding:0;border-radius:50%;border:1px solid currentColor;background:transparent;color:inherit;font:700 12px/1 serif;opacity:.7;cursor:help;vertical-align:middle;flex:0 0 auto;user-select:none;}
 #settings-panel .lbl-tip-btn:hover,#settings-panel .lbl-tip-btn:focus-visible,#settings-panel .lbl-tip-btn[aria-expanded="true"]{opacity:1;outline:none;background:rgba(127,127,127,.2);}
 @media (pointer:coarse){#settings-panel .lbl-tip-btn{width:26px;height:26px;min-width:26px;font-size:15px;}}
-#settings-panel .lbl-tip-note{display:none;flex:1 1 100%;width:100%;font-size:12px;line-height:1.5;color:var(--theme-c3);margin:4px 0 0;opacity:.9;}
+#settings-panel .welcome-toggle-btn{flex-wrap:wrap !important;}
+#settings-panel .welcome-toggle-btn > .wtb-text{flex:1 1 56px !important;min-width:56px !important;}
+#settings-panel .lbl-tip-note{display:none;order:99;flex:0 0 100%;grid-column:1/-1;width:100%;box-sizing:border-box;padding:0;overflow-wrap:anywhere;text-align:start;font-size:12px;line-height:1.5;color:var(--theme-c3);margin:4px 0 0;opacity:.9;}
 #settings-panel .lbl-tip-note.open{display:block;}
+#settings-panel .tip2-note.tip2-open,#settings-panel .tip-note.tip-open{flex:1 1 100%;grid-column:1/-1;width:100%;box-sizing:border-box;overflow-wrap:anywhere;}
 </style>
 <script id="lbltip-js">
 (function(){
   var panel=document.getElementById('settings-panel'); if(!panel) return;
   function rowOf(b){var n=b.parentElement;while(n&&n!==panel){if(n.hasAttribute('title')&&n.getAttribute('title'))return n;n=n.parentElement;}return null;}
-  function noteFor(b){var n=b.nextElementSibling;if(n&&n.classList.contains('lbl-tip-note'))return n;n=document.createElement('span');n.className='lbl-tip-note';b.insertAdjacentElement('afterend',n);return n;}
+  function noteFor(b){if(b.__note)return b.__note;var n=document.createElement('div');n.className='lbl-tip-note';var r=rowOf(b);(r||b.parentElement).appendChild(n);b.__note=n;return n;}
   function text(b){var r=rowOf(b);if(!r)return '';return (r.getAttribute('title')||'').replace(/\s*\/\s*/,' — ');}
   function bind(b){
     if(b.__lb)return; b.__lb=1;
@@ -47165,7 +47168,7 @@ body.dark-mode #settings-panel .mini-toggle-switch,
 body.dark-mode #settings-panel .wtb-switch{background:rgba(255,255,255,.15)!important;border-color:rgba(100,181,246,.30)!important;}
 
 /* ===== "i" hugs its label, switch stays at the row end ===== */
-#settings-panel .welcome-toggle-btn > .wtb-text{flex:0 1 auto!important;}
+#settings-panel .welcome-toggle-btn > .wtb-text{flex:0 1 auto!important;min-width:56px!important;max-width:calc(100% - 80px);}
 #settings-panel .welcome-toggle-btn > .lbl-tip-btn{margin-inline-end:auto;}
 #settings-panel .welcome-toggle-btn > .wtb-switch,
 #settings-panel .welcome-toggle-btn > .wtb-switch-visual,
