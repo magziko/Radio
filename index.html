@@ -47457,7 +47457,7 @@ html[data-ui-lang="ur"].wstyle-andalus body #siteWelcomeText::after{content:"Ø¨Ù
 (function () {
   var AR = /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/;
   var SKIP_TAG = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, TEXTAREA: 1, INPUT: 1, CODE: 1 };
-  var KEEP_SEL = '[data-keep-ar],.basmala-line,#arabicVerse,.arabic-scripture';
+  var KEEP_SEL = '[data-keep-ar],.basmala-line,#arabicVerse,.arabic-scripture,[class*="sync-ayah"],[class*="sync-num"],#mabText,#syncAyahBox,[id^="syncAyah"]';
   var ATTRS = ['title', 'placeholder', 'aria-label', 'alt'];
   var originals = [];            // [WeakRef(node/el), attr|null, originalValue]
   var seen = new WeakMap();      // node -> {orig, out}
