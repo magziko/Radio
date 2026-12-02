@@ -2827,6 +2827,8 @@ function autoScaleVerseFont() {
 
 function showVerseWithTranslation(verseIndex, transIndex) {
   const v = verses[verseIndex];
+  /* لغة الموقع غير العربية/الإنجليزية: أول ترجمة تظهر بلغة الموقع (المنشورة في verses.js) بدل الإنجليزية */
+  if (transIndex === 0) { try { var _vm = { fr: 1, es: 2, ru: 3, de: 4, sv: 5, ga: 6, nl: 7, ur: 8, tr: 10, pt: 13, zh: 14 }[welcomeDisplayLang]; if (!isArabic && _vm !== undefined && v.translations[_vm] && String(v.translations[_vm].join('')).trim()) transIndex = _vm; } catch (e) {} }
   const arabicEl = document.getElementById('arabicVerse');
   const transEl = document.getElementById('englishVerse');
   const numEl = document.getElementById('verseNumber');
@@ -47254,5 +47256,321 @@ body.dark-mode #settings-panel #startup-notif-toggle-btn{background:rgba(255,255
   #settings-panel #startup-notif-settings > span[id$="status-text"]{order:4!important;}
 }
 </style>
+<style id="ui-lang-pseudo-css">
+/* ترجمة نصوص ::before/::after الثابتة في شاشة الترحيب حسب لغة الموقع (بتشتغل بس لما data-ui-lang موجود، يعني لغة غير العربية) */
+html[data-ui-lang="en"].wstyle-jumuah body #siteWelcomeText::after{content:"O Allah, bless and grant peace upon our Prophet Muhammad, peace and blessings be upon him" !important}
+html[data-ui-lang="en"] #sp-share-btn::before{content:"📤 Share" !important}
+html[data-ui-lang="en"].wstyle-ramadan body #siteWelcomeText::before{content:"Ramadan Kareem" !important}
+html[data-ui-lang="en"].wstyle-eid body #siteWelcomeText::before{content:"Eid Mubarak" !important}
+html[data-ui-lang="en"].wstyle-eid body #siteWelcomeText::after{content:"Many happy returns" !important}
+html[data-ui-lang="en"].wstyle-adha body #siteWelcomeText::before{content:"Eid Adha Mubarak" !important}
+html[data-ui-lang="en"].wstyle-adha body #siteWelcomeText::after{content:"May God accept from us and from you" !important}
+html[data-ui-lang="en"].wstyle-isra body #siteWelcomeText::before{content:"The anniversary of the Night Journey and Mi’raj" !important}
+html[data-ui-lang="en"].wstyle-sabah body #siteWelcomeText::before{content:"Good morning and blessings" !important}
+html[data-ui-lang="en"].wstyle-duha body #siteWelcomeText::before{content:"Blessed morning" !important}
+html[data-ui-lang="en"].wstyle-duha[data-duha-live="on"] body #welcomeLogo::after{content:"☀︎Dhuha time — Don’t forget the Duha prayer" !important}
+html[data-ui-lang="en"].wstyle-jumuah body #siteWelcomeText::before{content:"Blessed Friday" !important}
+html[data-ui-lang="en"].wstyle-qadr body #siteWelcomeText::before{content:"Night of Destiny" !important}
+html[data-ui-lang="en"].wstyle-ashr body #siteWelcomeText::before{content:"The last ten days" !important}
+html[data-ui-lang="en"].wstyle-tahajjud[data-tahajjud-live="on"] body #welcomeLogo::after{content:"🌙 The last third of the night - the time for standing and praying Witr prayer" !important}
+html[data-ui-lang="en"].wstyle-andalus body #siteWelcomeText::after{content:"The Beni Al-Ahmar emblem as engraved on the walls of the Alhambra" !important}
+html[data-ui-lang="de"].wstyle-jumuah body #siteWelcomeText::after{content:"O Allah, segne und schenke Frieden unserem Propheten Muhammad, Friede und Segen seien auf ihm" !important}
+html[data-ui-lang="de"] #sp-share-btn::before{content:"📤 Teilen" !important}
+html[data-ui-lang="de"].wstyle-ramadan body #siteWelcomeText::before{content:"Ramadan Kareem" !important}
+html[data-ui-lang="de"].wstyle-eid body #siteWelcomeText::before{content:"Eid Mubarak" !important}
+html[data-ui-lang="de"].wstyle-eid body #siteWelcomeText::after{content:"Frohes Fest und alles Gute" !important}
+html[data-ui-lang="de"].wstyle-adha body #siteWelcomeText::before{content:"Eid Adha Mubarak" !important}
+html[data-ui-lang="de"].wstyle-adha body #siteWelcomeText::after{content:"Möge Gott es von uns und von euch annehmen" !important}
+html[data-ui-lang="de"].wstyle-isra body #siteWelcomeText::before{content:"Der Jahrestag der Nachtreise und von Mi’raj" !important}
+html[data-ui-lang="de"].wstyle-sabah body #siteWelcomeText::before{content:"Guten Morgen und Segen" !important}
+html[data-ui-lang="de"].wstyle-duha body #siteWelcomeText::before{content:"Gesegneter Morgen" !important}
+html[data-ui-lang="de"].wstyle-duha[data-duha-live="on"] body #welcomeLogo::after{content:"☀︎ Duha-Zeit – vergiss das Duha-Gebet nicht" !important}
+html[data-ui-lang="de"].wstyle-jumuah body #siteWelcomeText::before{content:"Gesegneter Freitag" !important}
+html[data-ui-lang="de"].wstyle-qadr body #siteWelcomeText::before{content:"Nacht des Schicksals" !important}
+html[data-ui-lang="de"].wstyle-ashr body #siteWelcomeText::before{content:"Die letzten zehn Tage" !important}
+html[data-ui-lang="de"].wstyle-tahajjud[data-tahajjud-live="on"] body #welcomeLogo::after{content:"🌙 Das letzte Drittel der Nacht – die Zeit zum Stehen und Beten des Witr-Gebets" !important}
+html[data-ui-lang="de"].wstyle-andalus body #siteWelcomeText::after{content:"Das Beni Al-Ahmar-Emblem, wie es in die Wände der Alhambra eingraviert ist" !important}
+html[data-ui-lang="fr"].wstyle-jumuah body #siteWelcomeText::after{content:"Ô Allah, bénis et accorde la paix sur notre Prophète Muhammad, que la paix et la bénédiction soient sur lui" !important}
+html[data-ui-lang="fr"] #sp-share-btn::before{content:"📤 Partager" !important}
+html[data-ui-lang="fr"].wstyle-ramadan body #siteWelcomeText::before{content:"Ramadan Karim" !important}
+html[data-ui-lang="fr"].wstyle-eid body #siteWelcomeText::before{content:"Aïd Moubarak" !important}
+html[data-ui-lang="fr"].wstyle-eid body #siteWelcomeText::after{content:"Bonne fête" !important}
+html[data-ui-lang="fr"].wstyle-adha body #siteWelcomeText::before{content:"Aïd Adha Moubarak" !important}
+html[data-ui-lang="fr"].wstyle-adha body #siteWelcomeText::after{content:"Que Dieu accepte de nous et de vous" !important}
+html[data-ui-lang="fr"].wstyle-isra body #siteWelcomeText::before{content:"L’anniversaire du Voyage Nocturne et de Mi’raj" !important}
+html[data-ui-lang="fr"].wstyle-sabah body #siteWelcomeText::before{content:"Bonjour et bénédictions" !important}
+html[data-ui-lang="fr"].wstyle-duha body #siteWelcomeText::before{content:"Matin béni" !important}
+html[data-ui-lang="fr"].wstyle-duha[data-duha-live="on"] body #welcomeLogo::after{content:"☀︎Heure du Dhuha — N'oubliez pas la prière du Duha" !important}
+html[data-ui-lang="fr"].wstyle-jumuah body #siteWelcomeText::before{content:"Vendredi béni" !important}
+html[data-ui-lang="fr"].wstyle-qadr body #siteWelcomeText::before{content:"Nuit du destin" !important}
+html[data-ui-lang="fr"].wstyle-ashr body #siteWelcomeText::before{content:"Les dix derniers jours" !important}
+html[data-ui-lang="fr"].wstyle-tahajjud[data-tahajjud-live="on"] body #welcomeLogo::after{content:"🌙 Le dernier tiers de la nuit - le temps de se lever et de prier la prière du Witr" !important}
+html[data-ui-lang="fr"].wstyle-andalus body #siteWelcomeText::after{content:"L'emblème Beni Al-Ahmar gravé sur les murs de l'Alhambra" !important}
+html[data-ui-lang="es"].wstyle-jumuah body #siteWelcomeText::after{content:"Oh Allah, bendice y concede la paz a nuestro Profeta Muhammad, que la paz y las bendiciones sean con él." !important}
+html[data-ui-lang="es"] #sp-share-btn::before{content:"📤 Compartir" !important}
+html[data-ui-lang="es"].wstyle-ramadan body #siteWelcomeText::before{content:"Ramadán Kareem" !important}
+html[data-ui-lang="es"].wstyle-eid body #siteWelcomeText::before{content:"Eid Mubarak" !important}
+html[data-ui-lang="es"].wstyle-eid body #siteWelcomeText::after{content:"saludos de temporada" !important}
+html[data-ui-lang="es"].wstyle-adha body #siteWelcomeText::before{content:"Eid Adha Mubarak" !important}
+html[data-ui-lang="es"].wstyle-adha body #siteWelcomeText::after{content:"Que Dios acepte de nosotros y de ti." !important}
+html[data-ui-lang="es"].wstyle-isra body #siteWelcomeText::before{content:"El aniversario del Viaje Nocturno y Mi’raj" !important}
+html[data-ui-lang="es"].wstyle-sabah body #siteWelcomeText::before{content:"Buenos días y bendiciones." !important}
+html[data-ui-lang="es"].wstyle-duha body #siteWelcomeText::before{content:"bendita mañana" !important}
+html[data-ui-lang="es"].wstyle-duha[data-duha-live="on"] body #welcomeLogo::after{content:"☀︎Tiempo de Dhuha - No olvides la oración de Duha" !important}
+html[data-ui-lang="es"].wstyle-jumuah body #siteWelcomeText::before{content:"bendito viernes" !important}
+html[data-ui-lang="es"].wstyle-qadr body #siteWelcomeText::before{content:"Noche del destino" !important}
+html[data-ui-lang="es"].wstyle-ashr body #siteWelcomeText::before{content:"Los últimos diez días" !important}
+html[data-ui-lang="es"].wstyle-tahajjud[data-tahajjud-live="on"] body #welcomeLogo::after{content:"🌙 El último tercio de la noche: el momento de ponerse de pie y rezar la oración del Witr" !important}
+html[data-ui-lang="es"].wstyle-andalus body #siteWelcomeText::after{content:"El emblema de Beni Al-Ahmar grabado en las paredes de la Alhambra" !important}
+html[data-ui-lang="sv"].wstyle-jumuah body #siteWelcomeText::after{content:"O Allah, välsigne och ge frid över vår profet Muhammed, frid och välsignelser vare med honom" !important}
+html[data-ui-lang="sv"] #sp-share-btn::before{content:"📤 Dela" !important}
+html[data-ui-lang="sv"].wstyle-ramadan body #siteWelcomeText::before{content:"Ramadan Kareem" !important}
+html[data-ui-lang="sv"].wstyle-eid body #siteWelcomeText::before{content:"Eid Mubarak" !important}
+html[data-ui-lang="sv"].wstyle-eid body #siteWelcomeText::after{content:"Säsongens hälsningar" !important}
+html[data-ui-lang="sv"].wstyle-adha body #siteWelcomeText::before{content:"Eid Adha Mubarak" !important}
+html[data-ui-lang="sv"].wstyle-adha body #siteWelcomeText::after{content:"Må Gud ta emot från oss och från dig" !important}
+html[data-ui-lang="sv"].wstyle-isra body #siteWelcomeText::before{content:"Årsdagen för Nattresan och Mi’raj" !important}
+html[data-ui-lang="sv"].wstyle-sabah body #siteWelcomeText::before{content:"God morgon och välsignelser" !important}
+html[data-ui-lang="sv"].wstyle-duha body #siteWelcomeText::before{content:"Välsignad morgon" !important}
+html[data-ui-lang="sv"].wstyle-duha[data-duha-live="on"] body #welcomeLogo::after{content:"☀︎Dhuha-tid — Glöm inte Duha-bönen" !important}
+html[data-ui-lang="sv"].wstyle-jumuah body #siteWelcomeText::before{content:"Välsignad fredag" !important}
+html[data-ui-lang="sv"].wstyle-qadr body #siteWelcomeText::before{content:"Ödets natt" !important}
+html[data-ui-lang="sv"].wstyle-ashr body #siteWelcomeText::before{content:"De senaste tio dagarna" !important}
+html[data-ui-lang="sv"].wstyle-tahajjud[data-tahajjud-live="on"] body #welcomeLogo::after{content:"🌙 Den sista tredjedelen av natten - tiden för att stå och be Witr bön" !important}
+html[data-ui-lang="sv"].wstyle-andalus body #siteWelcomeText::after{content:"Beni Al-Ahmars emblem som ingraverat på Alhambras väggar" !important}
+html[data-ui-lang="nl"].wstyle-jumuah body #siteWelcomeText::after{content:"O Allah, zegen en schenk vrede aan onze Profeet Mohammed, vrede en zegeningen zij met hem" !important}
+html[data-ui-lang="nl"] #sp-share-btn::before{content:"📤 Deel" !important}
+html[data-ui-lang="nl"].wstyle-ramadan body #siteWelcomeText::before{content:"Ramadan Kareem" !important}
+html[data-ui-lang="nl"].wstyle-eid body #siteWelcomeText::before{content:"Eid Moebarak" !important}
+html[data-ui-lang="nl"].wstyle-eid body #siteWelcomeText::after{content:"Seizoensgroeten" !important}
+html[data-ui-lang="nl"].wstyle-adha body #siteWelcomeText::before{content:"Eid Adha Moebarak" !important}
+html[data-ui-lang="nl"].wstyle-adha body #siteWelcomeText::after{content:"Moge God het van ons en van u aanvaarden" !important}
+html[data-ui-lang="nl"].wstyle-isra body #siteWelcomeText::before{content:"De verjaardag van de Nachtreis en Mi’raj" !important}
+html[data-ui-lang="nl"].wstyle-sabah body #siteWelcomeText::before{content:"Goedemorgen en zegeningen" !important}
+html[data-ui-lang="nl"].wstyle-duha body #siteWelcomeText::before{content:"Gezegende ochtend" !important}
+html[data-ui-lang="nl"].wstyle-duha[data-duha-live="on"] body #welcomeLogo::after{content:"☀︎Dhuha-tijd — Vergeet het Duha-gebed niet" !important}
+html[data-ui-lang="nl"].wstyle-jumuah body #siteWelcomeText::before{content:"Gezegende vrijdag" !important}
+html[data-ui-lang="nl"].wstyle-qadr body #siteWelcomeText::before{content:"Nacht van het lot" !important}
+html[data-ui-lang="nl"].wstyle-ashr body #siteWelcomeText::before{content:"De laatste tien dagen" !important}
+html[data-ui-lang="nl"].wstyle-tahajjud[data-tahajjud-live="on"] body #welcomeLogo::after{content:"🌙 Het laatste derde deel van de nacht - de tijd om te staan ​​en het Witr-gebed te bidden" !important}
+html[data-ui-lang="nl"].wstyle-andalus body #siteWelcomeText::after{content:"Het Beni Al-Ahmar-embleem zoals gegraveerd op de muren van het Alhambra" !important}
+html[data-ui-lang="ga"].wstyle-jumuah body #siteWelcomeText::after{content:"O Allah, beannaigh agus deonaigh síocháin ar ár bhFáidh Muhammad, síocháin agus beannacht air" !important}
+html[data-ui-lang="ga"] #sp-share-btn::before{content:"📤 Roinn" !important}
+html[data-ui-lang="ga"].wstyle-ramadan body #siteWelcomeText::before{content:"Ramadan Kareem" !important}
+html[data-ui-lang="ga"].wstyle-eid body #siteWelcomeText::before{content:"Eid Mubarak" !important}
+html[data-ui-lang="ga"].wstyle-eid body #siteWelcomeText::after{content:"Beannachtaí an tséasúir" !important}
+html[data-ui-lang="ga"].wstyle-adha body #siteWelcomeText::before{content:"Eid Adha Mubarak" !important}
+html[data-ui-lang="ga"].wstyle-adha body #siteWelcomeText::after{content:"Go nglaca Dia uainn agus uaitse" !important}
+html[data-ui-lang="ga"].wstyle-isra body #siteWelcomeText::before{content:"Comóradh an Turas Oíche agus Mi’raj" !important}
+html[data-ui-lang="ga"].wstyle-sabah body #siteWelcomeText::before{content:"Maidin mhaith agus beannacht" !important}
+html[data-ui-lang="ga"].wstyle-duha body #siteWelcomeText::before{content:"Maidin bheannaithe" !important}
+html[data-ui-lang="ga"].wstyle-duha[data-duha-live="on"] body #welcomeLogo::after{content:"☀︎Am Dhuha — Ná déan dearmad ar phaidir Duha" !important}
+html[data-ui-lang="ga"].wstyle-jumuah body #siteWelcomeText::before{content:"Dé hAoine beannaithe" !important}
+html[data-ui-lang="ga"].wstyle-qadr body #siteWelcomeText::before{content:"Oíche na Cinniúint" !important}
+html[data-ui-lang="ga"].wstyle-ashr body #siteWelcomeText::before{content:"Le deich lá anuas" !important}
+html[data-ui-lang="ga"].wstyle-tahajjud[data-tahajjud-live="on"] body #welcomeLogo::after{content:"🌙 An tríú deireanach den oíche - an t-am chun seasamh agus ag guí paidir Witr" !important}
+html[data-ui-lang="ga"].wstyle-andalus body #siteWelcomeText::after{content:"Feathal Beni Al-Ahmar atá greanta ar bhallaí an Alhambra" !important}
+html[data-ui-lang="ru"].wstyle-jumuah body #siteWelcomeText::after{content:"О Аллах, благослови и даруй мир нашему Пророку Мухаммаду, мир ему и благословение" !important}
+html[data-ui-lang="ru"] #sp-share-btn::before{content:"📤 Поделиться" !important}
+html[data-ui-lang="ru"].wstyle-ramadan body #siteWelcomeText::before{content:"Рамадан Карим" !important}
+html[data-ui-lang="ru"].wstyle-eid body #siteWelcomeText::before{content:"Ид Мубарак" !important}
+html[data-ui-lang="ru"].wstyle-eid body #siteWelcomeText::after{content:"Приветствие сезона" !important}
+html[data-ui-lang="ru"].wstyle-adha body #siteWelcomeText::before{content:"Ид Адха Мубарак" !important}
+html[data-ui-lang="ru"].wstyle-adha body #siteWelcomeText::after{content:"Пусть Бог примет от нас и от вас" !important}
+html[data-ui-lang="ru"].wstyle-isra body #siteWelcomeText::before{content:"Годовщина Ночного Путешествия и Мираджа" !important}
+html[data-ui-lang="ru"].wstyle-sabah body #siteWelcomeText::before{content:"Доброе утро и благословений" !important}
+html[data-ui-lang="ru"].wstyle-duha body #siteWelcomeText::before{content:"Благословенное утро" !important}
+html[data-ui-lang="ru"].wstyle-duha[data-duha-live="on"] body #welcomeLogo::after{content:"☀︎Время Духа — Не забывайте молитву Духа" !important}
+html[data-ui-lang="ru"].wstyle-jumuah body #siteWelcomeText::before{content:"Благословенная пятница" !important}
+html[data-ui-lang="ru"].wstyle-qadr body #siteWelcomeText::before{content:"Ночь судьбы" !important}
+html[data-ui-lang="ru"].wstyle-ashr body #siteWelcomeText::before{content:"Последние десять дней" !important}
+html[data-ui-lang="ru"].wstyle-tahajjud[data-tahajjud-live="on"] body #welcomeLogo::after{content:"🌙Последняя треть ночи – время стояния и совершения молитвы Витр." !important}
+html[data-ui-lang="ru"].wstyle-andalus body #siteWelcomeText::after{content:"Эмблема Бени аль-Ахмара, выгравированная на стенах Альгамбры." !important}
+html[data-ui-lang="tr"].wstyle-jumuah body #siteWelcomeText::after{content:"Allah'ım, Peygamberimiz Muhammed'e salat ve selam eyle, salat ve selam onun üzerine olsun" !important}
+html[data-ui-lang="tr"] #sp-share-btn::before{content:"📤 Paylaş" !important}
+html[data-ui-lang="tr"].wstyle-ramadan body #siteWelcomeText::before{content:"Ramazan Kareem" !important}
+html[data-ui-lang="tr"].wstyle-eid body #siteWelcomeText::before{content:"Kurban Bayramınız Mübarek" !important}
+html[data-ui-lang="tr"].wstyle-eid body #siteWelcomeText::after{content:"Sezonun selamları" !important}
+html[data-ui-lang="tr"].wstyle-adha body #siteWelcomeText::before{content:"Kurban Bayramı Mübarek" !important}
+html[data-ui-lang="tr"].wstyle-adha body #siteWelcomeText::after{content:"Allah bizden ve sizden kabul etsin" !important}
+html[data-ui-lang="tr"].wstyle-isra body #siteWelcomeText::before{content:"Gece Yolculuğu ve Mirac'ın yıl dönümü" !important}
+html[data-ui-lang="tr"].wstyle-sabah body #siteWelcomeText::before{content:"Günaydın ve bereket" !important}
+html[data-ui-lang="tr"].wstyle-duha body #siteWelcomeText::before{content:"Mübarek sabah" !important}
+html[data-ui-lang="tr"].wstyle-duha[data-duha-live="on"] body #welcomeLogo::after{content:"☀︎Dhuha zamanı — Duha namazını unutmayın" !important}
+html[data-ui-lang="tr"].wstyle-jumuah body #siteWelcomeText::before{content:"Mübarek Cuma" !important}
+html[data-ui-lang="tr"].wstyle-qadr body #siteWelcomeText::before{content:"Kader Gecesi" !important}
+html[data-ui-lang="tr"].wstyle-ashr body #siteWelcomeText::before{content:"Son on gün" !important}
+html[data-ui-lang="tr"].wstyle-tahajjud[data-tahajjud-live="on"] body #welcomeLogo::after{content:"🌙 Gecenin son üçte biri - Vitir namazını kılma ve ayakta durma vakti" !important}
+html[data-ui-lang="tr"].wstyle-andalus body #siteWelcomeText::after{content:"Elhamra'nın duvarlarına kazınmış Beni Al-Ahmar amblemi" !important}
+html[data-ui-lang="pt"].wstyle-jumuah body #siteWelcomeText::after{content:"Ó Allah, abençoe e conceda paz ao nosso Profeta Muhammad, que a paz e as bênçãos estejam com ele" !important}
+html[data-ui-lang="pt"] #sp-share-btn::before{content:"📤 Compartilhe" !important}
+html[data-ui-lang="pt"].wstyle-ramadan body #siteWelcomeText::before{content:"Ramadã Kareem" !important}
+html[data-ui-lang="pt"].wstyle-eid body #siteWelcomeText::before{content:"Eid Mubarak" !important}
+html[data-ui-lang="pt"].wstyle-eid body #siteWelcomeText::after{content:"Saudações da temporada" !important}
+html[data-ui-lang="pt"].wstyle-adha body #siteWelcomeText::before{content:"Eid Adha Mubarak" !important}
+html[data-ui-lang="pt"].wstyle-adha body #siteWelcomeText::after{content:"Que Deus aceite de nós e de você" !important}
+html[data-ui-lang="pt"].wstyle-isra body #siteWelcomeText::before{content:"O aniversário da Jornada Noturna e Mi'raj" !important}
+html[data-ui-lang="pt"].wstyle-sabah body #siteWelcomeText::before{content:"Bom dia e bênçãos" !important}
+html[data-ui-lang="pt"].wstyle-duha body #siteWelcomeText::before{content:"Abençoada manhã" !important}
+html[data-ui-lang="pt"].wstyle-duha[data-duha-live="on"] body #welcomeLogo::after{content:"☀︎Tempo Dhuha - Não se esqueça da oração Duha" !important}
+html[data-ui-lang="pt"].wstyle-jumuah body #siteWelcomeText::before{content:"Sexta-feira abençoada" !important}
+html[data-ui-lang="pt"].wstyle-qadr body #siteWelcomeText::before{content:"Noite do Destino" !important}
+html[data-ui-lang="pt"].wstyle-ashr body #siteWelcomeText::before{content:"Os últimos dez dias" !important}
+html[data-ui-lang="pt"].wstyle-tahajjud[data-tahajjud-live="on"] body #welcomeLogo::after{content:"🌙 O último terço da noite - hora de ficar de pé e orar a oração Witr" !important}
+html[data-ui-lang="pt"].wstyle-andalus body #siteWelcomeText::after{content:"O emblema Beni Al-Ahmar gravado nas paredes da Alhambra" !important}
+html[data-ui-lang="zh"].wstyle-jumuah body #siteWelcomeText::after{content:"安拉啊，保佑并赐予我们的先知穆罕默德和平，愿和平与祝福降临到他身上" !important}
+html[data-ui-lang="zh"] #sp-share-btn::before{content:"📤 分享" !important}
+html[data-ui-lang="zh"].wstyle-ramadan body #siteWelcomeText::before{content:"斋月" !important}
+html[data-ui-lang="zh"].wstyle-eid body #siteWelcomeText::before{content:"开斋节穆巴拉克" !important}
+html[data-ui-lang="zh"].wstyle-eid body #siteWelcomeText::after{content:"季节的问候" !important}
+html[data-ui-lang="zh"].wstyle-adha body #siteWelcomeText::before{content:"宰牲节穆巴拉克" !important}
+html[data-ui-lang="zh"].wstyle-adha body #siteWelcomeText::after{content:"愿上帝接受我们和你们" !important}
+html[data-ui-lang="zh"].wstyle-isra body #siteWelcomeText::before{content:"夜行和 Mi'raj 周年纪念日" !important}
+html[data-ui-lang="zh"].wstyle-sabah body #siteWelcomeText::before{content:"早安和祝福" !important}
+html[data-ui-lang="zh"].wstyle-duha body #siteWelcomeText::before{content:"幸福的早晨" !important}
+html[data-ui-lang="zh"].wstyle-duha[data-duha-live="on"] body #welcomeLogo::after{content:"☀︎杜哈时间 — 不要忘记杜哈祈祷" !important}
+html[data-ui-lang="zh"].wstyle-jumuah body #siteWelcomeText::before{content:"幸福星期五" !important}
+html[data-ui-lang="zh"].wstyle-qadr body #siteWelcomeText::before{content:"命运之夜" !important}
+html[data-ui-lang="zh"].wstyle-ashr body #siteWelcomeText::before{content:"最近十天" !important}
+html[data-ui-lang="zh"].wstyle-tahajjud[data-tahajjud-live="on"] body #welcomeLogo::after{content:"🌙 夜晚的最后三分之一 - 站立祈祷 Witr 祈祷的时间" !important}
+html[data-ui-lang="zh"].wstyle-andalus body #siteWelcomeText::after{content:"阿尔罕布拉宫墙壁上刻有贝尼·艾哈迈尔徽章" !important}
+html[data-ui-lang="ur"].wstyle-jumuah body #siteWelcomeText::after{content:"اے اللہ ہمارے نبی محمد صلی اللہ علیہ وسلم پر درود و سلام نازل فرما" !important}
+html[data-ui-lang="ur"] #sp-share-btn::before{content:"📤 شیئر کریں۔" !important}
+html[data-ui-lang="ur"].wstyle-ramadan body #siteWelcomeText::before{content:"رمضان کریم" !important}
+html[data-ui-lang="ur"].wstyle-eid body #siteWelcomeText::before{content:"عید مبارک" !important}
+html[data-ui-lang="ur"].wstyle-eid body #siteWelcomeText::after{content:"موسم کی مبارکباد" !important}
+html[data-ui-lang="ur"].wstyle-adha body #siteWelcomeText::before{content:"عید الاضحی مبارک" !important}
+html[data-ui-lang="ur"].wstyle-adha body #siteWelcomeText::after{content:"خدا ہماری طرف سے اور آپ کی طرف سے قبول فرمائے" !important}
+html[data-ui-lang="ur"].wstyle-isra body #siteWelcomeText::before{content:"رات کے سفر اور معراج کی سالگرہ" !important}
+html[data-ui-lang="ur"].wstyle-sabah body #siteWelcomeText::before{content:"صبح بخیر اور برکتیں۔" !important}
+html[data-ui-lang="ur"].wstyle-duha body #siteWelcomeText::before{content:"صبح مبارک" !important}
+html[data-ui-lang="ur"].wstyle-duha[data-duha-live="on"] body #welcomeLogo::after{content:"☀︎ ذوالحجہ کا وقت - نماز ظہر کو نہ بھولیں۔" !important}
+html[data-ui-lang="ur"].wstyle-jumuah body #siteWelcomeText::before{content:"جمعہ مبارک" !important}
+html[data-ui-lang="ur"].wstyle-qadr body #siteWelcomeText::before{content:"تقدیر کی رات" !important}
+html[data-ui-lang="ur"].wstyle-ashr body #siteWelcomeText::before{content:"پچھلے دس دن" !important}
+html[data-ui-lang="ur"].wstyle-tahajjud[data-tahajjud-live="on"] body #welcomeLogo::after{content:"🌙 رات کا آخری تہائی حصہ - کھڑے ہو کر نماز وتر پڑھنے کا وقت" !important}
+html[data-ui-lang="ur"].wstyle-andalus body #siteWelcomeText::after{content:"بنی الاحمر کا نشان جیسا کہ الحمبرہ کی دیواروں پر کندہ ہے۔" !important}
+</style>
+<script id="de-full-layer">
+/* ===== ترجمة نصوص الواجهة اللي كانت ثابتة بالعربي (شاشة الترحيب، الشريط، الإشعارات) حسب لغة الموقع غير العربية، باستخدام قاموس UI_I18N (في stations.js).
+   النص العربي بيتحوّل لحروف لاتينية لو مالوش ترجمة في اللغات اللاتينية. وضع العربي ما بيتأثرش خالص (بنرجّع النص الأصلي أول ما اللغة تتغير). القرآن والأذكار بيفضلوا عربي. ===== */
+(function () {
+  var AR = /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/;
+  var SKIP_TAG = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, TEXTAREA: 1, INPUT: 1, CODE: 1 };
+  var KEEP_SEL = '[data-keep-ar],.basmala-line,#arabicVerse,.arabic-scripture';
+  var ATTRS = ['title', 'placeholder', 'aria-label', 'alt'];
+  var originals = [];            // [WeakRef(node/el), attr|null, originalValue]
+  var seen = new WeakMap();      // node -> {orig, out}
+  var wasActive = false, scheduled = false, pending = [];
+  function active() {
+    try { return !isArabic && !!welcomeDisplayLang && welcomeDisplayLang !== 'ar'; } catch (e) { return false; }
+  }
+  var MAP = { 'ا':'a','أ':'a','إ':'i','آ':'a','ٱ':'a','ب':'b','ت':'t','ث':'th','ج':'j','ح':'h','خ':'kh','د':'d','ذ':'dh','ر':'r','ز':'z','س':'s','ش':'sch','ص':'s','ض':'d','ط':'t','ظ':'z','ع':'\u2019','غ':'gh','ف':'f','ق':'q','ك':'k','ک':'k','ل':'l','م':'m','ن':'n','ه':'h','ة':'a','و':'w','ي':'i','ى':'a','ی':'i','ئ':'\u2019','ؤ':'u','ء':'\u2019','پ':'p','چ':'tsch','ژ':'sch','گ':'g','٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9','،':',','؟':'?','؛':';' };
+  function translit(s) {
+    var o = '', prev = '';
+    s = s.replace(/[\u064B-\u065F\u0670\u0640]/g, '');
+    s = s.replace(/ال(?=[\u0600-\u06FF])/g, 'al-');
+    for (var i = 0; i < s.length; i++) {
+      var ch = s[i], m = MAP[ch];
+      o += (m !== undefined) ? m : ch;
+    }
+    o = o.replace(/\bal-\s*/g, 'al-').replace(/(^|[\s(\-–·])([a-z])/g, function (_, p, c) { return p + c.toUpperCase(); });
+    return o;
+  }
+  function dict() { try { return (typeof UI_I18N === 'object' && UI_I18N && UI_I18N[welcomeDisplayLang]) || null; } catch (e) { return null; } }
+  function latin() { return /^(en|de|fr|es|sv|nl|ga|tr|pt)$/.test(welcomeDisplayLang); }
+  function tr(raw) {
+    var D = dict();
+    var m = raw.match(/^(\s*)([\s\S]*?)(\s*)$/);
+    var core = m[2].replace(/\s+/g, ' ');
+    if (!core) return raw;
+    var pm = core.match(/^(.*?)(\d+) days? until (.+)$/);
+    if (pm) { var n = +pm[2], L = welcomeDisplayLang, pre = pm[1];
+      if (L === 'de') return m[1] + pre + 'Noch ' + n + (n === 1 ? ' Tag' : ' Tage') + ' bis ' + pm[3] + m[3];
+      if (L === 'fr') return m[1] + pre + 'Dans ' + n + (n === 1 ? ' jour' : ' jours') + ' : ' + pm[3] + m[3];
+      var T2 = { ru: 'Осталось ' + n + ' дн. до ' + pm[3], tr: pm[3] + ': ' + n + ' gün kaldı', pt: 'Faltam ' + n + (n === 1 ? ' dia' : ' dias') + ' para ' + pm[3], sv: n + (n === 1 ? ' dag' : ' dagar') + ' kvar till ' + pm[3], nl: 'Nog ' + n + (n === 1 ? ' dag' : ' dagen') + ' tot ' + pm[3], ga: n + ' lá go dtí ' + pm[3], zh: '距离' + pm[3] + '还有' + n + '天', ur: pm[3] + ' میں ' + n + ' دن باقی' };
+      if (T2[L]) return m[1] + pre + T2[L] + m[3];
+      if (L === 'es') return m[1] + pre + 'Faltan ' + n + (n === 1 ? ' día' : ' días') + ' para ' + pm[3] + m[3]; }
+    var vm = core.match(/^\(?\s*سورة .*?\/\s*(.+?)\s*[،,]\s*(?:الآية|الآيات)\s*:?\s*([\d\u0660-\u0669\-–]+)\s*\)?$/);
+    if (vm && latin()) { var Lg = welcomeDisplayLang, W = { de: 'Sure', fr: 'Sourate', es: 'Sura', sv: 'Sura', nl: 'Soera', tr: 'Sure', pt: 'Sura', en: 'Surah', ga: 'Sura' }[Lg] || 'Surah', V = { de: 'Vers', fr: 'verset', es: 'versículo', sv: 'vers', nl: 'vers', tr: 'ayet', pt: 'versículo', en: 'verse', ga: 'véarsa' }[Lg] || 'verse';
+      return m[1] + '(' + W + ' ' + vm[1] + ', ' + V + ' ' + vm[2] + ')' + m[3]; }
+    var hit = D && D[core];
+    if (hit === undefined && D) { var c2 = core.replace(/\s*\u200f|\u200e/g, ''); hit = D[c2]; }
+    if (hit === undefined) {
+      if (!AR.test(core) || !latin()) return raw;
+      hit = core.replace(/[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF][\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF\s\u064B-\u065F]*/g, function (x) { return translit(x); });
+    }
+    return m[1] + hit + m[3];
+  }
+  function skipEl(el) {
+    if (!el || SKIP_TAG[el.tagName]) return true;
+    return !!(el.closest && el.closest(KEEP_SEL));
+  }
+  function doText(n) {
+    var p = n.parentElement; if (!p || skipEl(p)) return;
+    var v = n.nodeValue; if (!v || !v.trim()) return;
+    var st = seen.get(n);
+    if (st && st.out === v) return;            // already our output
+    var o = tr(v);
+    if (o !== v) { if (!st) originals.push([new WeakRef(n), null, v]); seen.set(n, { orig: v, out: o }); n.nodeValue = o; }
+  }
+  function doAttrs(el) {
+    if (skipEl(el)) return;
+    for (var i = 0; i < ATTRS.length; i++) {
+      var a = ATTRS[i]; if (!el.hasAttribute || !el.hasAttribute(a)) continue;
+      var v = el.getAttribute(a); if (!v) continue;
+      var k = '_de_' + a;
+      if (el[k] === v) continue;
+      var o = tr(v);
+      if (o !== v) { if (!el[k]) originals.push([new WeakRef(el), a, v]); el[k] = o; el.setAttribute(a, o); }
+    }
+  }
+  function walk(root) {
+    if (!root) return;
+    if (root.nodeType === 3) { doText(root); return; }
+    if (root.nodeType !== 1 || skipEl(root)) return;
+    doAttrs(root);
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, null), n;
+    while ((n = w.nextNode())) { if (n.nodeType === 3) doText(n); else if (!SKIP_TAG[n.tagName]) doAttrs(n); }
+  }
+  function sweepAll() { walk(document.body); try { if (document.title && AR.test(document.title)) document.title = tr(document.title); } catch (e) {} }
+  function restoreAll() {
+    for (var i = 0; i < originals.length; i++) {
+      var r = originals[i], t = r[0].deref(); if (!t) continue;
+      if (r[1] === null) { if (t.nodeValue === (seen.get(t) || {}).out) t.nodeValue = r[2]; seen.delete(t); }
+      else { if (t.getAttribute(r[1]) === t['_de_' + r[1]]) t.setAttribute(r[1], r[2]); delete t['_de_' + r[1]]; }
+    }
+    originals = [];
+  }
+  function flush() {
+    scheduled = false;
+    var list = pending; pending = [];
+    if (!active()) return;
+    for (var i = 0; i < list.length; i++) {
+      var m = list[i];
+      if (m.type === 'characterData') doText(m.target);
+      else if (m.type === 'attributes') doAttrs(m.target);
+      else for (var j = 0; j < m.addedNodes.length; j++) walk(m.addedNodes[j]);
+    }
+  }
+  function start() {
+    var mo = new MutationObserver(function (ms) {
+      if (!wasActive && !active()) return;
+      for (var i = 0; i < ms.length; i++) pending.push(ms[i]);
+      if (!scheduled) { scheduled = true; requestAnimationFrame(flush); }
+    });
+    mo.observe(document.body, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ATTRS });
+    setInterval(function () {
+      var a = active();
+      try { if (a) document.documentElement.setAttribute('data-ui-lang', welcomeDisplayLang); else document.documentElement.removeAttribute('data-ui-lang'); } catch (e) {}
+      if (a && !wasActive) { wasActive = true; sweepAll(); }
+      else if (!a && wasActive) { wasActive = false; restoreAll(); }
+    }, 1200);
+    if (active()) { wasActive = true; try { document.documentElement.setAttribute('data-ui-lang', welcomeDisplayLang); } catch (e) {} sweepAll(); }
+  }
+  window._deFullLayer = { sweep: sweepAll, translit: translit };
+  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+})();
+</script>
 </body>
 </html>
