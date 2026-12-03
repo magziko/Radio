@@ -339,7 +339,7 @@
 @media (max-width:559px){#settings-tabs .settings-tab-btn[data-tab="apps"]{grid-column:1 / span 2}}
 </style>
 <script>/* ملف لغة المستخدم (إن كانت غير العربية والإنجليزية) يُجلب مبكرًا ومرة واحدة قبل بقية السكريبتات، ليظهر الموقع بلغته من أول رسم. العربية والإنجليزية لا تجلب شيئًا. */
-(function(){try{var A=["fr", "es", "sv", "nl", "ga", "de", "ru", "tr", "pt", "zh", "ur", "hi", "bn", "id", "ja", "ko", "fa", "it", "vi", "sw", "th", "pl", "ms", "zt", "da", "he", "uk", "ta", "te"],L={};A.forEach(function(c){L[c]=1;});window.__LANGS_AVAILABLE={};A.forEach(function(c){window.__LANGS_AVAILABLE[c]=1;});var sv=localStorage.getItem('welcomeDisplayLang'),ss=localStorage.getItem('siteLang'),c=null;
+(function(){try{var A=["fr", "es", "sv", "nl", "ga", "de", "ru", "tr", "pt", "zh", "ur", "hi", "bn", "id", "ja", "ko", "fa", "it", "vi", "sw", "th", "pl", "ms", "zt", "da", "he", "uk", "ta", "te", "mr"],L={};A.forEach(function(c){L[c]=1;});window.__LANGS_AVAILABLE={};A.forEach(function(c){window.__LANGS_AVAILABLE[c]=1;});var sv=localStorage.getItem('welcomeDisplayLang'),ss=localStorage.getItem('siteLang'),c=null;
 if(sv&&L[sv])c=sv;else if(sv===null&&ss===null){var n=String(navigator.language||'').toLowerCase(),p=n.slice(0,2);if(p==='in')p='id';if(p==='zh'&&/tw|hk|mo|hant/.test(n))p='zt';if(L[p])c=p;}
 if(c){window.__startLang=c;window.__langRaw=window.__langRaw||{};try{var x=new XMLHttpRequest();x.open('GET','lang/'+c+'.json?v=1',false);x.send(null);if(x.status===200){var d=JSON.parse(x.responseText);window.__langSync={c:c,d:d};window.__langRaw[c]=Promise.resolve(d);}}catch(e){}
 if(!window.__langRaw[c])window.__langRaw[c]=fetch('lang/'+c+'.json?v=1').then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});}}catch(e){}})();
@@ -348,14 +348,14 @@ if(!window.__langRaw[c])window.__langRaw[c]=fetch('lang/'+c+'.json?v=1').then(fu
 /* لغات الموقع غير العربية والإنجليزية: كل لغة في ملف واحد منفصل (lang/<code>.json) فيه نصوص الواجهة والأذكار والتسبيح المترجمة. يُحمَّل ملف اللغة المختارة فقط، وبعد بدء فتح الموقع. العربية والإنجليزية داخل الملف الرئيسي. لو تعذّر الملف يبقى النص الإنجليزي. وتشمل هذه الكتلة قائمة اختيار اللغة بملء الشاشة. */
 (function() {
   var ALL = { fr:'Français', es:'Español', sv:'Svenska', nl:'Nederlands', ga:'Gaeilge', de:'Deutsch', ru:'Русский', tr:'Türkçe', pt:'Português', zh:'中文', ur:'اردو',
-              hi:'हिन्दी', bn:'বাংলা', id:'Bahasa Indonesia', ja:'日本語', ko:'한국어', fa:'فارسی', it:'Italiano', vi:'Tiếng Việt', sw:'Kiswahili', th:'ไทย', pl:'Polski', ms:'Bahasa Melayu', zt:'繁體中文', da:'Dansk', he:'עברית', uk:'Українська', ta:'தமிழ்', te:'తెలుగు' };
+              hi:'हिन्दी', bn:'বাংলা', id:'Bahasa Indonesia', ja:'日本語', ko:'한국어', fa:'فارسی', it:'Italiano', vi:'Tiếng Việt', sw:'Kiswahili', th:'ไทย', pl:'Polski', ms:'Bahasa Melayu', zt:'繁體中文', da:'Dansk', he:'עברית', uk:'Українська', ta:'தமிழ்', te:'తెలుగు', mr:'मराठी' };
   var AVAIL = window.__LANGS_AVAILABLE || ALL;
   var CODES = Object.keys(ALL), VER = '1';
   var tbl = Object.create(null), files = Object.create(null);
   var hasOwn = function(o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
   /* ترتيب القائمة: بلا عناوين مجموعات — العربية والإنجليزية أولًا، ثم الأوروبية معًا بالأوسع انتشارًا، ثم الآسيوية معًا، ثم الأفريقية */
   var GROUPS = [
-    [null, ['en', 'ar', 'ru', 'es', 'pt', 'fr', 'de', 'it', 'pl', 'nl', 'sv', 'da', 'he', 'uk', 'ta', 'te', 'ga', 'zh', 'zt', 'hi', 'bn', 'ur', 'id', 'ja', 'ko', 'vi', 'fa', 'th', 'ms', 'tr', 'sw']]
+    [null, ['en', 'ar', 'ru', 'es', 'pt', 'fr', 'de', 'it', 'pl', 'nl', 'sv', 'da', 'he', 'uk', 'ta', 'te', 'mr', 'ga', 'zh', 'zt', 'hi', 'bn', 'ur', 'id', 'ja', 'ko', 'vi', 'fa', 'th', 'ms', 'tr', 'sw']]
   ];
   /* عناوين المجموعات بلغة الواجهة الحالية: عربية في الوضع العربي، وإلا الاسم الإنجليزي */
   var GH = { Asia: { ar: 'آسيا', en: 'Asia' }, Europe: { ar: 'أوروبا', en: 'Europe' }, Africa: { ar: 'أفريقيا', en: 'Africa' } };
@@ -2267,7 +2267,7 @@ function _refreshPlayingStatusText(lang) {
 }
 // بيتأكد إن النص المعروض في #status هو نص "لسه مفيش محطة شغالة" (بأي لغة من الـ12 لغة)
 // عشان مايتفهمش غلط على إنه اسم محطة شغالة فعليًا
-var _PLACEHOLDER_LANGS = ['ar', 'en', 'fr', 'es', 'sv', 'nl', 'ga', 'de', 'ru', 'tr', 'pt', 'zh', 'ur', 'hi','bn','id','ja','ko','fa','it','vi','sw','th','pl','ms','zt','da','he','uk','ta','te'];
+var _PLACEHOLDER_LANGS = ['ar', 'en', 'fr', 'es', 'sv', 'nl', 'ga', 'de', 'ru', 'tr', 'pt', 'zh', 'ur', 'hi','bn','id','ja','ko','fa','it','vi','sw','th','pl','ms','zt','da','he','uk','ta','te','mr'];
 // نسخة ثابتة من نص #status الافتراضي الأصلي (زي ما هو مكتوب في الـ HTML بالظبط).
 // لازم تفضل ثابتة كده وميتقراش من عنصر #status نفسه لحظيًا، لأن updateStatus() بيغيّر
 // data-attributes الفعلية لعنصر #status مع كل رسالة (تشغيل/خطأ)، فلو قرينا منها مباشرة
@@ -16416,7 +16416,7 @@ window._ptComputeDuha = _ptComputeDuha;
   var KH_KEY = 'khatmaState';
 
   // ===== نظام الترجمة المتعدد اللغات (12 لغة) =====
-  var KH_LANGS = ['ar','en','fr','es','sv','nl','ga','de','ru','tr','pt','zh','ur','hi','bn','id','ja','ko','fa','it','vi','sw','th','pl','ms','zt','da','he','uk','ta','te'];
+  var KH_LANGS = ['ar','en','fr','es','sv','nl','ga','de','ru','tr','pt','zh','ur','hi','bn','id','ja','ko','fa','it','vi','sw','th','pl','ms','zt','da','he','uk','ta','te','mr'];
   var KH_T = {
   "defaultKhatmaName": {
     "ar": "ختمتي",
@@ -30168,6 +30168,8 @@ document.addEventListener("keydown", function(e) {
   }
 
   if (e.repeat) return;
+  /* ignore modifier combos here: Alt+Shift keys and the hidden @ shortcut are handled elsewhere */
+  if (e.shiftKey || e.altKey || e.ctrlKey || e.metaKey) return;
 
   const keyMap = {
     "Digit1": "إذاعة الشيخ محمود خليل الحصري",
@@ -30268,6 +30270,17 @@ document.addEventListener("keydown", function(e) {
     e.preventDefault();
     e.stopImmediatePropagation();   // عشان اختصارات الموقع القديمة (D/M/Q/G/P...) ما تشتغلش معاه
     fn();
+  });
+  /* Hidden shortcut: @ (Shift + physical Digit2) runs the same flow as the parchment icon:
+     same password prompt, same stored password, then the document opens. NOT listed in the shortcuts help. */
+  document.addEventListener('keydown', function(e) {
+    if (e.code !== 'Digit2' || !e.shiftKey || e.altKey || e.ctrlKey || e.metaKey || e.repeat) return;
+    var a = document.activeElement;
+    if (a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.isContentEditable)) return;
+    if (typeof actions.KeyD !== 'function') return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    actions.KeyD();
   });
 })();
 
@@ -45819,6 +45832,36 @@ body.dark-mode #settings-panel #startup-notif-toggle-btn{background:rgba(255,255
     try { return !isArabic && !!welcomeDisplayLang && welcomeDisplayLang !== 'ar' && (typeof window._langReady !== 'function' || window._langReady(welcomeDisplayLang)); } catch (e) { return false; }
   }
   var MAP = { 'ا':'a','أ':'a','إ':'i','آ':'a','ٱ':'a','ب':'b','ت':'t','ث':'th','ج':'j','ح':'h','خ':'kh','د':'d','ذ':'dh','ر':'r','ز':'z','س':'s','ش':'sch','ص':'s','ض':'d','ط':'t','ظ':'z','ع':'\u2019','غ':'gh','ف':'f','ق':'q','ك':'k','ک':'k','ل':'l','م':'m','ن':'n','ه':'h','ة':'a','و':'w','ي':'i','ى':'a','ی':'i','ئ':'\u2019','ؤ':'u','ء':'\u2019','پ':'p','چ':'tsch','ژ':'sch','گ':'g','٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9','،':',','؟':'?','؛':';' };
+  /* Station/card English names already present in the data: arabic -> english.
+     Built once on first use; used for Latin-script UI languages instead of the per-letter romanizer. */
+  var _arEn = null;
+  function _arNorm(s) {
+    return String(s).replace(/^[^\u0600-\u06FF]+|[^\u0600-\u06FF]+$/g, '').replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/\s+/g, ' ').trim();
+  }
+  function arEnMap() {
+    if (_arEn) return _arEn;
+    _arEn = {};
+    var names = ['radioStations','quranRadioStations','foreignStations','adhkarStations','recitersStations','rewayatStations','translationStations','surahStations','monshawiiyatStations','scholarsStations','tafsirStations','siraStations','mixStations','tajweedStations','ltvStations','quranRadioStationsExtra','moreMushafs','moreSites','moreAzkar','moreHadith','moreRadio','moreTranslations'];
+    for (var i = 0; i < names.length; i++) {
+      var A = null;
+      try { A = new Function('return typeof ' + names[i] + '!=="undefined"?' + names[i] + ':null')(); } catch (e) { A = null; }
+      if (!A || !A.length) continue;
+      for (var j = 0; j < A.length; j++) {
+        var r = A[j]; if (!r || typeof r !== 'object') continue;
+        var ar = r.ar || r.station, en = r.en;
+        if (typeof ar !== 'string' || typeof en !== 'string' || !en) continue;
+        if (!_arEn[ar]) _arEn[ar] = en;
+        var nk = _arNorm(ar);
+        if (nk && !_arEn[nk]) _arEn[nk] = en;
+      }
+    }
+    return _arEn;
+  }
+  function arEnName(core) {
+    var M = arEnMap(), v = M[core];
+    if (v === undefined) v = M[_arNorm(core)];
+    return (typeof v === 'string' && /[A-Za-z]/.test(v)) ? v : null;
+  }
   function translit(s) {
     var o = '', prev = '';
     s = s.replace(/[\u064B-\u065F\u0670\u0640]/g, '');
@@ -45873,7 +45916,10 @@ body.dark-mode #settings-panel #startup-notif-toggle-btn{background:rgba(255,255
     if (hit === undefined && D) { var c2 = core.replace(/\s*\u200f|\u200e/g, ''); hit = D[c2]; }
     if (hit === undefined) {
       if (!AR.test(core) || !latin()) return raw;
-      hit = core.replace(/[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF][\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF\s\u064B-\u065F]*/g, function (x) { return translit(x); });
+      /* ready-made English name from the data instead of the broken letter-map; no English name -> keep original script */
+      var enName = arEnName(core);
+      if (enName) { var pe = D && D[enName]; hit = (pe !== undefined) ? pe : enName; }
+      else return raw;
     }
     return m[1] + hit + m[3];
   }
