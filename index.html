@@ -492,6 +492,24 @@ if(!window.__langRaw[c])window.__langRaw[c]=fetch('lang/'+c+'.json?v=1').then(fu
       cb();
     }).catch(cb);
   }
+
+  /* مفتاح E الموحّد: إنجليزي ⇄ لغة المتصفح، والعربية لو المتصفح إنجليزي أو لغته غير متاحة */
+  try { fetchIdx(function () {}); } catch (e0) {}
+  window.toggleUiLang = function () {
+    var c = cur();
+    var target;
+    if (c !== 'en') {
+      target = 'en';
+    } else {
+      var bl = String(navigator.language || 'en').toLowerCase().split('-')[0];
+      target = (bl && bl !== 'en' && ALL[bl] !== undefined && AVAIL[bl]) ? bl : 'ar';
+    }
+    if (target === c) target = (c === 'en' ? 'ar' : 'en');
+    selectLang(target);
+    var nm = (target === 'ar') ? 'العربية' : ((ALL[target] && ALL[target].n) || target.toUpperCase());
+    if (typeof showToast === 'function') showToast('🌐 ' + nm);
+    return target;
+  };
   function openPicker(ev) {
     if (ev && ev.stopPropagation) ev.stopPropagation();
     if (!idxAsked && !document.getElementById('lang-picker')) { fetchIdx(function() { openPicker(); }); return; }
@@ -35426,6 +35444,12 @@ document.addEventListener("keydown", function(e) {
   if (document.activeElement && document.activeElement.isContentEditable) return;
   if (e.repeat) return;
 
+  // توحيد الحروف حسب موضع المفتاح الفعلي (code) حتى تعمل الاختصارات مع أي لغة كيبورد (عربي/إنجليزي/غيرها)
+  if (e.code && /^Key[A-Z]$/.test(e.code)) {
+    var _lk = e.code.slice(3).toLowerCase();
+    if (e.key !== _lk) { try { Object.defineProperty(e, 'key', { value: _lk, configurable: true }); } catch (_e) {} }
+  }
+
   // ? → فتح/إغلاق نافذة الإرشادات
   if (e.key === '?' || e.key === '/') {
     e.preventDefault();
@@ -35503,23 +35527,10 @@ document.addEventListener("keydown", function(e) {
     return;
   }
 
-  // E = تحويل لغة الموقع إلى الإنجليزية
-  if (e.key === 'e' || e.key === 'E') {
-    if (typeof isArabic !== 'undefined' && isArabic) {
-      e.preventDefault();
-      if (typeof toggleLanguage === 'function') toggleLanguage();
-      if (typeof showToast === 'function') showToast('🌐 English');
-    }
-    return;
-  }
-
-  // A = تحويل لغة الموقع إلى العربية
-  if (e.key === 'a' || e.key === 'A' || e.key === 'ش') {
-    if (typeof isArabic !== 'undefined' && !isArabic) {
-      e.preventDefault();
-      if (typeof toggleLanguage === 'function') toggleLanguage();
-      if (typeof showToast === 'function') showToast('🌐 العربية');
-    }
+  // E = تبديل اللغة: إنجليزي ⇄ لغة المتصفح (والعربية لو المتصفح إنجليزي أو لغته غير متاحة)
+  if (e.key === 'e') {
+    e.preventDefault();
+    if (typeof window.toggleUiLang === 'function') window.toggleUiLang();
     return;
   }
 
@@ -35998,12 +36009,8 @@ document.addEventListener('keydown', function(e) {
       en: 'Close welcome screen / this window'
     },
     r_e: {
-      ar: 'تحويل الموقع للإنجليزية',
-      en: 'Switch site to English'
-    },
-    r_a: {
-      ar: 'تحويل الموقع للعربية',
-      en: 'Switch site to Arabic'
+      ar: 'تبديل اللغة: عربي ⇄ إنجليزي',
+      en: 'Toggle language: Arabic ⇄ English'
     },
     sec_tasbih: {
       ar: '📿 عداد التسبيح',
@@ -36331,10 +36338,6 @@ document.addEventListener('keydown', function(e) {
       key: 'e',
       code: 'KeyE'
     },
-    r_a: {
-      key: 'a',
-      code: 'KeyA'
-    },
     r_d: {
       key: 'd',
       code: 'KeyD'
@@ -36576,7 +36579,6 @@ document.addEventListener('keydown', function(e) {
       kbRow('r_sw', ['Shift', 'W'], lang),
       kbRow('r_esc', ['Esc'], lang),
       kbRow('r_e', ['E'], lang),
-      kbRow('r_a', ['A'], lang),
       kbRow('r_d', ['D'], lang),
       kbRow('r_s', ['S'], lang),
       kbRow('r_fontup', [']'], lang),
