@@ -339,7 +339,7 @@
 @media (max-width:559px){#settings-tabs .settings-tab-btn[data-tab="apps"]{grid-column:1 / span 2}}
 </style>
 <script>/* ملف لغة المستخدم (إن كانت غير العربية والإنجليزية) يُجلب مبكرًا ومرة واحدة قبل بقية السكريبتات، ليظهر الموقع بلغته من أول رسم. العربية والإنجليزية لا تجلب شيئًا. */
-(function(){try{var A=["fr", "es", "sv", "nl", "ga", "de", "ru", "tr", "pt", "zh", "ur", "hi", "bn", "id", "ja", "ko", "fa", "it", "vi", "sw", "th", "pl", "ms", "zt", "da", "he", "uk", "ta", "te", "mr", "fil"],L={};A.forEach(function(c){L[c]=1;});window.__LANGS_AVAILABLE={};A.forEach(function(c){window.__LANGS_AVAILABLE[c]=1;});var sv=localStorage.getItem('welcomeDisplayLang'),ss=localStorage.getItem('siteLang'),c=null;
+(function(){try{var A=["ru", "es", "pt", "fr", "de", "it", "pl", "nl", "sv", "da", "he", "uk", "ga", "el", "sr", "bs", "sq", "mk", "ro", "bg", "hu", "cs", "sk", "fi", "no", "ca", "ta", "te", "mr", "hi", "bn", "ur", "gu", "kn", "ml", "pa", "sd", "ne", "si", "as", "dv", "zh", "zt", "id", "fil", "ms", "ja", "ko", "vi", "my", "th", "km", "fa", "tr", "ku", "ps", "az", "uz", "kk", "ky", "tg", "ug", "sw", "ha", "so", "am", "yo"],L={};A.forEach(function(c){L[c]=1;});window.__LANGS_AVAILABLE={};A.forEach(function(c){window.__LANGS_AVAILABLE[c]=1;});var sv=localStorage.getItem('welcomeDisplayLang'),ss=localStorage.getItem('siteLang'),c=null;
 if(sv&&L[sv])c=sv;else if(sv===null&&ss===null){var n=String(navigator.language||'').toLowerCase(),p=n.slice(0,2);if(p==='in')p='id';if(p==='zh'&&/tw|hk|mo|hant/.test(n))p='zt';if(L[p])c=p;}
 if(c){window.__startLang=c;window.__langRaw=window.__langRaw||{};try{var x=new XMLHttpRequest();x.open('GET','lang/'+c+'.json?v=1',false);x.send(null);if(x.status===200){var d=JSON.parse(x.responseText);window.__langSync={c:c,d:d};window.__langRaw[c]=Promise.resolve(d);}}catch(e){}
 if(!window.__langRaw[c])window.__langRaw[c]=fetch('lang/'+c+'.json?v=1').then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});}}catch(e){}})();
@@ -347,15 +347,47 @@ if(!window.__langRaw[c])window.__langRaw[c]=fetch('lang/'+c+'.json?v=1').then(fu
 <script>
 /* لغات الموقع غير العربية والإنجليزية: كل لغة في ملف واحد منفصل (lang/<code>.json) فيه نصوص الواجهة والأذكار والتسبيح المترجمة. يُحمَّل ملف اللغة المختارة فقط، وبعد بدء فتح الموقع. العربية والإنجليزية داخل الملف الرئيسي. لو تعذّر الملف يبقى النص الإنجليزي. وتشمل هذه الكتلة قائمة اختيار اللغة بملء الشاشة. */
 (function() {
-  var ALL = { fr:'Français', es:'Español', sv:'Svenska', nl:'Nederlands', ga:'Gaeilge', de:'Deutsch', ru:'Русский', tr:'Türkçe', pt:'Português', zh:'中文', ur:'اردو',
-              hi:'हिन्दी', bn:'বাংলা', id:'Bahasa Indonesia', ja:'日本語', ko:'한국어', fa:'فارسی', it:'Italiano', vi:'Tiếng Việt', sw:'Kiswahili', th:'ไทย', pl:'Polski', ms:'Bahasa Melayu', zt:'繁體中文', da:'Dansk', he:'עברית', uk:'Українська', ta:'தமிழ்', te:'తెలుగు', mr:'मराठी', fil:'Filipino' };
-  var AVAIL = window.__LANGS_AVAILABLE || ALL;
+  var ALL = { ru:"Русский", es:"Español", pt:"Português", fr:"Français", de:"Deutsch", it:"Italiano", pl:"Polski", nl:"Nederlands", sv:"Svenska", da:"Dansk", he:"עברית", uk:"Українська", ga:"Gaeilge", el:"Ελληνικά", sr:"Српски", bs:"Bosanski", sq:"Shqip", mk:"Македонски", ro:"Română", bg:"Български", hu:"Magyar", cs:"Čeština", sk:"Slovenčina", fi:"Suomi", no:"Norsk", ca:"Català", ta:"தமிழ்", te:"తెలుగు", mr:"मराठी", hi:"हिन्दी", bn:"বাংলা", ur:"اردو", gu:"ગુજરાતી", kn:"ಕನ್ನಡ", ml:"മലയാളം", pa:"ਪੰਜਾਬੀ", sd:"سنڌي", ne:"नेपाली", si:"සිංහල", as:"অসমীয়া", dv:"ދިވެހި", zh:"中文", zt:"繁體中文", id:"Bahasa Indonesia", fil:"Filipino", ms:"Bahasa Melayu", ja:"日本語", ko:"한국어", vi:"Tiếng Việt", my:"မြန်မာ", th:"ไทย", km:"ខ្មែរ", fa:"فارسی", tr:"Türkçe", ku:"کوردی", ps:"پښتو", az:"Azərbaycanca", uz:"Oʻzbekcha", kk:"Қазақша", ky:"Кыргызча", tg:"Тоҷикӣ", ug:"ئۇيغۇرچە", sw:"Kiswahili", ha:"Hausa", so:"Soomaali", am:"አማርኛ", yo:"Yorùbá" };
+  var AVAIL = { en: 1, ar: 1 };
+  var AVAIL_KEY = 'langAvailV2', AVAIL_TTL = 6 * 3600 * 1000;
+  function availSave() {
+    try {
+      var a = [];
+      for (var c in ALL) if (AVAIL[c] !== undefined) a.push(c);
+      localStorage.setItem(AVAIL_KEY, JSON.stringify({ t: Date.now(), a: a }));
+    } catch (e) {}
+  }
+  /* يظهر في القائمة فقط ما ملف لغته موجود فعلاً: نفحص الملفات مرة كل فترة ونحفظ النتيجة */
+  function availBoot() {
+    try {
+      var j = JSON.parse(localStorage.getItem(AVAIL_KEY) || 'null');
+      if (j && j.a && j.t && (Date.now() - j.t) < AVAIL_TTL) {
+        for (var x = 0; x < j.a.length; x++) if (ALL[j.a[x]] !== undefined) AVAIL[j.a[x]] = 1;
+      }
+    } catch (e) {}
+    var codes = Object.keys(ALL).filter(function (c) { return AVAIL[c] === undefined; });
+    if (!codes.length) return;
+    var i = 0;
+    function next() {
+      if (i >= codes.length) { availSave(); return; }
+      var c = codes[i++];
+      var done = function () { setTimeout(next, 40); };
+      try {
+        fetch('lang/' + c + '.json', { method: 'HEAD' }).then(function (r) {
+          if (r && (r.ok || r.status === 405)) AVAIL[c] = 1;
+        }).catch(function () {}).then(done);
+      } catch (e) { done(); }
+    }
+    next();
+  }
+  try { availBoot(); } catch (e) {}
+
   var CODES = Object.keys(ALL), VER = '1';
   var tbl = Object.create(null), files = Object.create(null);
   var hasOwn = function(o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
   /* ترتيب القائمة: بلا عناوين مجموعات — العربية والإنجليزية أولًا، ثم الأوروبية معًا بالأوسع انتشارًا، ثم الآسيوية معًا، ثم الأفريقية */
   var GROUPS = [
-    [null, ['en', 'ar', 'ru', 'es', 'pt', 'fr', 'de', 'it', 'pl', 'nl', 'sv', 'da', 'he', 'uk', 'ta', 'te', 'mr', 'ga', 'zh', 'zt', 'hi', 'bn', 'ur', 'id', 'fil', 'ja', 'ko', 'vi', 'fa', 'th', 'ms', 'tr', 'sw']]
+    [null, ["en", "ar", "ru", "es", "pt", "fr", "de", "it", "pl", "nl", "sv", "da", "he", "uk", "ro", "el", "hu", "cs", "sk", "bg", "sr", "bs", "sq", "mk", "fi", "no", "ca", "ta", "te", "mr", "gu", "kn", "ml", "pa", "ga", "zh", "zt", "hi", "bn", "ne", "si", "as", "dv", "ur", "sd", "id", "fil", "ms", "ja", "ko", "vi", "fa", "ps", "ku", "tr", "az", "uz", "kk", "ky", "tg", "ug", "th", "my", "km", "sw", "ha", "so", "am", "yo"]]
   ];
   /* عناوين المجموعات بلغة الواجهة الحالية: عربية في الوضع العربي، وإلا الاسم الإنجليزي */
   var GH = { Asia: { ar: 'آسيا', en: 'Asia' }, Europe: { ar: 'أوروبا', en: 'Europe' }, Africa: { ar: 'أفريقيا', en: 'Africa' } };
@@ -483,12 +515,18 @@ if(!window.__langRaw[c])window.__langRaw[c]=fetch('lang/'+c+'.json?v=1').then(fu
   /* 5) قائمة اختيار اللغة بملء الشاشة (على نمط eQuran) */
   function closePicker() { var o = document.getElementById('lang-picker'); if (o) o.remove(); }
   /* قائمة اللغات المتاحة تُقرأ أيضًا من lang/index.json عند فتح القائمة، فإضافة لغة جديدة لاحقًا لا تحتاج تعديل index.html */
-  var idxAsked = false;
+  var idxAsked = false, IDX = null;
   function fetchIdx(cb) {
     if (idxAsked || typeof fetch !== 'function') { cb(); return; }
     idxAsked = true;
     fetch('lang/index.json?v=' + VER).then(function(r) { return r.ok ? r.json() : null; }).then(function(a) {
-      if (Array.isArray(a)) a.forEach(function(c) { if (ALL[c] !== undefined) AVAIL[c] = 1; });
+      if (Array.isArray(a)) {
+        IDX = [];
+        a.forEach(function(e) {
+          var c = (typeof e === 'string') ? e : (e && (e.code || e.c));
+          if (typeof c === 'string' && ALL[c] !== undefined) { AVAIL[c] = 1; IDX.push(c); }
+        });
+      }
       cb();
     }).catch(cb);
   }
@@ -525,6 +563,10 @@ if(!window.__langRaw[c])window.__langRaw[c]=fetch('lang/'+c+'.json?v=1').then(fu
     box.className = 'lp-card' + (dark ? ' lp-dark' : '') + (wide ? ' lp-wide' : '');
     GROUPS.forEach(function(g) {
       var list = g[1].filter(function(c) { return c === 'en' || c === 'ar' || AVAIL[c] !== undefined; });
+      if (IDX && IDX.length) list.sort(function(a, b2) {
+        var rk = function(c) { if (c === 'en') return 0; if (c === 'ar') return 1; var i = IDX.indexOf(c); return (i < 0) ? 1000 + g[1].indexOf(c) : 2 + i; };
+        return rk(a) - rk(b2);
+      });
       if (!list.length) return;
       if (g[0]) {
         var h = document.createElement('div');
