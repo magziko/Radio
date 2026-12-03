@@ -20791,3 +20791,6 @@ html[data-ui-lang="ta"] #siteWelcomeText #welcomeBadgeRow,
 html[data-ui-lang="ta"] #siteWelcomeText #welcomeBadgeRow small,
 html[data-ui-lang="ta"] #siteWelcomeText #welcomeHaramChip,
 html[data-ui-lang="ta"] #siteWelcomeText #welcomeFastChip{font-family:'Noto Sans Tamil','Latha','Nirmala UI','Cairo',sans-serif !important}
+
+/* Clarity: keeps session replays visible - the playback iframe otherwise inherits an opacity:0 state and renders blank (microsoft/clarity issue #945). No effect on the site itself. */
+html { opacity: 1 !important; }

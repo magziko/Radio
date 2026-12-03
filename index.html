@@ -488,6 +488,7 @@ if(!window.__langRaw[c])window.__langRaw[c]=fetch('lang/'+c+'.json?v=1').then(fu
     if (s && ALL[c] !== undefined) s.textContent = c.toUpperCase();
   }
   function applyLang(code) {
+    try { if (typeof window.clarity === 'function') window.clarity('set', 'site_lang', code); } catch (e) {}
     welcomeDisplayLang = code;
     try { localStorage.setItem('welcomeDisplayLang', code); } catch (e) {}
     if (typeof applyWelcomeOverlayLang === 'function') applyWelcomeOverlayLang(code);
@@ -21598,6 +21599,7 @@ function updateFavoritesIcons() {
   document.querySelectorAll('.palestine').forEach(button => {
     const station = button.getAttribute('data-station');
     const icon = button.querySelector('.favorite-icon');
+    if (!icon) return;
     if (favorites.includes(station)) {
       icon.classList.add('favorited');
       icon.style.color = 'red';
@@ -22667,7 +22669,7 @@ function _handleVoiceCommand(rawText) {
     if (_foundBtn) {
       playFromNotification(_foundBtn);
       if (typeof showToast === 'function') {
-        showToast((__tAE('▶️ جارِ تشغيل: ','▶️ Playing: ')) + (_foundBtn.getAttribute('data-ar') || _foundBtn.getAttribute('data-station') || _reqName));
+        showToast((_tAE('▶️ جارِ تشغيل: ','▶️ Playing: ')) + (_foundBtn.getAttribute('data-ar') || _foundBtn.getAttribute('data-station') || _reqName));
       }
     } else {
       var _fuzzyReqBtn = _fuzzyBestStationMatch(_reqName);
@@ -22695,7 +22697,7 @@ function _handleVoiceCommand(rawText) {
     if (_looseBtn) {
       playFromNotification(_looseBtn);
       if (typeof showToast === 'function') {
-        showToast((__tAE('▶️ جارِ تشغيل: ','▶️ Playing: ')) + (_looseBtn.getAttribute('data-ar') || _looseBtn.getAttribute('data-station') || _looseName));
+        showToast((_tAE('▶️ جارِ تشغيل: ','▶️ Playing: ')) + (_looseBtn.getAttribute('data-ar') || _looseBtn.getAttribute('data-station') || _looseName));
       }
       return true;
     }
@@ -22709,7 +22711,7 @@ function _handleVoiceCommand(rawText) {
   ])) {
     var apMute = document.getElementById('currentAudio');
     if (apMute) apMute.muted = true;
-    if (typeof showToast === 'function') showToast(__tAE('🔇 تم كتم الصوت','🔇 Muted'));
+    if (typeof showToast === 'function') showToast(_tAE('🔇 تم كتم الصوت','🔇 Muted'));
     return true;
   }
 
@@ -22720,7 +22722,7 @@ function _handleVoiceCommand(rawText) {
   ])) {
     var apUnmute = document.getElementById('currentAudio');
     if (apUnmute) apUnmute.muted = false;
-    if (typeof showToast === 'function') showToast(__tAE('🔊 تم إلغاء الكتم','🔊 Unmuted'));
+    if (typeof showToast === 'function') showToast(_tAE('🔊 تم إلغاء الكتم','🔊 Unmuted'));
     return true;
   }
 
@@ -22735,7 +22737,7 @@ function _handleVoiceCommand(rawText) {
       var tb = document.getElementById('togglePlayPause');
       if (tb) tb.click();
     }
-    if (typeof showToast === 'function') showToast(__tAE('⏸️ تم الإيقاف','⏸️ Paused'));
+    if (typeof showToast === 'function') showToast(_tAE('⏸️ تم الإيقاف','⏸️ Paused'));
     return true;
   }
 
@@ -22750,7 +22752,7 @@ function _handleVoiceCommand(rawText) {
       var tb2 = document.getElementById('togglePlayPause');
       if (tb2) tb2.click();
     }
-    if (typeof showToast === 'function') showToast(__tAE('▶️ جارِ التشغيل','▶️ Playing'));
+    if (typeof showToast === 'function') showToast(_tAE('▶️ جارِ التشغيل','▶️ Playing'));
     return true;
   }
 
@@ -22764,7 +22766,7 @@ function _handleVoiceCommand(rawText) {
     if (apVolUp) {
       apVolUp.volume = Math.min(1, Math.round((apVolUp.volume + 0.1) * 10) / 10);
       if (window.syncAllVolume) window.syncAllVolume(apVolUp.volume);
-      if (typeof showToast === 'function') showToast((__tAE('🔊 الصوت: ','🔊 Volume: ')) + Math.round(apVolUp.volume * 100) + '%');
+      if (typeof showToast === 'function') showToast((_tAE('🔊 الصوت: ','🔊 Volume: ')) + Math.round(apVolUp.volume * 100) + '%');
     }
     return true;
   }
@@ -22779,7 +22781,7 @@ function _handleVoiceCommand(rawText) {
     if (apVolDown) {
       apVolDown.volume = Math.max(0, Math.round((apVolDown.volume - 0.1) * 10) / 10);
       if (window.syncAllVolume) window.syncAllVolume(apVolDown.volume);
-      if (typeof showToast === 'function') showToast((__tAE('🔉 الصوت: ','🔉 Volume: ')) + Math.round(apVolDown.volume * 100) + '%');
+      if (typeof showToast === 'function') showToast((_tAE('🔉 الصوت: ','🔉 Volume: ')) + Math.round(apVolDown.volume * 100) + '%');
     }
     return true;
   }
@@ -22788,7 +22790,7 @@ function _handleVoiceCommand(rawText) {
   if (matches(['التالي', 'بعد', 'اللي بعده', 'next'])) {
     var nb = document.getElementById('nextButton');
     if (nb) nb.click();
-    if (typeof showToast === 'function') showToast(__tAE('⏭️ التالي','⏭️ Next'));
+    if (typeof showToast === 'function') showToast(_tAE('⏭️ التالي','⏭️ Next'));
     return true;
   }
 
@@ -22796,7 +22798,7 @@ function _handleVoiceCommand(rawText) {
   if (matches(['السابق', 'اللي قبله', 'رجوع', 'previous', 'back'])) {
     var pb = document.getElementById('prevButton');
     if (pb) pb.click();
-    if (typeof showToast === 'function') showToast(__tAE('⏮️ السابق','⏮️ Previous'));
+    if (typeof showToast === 'function') showToast(_tAE('⏮️ السابق','⏮️ Previous'));
     return true;
   }
 
@@ -22804,7 +22806,7 @@ function _handleVoiceCommand(rawText) {
   if (matches(['عشوائي', 'فاجئني', 'افاجئني', 'random', 'shuffle'])) {
     var rb = document.getElementById('randomButton');
     if (rb) rb.click();
-    if (typeof showToast === 'function') showToast(__tAE('🔀 محطة عشوائية','🔀 Random station'));
+    if (typeof showToast === 'function') showToast(_tAE('🔀 محطة عشوائية','🔀 Random station'));
     return true;
   }
 
@@ -22834,7 +22836,7 @@ function _createVoiceSearchController(config) {
 
     if (!SpeechRecognitionCtor || !input) {
       if (typeof showToast === 'function') {
-        showToast(__tAE('المتصفح لا يدعم البحث الصوتي','This browser does not support voice search'));
+        showToast(_tAE('المتصفح لا يدعم البحث الصوتي','This browser does not support voice search'));
       }
       return;
     }
@@ -22842,7 +22844,7 @@ function _createVoiceSearchController(config) {
     // المتصفحات بترفض الوصول للميكروفون على أي origin غير آمن (http أو file://)
     if (window.isSecureContext === false) {
       if (typeof showToast === 'function') {
-        showToast(__tAE('البحث الصوتي يحتاج فتح الموقع عبر HTTPS','Voice search requires an HTTPS connection'));
+        showToast(_tAE('البحث الصوتي يحتاج فتح الموقع عبر HTTPS','Voice search requires an HTTPS connection'));
       }
       console.warn('[' + config.id + '] insecure context — mic access blocked by the browser.');
       return;
@@ -22855,7 +22857,7 @@ function _createVoiceSearchController(config) {
 
     var recognition = new SpeechRecognitionCtor();
     state.recognition = recognition;
-    recognition.lang = __tAE('ar-SA','en-US');
+    recognition.lang = _tAE('ar-SA','en-US');
     // معاينة حية للكلام وهو بيتقال (مش بس بعد ما يوقف) — النص بيتحدث في الخانة أول بأول،
     // لكن أي فعل (تشغيل محطة/تنفيذ أمر...) بيستنى النتيجة النهائية فقط (event.results[i].isFinal)
     recognition.interimResults = true;
@@ -22895,19 +22897,19 @@ function _createVoiceSearchController(config) {
       switch (event && event.error) {
         case 'not-allowed':
         case 'service-not-allowed':
-          msg = __tAE('تم رفض إذن الميكروفون — فعّله من إعدادات المتصفح','Microphone permission denied — enable it in browser settings');
+          msg = _tAE('تم رفض إذن الميكروفون — فعّله من إعدادات المتصفح','Microphone permission denied — enable it in browser settings');
           break;
         case 'no-speech':
-          msg = __tAE('لم يتم سماع أي صوت، حاول مرة أخرى','No speech detected, try again');
+          msg = _tAE('لم يتم سماع أي صوت، حاول مرة أخرى','No speech detected, try again');
           break;
         case 'audio-capture':
-          msg = __tAE('لا يوجد ميكروفون متاح على هذا الجهاز','No microphone was found on this device');
+          msg = _tAE('لا يوجد ميكروفون متاح على هذا الجهاز','No microphone was found on this device');
           break;
         case 'network':
-          msg = __tAE('مشكلة في الاتصال بخدمة التعرف الصوتي','Network error reaching the speech service');
+          msg = _tAE('مشكلة في الاتصال بخدمة التعرف الصوتي','Network error reaching the speech service');
           break;
         default:
-          msg = __tAE('تعذّر تشغيل البحث الصوتي','Voice search could not start');
+          msg = _tAE('تعذّر تشغيل البحث الصوتي','Voice search could not start');
       }
       if (typeof showToast === 'function') showToast(msg);
     };
@@ -22931,7 +22933,7 @@ function _createVoiceSearchController(config) {
         micBtn.textContent = '🎤';
       }
       if (typeof showToast === 'function') {
-        showToast(__tAE('تعذّر تشغيل البحث الصوتي','Voice search could not start'));
+        showToast(_tAE('تعذّر تشغيل البحث الصوتي','Voice search could not start'));
       }
     }
   };
@@ -22971,7 +22973,7 @@ window.startVoiceSearch = _createVoiceSearchController({
     if (_directBtn) {
       playFromNotification(_directBtn);
       if (typeof showToast === 'function') {
-        showToast((__tAE('▶️ جارِ تشغيل: ','▶️ Playing: ')) + (_directBtn.getAttribute('data-ar') || _directBtn.getAttribute('data-station') || transcript));
+        showToast((_tAE('▶️ جارِ تشغيل: ','▶️ Playing: ')) + (_directBtn.getAttribute('data-ar') || _directBtn.getAttribute('data-station') || transcript));
       }
       return;
     }
@@ -22981,7 +22983,7 @@ window.startVoiceSearch = _createVoiceSearchController({
       var _fuzzyBtn = _fuzzyBestStationMatch(transcript);
       if (_fuzzyBtn && typeof showToast === 'function') {
         var _fuzzyName = _fuzzyBtn.getAttribute('data-ar') || _fuzzyBtn.getAttribute('data-station') || '';
-        showToast((__tAE('لا توجد نتيجة مطابقة — هل تقصد: ','No exact match — did you mean: ')) + _fuzzyName + '؟');
+        showToast((_tAE('لا توجد نتيجة مطابقة — هل تقصد: ','No exact match — did you mean: ')) + _fuzzyName + '؟');
       }
     }
   }
@@ -30388,7 +30390,7 @@ window.addEventListener("load", function() {
       <div class="toast-actions">
         ${_btnLabel ? `<button class="toast-play-btn">${_btnLabel}</button>` : ''}
         ${_locLabel ? `<button class="toast-loc-btn">${_locLabel}</button>` : ''}
-        <button class="toast-close-btn" title="${__tAE('إغلاق','Close')}">×</button>
+        <button class="toast-close-btn" title="${_tAE('إغلاق','Close')}">×</button>
       </div>
     `;
     container.appendChild(toast);
@@ -39329,7 +39331,7 @@ document.addEventListener('DOMContentLoaded', function() {
         if (p) p.style.display = 'none';
         requestAnimationFrame(function() {
           var _ar = (typeof isArabic !== 'undefined') ? isArabic : true;
-          showPanel('surah', __tAE('قائمة تشغيل السور','Surah Playlist'), 'qurankarim-playlist-slot');
+          showPanel('surah', _tAE('قائمة تشغيل السور','Surah Playlist'), 'qurankarim-playlist-slot');
         });
         _setMushafBarVisible(true);
       } else {
@@ -39365,8 +39367,8 @@ document.addEventListener('DOMContentLoaded', function() {
           var lbl = document.getElementById('upl-label');
           var _ar = (typeof isArabic !== 'undefined') ? isArabic : true;
           if (lbl) lbl.textContent = subType === 'muratal' ?
-            (__tAE('📋 قائمة تشغيل المصحف المرتل (الحصري):','📋 Al-Hussary Muratal Playlist:')) :
-            (__tAE('📋 قائمة تشغيل المصحف المجود (الحصري):','📋 Al-Hussary Mujawwad Playlist:'));
+            (_tAE('📋 قائمة تشغيل المصحف المرتل (الحصري):','📋 Al-Hussary Muratal Playlist:')) :
+            (_tAE('📋 قائمة تشغيل المصحف المجود (الحصري):','📋 Al-Hussary Mujawwad Playlist:'));
           updateCount();
           var panel = document.getElementById('unified-playlist-panel');
           var slot = document.getElementById('reciters-playlist-slot');
@@ -39401,8 +39403,8 @@ document.addEventListener('DOMContentLoaded', function() {
           var lbl = document.getElementById('upl-label');
           var _ar = (typeof isArabic !== 'undefined') ? isArabic : true;
           if (lbl) lbl.textContent = subType === 'muratal' ?
-            (__tAE('📋 قائمة تشغيل المصحف المرتل (البنا):','📋 Al-Banna Muratal Playlist:')) :
-            (__tAE('📋 قائمة تشغيل المصحف المجود (البنا):','📋 Al-Banna Mujawwad Playlist:'));
+            (_tAE('📋 قائمة تشغيل المصحف المرتل (البنا):','📋 Al-Banna Muratal Playlist:')) :
+            (_tAE('📋 قائمة تشغيل المصحف المجود (البنا):','📋 Al-Banna Mujawwad Playlist:'));
           updateCount();
           var panel = document.getElementById('unified-playlist-panel');
           var slot = document.getElementById('reciters-playlist-slot');
@@ -39437,8 +39439,8 @@ document.addEventListener('DOMContentLoaded', function() {
           var lbl = document.getElementById('upl-label');
           var _ar = (typeof isArabic !== 'undefined') ? isArabic : true;
           if (lbl) lbl.textContent = subType === 'muratal' ?
-            (__tAE('📋 قائمة تشغيل المصحف المرتل (المنشاوي):','📋 Al-Minshawi Muratal Playlist:')) :
-            (__tAE('📋 قائمة تشغيل المصحف المجود (المنشاوي):','📋 Al-Minshawi Mujawwad Playlist:'));
+            (_tAE('📋 قائمة تشغيل المصحف المرتل (المنشاوي):','📋 Al-Minshawi Muratal Playlist:')) :
+            (_tAE('📋 قائمة تشغيل المصحف المجود (المنشاوي):','📋 Al-Minshawi Mujawwad Playlist:'));
           updateCount();
           var panel = document.getElementById('unified-playlist-panel');
           var slot = document.getElementById('reciters-playlist-slot');
@@ -39463,7 +39465,7 @@ document.addEventListener('DOMContentLoaded', function() {
           });
           var lbl = document.getElementById('upl-label');
           var _ar = (typeof isArabic !== 'undefined') ? isArabic : true;
-          if (lbl) lbl.textContent = __tAE('📋 قائمة تشغيل المنشاويات (حفلات):','📋 Monshawiiyat (Concerts) Playlist:');
+          if (lbl) lbl.textContent = _tAE('📋 قائمة تشغيل المنشاويات (حفلات):','📋 Monshawiiyat (Concerts) Playlist:');
           updateCount();
           var panel = document.getElementById('unified-playlist-panel');
           var slot = document.getElementById('reciters-playlist-slot');
@@ -39498,10 +39500,10 @@ document.addEventListener('DOMContentLoaded', function() {
           var lbl = document.getElementById('upl-label');
           var _ar = (typeof isArabic !== 'undefined') ? isArabic : true;
           if (lbl) lbl.textContent = subType === 'muratal' ?
-            (__tAE('📋 قائمة تشغيل المصحف المرتل (عبد الباسط):','📋 Abdul Basit Muratal Playlist:')) :
+            (_tAE('📋 قائمة تشغيل المصحف المرتل (عبد الباسط):','📋 Abdul Basit Muratal Playlist:')) :
             subType === 'saudi-muratal' ?
-            (__tAE('📋 قائمة تشغيل المصحف المرتل [الإذاعة السعودية]:','📋 Abdul Basit Saudi Radio Muratal Playlist:')) :
-            (__tAE('📋 قائمة تشغيل المصحف المجود (عبد الباسط):','📋 Abdul Basit Mujawwad Playlist:'));
+            (_tAE('📋 قائمة تشغيل المصحف المرتل [الإذاعة السعودية]:','📋 Abdul Basit Saudi Radio Muratal Playlist:')) :
+            (_tAE('📋 قائمة تشغيل المصحف المجود (عبد الباسط):','📋 Abdul Basit Mujawwad Playlist:'));
           updateCount();
           var panel = document.getElementById('unified-playlist-panel');
           var slot = document.getElementById('reciters-playlist-slot');
@@ -39535,7 +39537,7 @@ document.addEventListener('DOMContentLoaded', function() {
           });
           var lbl = document.getElementById('upl-label');
           var _ar = (typeof isArabic !== 'undefined') ? isArabic : true;
-          if (lbl) lbl.textContent = __tAE('📋 قائمة تشغيل MP3:','📋 MP3 Playlist:');
+          if (lbl) lbl.textContent = _tAE('📋 قائمة تشغيل MP3:','📋 MP3 Playlist:');
           updateCount();
 
           var panel = document.getElementById('unified-playlist-panel');
@@ -41481,9 +41483,9 @@ function _showAppUpdateToast() {
     'box-shadow:0 6px 18px rgba(0,0,0,0.35);max-width:92%;text-align:' + (_isAr ? 'right' : 'left') + ';' +
     'opacity:0;transition:opacity 0.25s ease;cursor:pointer;';
   el.innerHTML =
-    '<span>🔄 ' + (__tAE('يوجد تحديث جديد للتطبيق','A new app update is available')) + '</span>' +
+    '<span>🔄 ' + (_tAE('يوجد تحديث جديد للتطبيق','A new app update is available')) + '</span>' +
     '<button type="button" style="background:var(--theme-g1,#2ecc71);color:#fff;border:none;border-radius:16px;padding:6px 12px;font-family:Cairo,Arial,sans-serif;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;">' +
-      (__tAE('تحديث الآن','Update now')) +
+      (_tAE('تحديث الآن','Update now')) +
     '</button>' +
     '<span id="appUpdateToastClose" style="opacity:.6;font-size:15px;padding:2px 4px;line-height:1;">✕</span>';
   document.body.appendChild(el);
