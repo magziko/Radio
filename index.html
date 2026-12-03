@@ -339,7 +339,7 @@
 @media (max-width:559px){#settings-tabs .settings-tab-btn[data-tab="apps"]{grid-column:1 / span 2}}
 </style>
 <script>/* ملف لغة المستخدم (إن كانت غير العربية والإنجليزية) يُجلب مبكرًا ومرة واحدة قبل بقية السكريبتات، ليظهر الموقع بلغته من أول رسم. العربية والإنجليزية لا تجلب شيئًا. */
-(function(){try{var A=["fr", "es", "sv", "nl", "ga", "de", "ru", "tr", "pt", "zh", "ur", "hi", "bn", "id", "ja", "ko", "fa", "it", "vi", "sw", "th", "pl", "ms", "zt", "da", "he", "uk", "ta", "te", "mr"],L={};A.forEach(function(c){L[c]=1;});window.__LANGS_AVAILABLE={};A.forEach(function(c){window.__LANGS_AVAILABLE[c]=1;});var sv=localStorage.getItem('welcomeDisplayLang'),ss=localStorage.getItem('siteLang'),c=null;
+(function(){try{var A=["fr", "es", "sv", "nl", "ga", "de", "ru", "tr", "pt", "zh", "ur", "hi", "bn", "id", "ja", "ko", "fa", "it", "vi", "sw", "th", "pl", "ms", "zt", "da", "he", "uk", "ta", "te", "mr", "fil"],L={};A.forEach(function(c){L[c]=1;});window.__LANGS_AVAILABLE={};A.forEach(function(c){window.__LANGS_AVAILABLE[c]=1;});var sv=localStorage.getItem('welcomeDisplayLang'),ss=localStorage.getItem('siteLang'),c=null;
 if(sv&&L[sv])c=sv;else if(sv===null&&ss===null){var n=String(navigator.language||'').toLowerCase(),p=n.slice(0,2);if(p==='in')p='id';if(p==='zh'&&/tw|hk|mo|hant/.test(n))p='zt';if(L[p])c=p;}
 if(c){window.__startLang=c;window.__langRaw=window.__langRaw||{};try{var x=new XMLHttpRequest();x.open('GET','lang/'+c+'.json?v=1',false);x.send(null);if(x.status===200){var d=JSON.parse(x.responseText);window.__langSync={c:c,d:d};window.__langRaw[c]=Promise.resolve(d);}}catch(e){}
 if(!window.__langRaw[c])window.__langRaw[c]=fetch('lang/'+c+'.json?v=1').then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});}}catch(e){}})();
@@ -348,14 +348,14 @@ if(!window.__langRaw[c])window.__langRaw[c]=fetch('lang/'+c+'.json?v=1').then(fu
 /* لغات الموقع غير العربية والإنجليزية: كل لغة في ملف واحد منفصل (lang/<code>.json) فيه نصوص الواجهة والأذكار والتسبيح المترجمة. يُحمَّل ملف اللغة المختارة فقط، وبعد بدء فتح الموقع. العربية والإنجليزية داخل الملف الرئيسي. لو تعذّر الملف يبقى النص الإنجليزي. وتشمل هذه الكتلة قائمة اختيار اللغة بملء الشاشة. */
 (function() {
   var ALL = { fr:'Français', es:'Español', sv:'Svenska', nl:'Nederlands', ga:'Gaeilge', de:'Deutsch', ru:'Русский', tr:'Türkçe', pt:'Português', zh:'中文', ur:'اردو',
-              hi:'हिन्दी', bn:'বাংলা', id:'Bahasa Indonesia', ja:'日本語', ko:'한국어', fa:'فارسی', it:'Italiano', vi:'Tiếng Việt', sw:'Kiswahili', th:'ไทย', pl:'Polski', ms:'Bahasa Melayu', zt:'繁體中文', da:'Dansk', he:'עברית', uk:'Українська', ta:'தமிழ்', te:'తెలుగు', mr:'मराठी' };
+              hi:'हिन्दी', bn:'বাংলা', id:'Bahasa Indonesia', ja:'日本語', ko:'한국어', fa:'فارسی', it:'Italiano', vi:'Tiếng Việt', sw:'Kiswahili', th:'ไทย', pl:'Polski', ms:'Bahasa Melayu', zt:'繁體中文', da:'Dansk', he:'עברית', uk:'Українська', ta:'தமிழ்', te:'తెలుగు', mr:'मराठी', fil:'Filipino' };
   var AVAIL = window.__LANGS_AVAILABLE || ALL;
   var CODES = Object.keys(ALL), VER = '1';
   var tbl = Object.create(null), files = Object.create(null);
   var hasOwn = function(o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
   /* ترتيب القائمة: بلا عناوين مجموعات — العربية والإنجليزية أولًا، ثم الأوروبية معًا بالأوسع انتشارًا، ثم الآسيوية معًا، ثم الأفريقية */
   var GROUPS = [
-    [null, ['en', 'ar', 'ru', 'es', 'pt', 'fr', 'de', 'it', 'pl', 'nl', 'sv', 'da', 'he', 'uk', 'ta', 'te', 'mr', 'ga', 'zh', 'zt', 'hi', 'bn', 'ur', 'id', 'ja', 'ko', 'vi', 'fa', 'th', 'ms', 'tr', 'sw']]
+    [null, ['en', 'ar', 'ru', 'es', 'pt', 'fr', 'de', 'it', 'pl', 'nl', 'sv', 'da', 'he', 'uk', 'ta', 'te', 'mr', 'ga', 'zh', 'zt', 'hi', 'bn', 'ur', 'id', 'fil', 'ja', 'ko', 'vi', 'fa', 'th', 'ms', 'tr', 'sw']]
   ];
   /* عناوين المجموعات بلغة الواجهة الحالية: عربية في الوضع العربي، وإلا الاسم الإنجليزي */
   var GH = { Asia: { ar: 'آسيا', en: 'Asia' }, Europe: { ar: 'أوروبا', en: 'Europe' }, Africa: { ar: 'أفريقيا', en: 'Africa' } };
@@ -2267,7 +2267,7 @@ function _refreshPlayingStatusText(lang) {
 }
 // بيتأكد إن النص المعروض في #status هو نص "لسه مفيش محطة شغالة" (بأي لغة من الـ12 لغة)
 // عشان مايتفهمش غلط على إنه اسم محطة شغالة فعليًا
-var _PLACEHOLDER_LANGS = ['ar', 'en', 'fr', 'es', 'sv', 'nl', 'ga', 'de', 'ru', 'tr', 'pt', 'zh', 'ur', 'hi','bn','id','ja','ko','fa','it','vi','sw','th','pl','ms','zt','da','he','uk','ta','te','mr'];
+var _PLACEHOLDER_LANGS = ['ar', 'en', 'fr', 'es', 'sv', 'nl', 'ga', 'de', 'ru', 'tr', 'pt', 'zh', 'ur', 'hi','bn','id','ja','ko','fa','it','vi','sw','th','pl','ms','zt','da','he','uk','ta','te','mr','fil'];
 // نسخة ثابتة من نص #status الافتراضي الأصلي (زي ما هو مكتوب في الـ HTML بالظبط).
 // لازم تفضل ثابتة كده وميتقراش من عنصر #status نفسه لحظيًا، لأن updateStatus() بيغيّر
 // data-attributes الفعلية لعنصر #status مع كل رسالة (تشغيل/خطأ)، فلو قرينا منها مباشرة
@@ -16416,7 +16416,7 @@ window._ptComputeDuha = _ptComputeDuha;
   var KH_KEY = 'khatmaState';
 
   // ===== نظام الترجمة المتعدد اللغات (12 لغة) =====
-  var KH_LANGS = ['ar','en','fr','es','sv','nl','ga','de','ru','tr','pt','zh','ur','hi','bn','id','ja','ko','fa','it','vi','sw','th','pl','ms','zt','da','he','uk','ta','te','mr'];
+  var KH_LANGS = ['ar','en','fr','es','sv','nl','ga','de','ru','tr','pt','zh','ur','hi','bn','id','ja','ko','fa','it','vi','sw','th','pl','ms','zt','da','he','uk','ta','te','mr','fil'];
   var KH_T = {
   "defaultKhatmaName": {
     "ar": "ختمتي",
