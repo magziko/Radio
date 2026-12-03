@@ -20618,3 +20618,176 @@ body:not(.dark-mode):not(.media-theme-glass) .sp-fs-val { color: color-mix(in sr
     scroll-behavior: auto !important;
   }
 }
+
+/* ===== إصلاح الترتيب الطبقي (١): النوافذ المنبثقة دائمًا فوق زخارف الشاشة الترحيبية =====
+   المشكلة: زخارف بعض التصاميم (الشمس والأشعة والنخلة والنقوش) كانت تظهر فوق محتوى
+   صفحات الموقع المنبثقة (المسبحة/الأذكار/النوافذ) لأن z-index الخاص بها (2100-9000)
+   أقل من الشاشة الترحيبية (9999) إذا فُتحت وهي ظاهرة. */
+#site-modal-overlay { z-index: 10000 !important; }
+.yt-modal-overlay { z-index: 10000 !important; }
+.site-modal-window { z-index: 10100; }
+.site-modal-window.maximized { z-index: 10100 !important; }
+.yt-modal-window { z-index: 10200; }
+.yt-modal-window.maximized { z-index: 10200 !important; }
+#contactModal { z-index: 10100 !important; }
+
+/* ===== إصلاح الترتيب الطبقي (٢): الزخارف لا تغطي محتوى الصفحة أبدًا =====
+   المشكلة: الشاشة الترحيبية عنصر في مجرى الصفحة (position:relative) وزخارفها
+   (::before/::after و #islamicPatternLayer) كانت position:fixed داخل سياق تكديس
+   z-index:9999، فكانت ترسم فوق الصفحة كلها — بما فيها بطاقات الأذكار والعدّادات
+   والنصوص تحت منطقة الترحيب. بجعلها absolute تنحصر داخل إطار الشاشة الترحيبية نفسه:
+   الزخارف تبقى كاملة داخل شاشة الترحيب ولا تغطي أي محتوى خارجها، في كل التصاميم. */
+#welcomeScreen::before,
+#welcomeScreen::after,
+#welcomeScreen > #islamicPatternLayer { position: absolute !important; }
+
+/* ═══════════════════════════════════════════════════════════════
+   (٣) المشهد الترحيبي على كامل الموقع + زر إعادة فتح الشاشة الترحيبية
+   بعد إغلاق الشاشة الترحيبية يظهر مشهد «الضحى» خلف كل المحتوى (طبقات ثابتة
+   بترتيب طبقي سالب، لا تفاعل عليها). خيارات الإعدادات الحالية لا تتغير.
+   ═══════════════════════════════════════════════════════════════ */
+/* سماء الضحى لخلفية الموقع — فقط إن لم يختر المستخدم ثيم خلفية للموقع */
+html.wstyle-duha body:has(#welcomeScreen[style*="display: none"]):not(.dark-mode):not([class*="theme-"]) {
+    background:
+        radial-gradient(900px 420px at 50% 112%, rgba(180,214,110,.55), transparent 66%),
+        radial-gradient(620px 380px at 50% 6%, rgba(255,246,190,.65), transparent 68%),
+        linear-gradient(180deg, #8ec9ee 0%, #bfe3f4 30%, #e8f3dc 62%, #fff3c9 100%) !important;
+    background-attachment: fixed !important;
+}
+/* الشمس وأشعتها خلف المحتوى */
+html.wstyle-duha body:has(#welcomeScreen[style*="display: none"]):not(.dark-mode)::before {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    -webkit-mask-image: radial-gradient(circle at 50% 200px, #000 0, #000 18%, transparent 74%);
+    mask-image: radial-gradient(circle at 50% 200px, #000 0, #000 18%, transparent 74%);
+    background:
+        radial-gradient(circle 44px at 50% 200px, #fffdf0 0 52%, rgba(255,236,150,.98) 62%, rgba(255,222,110,0) 100%),
+        radial-gradient(circle 230px at 50% 200px, rgba(255,240,170,.62), transparent 72%),
+        repeating-conic-gradient(from 0deg at 50% 200px, rgba(255,243,176,.30) 0 5deg, transparent 5deg 15deg);
+}
+/* التلال الخضراء والنخلة أسفل الصفحة */
+html.wstyle-duha body:has(#welcomeScreen[style*="display: none"]):not(.dark-mode)::after {
+    content: ""; position: fixed; right: 3%; bottom: 0; width: 250px; height: 190px; z-index: -1; pointer-events: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 38%); mask-image: linear-gradient(90deg, transparent, #000 38%);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='190' viewBox='0 0 250 190'%3E%3Cpath d='M0 190V152Q55 122 112 140T250 130V190Z' fill='%23b5d36c' fill-opacity='.92'/%3E%3Cpath d='M0 190V168Q72 144 132 160T250 152V190Z' fill='%236f973a'/%3E%3Cpath d='M0 190V182Q90 166 160 178T250 172V190Z' fill='%234f7a2a'/%3E%3Cg transform='translate(192 38)'%3E%3Cpath d='M10 112C14 84 8 52 13 22' stroke='%237a5a35' stroke-width='6.5' fill='none' stroke-linecap='round'/%3E%3Cg stroke='%234f7a2a' stroke-width='5' fill='none' stroke-linecap='round'%3E%3Cpath d='M13 22C-5 8 -22 14 -34 32'/%3E%3Cpath d='M13 22C-1 2 -15 -4 -31 4'/%3E%3Cpath d='M13 22C27 2 41 -2 57 7'/%3E%3Cpath d='M13 22C31 11 47 19 57 36'/%3E%3Cpath d='M13 22C12 5 15 -8 12 -19'/%3E%3C/g%3E%3Ccircle cx='9' cy='28' r='3.4' fill='%23c8923a'/%3E%3Ccircle cx='16' cy='31' r='3.2' fill='%23d9a21b'/%3E%3C/g%3E%3Cg fill='%23fff' fill-opacity='.9'%3E%3Ccircle cx='34' cy='160' r='2.2'/%3E%3Ccircle cx='70' cy='170' r='1.8'/%3E%3Ccircle cx='104' cy='158' r='2'/%3E%3C/g%3E%3Cg fill='%23f2b632'%3E%3Ccircle cx='46' cy='166' r='2'/%3E%3Ccircle cx='88' cy='164' r='2'/%3E%3C/g%3E%3C/svg%3E") center bottom / 100% 100% no-repeat;
+}
+/* لمعات ذهبية خفيفة على كامل الصفحة */
+#siteSceneSparkles { display: none; }
+html.wstyle-duha body:has(#welcomeScreen[style*="display: none"]):not(.dark-mode) #siteSceneSparkles {
+    display: block; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='%23e0a31e' fill-opacity='.30'%3E%3Ccircle cx='9' cy='11' r='1.7'/%3E%3Ccircle cx='41' cy='30' r='1.3'/%3E%3Ccircle cx='22' cy='51' r='1.5'/%3E%3Ccircle cx='56' cy='8' r='1.1'/%3E%3C/g%3E%3Cg stroke='%23e0a31e' stroke-opacity='.22' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M30 8v6M27 11h6'/%3E%3Cpath d='M50 46v5M47.5 48.5h5'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 64px 64px;
+}
+
+/* ── زر عائم لإعادة فتح الشاشة الترحيبية (أيقونة تتبع التصميم: شمس نهارًا / قمر ليلًا) ── */
+#welcomeReopenBtn {
+    position: fixed; left: 14px; bottom: 14px; z-index: 9000;
+    width: 46px; height: 46px; border-radius: 50%; padding: 0; cursor: pointer;
+    border: 1px solid rgba(255,255,255,.65);
+    background: linear-gradient(160deg, rgba(255,255,255,.92), rgba(226,242,252,.88));
+    box-shadow: 0 4px 14px rgba(30,60,90,.25);
+    display: flex; align-items: center; justify-content: center;
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+#welcomeReopenBtn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(30,60,90,.32); }
+#welcomeReopenBtn svg { width: 26px; height: 26px; }
+#welcomeReopenBtn .wrb-moon { display: none; }
+body.dark-mode #welcomeReopenBtn .wrb-sun,
+html.wstyle-azkarday[data-azkar="evening"] #welcomeReopenBtn .wrb-sun { display: none; }
+body.dark-mode #welcomeReopenBtn .wrb-moon,
+html.wstyle-azkarday[data-azkar="evening"] #welcomeReopenBtn .wrb-moon { display: block; }
+/* يختفي والشاشة الترحيبية مفتوحة */
+body:has(#welcomeScreen:not([style*="display: none"])) #welcomeReopenBtn { display: none; }
+/* حركة الشمس: مرور سحابة (خفوت وعودة) + دوران أشعة بطيء — transform/opacity فقط */
+#welcomeReopenBtn .wrb-sun { animation: wrbCloudPass 9s ease-in-out infinite; }
+.wrb-sun .wrb-rays { transform-origin: 12px 12px; animation: wrbSunSpin 26s linear infinite; }
+@keyframes wrbCloudPass { 0%, 100% { opacity: 1; } 45% { opacity: .55; } 60% { opacity: .72; } }
+@keyframes wrbSunSpin { to { transform: rotate(360deg); } }
+/* حركة القمر: هلال ← بدر ← محاق عبر انزلاق ظل داخل القرص */
+.wrb-moon .wrb-moon-shadow { animation: wrbMoonPhase 12s ease-in-out infinite; }
+@keyframes wrbMoonPhase { 0%, 100% { transform: translateX(-9px); } 50% { transform: translateX(9px); } }
+@media (prefers-reduced-motion: reduce) {
+    #welcomeReopenBtn .wrb-sun, .wrb-sun .wrb-rays, .wrb-moon .wrb-moon-shadow { animation: none !important; }
+}
+
+/* ── علم فلسطين في شريط المشغّل: لمسة تفتح الشاشة الترحيبية ── */
+#pnb-flag { pointer-events: auto !important; cursor: pointer; }
+
+/* ---- Language picker overlay (moved out of index.html: all CSS lives here) ---- */
+#lang-picker{position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+#lang-picker .lp-card{background:#fff;color:#222;border-radius:14px;padding:12px;max-width:420px;width:100%;max-height:88vh;overflow:auto;display:grid;grid-template-columns:repeat(2,1fr);gap:8px;direction:ltr;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+#lang-picker .lp-card.lp-dark{background:#1e2a33;color:#eee}
+#lang-picker .lp-card.lp-wide{padding:16px;max-width:660px;grid-template-columns:repeat(3,1fr)}
+#lang-picker .lp-head{grid-column:1/-1;font-size:12px;font-weight:700;letter-spacing:1px;opacity:.65;margin-top:6px;padding:0 2px;border-bottom:1px solid rgba(127,127,127,.3)}
+#lang-picker .lp-btn{padding:9px 8px;border-radius:10px;border:1px solid var(--theme-c4,#0a7);background:transparent;color:inherit;font-size:14px;cursor:pointer;font-family:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#lang-picker .lp-btn.lp-on{background:var(--theme-c4,#0a7);color:#fff}
+
+/* ---- moved from index.html <style id="reciterPickStyle"> (all CSS lives here) ---- */
+.reciter-pick-icon{cursor:pointer;margin-inline-start:2px}
+.reciter-pick-icon:hover{filter:brightness(1.25)}
+#reciterPickOverlay{position:fixed;inset:0;z-index:999991;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55);padding:12px;box-sizing:border-box}
+#reciterPickOverlay.open{display:flex}
+#reciterPickCard{width:100%;max-width:560px;max-height:88vh;display:flex;flex-direction:column;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.45);border:1px solid rgba(128,128,128,.35);overflow:hidden;font-family:inherit}
+#reciterPickHead{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid rgba(128,128,128,.3)}
+#reciterPickTitle{flex:1;font-weight:700;font-size:1rem;line-height:1.4}
+#reciterPickClose{cursor:pointer;border:0;background:rgba(128,128,128,.25);color:inherit;border-radius:8px;width:32px;height:32px;font-size:1rem}
+#reciterPickBar{display:flex;gap:8px;padding:10px 14px}
+#reciterPickInput{flex:1;min-width:0;padding:8px 10px;border-radius:8px;border:1px solid rgba(128,128,128,.5);background:rgba(128,128,128,.12);color:inherit;font-size:1rem;font-family:inherit}
+#reciterPickGrid{overflow-y:auto;padding:4px 14px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.reciter-pick-chip{cursor:pointer;border:1px solid rgba(128,128,128,.35);background:rgba(128,128,128,.12);color:inherit;border-radius:8px;padding:7px 8px;text-align:start;font-size:.92rem;font-family:inherit;line-height:1.3}
+.reciter-pick-chip:hover{background:rgba(40,167,69,.3)}
+.reciter-pick-chip.now{border-color:#28a745;box-shadow:0 0 0 1px #28a745 inset}
+.reciter-pick-chip[disabled]{opacity:.3;cursor:not-allowed;background:transparent}
+#reciterPickNote{padding:0 14px 10px;font-size:.8rem;opacity:.7}
+
+/* ---- moved from index.html <style id="ui-lang-pseudo-css"> (all CSS lives here) ---- */
+/* ترجمة نصوص ::before/::after الثابتة في شاشة الترحيب حسب لغة الموقع (بتشتغل بس لما data-ui-lang موجود، يعني لغة غير العربية) */
+html[data-ui-lang="en"].wstyle-jumuah body #siteWelcomeText::after{content:"O Allah, bless and grant peace upon our Prophet Muhammad, peace and blessings be upon him" !important}
+html[data-ui-lang="en"] #sp-share-btn::before{content:"📤 Share" !important}
+html[data-ui-lang="en"].wstyle-ramadan body #siteWelcomeText::before{content:"Ramadan Kareem" !important}
+html[data-ui-lang="en"].wstyle-eid body #siteWelcomeText::before{content:"Eid Mubarak" !important}
+html[data-ui-lang="en"].wstyle-eid body #siteWelcomeText::after{content:"Many happy returns" !important}
+html[data-ui-lang="en"].wstyle-adha body #siteWelcomeText::before{content:"Eid Adha Mubarak" !important}
+html[data-ui-lang="en"].wstyle-adha body #siteWelcomeText::after{content:"May God accept from us and from you" !important}
+html[data-ui-lang="en"].wstyle-isra body #siteWelcomeText::before{content:"The anniversary of the Night Journey and Mi’raj" !important}
+html[data-ui-lang="en"].wstyle-sabah body #siteWelcomeText::before{content:"Good morning and blessings" !important}
+html[data-ui-lang="en"].wstyle-duha body #siteWelcomeText::before{content:"Blessed morning" !important}
+html[data-ui-lang="en"].wstyle-duha[data-duha-live="on"] body #welcomeLogo::after{content:"☀︎Dhuha time — Don’t forget the Duha prayer" !important}
+html[data-ui-lang="en"].wstyle-jumuah body #siteWelcomeText::before{content:"Blessed Friday" !important}
+html[data-ui-lang="en"].wstyle-qadr body #siteWelcomeText::before{content:"Night of Destiny" !important}
+html[data-ui-lang="en"].wstyle-ashr body #siteWelcomeText::before{content:"The last ten days" !important}
+html[data-ui-lang="en"].wstyle-tahajjud[data-tahajjud-live="on"] body #welcomeLogo::after{content:"🌙 The last third of the night - the time for standing and praying Witr prayer" !important}
+html[data-ui-lang="en"].wstyle-andalus body #siteWelcomeText::after{content:"The Beni Al-Ahmar emblem as engraved on the walls of the Alhambra" !important}
+
+/* ---- Inline styles moved out of index.html (owner rule: all CSS lives here) ---- */
+.wtb-click{cursor:pointer;margin:0}
+.wtb-plain{margin:0}
+.wti-restore{cursor:pointer;padding:4px 12px}
+label[for="fontFamilySelect"]{white-space:nowrap}
+.hid{display:none}
+#maxVolTimer{width:84px;max-width:32%;text-align:center;padding:4px 6px;font-size:14px;font-weight:700;font-family:'Cairo',Arial,sans-serif;color:#1a1826;background:#fff;border:2px solid #ddd;border-radius:8px;outline:none;box-sizing:border-box}
+#maxVolTimer:focus{border-color:#66bb6a}
+#site-modal-overlay{position:fixed;inset:0;z-index:10000;pointer-events:none}
+#searchInput{width:100%;max-width:100%;margin:0;padding-right:40px;padding-left:64px;box-sizing:border-box}
+.bc-chip{position:absolute;top:5px;left:5px;color:#fff;font-size:11px;font-weight:bold;padding:2px 8px;border-radius:10px}
+.bc-green{background:#28a745}
+.bc-teal{background:#0f766e}
+.bc-blue{background:#0078D7}
+.bc-purple{background:#5b5bd6}
+.bc-chip2{position:absolute;top:5px;left:5px;background:#28a745;color:#fff;padding:2px 6px;border-radius:5px;font-size:12px}
+.fav-empty-hint{font-size:13px;color:#aaa}
+.no-results{grid-column:1/-1;opacity:.7;padding:10px 0}
+
+/* ---- Tamil UI: a Tamil-capable font for the welcome overlay text (added with the ta language) ---- */
+html[data-ui-lang="ta"] body,
+html[data-ui-lang="ta"] button,
+html[data-ui-lang="ta"] input,
+html[data-ui-lang="ta"] select,
+html[data-ui-lang="ta"] textarea,
+html[data-ui-lang="ta"] #siteWelcomeText,
+html[data-ui-lang="ta"] #siteWelcomeText *{font-family:'Noto Sans Tamil','Latha','Nirmala UI','Cairo',sans-serif}
+/* Tamil: the badge chips set their own font */
+html[data-ui-lang="ta"] #siteWelcomeText #welcomeBadgeRow,
+html[data-ui-lang="ta"] #siteWelcomeText #welcomeBadgeRow small,
+html[data-ui-lang="ta"] #siteWelcomeText #welcomeHaramChip,
+html[data-ui-lang="ta"] #siteWelcomeText #welcomeFastChip{font-family:'Noto Sans Tamil','Latha','Nirmala UI','Cairo',sans-serif !important}
