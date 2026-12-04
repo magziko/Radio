@@ -24,6 +24,9 @@ var radioStations = [
 {
     name: 'الحديث النبوى الشريف',
     urls: [
+    "https://archive.org/download/salawat-radio-combined/Salawat_Radio_combined.mp3",
+    "https://archive.org/download/salawat-radio-combined/Salawat-by-archive-date.mp3",
+    "https://archive.org/download/salawat-radio-combined/Salawat-newest-first.mp3",
         'https://backup.qurango.net/radio/saheh-bokharee',
     'https://backup.qurango.net/radio/saheh-muslim',
     'https://s4.radio.co/s5a0c81b0f/listen',
@@ -1882,9 +1885,6 @@ hasFlag: false,
     target: null,
     url: null,
     urls: [
-    "https://archive.org/download/salawat-radio-combined/Salawat_Radio_combined.mp3",
-    "https://archive.org/download/salawat-radio-combined/Salawat-by-archive-date.mp3",
-    "https://archive.org/download/salawat-radio-combined/Salawat-newest-first.mp3",
     "https://archive.org/download/4_20251207_20251207/%D8%A5%D9%86%20%D8%A7%D9%84%D9%84%D9%87%20%D9%88%D9%85%D9%84%D8%A7%D8%A6%D9%83%D8%AA%D9%87%20%D9%8A%D8%B5%D9%84%D9%88%D9%86%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D9%86%D8%A8%D9%8A%20-%20%284%29.mp3",
     "https://archive.org/download/fdownloader.net-3294164964091569-128kbps/FDownloader.net-3294164964091569-%28128kbps%29.mp3",
     "https://archive.org/download/20260419_20260419_1500/mix%D8%B7%D9%8A%D8%A8%20%D8%B5%D9%84%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D9%86%D8%A8%D9%89%20.mp3",
@@ -9047,6 +9047,9 @@ const siraStations = [
   "ar": "اذاعة الصلاة على النبي ﷺ",
   "en": "Salat Ala Nabi Broadcast",
   "urls": [
+    "https://archive.org/download/salawat-radio-combined/Salawat_Radio_combined.mp3",
+    "https://archive.org/download/salawat-radio-combined/Salawat-by-archive-date.mp3",
+    "https://archive.org/download/salawat-radio-combined/Salawat-newest-first.mp3",
     "https://archive.org/download/mix-92m-25s/mix_92m25s%20%28%D8%A5%D9%86%20%D8%A7%D9%84%D9%84%D9%87%20%D9%88%D9%85%D9%84%D8%A7%D8%A6%D9%83%D8%AA%D9%87%20%D9%8A%D8%B5%D9%84%D9%88%D9%86%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D9%86%D8%A8%D9%8A%29.mp3",
     "https://archive.org/download/20260108_20260108_2016/%D8%A7%D9%84%D8%B5%D9%84%D8%A7%D8%A9%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D9%86%D8%A8%D9%89%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B5%D9%84%20%D8%A7%D9%84%D9%84%D9%87%20%D8%B9%D9%84%D9%8A%D9%87%20%D9%88%D8%B3%D9%84%D9%85%20.mp3",
     "https://archive.org/download/mix-18m-41s/%D9%86%20%D8%A7%D9%84%D9%84%D9%87%20%D9%88%D9%85%D9%84%D8%A7%D8%A6%D9%83%D8%AA%D9%87%20%D9%8A%D8%B5%D9%84%D9%88%D9%86%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D9%86%D8%A8%D9%8A%20%20mix_18m41s.mp3",
