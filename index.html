@@ -495,6 +495,8 @@ if(!window.__langRaw[c])window.__langRaw[c]=fetch('lang/'+c+'.json?v=1').then(fu
     try { if (typeof window.clarity === 'function') window.clarity('set', 'site_lang', code); } catch (e) {}
     welcomeDisplayLang = code;
     try { localStorage.setItem('welcomeDisplayLang', code); } catch (e) {}
+    try { window._verseSiteLang = code; } catch (e) {}
+    try { if (typeof _refreshVerseTranslation === 'function') _refreshVerseTranslation(); } catch (e) {}
     if (typeof applyWelcomeOverlayLang === 'function') applyWelcomeOverlayLang(code);
     if (typeof window._applySettingsPanelLang === 'function') { try { window._applySettingsPanelLang(); } catch (e) {} }
     if (window._deFullLayer && window._deFullLayer.sweep) { try { window._deFullLayer.sweep(); } catch (e) {} }
@@ -2925,6 +2927,7 @@ function fadeElement(el, newHTML, callback) {
 //    كل ما الترجمة تتبدّل (كل 12 ثانية) والآية + أي ترجمة بتتسع دايمًا.
 // ══════════════════════════════════════════════════════════════════════
 var _verseFitWorst = null;  // HTML لأطول ترجمات الآية الحالية (null = قياس المحتوى الظاهر كما هو)
+var _verseFitCode = null;   // اللغة اللي اتحسب عليها الخط
 var _verseFitKey = -1;      // رقم الآية اللي اتحسب لها _verseFitWorst
 var _verseFitInfo = null;   // نتيجة آخر ضبط: { s: معامل التكبير, overflow: هل المحتوى ما اتسعش }
 
@@ -3044,10 +3047,95 @@ function autoScaleVerseFont() {
   }
 })();
 
+/* ترجمة آية شاشة الترحيب: كل لغة في ملفها verses-lang/<code>.js (window.VERSE_TRANS[code])،
+   والعربية تعرض التفسير الميسر مكان الترجمة. لغة بدون ملف → الترجمة الإنجليزية (طلب المالك، والسطر ما يتخفاش). */
+var _verseTransManual = false;    // سحب يدوي على الترجمة: بنحترمه لحد ما تتغير الآية أو اللغة
+var _verseManualCode = null;      // اللغة اللي المستخدم اختارها بالسحب
+var _verseManualVerse = -1;       // الآية اللي عليها الاختيار اليدوي
+var _verseLangState = {};         // code -> loading | ok | fail
+var _verseLangWaiters = {};
+var _VERSE_TRANS_LABELS = { ar: 'التفسير الميسر' };   // العربية: تفسير مكان الترجمة
+var _VERSE_LANG_NAMES = {
+  am: 'አማርኛ', as: 'অসমীয়া', az: 'Azərbaycan', bg: 'Български', bn: 'বাংলা', bs: 'Bosanski', ca: 'Català',
+  cs: 'Čeština', de: 'Deutsch', dv: 'ދިވެހި', en: 'English', es: 'Español', fa: 'فارسی', fil: 'Filipino',
+  fr: 'Français', ga: 'Gaeilge', gu: 'ગુજરાતી', ha: 'Hausa', he: 'עברית', hi: 'हिन्दी', hu: 'Magyar',
+  id: 'Indonesia', it: 'Italiano', ja: '日本語', kk: 'Қазақша', km: 'ខ្មែរ', kn: 'ಕನ್ನಡ', ko: '한국어',
+  ku: 'Kurdî', ky: 'Кыргызча', mk: 'Македонски', ml: 'മലയാളം', mr: 'मराठी', ms: 'Melayu', my: 'မြန်မာ',
+  ne: 'नेपाली', nl: 'Nederlands', no: 'Norsk', pa: 'ਪੰਜਾਬੀ', pl: 'Polski', ps: 'پښتو', pt: 'Português',
+  ro: 'Română', ru: 'Русский', sd: 'سنڌي', si: 'සිංහල', so: 'Soomaali', sq: 'Shqip', sr: 'Српски',
+  sv: 'Svenska', sw: 'Kiswahili', ta: 'தமிழ்', te: 'తెలుగు', tg: 'Тоҷикӣ', th: 'ไทย', tr: 'Türkçe',
+  ug: 'ئۇيغۇرچە', uk: 'Українська', ur: 'اردو', uz: 'Oʻzbek', vi: 'Tiếng Việt', yo: 'Yorùbá',
+  zh: '中文', zt: '繁體中文'
+};
+function _verseSiteLangCode() {
+  try { if (window._verseSiteLang) return window._verseSiteLang; } catch (e) {}
+  try { if (typeof welcomeDisplayLang === 'string' && welcomeDisplayLang) return welcomeDisplayLang; } catch (e) {}
+  try { var v = localStorage.getItem('welcomeDisplayLang'); if (v) return v; } catch (e) {}
+  return (typeof isArabic !== 'undefined' && isArabic) ? 'ar' : 'en';
+}
+function _verseLangLabel(code) {
+  if (_VERSE_TRANS_LABELS[code]) return _VERSE_TRANS_LABELS[code];
+  if (code === 'en') return '';                 // الإنجليزية بدون شارة (زي الأول)
+  return _VERSE_LANG_NAMES[code] || String(code || '').toUpperCase();
+}
+function _verseTransFromData(code, verseIndex) {
+  try {
+    var T = window.VERSE_TRANS && window.VERSE_TRANS[code];
+    if (T) {
+      var e = T[verseIndex];
+      if (e !== undefined && e !== null) {
+        var html = Array.isArray(e) ? e.join('<br>') : String(e);
+        if (html && html.trim()) return html;
+      }
+    }
+  } catch (err) {}
+  return null;
+}
+function _verseEntryFor(code, verseIndex) {
+  return _verseTransFromData(code, verseIndex);
+}
+function _verseLangFile(code) {   // تحميل ملف ترجمة اللغة (مرة واحدة، وما بيوقفش الآية عليه)
+  if (!code) return Promise.resolve(false);
+  if (_verseLangState[code] === 'ok') return Promise.resolve(true);
+  if (_verseLangState[code] === 'fail') return Promise.resolve(false);
+  if (_verseLangWaiters[code]) return _verseLangWaiters[code];
+  var pr = new Promise(function(resolve) {
+    try {
+      _verseLangState[code] = 'loading';
+      var sc = document.createElement('script');
+      sc.src = 'verses-lang/' + code + '.js';
+      sc.async = true;
+      sc.onload = function() { _verseLangState[code] = 'ok'; delete _verseLangWaiters[code]; resolve(true); _verseLangArrived(code); };
+      sc.onerror = function() { _verseLangState[code] = 'fail'; delete _verseLangWaiters[code]; resolve(false); };
+      document.head.appendChild(sc);
+    } catch (e) { _verseLangState[code] = 'fail'; delete _verseLangWaiters[code]; resolve(false); }
+  });
+  _verseLangWaiters[code] = pr;
+  return pr;
+}
+function _verseLangArrived(code) {
+  try {
+    var want = _verseTransManual ? (_verseManualCode || _verseSiteLangCode()) : _verseSiteLangCode();
+    if (code !== want && code !== 'en') return;      // الإنجليزية كمان: ممكن تكون هي البديل المعروض
+    if (typeof verses === 'undefined' || !verses.length) return;
+    if (!document.getElementById('englishVerse')) return;
+    showVerseWithTranslation(current, 0);
+  } catch (e) {}
+}
+function _refreshVerseTranslation() {   // تغيير اللغة: نعيد الرسم فورًا + نبدأ تحميل ملف اللغة الجديدة
+  _verseTransManual = false;
+  _verseManualCode = null;
+  _verseManualVerse = -1;
+  try { if (typeof verses === 'undefined' || !verses.length) return; } catch (e) { return; }
+  if (!document.getElementById('englishVerse')) return;
+  var code = _verseSiteLangCode();
+  try { _verseLangFile(code); } catch (e) {}
+  try { showVerseWithTranslation(current, 0); } catch (e) {}
+}
+
 function showVerseWithTranslation(verseIndex, transIndex) {
   const v = verses[verseIndex];
-  /* لغة الموقع غير العربية/الإنجليزية: أول ترجمة تظهر بلغة الموقع (المنشورة في verses.js) بدل الإنجليزية */
-  if (transIndex === 0) { try { var _vm = { fr: 1, es: 2, ru: 3, de: 4, sv: 5, ga: 6, nl: 7, ur: 8, tr: 10, pt: 13, zh: 14 }[welcomeDisplayLang]; if (!isArabic && _vm !== undefined && v.translations[_vm] && String(v.translations[_vm].join('')).trim()) transIndex = _vm; } catch (e) {} }
+  if (_verseManualVerse !== verseIndex) { _verseManualVerse = verseIndex; _verseTransManual = false; _verseManualCode = null; }
   const arabicEl = document.getElementById('arabicVerse');
   const transEl = document.getElementById('englishVerse');
   const numEl = document.getElementById('verseNumber');
@@ -3055,23 +3143,36 @@ function showVerseWithTranslation(verseIndex, transIndex) {
   arabicEl.innerHTML = v.arabic.join("<br>");
   numEl.innerText = v.number;
 
-  const trans = v.translations[transIndex];
-  const langLabel = langNames[transIndex] || '';
+  // اللغة المعروضة: لغة الموقع، أو اختيار المستخدم بالسحب لحد ما تتغير الآية أو اللغة
+  var _code = _verseTransManual ? (_verseManualCode || _verseSiteLangCode()) : _verseSiteLangCode();
+  var _shownCode = _code;
+  var _sameVerse = (_verseFitKey === verseIndex);
+  var _html = _verseEntryFor(_code, verseIndex);
+  if (_html === null) {
+    var _st = _verseLangState[_code];
+    if (_st === 'ok' || _st === 'fail') {            // الملف موجود بس النص فاضي/مش موجود للآية دي → إنجليزي
+      if (_code !== 'en') { _shownCode = 'en'; _html = _verseEntryFor('en', verseIndex); if (_html === null) _verseLangFile('en'); }
+    } else {                                         // ملف اللغة لسه بيتحمّل
+      _verseLangFile(_code);
+      if (_sameVerse && transEl.innerText && transEl.innerText.trim()) return;   // نفس الآية: نكمل بالنص المعروض لحد ما يوصل
+      if (_code !== 'en') { _shownCode = 'en'; _html = _verseEntryFor('en', verseIndex); if (_html === null) _verseLangFile('en'); }
+    }
+  }
+
+  const langLabel = _html === null ? '' : _verseLangLabel(_shownCode);
   const langBadge = langLabel ?
     `<span style="display:inline-block;font-size:11px;background:rgba(46,134,193,0.12);color:var(--theme-c3);border-radius:20px;padding:2px 10px;margin-bottom:6px;font-style:normal;letter-spacing:0.5px;">${langLabel}</span><br>` :
     '';
 
-  // آية جديدة: نحسب أطول ترجماتها مرة واحدة ونضبط الخط عليها (الخط بيفضل ثابت طول دورة الترجمات)
-  if (_verseFitKey !== verseIndex) {
+  // ضبط الخط: بيتحسب لكل آية/لغة مرة واحدة على أطول نص معروض
+  if (_verseFitKey !== verseIndex || _verseFitCode !== _shownCode) {
     _verseFitKey = verseIndex;
-    _verseFitWorst = v.translations
-      .map(function(t) { return { h: t.join("<br>"), n: t.join(" ").length }; })
-      .sort(function(a, b) { return b.n - a.n; })
-      .map(function(r) { return langBadge + r.h; });   // كل الترجمات (الدالة بتختار الأسوأ وبتتأكد من الباقي)
+    _verseFitCode = _shownCode;
+    _verseFitWorst = [{ h: _html || '', n: (_html || '').replace(/<[^>]*>/g, ' ').length }];
     autoScaleVerseFont();
   }
 
-  fadeElement(transEl, langBadge + trans.join("<br>"));
+  fadeElement(transEl, _html === null ? '' : langBadge + _html);
 }
 
 function scheduleNextTranslation() {
@@ -3087,32 +3188,21 @@ function scheduleNextTranslation() {
       scheduleNextTranslation();
       return;
     }
-    const v = verses[current];
+    // الترجمة ثابتة على لغة الموقع: كل 12 ثانية بنبدّل الآية نفسها، مش بنلف على ترجمات اللغات التانية
+    let next;
+    do {
+      next = Math.floor(Math.random() * verses.length);
+    } while (next === current && verses.length > 1);
+    current = next;
+    try { _verseLangFile(_verseSiteLangCode()); } catch (e) {}
 
-    if (currentTransIndex + 1 < v.translations.length) {
-
-      currentTransIndex++;
-      // نتخطى الترجمات الفارغة (مثلًا الأيرلندية في الآيات المضافة بدون ترجمة معتمدة)
-      while (currentTransIndex + 1 < v.translations.length && !String(v.translations[currentTransIndex].join('')).trim()) currentTransIndex++;
-      showVerseWithTranslation(current, currentTransIndex);
+    const arabicEl = document.getElementById('arabicVerse');
+    const numEl = document.getElementById('verseNumber');
+    fadeElement(arabicEl, verses[current].arabic.join("<br>"), () => {
+      numEl.innerText = verses[current].number;
+      showVerseWithTranslation(current, 0);
       scheduleNextTranslation();
-    } else {
-
-      let next;
-      do {
-        next = Math.floor(Math.random() * verses.length);
-      } while (next === current && verses.length > 1);
-      current = next;
-      currentTransIndex = 0;
-
-      const arabicEl = document.getElementById('arabicVerse');
-      const numEl = document.getElementById('verseNumber');
-      fadeElement(arabicEl, verses[current].arabic.join("<br>"), () => {
-        numEl.innerText = verses[current].number;
-        showVerseWithTranslation(current, 0);
-        scheduleNextTranslation();
-      });
-    }
+    });
   }, 12000);
 }
 
@@ -3120,7 +3210,7 @@ function _startVerseRotation() {
   if (typeof verses === 'undefined' || !verses.length) return;
   if (window._quranLiveSyncActive) { scheduleNextTranslation(); return; }
   current = Math.floor(Math.random() * verses.length);
-  currentTransIndex = 0;
+  try { _verseLangFile(_verseSiteLangCode()); } catch (e) {}
   var arabicEl = document.getElementById('arabicVerse');
   var numEl = document.getElementById('verseNumber');
   if (!arabicEl || !numEl) return;
@@ -14138,7 +14228,7 @@ const moreTranslations = [{
 
 <script>
 // ===== ترجمة مواقيت الصلاة والأذان لكل لغات الموقع (نفس منطق الشاشة الترحيبية) =====
-var PT_RTL_LANGS = { ar: true, ur: true, fa: true, he: true };
+var PT_RTL_LANGS = { ar: true, ur: true, fa: true, he: true, ps: true, sd: true, ug: true, dv: true };
 var PT_LOCALE_MAP = {
   ar: 'ar-EG', en: 'en-GB', fr: 'fr-FR', es: 'es-ES', sv: 'sv-SE', nl: 'nl-NL',
   ga: 'ga-IE', de: 'de-DE', ru: 'ru-RU', tr: 'tr-TR', pt: 'pt-PT', zh: 'zh-CN', ur: 'ur-PK'
@@ -17901,7 +17991,7 @@ window._ptComputeDuha = _ptComputeDuha;
   // ملحوظة: مفيش حد أقصى لطول الملاحظة ولا مدة التسجيل الصوتي بقرار متعمّد —
   // القيد الوحيد المتبقي هو سعة تخزين المتصفح نفسها (localStorage)، مش أي حد مصطنع من الكود
   var NT_LANGS = ['ar','en','fr','es','sv','nl','ga','de','ru','tr','pt','zh','ur'];
-  var NT_RTL = { ar: true, ur: true };
+  var NT_RTL = { ar: true, ur: true, ps: true, sd: true, ug: true, dv: true };
   var NT_LOCALE = { ar:'ar-EG', en:'en-GB', fr:'fr-FR', es:'es-ES', sv:'sv-SE', nl:'nl-NL', ga:'ga-IE', de:'de-DE', ru:'ru-RU', tr:'tr-TR', pt:'pt-PT', zh:'zh-CN', ur:'ur-PK' };
   // فئات ثابتة تصنيف بيها الملاحظة (بدل وسوم حرة عشان تفضل بسيطة وسريعة الاستخدام)
   var NT_TAGS = [
@@ -26030,6 +26120,8 @@ function toggleLanguage() {
   // مزامنة لغة عرض شاشة الترحيب مع اللغة الثنائية (بيلغي أي عرض فرنسي سابق)
   welcomeDisplayLang = isArabic ? 'ar' : 'en';
   localStorage.setItem('welcomeDisplayLang', welcomeDisplayLang);
+  try { window._verseSiteLang = welcomeDisplayLang; } catch (e) {}
+  try { if (typeof _refreshVerseTranslation === 'function') _refreshVerseTranslation(); } catch (e) {}
   if (typeof resetWelcomeExtrasToDefault === 'function') resetWelcomeExtrasToDefault();
   if (typeof updateLangToggleLabel === 'function') updateLangToggleLabel();
 
@@ -26884,6 +26976,7 @@ var WELCOME_OVERLAY_I18N = {
 };
 
 function applyWelcomeOverlayLang(lang) {
+  try { window._verseSiteLang = lang; if (typeof _refreshVerseTranslation === 'function') _refreshVerseTranslation(); } catch (e) {}
   var d = WELCOME_OVERLAY_I18N[lang];
   if (!d) return;
 
@@ -27061,6 +27154,8 @@ function selectWelcomeLang(target) {
     localStorage.setItem('welcomeDisplayLang', 'ur');
     applyUrduWelcomeOverlay();
   }
+  try { window._verseSiteLang = welcomeDisplayLang; } catch (e) {}
+  try { if (typeof _refreshVerseTranslation === 'function') _refreshVerseTranslation(); } catch (e) {}
 }
 
 // عناصر شاشة الترحيب اللي مش تابعة لنظام isArabic الثنائي (ثابتة إنجليزي/ثنائي أصلًا)
@@ -39833,7 +39928,16 @@ document.addEventListener('DOMContentLoaded', function() {
       var d = ADHKAR_BANNER_I18N[key];
       if (!d) return '';
       var lang = (typeof _ptLang === 'function') ? _ptLang() : ((typeof isArabic !== 'undefined' && isArabic) ? 'ar' : 'en');
-      return d[lang] || d.en;
+      if (lang === 'ar') return d.ar;
+      var out = d.en;
+      try {
+        var D = (typeof UI_I18N === 'object' && UI_I18N && UI_I18N[lang]) || null;
+        if (D) {
+          if (D[out] !== undefined) out = D[out];
+          else if (D[d.ar] !== undefined) out = D[d.ar];
+        }
+      } catch (e) {}
+      return out;
     }
     try { window._abT = _abT; window.showInPageBanner = showInPageBanner; window.hideBanner = hideBanner; window.stopNudgeCycle = stopNudgeCycle; window.setActedDebug = setActed; window._nudgeState = function() { return { active: _nudgeActive, deadlineMorning: getNudgeDeadline('morning'), deadlineEvening: getNudgeDeadline('evening'), actedMorning: getActed('morning'), actedEvening: getActed('evening') }; }; } catch (e) {}
 
@@ -44811,27 +44915,21 @@ if ('serviceWorker' in navigator && location.hostname === 'magziko.github.io') {
   function restartTimer() { if (typeof scheduleNextTranslation === 'function') scheduleNextTranslation(); }
 
   function goTrans(dir) {
-    var v = verses[current], n = v.translations.length, i = currentTransIndex;
-    for (var k = 0; k < n; k++) { i = (i + dir + n) % n; if (!empty(v.translations[i])) break; }
-    if (empty(v.translations[i])) return;
-    currentTransIndex = i;
-    showVerseWithTranslation(current, i);
-    restartTimer();
+    // بقى لكل لغة ملف واحد: مفيش لغات نلف بينها، فالسحب على الترجمة ينقل للآية التالية زي سحب الآية
+    goVerse(dir);
   }
 
   function goVerse(dir) {
     var n = verses.length;
     if (n < 2) return;
     current = (current + dir + n) % n;
-    var v = verses[current], len = v.translations.length, i = currentTransIndex;
-    for (var k = 0; k < len && empty(v.translations[i]); k++) i = (i + 1) % len;   // نفس اللغة، أو أقرب لغة فيها ترجمة
-    currentTransIndex = i;
+    var v = verses[current];
     var my = ++tok;
     var arabicEl = document.getElementById('arabicVerse'), numEl = document.getElementById('verseNumber');
     fadeElement(arabicEl, v.arabic.join('<br>'), function() {
       if (my !== tok) return;   // سحبة أحدث بدأت
       numEl.innerText = v.number;
-      showVerseWithTranslation(current, currentTransIndex);
+      showVerseWithTranslation(current, 0);
     });
     restartTimer();
   }
@@ -45979,19 +46077,28 @@ body.dark-mode #settings-panel #startup-notif-toggle-btn{background:rgba(255,255
     var p = n.parentElement; if (!p || skipEl(p)) return;
     var v = n.nodeValue; if (!v || !v.trim()) return;
     var st = seen.get(n);
-    if (st && st.out === v) return;            // already our output
-    var o = tr(v);
-    if (o !== v) { if (!st) originals.push([new WeakRef(n), null, v]); seen.set(n, { orig: v, out: o }); n.nodeValue = o; }
+    var force = !!(st && (st.lang !== curLang || st.gen !== curGen));   // اللغة أو قاموسها اتغيّر: بنعيد الترجمة من الأصل
+    if (st && st.out === v && !force) return;           // already our output
+    var src = (st && st.orig) ? st.orig : v;            // بنترجم من النص الأصلي، مش من نص اتترجم قبل كده
+    var o = tr(src);
+    if (o !== v) {
+      if (!st) { originals.push([new WeakRef(n), null, v]); seen.set(n, { orig: v, out: o, lang: curLang, gen: curGen }); }
+      else { st.out = o; st.lang = curLang; st.gen = curGen; }
+      n.nodeValue = o;
+    } else if (st) { st.lang = curLang; st.gen = curGen; }
   }
   function doAttrs(el) {
     if (skipEl(el)) return;
     for (var i = 0; i < ATTRS.length; i++) {
       var a = ATTRS[i]; if (!el.hasAttribute || !el.hasAttribute(a)) continue;
       var v = el.getAttribute(a); if (!v) continue;
-      var k = '_de_' + a;
-      if (el[k] === v) continue;
-      var o = tr(v);
-      if (o !== v) { if (!el[k]) originals.push([new WeakRef(el), a, v]); el[k] = o; el.setAttribute(a, o); }
+      var k = '_de_' + a, ko = '_de_' + a + '_o', kl = '_de_' + a + '_l', kg = '_de_' + a + '_g';
+      if (el[k] === v && el[kl] === curLang && el[kg] === curGen) continue;
+      var srcA = el[ko] || v;                            // بنترجم من القيمة الأصلية
+      var o = tr(srcA);
+      if (!el[k]) { originals.push([new WeakRef(el), a, v]); el[ko] = v; }
+      el[k] = o; el[kl] = curLang; el[kg] = curGen;
+      if (o !== v) el.setAttribute(a, o);
     }
   }
   function walk(root) {
@@ -46002,7 +46109,11 @@ body.dark-mode #settings-panel #startup-notif-toggle-btn{background:rgba(255,255
     var w = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, null), n;
     while ((n = w.nextNode())) { if (n.nodeType === 3) doText(n); else if (!SKIP_TAG[n.tagName]) doAttrs(n); }
   }
-  function sweepAll() { walk(document.body); try { if (document.title && AR.test(document.title)) document.title = tr(document.title); } catch (e) {} }
+  var curLang = null, curGen = -1;
+  function sweepAll() {
+    try { curLang = (typeof welcomeDisplayLang !== 'undefined') ? welcomeDisplayLang : null; } catch (e) { curLang = null; }
+    try { curGen = Object.keys(dict()).length; } catch (e) { curGen = -1; }   // بصمة القاموس: ملف اللغة ممكن يوصل بعد أول مسحة
+    walk(document.body); try { if (document.title && AR.test(document.title)) document.title = tr(document.title); } catch (e) {} }
   function restoreAll() {
     for (var i = 0; i < originals.length; i++) {
       var r = originals[i], t = r[0].deref(); if (!t) continue;
