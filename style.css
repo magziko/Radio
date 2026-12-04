@@ -20793,3 +20793,24 @@ html[data-ui-lang="ta"] #siteWelcomeText #welcomeFastChip{font-family:'Noto Sans
 
 /* Clarity: keeps session replays visible - the playback iframe otherwise inherits an opacity:0 state and renders blank (microsoft/clarity issue #945). No effect on the site itself. */
 html { opacity: 1 !important; }
+
+/* ===== موبايل (≤767px): الآية العربية ثابتة وكاملة، والترجمة/التفسير الطويل بيتمرر جوه منطقته ===== */
+@media (max-width: 767px) {
+  #quranVerse #arabicVerse, #quranVerse #verseNumber { flex: 0 0 auto; }
+  #quranVerse #englishVerse {
+    flex: 0 0 auto;
+    min-height: 0;
+    width: 100%;
+    box-sizing: border-box;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;            /* التمرير الرأسي للمتصفح، والسحب الأفقي يفضل لتبديل الآية */
+    scrollbar-width: thin;
+    scrollbar-color: rgba(var(--theme-c3-rgb),0.35) transparent;
+  }
+  #quranVerse #englishVerse.vs-more:not(.vs-end) {   /* تدرّج خفيف تحت = فيه كلام كمان */
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 26px), transparent);
+            mask-image: linear-gradient(to bottom, #000 calc(100% - 26px), transparent);
+  }
+}

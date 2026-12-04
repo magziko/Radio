@@ -2948,18 +2948,69 @@ function _vfApply(arabicEl, transEl, b, s) {
   }
 }
 
+var _vfTrCap = 0;           // موبايل فقط (≤767px): أقصى ارتفاع بنحسبه للترجمة وقت ضبط الخط (0 = الحساب الكامل زي الديسكتوب)
+function _vfMobileScroll(box, arabicEl, transEl, avail) {
+  // موبايل: الآية العربية ثابتة وكاملة، والترجمة/التفسير الطويل بيتمرر جوه منطقته (من غير ما الكارت يكبر)
+  try {
+    if (!transEl) return;
+    if (!_vfTrCap) { transEl.style.removeProperty('max-height'); transEl.style.removeProperty('overflow-y'); transEl.classList.remove('vs-more', 'vs-end'); return; }
+    var used = 0;
+    for (var i = 0; i < box.children.length; i++) {
+      var c = box.children[i]; if (c === transEl) continue;
+      var cs = getComputedStyle(c);
+      if (cs.display === 'none' || cs.position === 'absolute') continue;
+      used += c.offsetHeight + (parseFloat(cs.marginTop) || 0) + (parseFloat(cs.marginBottom) || 0);
+    }
+    var tcs = getComputedStyle(transEl);
+    var room = avail - used - (parseFloat(tcs.marginTop) || 0) - (parseFloat(tcs.marginBottom) || 0);
+    transEl.style.setProperty('max-height', Math.max(80, Math.floor(room)) + 'px', 'important');
+    transEl.style.setProperty('overflow-y', 'auto', 'important');
+    _vfScrollHint();
+  } catch (e) {}
+}
+function _vfScrollHint() {
+  var t = document.getElementById('englishVerse');
+  if (!t) return;
+  var more = t.scrollHeight > t.clientHeight + 2;
+  t.classList.toggle('vs-more', more);
+  t.classList.toggle('vs-end', !more || t.scrollTop + t.clientHeight >= t.scrollHeight - 3);
+}
+(function() {
+  function init() {
+    var t = document.getElementById('englishVerse');
+    if (!t || t.__vsInit) return;
+    t.__vsInit = true;
+    t.addEventListener('scroll', _vfScrollHint, { passive: true });
+    if (window.MutationObserver) new MutationObserver(function() { t.scrollTop = 0; _vfScrollHint(); }).observe(t, { childList: true, characterData: true, subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
 function _vfContentHeight(box) {
   var h = 0;
   for (var i = 0; i < box.children.length; i++) {
     var c = box.children[i];
     var cs = getComputedStyle(c);
     if (cs.display === 'none' || cs.position === 'absolute') continue;   // العناصر العايمة (تنبيه بدء المزامنة) مالهاش مساحة في القياس
-    h += c.offsetHeight + (parseFloat(cs.marginTop) || 0) + (parseFloat(cs.marginBottom) || 0);
+    var ch = c.offsetHeight;
+    if (_vfTrCap && c.id === 'englishVerse') ch = Math.min(ch, _vfTrCap);   // موبايل: الترجمة الطويلة بتتمرر جوه منطقتها، فمش لازم تتسع كلها
+    h += ch + (parseFloat(cs.marginTop) || 0) + (parseFloat(cs.marginBottom) || 0);
   }
   return h;
 }
 
+var _vfMode = 'full';       // موبايل: 'full' = الترجمة كلها تتسع (الخط مش بيصغر عن الحجم الأساسي)، 'cap' = الترجمة بتتمرر جوه منطقتها
+var _vfMinOverride = 0;
 function autoScaleVerseFont() {
+  _vfMode = 'full'; _vfMinOverride = 0;
+  if (window.innerWidth > 767) { _autoScaleVerseFontCore(); return; }   // الديسكتوب/التابلت: زي ما هو
+  _vfMinOverride = 1.0;                      // موبايل: نحاول نسيب كل المحتوى ظاهر من غير تصغير الخط عن الحجم الأساسي
+  _autoScaleVerseFontCore();
+  if (_verseFitInfo && _verseFitInfo.overflow) {   // ما اتسعش: الآية كاملة وثابتة والترجمة تتمرر
+    _vfMode = 'cap'; _vfMinOverride = 0;
+    _autoScaleVerseFontCore();
+  }
+}
+function _autoScaleVerseFontCore() {
   const arabicEl = document.getElementById('arabicVerse');
   const transEl = document.getElementById('englishVerse');
   const box = document.getElementById('quranVerse');
@@ -2969,11 +3020,17 @@ function autoScaleVerseFont() {
 
   const b = _vfBase();
   const bcs = getComputedStyle(box);
+  _vfTrCap = 0;
+  if (window.innerWidth <= 767 && transEl) { transEl.style.setProperty('max-height', 'none', 'important'); }
   // مساحة النص = ارتفاع الصندوق − الحشو − مكان الخطين الزخرفيين فوق وتحت
   const avail = box.clientHeight - (parseFloat(bcs.paddingTop) || 0) - (parseFloat(bcs.paddingBottom) || 0) - 34;
   if (avail < 60) return;
+  if (window.innerWidth <= 767 && transEl && _vfMode === 'cap') _vfTrCap = Math.round(avail * 0.4);
 
-  const variants = (_verseFitWorst && _verseFitWorst.length && transEl) ? _verseFitWorst : [null];
+  // _verseFitWorst عناصره كائنات {h, n} (HTML + طول)، والقياس لازم يتم على النص نفسه (h). على الموبايل بس: لو اتحطت الكائنات زي ما هي كان القياس بيتم على النص "[object Object]" والآية الطويلة بتتقص.
+  const variants = (_verseFitWorst && _verseFitWorst.length && transEl)
+    ? (window.innerWidth <= 767 ? _verseFitWorst.map(function(x) { return (x && typeof x === 'object') ? String(x.h || '') : x; }) : _verseFitWorst)
+    : [null];
   // بنبدّل محتوى الترجمة مؤقتًا بس لو فيه ترجمات نقيس عليها؛ في وضع المزامنة ما بنلمسش الـ DOM
   // (إعادة كتابة innerHTML كانت بتمسح عنصر التنبيه ومعالجاته).
   const saved = (variants[0] !== null) ? transEl.innerHTML : null;
@@ -2988,7 +3045,7 @@ function autoScaleVerseFont() {
   }
 
   const sMax = 1.25;
-  const sMin = Math.max(b.arMin / b.ar, b.trMin / b.tr);
+  const sMin = Math.max(b.arMin / b.ar, b.trMin / b.tr, _vfMinOverride);
   let s = sMax, overflow = false;
 
   // 1) بأكبر حجم: نقيس كل الترجمات. لو كلها اتسعت (أغلب الآيات القصيرة) خلصنا.
@@ -3017,6 +3074,7 @@ function autoScaleVerseFont() {
   _vfApply(arabicEl, transEl, b, s);
 
   _verseFitInfo = { s: s, overflow: overflow };
+  _vfMobileScroll(box, arabicEl, transEl, avail);
   if (overflow) {
     box.style.setProperty('justify-content', 'flex-start');
     box.style.setProperty('overflow-y', 'auto');
@@ -3105,8 +3163,16 @@ function _verseLangFile(code) {   // تحميل ملف ترجمة اللغة (م
       var sc = document.createElement('script');
       sc.src = 'verses-lang/' + code + '.js';
       sc.async = true;
-      sc.onload = function() { _verseLangState[code] = 'ok'; delete _verseLangWaiters[code]; resolve(true); _verseLangArrived(code); };
-      sc.onerror = function() { _verseLangState[code] = 'fail'; delete _verseLangWaiters[code]; resolve(false); };
+      var _failLater = function() {   // الفشل مؤقت: نسمح بمحاولة تانية بعد ٢٠ ثانية (شبكة موبايل متقطعة)، بدل ما يفضل فاشل لحد إعادة التحميل
+        _verseLangState[code] = 'fail'; delete _verseLangWaiters[code];
+        try { if (sc.parentNode) sc.parentNode.removeChild(sc); } catch (e2) {}
+        setTimeout(function() { if (_verseLangState[code] === 'fail') delete _verseLangState[code]; }, 20000);
+      };
+      sc.onload = function() {
+        if (!(window.VERSE_TRANS && window.VERSE_TRANS[code])) { _failLater(); resolve(false); return; }   // الملف وصل بس مفيهوش بيانات (رد غير متوقع)
+        _verseLangState[code] = 'ok'; delete _verseLangWaiters[code]; resolve(true); _verseLangArrived(code);
+      };
+      sc.onerror = function() { _failLater(); resolve(false); };
       document.head.appendChild(sc);
     } catch (e) { _verseLangState[code] = 'fail'; delete _verseLangWaiters[code]; resolve(false); }
   });
@@ -3122,7 +3188,34 @@ function _verseLangArrived(code) {
     showVerseWithTranslation(current, 0);
   } catch (e) {}
 }
+
+/* الآية الافتتاحية الثابتة (الإسراء ٩) بتتعرض قبل ما verses.js يتحمّل (على شبكة الموبايل بيستنى لمسة).
+   ترجمتها لكل لغة محفوظة هنا (مصدرها verses-lang/<code>.js، موضع 266) عشان تظهر بلغة الموقع/المتصفح من أول رسم، من غير طلب شبكة. */
+var _VERSE9_STATIC = {"am": "ይህ ቁርኣን ወደዚያች እርሷ ቀጥተኛ ወደ ኾነችው መንገድ ይመራል፡፡ እነዚያንም በጎ የሚሠሩትን ምእመናን ለእነሱ ታላቅ ምንዳ ያላቸው መኾኑን ያበስራል፡፡<br><br>", "as": "নিশ্চয় এই কোৰআন হিদায়ত কৰে সেই পথৰ পিনে যিটো আক্বৱাম (সৰল, সুদৃঢ়) আৰু সৎকৰ্মপৰায়ণ মুমিনসকলক সুসংবাদ দিয়ে যে, তেওঁলোকৰ বাবে আছে মহাপুৰষ্কাৰ।<br><br>", "az": "Həqiqətən, bu Qur'an (bütün bəşəriyyəti) ən doğru yola (islama) yönəldir, yaxşı işlər görən mö'minlərə böyük bir mükafata nail olacaqları ilə müjdə verir<br><br>", "bg": "Този Коран напътва към най-правото и благовества вярващите, които вършат праведни дела, че ще имат огромна награда<br><br>", "bn": "এই কোরআন এমন পথ প্রদর্শন করে,<br>যা সর্বাধিক সরল এবং সৎকর্ম পরায়ণ মুমিনদেরকে সুসংবাদ দেয় যে,<br>তাদের জন্যে মহা পুরস্কার রয়েছে।", "bs": "Ovaj Kur'an vodi jedinom ispravnom putu, i vjernicima koji čine dobra djela donosi radosnu vijest da ih čeka nagrada velika<br><br>", "ca": "Aquest Alcorà dirigeix al que és més recte i anuncia als creients que obren bé la bona nova d'una gran recompensa<br><br>", "cs": "A věru tento Korán vede k cestě, jež nejpřímější je, a zprávu radostnou věřícím zvěstuje, kteří zbožné skutky konají, že odměna velká určena je pro ně<br><br>", "de": "Gewiß, dieser Qur'an leitet zu dem, was richtiger ist,<br>und verkündet den Gläubigen, die rechtschaffene Werke tun,<br>daß es für sie großen Lohn geben wird.", "dv": "ހަމަކަށަވަރުން، މި قرآن، އެންމެ ސީދާ މަގަށް މަގުދައްކައެވެ. އަދި ހަމަކަށަވަރުން، صالح عمل ތައްކުރާ مؤمن ންނަށް ބޮޑުވެގެންވާ ދަރުމައެއް ހުރިކަމުގެ އުފާވެރި خبر ދެއެވެ<br><br>", "es": "Este Corán dirige a lo que es más recto y<br>anuncia a los creyentes que obran bien la buena nueva<br>de una gran recompensa.", "fa": "قطعاً اين قرآن به [آيينى‌] كه خود پايدارتر است راه مى‌نمايد،<br>و به آن مؤمنانى كه كارهاى شايسته مى‌كنند،<br>مژده مى‌دهد كه پاداشى بزرگ برايشان خواهد بود.", "fil": "Katotohanan, ang Qur'an na ito ay namamatnubay kung anuman ang pinakamakatarungan at katampatan at nagbibigay ng masayang balita sa mga sumasampalataya (sa Kaisahan ni Allah at sa Kanyang Tagapagbalita, si Muhammad, atbp.), na nagsasagawa ng mga kabutihan, na sila ay magtatamo ng malaking gantimpala (sa Paraiso)<br><br>", "fr": "Certes, ce Coran guide vers ce qu'il y a de plus droit,<br>et il annonce aux croyants qui font de bonnes œuvres qu'ils<br>auront une grande récompense.", "ga": "Go deimhin, treoraíonn an Córán seo chuig an rud is ceart agus is dírí<br>agus tugann sé dea-scéal do na creidmhigh a dhéanann dea-ghníomhartha<br>go mbeidh luach saothair mór acu", "gu": "નિ:શંક આ કુરઆન તે માર્ગ બતાવે છે જે તદ્દન સાચો છે અને ઇમાનવાળાઓ તથા જે લોકો સત્કાર્ય કરે છે, તે વાતની ખુશખબર આપે છે કે તેમના માટે ખૂબ જ મોટું વળતર છે<br><br>", "ha": "Lalle ne wannan Alƙur'ãni yanã shiryarwa ga (hãlayen) waɗanda suke mafi daidaita kuma yanã bãyar da bushãra ga mũminai waɗanda suke aikata ayyuka na ƙwarai (cẽwa) \"Lalle ne sunã da wata ijãra. mai girma<br><br>", "he": "אכן הקוראן הזה מדריך אל מה שנכון וישר והוא מבשר למאמינים אלה אשר עושים את הטוב כי להם גמול גדול<br><br>", "hi": "इसमें शक़ नहीं कि ये क़ुरान उस राह की हिदायत करता है जो सबसे ज्यादा सीधी है और जो ईमानदार अच्छे अच्छे काम करते हैं उनको ये खुशख़बरी देता है कि उनके लिए बहुत बड़ा अज्र और सवाब (मौजूद) है<br><br>", "hu": "Ez a Korán bizony ahhoz irányít, ami helyesebb. És azt az örömhírt közli azon hívőkkel, akik kegyes tetteket hajtottak végre, hogy nekik nagy jutalom jár<br><br>", "id": "Sungguh, Alquran ini memberi petunjuk ke (jalan)<br>yang paling lurus dan memberi kabar gembira kepada orang mukmin yang mengerjakan kebajikan,<br>bahwa mereka akan mendapat pahala yang besar.", "it": "In verità questo Corano conduce a ciò che è più giusto e annuncia la lieta novella ai credenti,<br>a coloro che compiono il bene:<br>in verità avranno una grande ricompensa.", "ja": "本当にこのクルアーンは，正しい（道への）導きであり，<br>また善い行いをする信者への吉報である。<br>かれらには偉大な報奨が授けられる。", "kk": "Анығында, бұл Құран ең тура / дұрыс / болғанға бастайды әрі ізгі амал істейтін имандыларға - оларға үлкен сый болатыны жайлы қуанышты хабар жеткізеді<br><br>", "km": "ពិតប្រាកដណាស់ គម្ពីរគួរអាននេះ វាចង្អុលបង្ហាញ(មនុស្ស លោក)ទៅរកមាគ៌ាដែលត្រឹមត្រូវ និងផ្ដល់ដំណឹងរីករាយដល់ បណ្ដាអ្នកមានជំនឿដែលសាងនូវអំពើល្អថាៈ ពិតប្រាកដណាស់ ពួកគេនឹងទទួលបានផលបុណ្យយ៉ាងធំធេងបំផុត(ឋានសួគ៌)។<br><br>", "kn": "ನಾವು ರಾತ್ರಿ ಹಾಗೂ ಹಗಲನ್ನು ಎರಡು ಪುರಾವೆಗಳಾಗಿಸಿದ್ದೇವೆ ಮತ್ತು ನೀವು ನಿಮ್ಮ ಒಡೆಯನ ಅನುಗ್ರಹವನ್ನು ಅರಸಬೇಕೆಂದು ಹಾಗೂ ವರ್ಷಗಳ ಸಂಖ್ಯೆ ಮತ್ತು (ಇತರ) ಪ್ರಮಾಣಗಳನ್ನು ತಿಳಿಯಬೇಕೆಂದು, ನಾವು ರಾತ್ರಿಯ ಪುರಾವೆಯನ್ನು ಮಂದಗೊಳಿಸಿ, ಹಗಲಿನ ಪುರಾವೆಯನ್ನು ಉಜ್ವಲವಾಗಿಸಿದ್ದೇವೆ. ಮತ್ತು ನಾವು ಎಲ್ಲವನ್ನೂ ಸವಿಸ್ತಾರವಾಗಿ ವಿವರಿಸಿದ್ದೇವೆ<br><br>", "ko": "이 꾸란은 가장 올바른 길로 인도하며<br>선행을 하는 신자들에게 기쁜 소식을 전하니<br>그들에게는 큰 보상이 있을 것이다", "ku": "به‌ڕاستی ئه‌م قورئانه هیدایه‌ت به‌خشه بۆ چاکترین ڕێگه‌و ڕێبازو به‌رنامه‌، مژده‌یش ده‌دات به‌و ئیماندارانه‌ی که کارو کرده‌وه چاکه‌کان ده‌که‌ن که بێگومان پاداشتی زۆرو بێ سنوور چاوه‌ڕێیانه‌<br><br>", "ky": "Чынында, бул Кураан (инсаниятты) эң Туура Жолго баштайт! жана салих (жакшы) амал кылган момундар үчүн чоң сыйлыктар бар экени жөнүндө куш кабар берет<br><br>", "mk": "Овој Куран води кон единиот исправен пат, и на верниците кои прават добри дела им носи радосна вест, дека ги чека награда голема<br><br>", "ml": "തീര്‍ച്ചയായും ഈ ഖുര്‍ആന്‍ ഏറ്റവും ശരിയായതിലേക്ക് വഴി കാണിക്കുകയും, സല്‍കര്‍മ്മങ്ങള്‍ പ്രവര്‍ത്തിക്കുന്ന സത്യവിശ്വാസികള്‍ക്ക് വലിയ പ്രതിഫലമുണ്ട് എന്ന സന്തോഷവാര്‍ത്ത അറിയിക്കുകയും ചെയ്യുന്നു<br><br>", "mr": "निःसंशय, हा कुरआन तो मार्ग दाखवितो, जो सर्वांत सरळ आहे, आणि सत्कर्म करणाऱ्या ईमानधारकांना ही खूशखबर देतो की त्यांच्यासाठी अतिशय चांगला मोबदला (प्रतिफळ) आहे<br><br>", "ms": "Sesungguhnya Al-Quran ini memberi petunjuk ke jalan yang amat betul (ugama Islam), dan memberikan berita yang mengembirakan orang-orang yang beriman yang mengerjakan amal-amal soleh, bahawa mereka beroleh pahala yang besar<br><br>", "my": "မှတ်သားကြလော့။ ဤကုရ်အာန်ကျမ်းတော်မြတ်သည် အဖြောင့်မတ်ဆုံးသောလမ်းကို ညွှန်ပြ၏ သုစရိုက် ကောင်းမှုကို ပွားများသောယုံကြည်သူတို့အား ၎င်းတို့၏ ဝေစုသည် ဆုတော်ကြီးဖြစ်ကြောင်း သတင်းကောင်း ကိုလည်း ပေး၏။<br><br>", "ne": "निःसन्देह यस कुरआनले त्यो बाटो देखाउँछ जो सबैभन्दा सोझो छ, र मोमिनहरूलाई जसले सत्कर्म गर्दछन्, शुभसन्देश दिन्छ कि तिनीहरूको निम्ति ठूलो पुरस्कार छ ।<br><br>", "nl": "Voorwaar, deze Koran leidt naar wat rechter is en brengt goede<br>tijdingen aan de gelovigen die goede werken verrichten.<br>Voorwaar, er is voor hen een grote beloning.", "no": "Denne Koran leder til det som er rettest, og forkynner et godt budskap til de troende som lever rettskaffent, så de har en stor lønn i vente<br><br>", "pa": "ਬੇਸ਼ੱਕ ਇਹ ਕੁਰਆਨ ਉਹ ਰਸਤਾ ਦੱਸਦਾ ਹੈ, ਜਿਹੜਾ ਬਿਲਕੁਲ ਸਿੱਧਾ ਹੈ ਅਤੇ ਇਹ ਈਮਾਨ ਵਾਲਿਆਂ ਨੂੰ ਖੁਸ਼ਖਬਰੀ ਦਿੰਦਾ ਹੈ, ਜਿਹੜੇ ਚੰਗੇ ਕੰਮ ਕਰਦੇ ਹਨ। ਇਹ ਉਨ੍ਹਾਂ ਲਈ ਵੱਡਾ ਬਦਲਾ ਹੈ।<br><br>", "pl": "Oto ten Koran prowadzi ku temu, co jest bardziej proste,<br>i obwieszcza wiernym, którzy czynią dobre dzieła,<br>iż czeka ich nagroda wielka.", "ps": "بېشكه دا قرآن هغې (لارې) ته هدایت كوي چې تر ټولو برابره نېغه ده او هغو مومنانو ته زېرى وركوي چې نېك عملونه كوي، د دې چې يقينًا د دوى لپاره ډېر لوى اجر دى<br><br>", "pt": "Por certo, este Alcorão guia ao caminho mais reto e alvissara aos crentes,<br>que fazem as boas obras,<br>que terão grande prêmio.", "ro": "Acest Coran călăuzeşte către ceea ce este mai drept şi vesteşte credincioşilor ce săvârşesc fapte bune că vor avea o mare răsplată<br><br>", "ru": "Воистину, этот Коран указывает на самый правильный путь и возвещает верующим,<br>которые совершают праведные деяния, благую весть о том,<br>что им уготована великая награда.", "sd": "ھيءُ قرآن انھي (واٽ) ڏانھن رستو ڏيکاريندو آھي جيڪا ڏاڍي سِڌي آھي ۽ انھن مؤمنن کي خوشخبري ڏيندو آھي جيڪي چڱا ڪم ڪندا آھن انھن لاءِ وڏو اجر آھي<br><br>", "si": "නියත වශයෙන්ම මෙම කුර්ආනය (මිනිසුන්ට පැහැදිලි හා) ඉතාමත් ඍජු මාර්ගය දැනුම් දෙන්නේය. තවද විශ්වාසය තබා දැහැමි ක්‍රියාවන් කරන්නන්ට නියත වශයෙන්ම ඉතාමත් විශාල ඵලවිපාක ඇත යයිද ශුභාරංචි පවසන්නේය<br><br>", "so": "Quraankanna wuxuu ku Hanuunin Dadka Arrinta u Toosan ugana Bishaarayn kuwa fala Wanaag inay Mudan Ajir wayn<br><br>", "sq": "Me të vërtetë, ky Kur'an udhëzon kah ajo që është më e drejtë dhe i sihariqon besimtarët që punojnë vepra të mira, se ata, me të vërtetë, do të kenë shpërblim të madh<br><br>", "sr": "Овај Кур'ан води једином исправном путу, и верницима који чине добра дела доноси радосну вест да их чека награда велика<br><br>", "sv": "DENNA Koran leder [människan] till den rätta,<br>den raka vägen och ger dem som tror och lever rättskaffens det glada<br>budskapet att en riklig belöning väntar dem.", "sw": "Hakika hii Qur'ani inaongoa kwenye ya yaliyo nyooka kabisa, na inawabashiria Waumini ambao wanatenda mema ya kwamba watapata malipo makubwa<br><br>", "ta": "நிச்சயமாக இந்த குர்ஆன் மிக நேரான, நீதமான பாதைக்கு வழி காட்டுகிறது; மேலும், (உங்களில்) நம்பிக்கை கொண்டு நற்செயல்களைச் செய்பவர்களுக்கு நிச்சயமாக மிகப் பெரிய கூலி உண்டு என்றும் நற்செய்தி கூறுகிறது<br><br>", "te": "నిశ్చయంగా, ఈ ఖుర్ఆన్ పూర్తిగా, సరైన (సవ్యమైన) మార్గం వైపుకు మార్గదర్శకత్వం చేస్తుంది. మరియు సత్కార్యాలు చేస్తూ ఉండే విశ్వాసులకు తప్పక గొప్ప ప్రతిఫలముందనే శుభవార్తనూ అందజేస్తుంది<br><br>", "tg": "Ҳамоно ин Қуръоне, ки бар бандаи Мо Муҳаммад (саллаллоҳу алайҳи ва саллам) фуруд овардем мардумро бо роҳе ҳидоят мекунад, ки он устувортар аст ва ба мӯъминоне, ки корҳои шоиста мекунанд, мужда медиҳад, ки онон подоши бузурге доранд<br><br>", "th": "แท้จริง อัลกุรอานนี้นำสู่ทางที่เที่ยงตรงยิ่ง และแจ้งข่าวดีแก่บรรดาผู้ศรัทธาที่ประกอบความดีทั้งหลายว่า สำหรับพวกเขานั้นจะได้รับการตอบแทนอันยิ่งใหญ่<br><br>", "tr": "Doğrusu bu Kuran en doğru yola götürür ve yararlı iş yapan müminlere büyük ecir olduğunu,<br>ahirete inanmayanlara<br>can yakıcı bir azap hazırladığımızı müjdeler.", "ug": "بۇ قۇرئان ھەقىقەتەن ئەڭ توغرا يولغا باشلايدۇ، ياخشى ئىشلارنى قىلىدىغان مۆمىنلەرگە ئۇلارنىڭ چوڭ مۇكاپاتقا ئېرىشىدىغانلىقى بىلەن خۇش خەۋەر بېرىدۇ<br><br>", "uk": "Воістину, цей Коран провадить до того,<br>що найправильніше, і сповіщає віруючих, які роблять добрі справи, про те,<br>що на них чекає велика винагорода.", "ur": "یہ قرآن وہ رستہ دکھاتا ہے جو سب سے سیدھا ہے اور مومنوں<br>کو جو نیک عمل کرتے ہیں بشارت دیتا ہے کہ<br>اُن کے لئے اجر عظیم ہے۔", "uz": "Албатта, бу Қуръон энг Тўғри Йўлга ҳидоят қилур ва яхши амалларни қиладиган мўминларга катта ажр-мукофот борлигини(нг) хушхабар(ини) берур<br><br>", "vi": "Qur'an này đích thực hướng dẫn (nhân loại) đến với điều chân chính nhất đồng thời báo tin mừng cho những người có đức tin và hành thiện rằng họ sẽ được phần thưởng vô cùng to lớn (nơi Allah)<br><br>", "yo": "Dájúdájú al-Ƙur'ān yìí, ó ń fini mọ̀nà sí ọ̀nà tààrà, ó sì ń fún àwọn onígbàgbọ́ òdodo t'ó ń ṣe àwọn iṣẹ́ rere ní ìró ìdùnnú pé dájúdájú ẹ̀san t'ó tóbi wà fún wọn<br><br>", "zh": "这部《古兰经》必引导人于至正之道，<br>并预告行善的信士，<br>他们将要享受最大的报酬。", "zt": "這部《古蘭經》必引導人於至正之道，並預告行善的信士，他們將要享受最大的報酬。<br><br>"};
+function _paintStaticOpeningVerse() {
+  try {
+    if (typeof verses !== 'undefined' && verses && verses.length) return;      // الدورة الأساسية اشتغلت: هي المسؤولة
+    var el = document.getElementById('englishVerse');
+    var ar = document.getElementById('arabicVerse');
+    if (!el || !ar) return;
+    var code = _verseSiteLangCode();
+    var html = _VERSE9_STATIC[code];
+    if (!html) return;                                                          // عربي/إنجليزي/لغة بدون ترجمة: النص الأصلي زي ما هو
+    if (el.getAttribute('data-static-verse') === code) return;
+    var label = _verseLangLabel(code);
+    var badge = label ? '<span style="display:inline-block;font-size:11px;background:rgba(46,134,193,0.12);color:var(--theme-c3);border-radius:20px;padding:2px 10px;margin-bottom:6px;font-style:normal;letter-spacing:0.5px;">' + label + '</span><br>' : '';
+    el.innerHTML = badge + html;
+    el.setAttribute('data-static-verse', code);
+    _verseFitKey = 266; _verseFitCode = code; _verseFitWorst = [{ h: html, n: html.replace(/<[^>]*>/g, ' ').length }];
+    if (typeof autoScaleVerseFont === 'function') autoScaleVerseFont();
+  } catch (e) {}
+}
+(function() {   // اللغة ممكن تتحدد متأخر شوية أثناء تحميل الصفحة: نعيد المحاولة لحد ما تستقر
+  [0, 400, 1200, 3000, 6000].forEach(function(ms) { setTimeout(_paintStaticOpeningVerse, ms); });
+  window.addEventListener('load', _paintStaticOpeningVerse);
+})();
 function _refreshVerseTranslation() {   // تغيير اللغة: نعيد الرسم فورًا + نبدأ تحميل ملف اللغة الجديدة
+  try { var _e9 = document.getElementById('englishVerse'); if (_e9) _e9.removeAttribute('data-static-verse'); _paintStaticOpeningVerse(); } catch (e) {}
   _verseTransManual = false;
   _verseManualCode = null;
   _verseManualVerse = -1;
