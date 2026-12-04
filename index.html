@@ -1024,7 +1024,9 @@ if(!window.__langRaw[c])window.__langRaw[c]=fetch('lang/'+c+'.json?v=1').then(fu
   function _friMode(){ try { return (typeof window.wsFriMode==='function') ? window.wsFriMode() : null; } catch(e){ return null; } }
   var YT_EXTRA='c8ebOmqYDDo', FB_EXTRA='https://www.facebook.com/share/v/1ChqFWVDzu/';
   var YT_NEW_FULL='5Z4V74FA2sQ', YT_NEW_SHORT='x0bku_mSi7s';
-  function _pickSalah(mobile,useExtra){ if(mobile){ var a=[YT_SHORT,YT_EXTRA,YT_NEW_SHORT]; return a[Math.floor(Math.random()*a.length)]; } return Math.random()<0.5?YT_NEW_FULL:YT_FULL; } /* الموبايل: شورت من ٣ بالتبادل. الديسكتوب: العريض الجديد أو القديم */
+  /* بالترتيب من الجديد للقديم، والجديد أول مرة؛ بعد آخر فيديو يرجع للأول (العداد محفوظ في المتصفح) */
+  window._salahNext=function(key,list){ var i=0; try{ i=parseInt(localStorage.getItem('salahSeq_'+key),10); if(!(i>=0)) i=0; i=i%list.length; localStorage.setItem('salahSeq_'+key,String((i+1)%list.length)); }catch(e){ i=0; } return list[i]; };
+  function _pickSalah(mobile,useExtra){ return mobile ? window._salahNext('m',[YT_NEW_SHORT,YT_EXTRA,YT_SHORT]) : window._salahNext('d',[YT_NEW_FULL,YT_FULL]); } /* الموبايل: شورت جديد ثم الإضافي ثم القديم. الديسكتوب: العريض الجديد ثم القديم */
   function openSalahVideo(which){
     try { if (window.stopRadiosForMedia) window.stopRadiosForMedia(); } catch(e){}
     if (which==='fb' && _introVideoIsMobile() && Math.random()<0.5) { window.open(FB_EXTRA,'_blank','noopener'); return; } /* عشوائي: الريل أو رابط المشاركة (بيفتح في فيسبوك) */
@@ -8098,9 +8100,9 @@ setTimeout(function(){document.querySelectorAll('[data-qrname]').forEach(functio
   <div class="fc-btns">
     <button type="button" class="fc-btn fc-play" data-ar="▶ إذاعة الصلاة على النبي ﷺ" data-en="▶ Salawat Radio" onclick="var b=document.querySelector(&quot;button[data-station='إذاعة الصلاة على النبي ﷺ']&quot;); if(b) playFromNotification(b);">▶ إذاعة الصلاة على النبي ﷺ</button>
     <button type="button" class="fc-btn fc-tasbih" data-ar="📿 عدّاد الصلاة على النبي" data-en="📿 Salawat counter" onclick="if(typeof window.openTasbihSection==='function')window.openTasbihSection();">📿 عدّاد الصلاة على النبي</button>
-    <button type="button" class="fc-btn fc-vid" data-ar="🎬 فيديو كامل" data-en="🎬 Full video" onclick="window.stopRadiosForMedia && window.stopRadiosForMedia(); window.open(['https://www.youtube.com/watch?v=fyJw2wBGbLA','https://www.youtube.com/watch?v=5Z4V74FA2sQ'][Math.floor(Math.random()*2)],'_blank','noopener');">🎬 فيديو كامل</button>
+    <button type="button" class="fc-btn fc-vid" data-ar="🎬 فيديو كامل" data-en="🎬 Full video" onclick="window.stopRadiosForMedia && window.stopRadiosForMedia(); window.open(window._salahNext('cf',['https://www.youtube.com/watch?v=5Z4V74FA2sQ','https://www.youtube.com/watch?v=fyJw2wBGbLA']),'_blank','noopener');">🎬 فيديو كامل</button>
     <button type="button" class="fc-btn fc-fb" data-ar="🎬 فيديو كامل - فيسبوك" data-en="🎬 Full video - Facebook" onclick="window.stopRadiosForMedia && window.stopRadiosForMedia(); window.open('https://www.facebook.com/reel/1675269200730555','_blank','noopener');">🎬 فيديو كامل - فيسبوك</button>
-    <button type="button" class="fc-btn fc-short" data-ar="📱 فيديو قصير" data-en="📱 Short" onclick="window.stopRadiosForMedia && window.stopRadiosForMedia(); window.open(['https://www.youtube.com/shorts/0rOemHQsGoo','https://www.youtube.com/shorts/x0bku_mSi7s'][Math.floor(Math.random()*2)],'_blank','noopener');">📱 فيديو قصير</button>
+    <button type="button" class="fc-btn fc-short" data-ar="📱 فيديو قصير" data-en="📱 Short" onclick="window.stopRadiosForMedia && window.stopRadiosForMedia(); window.open(window._salahNext('cs',['https://www.youtube.com/shorts/x0bku_mSi7s','https://www.youtube.com/shorts/0rOemHQsGoo']),'_blank','noopener');">📱 فيديو قصير</button>
     <button type="button" class="fc-btn fc-fb-short" data-ar="📱 فيديو قصير - فيسبوك" data-en="📱 Short - Facebook" onclick="window.stopRadiosForMedia && window.stopRadiosForMedia(); window.open('https://www.facebook.com/reel/2132470557635864','_blank','noopener');">📱 فيديو قصير - فيسبوك</button>
     <button type="button" id="fridayCardThemeBtn" class="fc-btn fc-urge hid" data-ar="🌙 فعّل تصميم الجمعة" data-en="🌙 Enable the Friday theme">🌙 فعّل تصميم الجمعة</button>
   </div>
