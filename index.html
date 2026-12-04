@@ -949,12 +949,6 @@ if(!window.__langRaw[c])window.__langRaw[c]=fetch('lang/'+c+'.json?v=1').then(fu
             <span class="wdm-icon">🌙</span>
             <span class="wdm-text" id="welcomeDarkModeTxt">الوضع الليلي</span>
         </button>
-        <div id="welcomeMoreWrap">
-            <button id="welcomeMoreBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="More">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="19" r="2.2"/></svg>
-            </button>
-            <div id="welcomeMoreMenu" class="welcome-lang-menu" style="display:none;"></div>
-        </div>
         <div id="welcomeLangWrap" style="position:relative;display:inline-flex;">
             <button id="welcomeLangToggle" onclick="toggleWelcomeLangMenu(event)">🌐 <span class="wlt-label">EN</span></button>
             <div id="welcomeLangMenu" class="welcome-lang-menu" style="display:none;">
@@ -975,6 +969,12 @@ if(!window.__langRaw[c])window.__langRaw[c]=fetch('lang/'+c+'.json?v=1').then(fu
         </div>
         <button id="welcomeHelpBtn" onclick="toggleShortcutsModal()" title="الإرشادات واختصارات لوحة المفاتيح / Help &amp; Keyboard Shortcuts" aria-label="Help &amp; Keyboard Shortcuts">?</button>
         <button id="reloadButton" onclick="confirmReload()" aria-label="إعادة تحميل" style="display:none;">🔄</button>
+        <div id="welcomeMoreWrap">
+            <button id="welcomeMoreBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="More">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="19" r="2.2"/></svg>
+            </button>
+            <div id="welcomeMoreMenu" class="welcome-lang-menu" style="display:none;"></div>
+        </div>
     </div>
 </div>
 
@@ -1023,6 +1023,8 @@ if(!window.__langRaw[c])window.__langRaw[c]=fetch('lang/'+c+'.json?v=1').then(fu
   var FB_FULL='https://www.facebook.com/reel/1675269200730555', FB_SHORT='https://www.facebook.com/reel/2132470557635864';
   function _friMode(){ try { return (typeof window.wsFriMode==='function') ? window.wsFriMode() : null; } catch(e){ return null; } }
   var YT_EXTRA='c8ebOmqYDDo', FB_EXTRA='https://www.facebook.com/share/v/1ChqFWVDzu/';
+  var YT_NEW_FULL='5Z4V74FA2sQ', YT_NEW_SHORT='x0bku_mSi7s';
+  function _pickSalah(mobile,useExtra){ if(mobile){ var a=[YT_SHORT,YT_EXTRA,YT_NEW_SHORT]; return a[Math.floor(Math.random()*a.length)]; } return Math.random()<0.5?YT_NEW_FULL:YT_FULL; } /* الموبايل: شورت من ٣ بالتبادل. الديسكتوب: العريض الجديد أو القديم */
   function openSalahVideo(which){
     try { if (window.stopRadiosForMedia) window.stopRadiosForMedia(); } catch(e){}
     if (which==='fb' && _introVideoIsMobile() && Math.random()<0.5) { window.open(FB_EXTRA,'_blank','noopener'); return; } /* عشوائي: الريل أو رابط المشاركة (بيفتح في فيسبوك) */
@@ -1036,7 +1038,7 @@ if(!window.__langRaw[c])window.__langRaw[c]=fetch('lang/'+c+'.json?v=1').then(fu
       vertical=mobile; /* نسخة الديسكتوب من فيسبوك عريضة حسب كلامه */
     } else {
       vertical=mobile||useExtra;
-      src='https://www.youtube-nocookie.com/embed/'+(useExtra?YT_EXTRA:(mobile?YT_SHORT:YT_FULL))+'?rel=0&autoplay=1';
+      src='https://www.youtube-nocookie.com/embed/'+_pickSalah(mobile,useExtra)+'?rel=0&autoplay=1';
     }
     if(vertical){ wrap.style.width='min(400px,100%,calc(80vh * 9 / 16))'; box.style.aspectRatio='9/16'; }
     else { wrap.style.width='min(960px,100%)'; box.style.aspectRatio='16/9'; }
@@ -8096,9 +8098,9 @@ setTimeout(function(){document.querySelectorAll('[data-qrname]').forEach(functio
   <div class="fc-btns">
     <button type="button" class="fc-btn fc-play" data-ar="▶ إذاعة الصلاة على النبي ﷺ" data-en="▶ Salawat Radio" onclick="var b=document.querySelector(&quot;button[data-station='إذاعة الصلاة على النبي ﷺ']&quot;); if(b) playFromNotification(b);">▶ إذاعة الصلاة على النبي ﷺ</button>
     <button type="button" class="fc-btn fc-tasbih" data-ar="📿 عدّاد الصلاة على النبي" data-en="📿 Salawat counter" onclick="if(typeof window.openTasbihSection==='function')window.openTasbihSection();">📿 عدّاد الصلاة على النبي</button>
-    <button type="button" class="fc-btn fc-vid" data-ar="🎬 فيديو كامل" data-en="🎬 Full video" onclick="window.stopRadiosForMedia && window.stopRadiosForMedia(); window.open('https://www.youtube.com/watch?v=fyJw2wBGbLA','_blank','noopener');">🎬 فيديو كامل</button>
+    <button type="button" class="fc-btn fc-vid" data-ar="🎬 فيديو كامل" data-en="🎬 Full video" onclick="window.stopRadiosForMedia && window.stopRadiosForMedia(); window.open(['https://www.youtube.com/watch?v=fyJw2wBGbLA','https://www.youtube.com/watch?v=5Z4V74FA2sQ'][Math.floor(Math.random()*2)],'_blank','noopener');">🎬 فيديو كامل</button>
     <button type="button" class="fc-btn fc-fb" data-ar="🎬 فيديو كامل - فيسبوك" data-en="🎬 Full video - Facebook" onclick="window.stopRadiosForMedia && window.stopRadiosForMedia(); window.open('https://www.facebook.com/reel/1675269200730555','_blank','noopener');">🎬 فيديو كامل - فيسبوك</button>
-    <button type="button" class="fc-btn fc-short" data-ar="📱 فيديو قصير" data-en="📱 Short" onclick="window.stopRadiosForMedia && window.stopRadiosForMedia(); window.open('https://www.youtube.com/shorts/0rOemHQsGoo','_blank','noopener');">📱 فيديو قصير</button>
+    <button type="button" class="fc-btn fc-short" data-ar="📱 فيديو قصير" data-en="📱 Short" onclick="window.stopRadiosForMedia && window.stopRadiosForMedia(); window.open(['https://www.youtube.com/shorts/0rOemHQsGoo','https://www.youtube.com/shorts/x0bku_mSi7s'][Math.floor(Math.random()*2)],'_blank','noopener');">📱 فيديو قصير</button>
     <button type="button" class="fc-btn fc-fb-short" data-ar="📱 فيديو قصير - فيسبوك" data-en="📱 Short - Facebook" onclick="window.stopRadiosForMedia && window.stopRadiosForMedia(); window.open('https://www.facebook.com/reel/2132470557635864','_blank','noopener');">📱 فيديو قصير - فيسبوك</button>
     <button type="button" id="fridayCardThemeBtn" class="fc-btn fc-urge hid" data-ar="🌙 فعّل تصميم الجمعة" data-en="🌙 Enable the Friday theme">🌙 فعّل تصميم الجمعة</button>
   </div>
@@ -42275,6 +42277,8 @@ if ('serviceWorker' in navigator && location.hostname === 'magziko.github.io') {
     var l = (typeof welcomeDisplayLang !== 'undefined' && welcomeDisplayLang) ? welcomeDisplayLang : ((typeof isArabic !== 'undefined' && isArabic) ? 'ar' : 'en');
     return T[l] ? l : 'en';
   }
+  var HIDE_LBL = {"ar": "إخفاء الشاشة الترحيبية", "en": "Hide welcome screen", "am": "የእንኳን ደህና መጣችሁ ስክሪን ደብቅ", "as": "আদৰণি পৰ্দা লুকুৱাওক", "az": "Xoş gəlmisiniz ekranını gizlədin", "bg": "Скриване на началния екран", "bn": "স্বাগতম স্ক্রীন লুকান", "bs": "Sakrij ekran dobrodošlice", "ca": "Amaga la pantalla de benvinguda", "cs": "Skrýt uvítací obrazovku", "da": "Skjul velkomstskærm", "de": "Begrüßungsbildschirm ausblenden", "dv": "މަރުހަބާ ސްކްރީން ފޮރުވާށެވެ", "el": "Απόκρυψη οθόνης καλωσορίσματος", "es": "Ocultar pantalla de bienvenida", "fa": "پنهان کردن صفحه خوش آمدگویی", "fi": "Piilota tervetulonäyttö", "fil": "Itago ang welcome screen", "fr": "Masquer l'écran de bienvenue", "ga": "Folaigh an scáileán fáilte", "gu": "સ્વાગત સ્ક્રીન છુપાવો", "ha": "Boye allon maraba", "he": "הסתר מסך קבלת פנים", "hi": "स्वागत स्क्रीन छिपाएँ", "hu": "Az üdvözlőképernyő elrejtése", "id": "Sembunyikan layar selamat datang", "it": "Nascondi la schermata di benvenuto", "ja": "ようこそ画面を非表示にする", "kk": "Сәлемдесу экранын жасыру", "km": "លាក់អេក្រង់ស្វាគមន៍", "kn": "ಸ್ವಾಗತ ಪರದೆಯನ್ನು ಮರೆಮಾಡಿ", "ko": "시작 화면 숨기기", "ku": "Dîmendera xêrhatinê veşêre", "ky": "Саламдашуу экранын жашыруу", "mk": "Сокриј го екранот за добредојде", "ml": "സ്വാഗത സ്ക്രീൻ മറയ്ക്കുക", "mr": "स्वागत स्क्रीन लपवा", "ms": "Sembunyikan skrin alu-aluan", "my": "ကြိုဆိုသည့် မျက်နှာပြင်ကို ဝှက်ထားပါ။", "ne": "स्वागत स्क्रिन लुकाउनुहोस्", "nl": "Welkomstscherm verbergen", "no": "Skjul velkomstskjermen", "pa": "ਸੁਆਗਤ ਸਕ੍ਰੀਨ ਨੂੰ ਲੁਕਾਓ", "pl": "Ukryj ekran powitalny", "ps": "د ښه راغلاست سکرین پټ کړئ", "pt": "Ocultar tela de boas-vindas", "ro": "Ascunde ecranul de bun venit", "ru": "Скрыть экран приветствия", "sd": "استقبال اسڪرين کي لڪايو", "si": "පිළිගැනීමේ තිරය සඟවන්න", "sk": "Skryť uvítaciu obrazovku", "so": "Qari shaashadda soo dhaweynta", "sq": "Fshih ekranin e mirëseardhjes", "sr": "Сакриј екран добродошлице", "sv": "Dölj välkomstskärmen", "sw": "Ficha skrini ya kukaribisha", "ta": "வரவேற்பு திரையை மறை", "te": "స్వాగత స్క్రీన్‌ను దాచండి", "tg": "Пинҳон кардани экрани истиқбол", "th": "ซ่อนหน้าจอต้อนรับ", "tr": "Karşılama ekranını gizle", "ug": "قارشى ئېلىش ئېكرانىنى يوشۇرۇش", "uk": "Приховати екран привітання", "ur": "ویلکم اسکرین چھپائیں۔", "uz": "Xush kelibsiz ekranni yashirish", "vi": "Ẩn màn hình chào mừng", "yo": "Tọju iboju itẹwọgba", "zh": "隐藏欢迎屏幕", "zt": "Hide welcome screen"};
+  function hideLbl() { var l = (typeof welcomeDisplayLang !== 'undefined' && welcomeDisplayLang) ? welcomeDisplayLang : curLang(); return Object.prototype.hasOwnProperty.call(HIDE_LBL, l) ? HIDE_LBL[l] : HIDE_LBL.en; }
   var _selfClick = false;   // النقر البرمجي على شريط الأذان ما يتحسبش "ضغطة برا القائمة"
   function isOpen() { return menu.style.display === 'block'; }
   function close() {
@@ -42294,6 +42298,7 @@ if ('serviceWorker' in navigator && location.hostname === 'magziko.github.io') {
   function build() {
     var l = curLang(), t = T[l];
     builtSmall = SMALL_MQ.matches;
+    try { var _htt = document.getElementById('welcomeTopHideTxt'); if (_htt && _htt.textContent.trim() === 'Hide' && hideLbl() === HIDE_LBL.ar) _htt.textContent = 'إخفاء'; } catch (e) {}
     menu.innerHTML = '';
     menu.setAttribute('dir', RTL[l] ? 'rtl' : 'ltr');
     menu.style.textAlign = RTL[l] ? 'right' : 'left';
@@ -42317,7 +42322,7 @@ if ('serviceWorker' in navigator && location.hostname === 'magziko.github.io') {
         menu.appendChild(row('🔄', t[3], function() { close(); if (typeof confirmReload === 'function') confirmReload(); }));
       }
       var hideTxtL = document.getElementById('welcomeTopHideTxt');
-      menu.appendChild(row('👁', hideTxtL ? hideTxtL.textContent.trim() : 'Hide', function() { close(); if (typeof toggleDisableWelcomeBtn === 'function') toggleDisableWelcomeBtn(); }));
+      menu.appendChild(row('👁', hideLbl(), function() { close(); if (typeof toggleDisableWelcomeBtn === 'function') toggleDisableWelcomeBtn(); }));
       btn.setAttribute('aria-label', t[0]);
       return;
     }
@@ -42352,7 +42357,7 @@ if ('serviceWorker' in navigator && location.hostname === 'magziko.github.io') {
     }
 
     var hideTxt = document.getElementById('welcomeTopHideTxt');
-    menu.appendChild(row('👁', hideTxt ? hideTxt.textContent.trim() : 'Hide', function() { close(); if (typeof toggleDisableWelcomeBtn === 'function') toggleDisableWelcomeBtn(); }));
+    menu.appendChild(row('👁', hideLbl(), function() { close(); if (typeof toggleDisableWelcomeBtn === 'function') toggleDisableWelcomeBtn(); }));
     btn.setAttribute('aria-label', t[0]);
   }
   // يفتح القائمة جوّه حدود الشاشة (يمين/شمال حسب المساحة)
@@ -45845,7 +45850,9 @@ if ('serviceWorker' in navigator && location.hostname === 'magziko.github.io') {
    Phone: 9:16 short. Desktop: 16:9 full. Explicit 'short' / 'full' override the device. */
 var INTRO_VIDEOS = {
   ar: { full: ['w1HFy8DRlMI','_RE45kR7_wE'][Math.floor(Math.random()*2)], short: 'UMSszk-Wz9k' }, /* desktop full: random pick per page load */
-  fr: { full: 'X1TV_A_Ryms', short: 'uoOXVwH4Vlw' },
+  fr: (Math.random()<0.5 ? { full: 'X1TV_A_Ryms', short: 'uoOXVwH4Vlw' } : { full: 'fbMQLRbMexY', short: '4EjGzPXJlyI' }), /* paire aleatoire par chargement: ancienne ou nouvelle */
+  es: { full: '-bKIQ0-8CqE', short: 'iG1PturduaM' },
+  de: { full: '6b_lHDcvFO4', short: 'Qr8ozDstnEk' },
   en: (Math.random()<0.5 ? { full: 'ksTmjo0j8xw', short: 'wyTPNfre-aE' } : { full: 'gKAUvCFwBhk', short: 'nbGkmiywFE4' }) /* random pair per page load: old or new */
 };
 function _introVideoLang(){
@@ -45878,11 +45885,14 @@ function openIntroVideo(mode, legacyVertical){
   var titles = {
     ar: [ 'Radio Quran Karim intro video', 'Radio Quran Karim shorts video' ],
     
+    fr: [ 'Radio Coran intro video', 'Radio Coran shorts video' ],
+    es: [ 'Radio Corán video de introducción', 'Radio Corán video corto' ],
+    de: [ 'Koran-Radio Einführungsvideo', 'Koran-Radio Kurzvideo' ],
     en: [ 'Quran Radio intro video', 'Quran Radio shorts video' ]
   };
   var f=document.createElement('iframe');
   f.src='https://www.youtube-nocookie.com/embed/'+id+'?rel=0&autoplay=1';
-  f.title = titles[lang][vertical ? 1 : 0];
+  f.title = (titles[lang]||titles.en)[vertical ? 1 : 0];
   f.loading='lazy'; f.allow='accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
   f.allowFullscreen=true; f.referrerPolicy='strict-origin-when-cross-origin';
   f.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;';

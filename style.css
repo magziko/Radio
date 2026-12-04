@@ -20856,3 +20856,39 @@ html { opacity: 1 !important; }
   #miniAyahBar .mab-extra-body{opacity:.97}
   #miniAyahBar .mab-text{max-height:16vh}
 }
+
+/* =====================================================================
+   قائمة ⋮ في الشريط العلوي: نص مقروء على كل التصاميم (خلفية القائمة بيضاء ← نص غامق)
+   السبب: قواعد التصاميم "html.wstyle-X body #welcome-top-bar button:not(#closeButton)" فيها معرّفان (#)
+   فبتغلب قاعدة الإصلاح اللي فيها معرّف واحد. هنا ثلاثة معرّفات + !important. تفضل في آخر الملف.
+   ===================================================================== */
+html body #welcome-top-bar #welcomeMoreMenu.welcome-lang-menu button.welcome-lang-option:not(#closeButton):not(#x),
+html body #welcome-top-bar #welcomeLangMenu.welcome-lang-menu button.welcome-lang-option:not(#closeButton):not(#x) {
+    color: #263238 !important;
+    -webkit-text-fill-color: #263238 !important;
+    background: transparent !important;
+    opacity: 1 !important;
+    text-shadow: none !important;
+    filter: none !important;
+}
+html body #welcome-top-bar #welcomeMoreMenu.welcome-lang-menu button.welcome-lang-option:not(#closeButton):not(#x):hover,
+html body #welcome-top-bar #welcomeLangMenu.welcome-lang-menu button.welcome-lang-option:not(#closeButton):not(#x):hover {
+    color: var(--theme-c2, #1565c0) !important;
+    -webkit-text-fill-color: var(--theme-c2, #1565c0) !important;
+    background: rgba(var(--theme-c2-rgb, 21,101,192), .12) !important;
+}
+html body #welcome-top-bar #welcomeLangMenu.welcome-lang-menu button.welcome-lang-option.active:not(#closeButton):not(#x) {
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+    background: var(--theme-c2, #1565c0) !important;
+}
+html body.dark-mode #welcome-top-bar #welcomeMoreMenu.welcome-lang-menu button.welcome-lang-option:not(#closeButton):not(#x),
+html body.dark-mode #welcome-top-bar #welcomeLangMenu.welcome-lang-menu button.welcome-lang-option:not(#closeButton):not(#x) {
+    color: #e8eef5 !important;
+    -webkit-text-fill-color: #e8eef5 !important;
+}
+html body.dark-mode #welcome-top-bar #welcomeLangMenu.welcome-lang-menu button.welcome-lang-option.active:not(#closeButton):not(#x) {
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+}
+
