@@ -10067,7 +10067,6 @@ body.dark-mode #welcome-top-bar #welcomeMoreBtn:hover {
 }
 @media (max-width: 768px) {
   #welcome-top-bar #welcomeTopHideBtn,
-  #welcome-top-bar #welcomeLangWrap,
   #welcome-top-bar #welcomeHelpBtn,
   #welcome-top-bar #reloadButton { display: none !important; }
   #welcomeMoreWrap { display: inline-flex; }
