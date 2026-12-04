@@ -1022,9 +1022,12 @@ if(!window.__langRaw[c])window.__langRaw[c]=fetch('lang/'+c+'.json?v=1').then(fu
   var YT_FULL='fyJw2wBGbLA', YT_SHORT='0rOemHQsGoo';
   var FB_FULL='https://www.facebook.com/reel/1675269200730555', FB_SHORT='https://www.facebook.com/reel/2132470557635864';
   function _friMode(){ try { return (typeof window.wsFriMode==='function') ? window.wsFriMode() : null; } catch(e){ return null; } }
+  var YT_EXTRA='c8ebOmqYDDo', FB_EXTRA='https://www.facebook.com/share/v/1ChqFWVDzu/';
   function openSalahVideo(which){
     try { if (window.stopRadiosForMedia) window.stopRadiosForMedia(); } catch(e){}
+    if (which==='fb' && _introVideoIsMobile() && Math.random()<0.5) { window.open(FB_EXTRA,'_blank','noopener'); return; } /* عشوائي: الريل أو رابط المشاركة (بيفتح في فيسبوك) */
     var mobile = _introVideoIsMobile();
+    var useExtra = (which!=='fb' && mobile && Math.random()<0.5); /* عشوائي: فيديو يوتيوب الحالي أو الشورت الإضافي */
     var h=document.getElementById('introVideoHolder'), wrap=document.getElementById('introVideoWrap'), box=document.getElementById('introVideoBox');
     if(!h||!wrap||!box) return;
     var vertical, src;
@@ -1032,8 +1035,8 @@ if(!window.__langRaw[c])window.__langRaw[c]=fetch('lang/'+c+'.json?v=1').then(fu
       src='https://www.facebook.com/plugins/video.php?href='+encodeURIComponent(mobile?FB_SHORT:FB_FULL)+'&show_text=false&autoplay=true';
       vertical=mobile; /* نسخة الديسكتوب من فيسبوك عريضة حسب كلامه */
     } else {
-      vertical=mobile;
-      src='https://www.youtube-nocookie.com/embed/'+(mobile?YT_SHORT:YT_FULL)+'?rel=0&autoplay=1';
+      vertical=mobile||useExtra;
+      src='https://www.youtube-nocookie.com/embed/'+(useExtra?YT_EXTRA:(mobile?YT_SHORT:YT_FULL))+'?rel=0&autoplay=1';
     }
     if(vertical){ wrap.style.width='min(400px,100%,calc(80vh * 9 / 16))'; box.style.aspectRatio='9/16'; }
     else { wrap.style.width='min(960px,100%)'; box.style.aspectRatio='16/9'; }
@@ -2910,9 +2913,18 @@ const langNames = [
 ];
 
 function fadeElement(el, newHTML, callback) {
+  var _tok = (el.__fadeTok = (el.__fadeTok || 0) + 1);
+  if (window.__vsInstant && el.id === 'englishVerse') {   // تغيير اللغة / وصول ملف اللغة: نرسم فورًا من غير انتظار الاختفاء التدريجي
+    el.style.transition = 'none';
+    el.innerHTML = newHTML;
+    el.style.opacity = '1';
+    if (callback) callback();
+    return;
+  }
   el.style.transition = 'opacity 0.5s ease';
   el.style.opacity = '0';
   setTimeout(() => {
+    if (el.__fadeTok !== _tok) { if (callback) callback(); return; }   // طلب أحدث حلّ محلّه: ما نكتبش نص قديم فوقه
     el.innerHTML = newHTML;
     el.style.opacity = '1';
     if (callback) callback();
@@ -2930,6 +2942,7 @@ var _verseFitWorst = null;  // HTML لأطول ترجمات الآية الحا�
 var _verseFitCode = null;   // اللغة اللي اتحسب عليها الخط
 var _verseFitKey = -1;      // رقم الآية اللي اتحسب لها _verseFitWorst
 var _verseFitInfo = null;   // نتيجة آخر ضبط: { s: معامل التكبير, overflow: هل المحتوى ما اتسعش }
+var _verseFitPending = false;   // آخر ضبط اتعمل على حالة تحميل (مفيش نص): لازم يعاد الضبط لما يوصل النص
 
 function _vfBase() {
   var w = window.innerWidth;
@@ -3002,7 +3015,7 @@ var _vfMode = 'full';       // موبايل: 'full' = الترجمة كلها ت
 var _vfMinOverride = 0;
 function autoScaleVerseFont() {
   _vfMode = 'full'; _vfMinOverride = 0;
-  if (window.innerWidth > 767) { _autoScaleVerseFontCore(); return; }   // الديسكتوب/التابلت: زي ما هو
+  // كل المقاسات: البسملة والنص ثابتين، والترجمة تتمرر جوه منطقتها (الديسكتوب كان بيقص برضه)
   _vfMinOverride = 1.0;                      // موبايل: نحاول نسيب كل المحتوى ظاهر من غير تصغير الخط عن الحجم الأساسي
   _autoScaleVerseFontCore();
   if (_verseFitInfo && _verseFitInfo.overflow) {   // ما اتسعش: الآية كاملة وثابتة والترجمة تتمرر
@@ -3015,21 +3028,22 @@ function _autoScaleVerseFontCore() {
   const transEl = document.getElementById('englishVerse');
   const box = document.getElementById('quranVerse');
   _verseFitInfo = null;
+  if (box) box.classList.remove('vs-tight');   // القياس دايمًا على التخطيط العادي (الحالة الضيقة بتتحط في آخر الدالة)
   if (!arabicEl || !box) return;
   if (!box.clientHeight) return;   // الشاشة الترحيبية مخفية حاليًا — هيتعاد الضبط أول ما تظهر
 
   const b = _vfBase();
   const bcs = getComputedStyle(box);
   _vfTrCap = 0;
-  if (window.innerWidth <= 767 && transEl) { transEl.style.setProperty('max-height', 'none', 'important'); }
+  if (transEl) { transEl.style.setProperty('max-height', 'none', 'important'); }
   // مساحة النص = ارتفاع الصندوق − الحشو − مكان الخطين الزخرفيين فوق وتحت
   const avail = box.clientHeight - (parseFloat(bcs.paddingTop) || 0) - (parseFloat(bcs.paddingBottom) || 0) - 34;
   if (avail < 60) return;
-  if (window.innerWidth <= 767 && transEl && _vfMode === 'cap') _vfTrCap = Math.round(avail * 0.4);
+  if (transEl && _vfMode === 'cap') _vfTrCap = Math.round(avail * 0.4);
 
   // _verseFitWorst عناصره كائنات {h, n} (HTML + طول)، والقياس لازم يتم على النص نفسه (h). على الموبايل بس: لو اتحطت الكائنات زي ما هي كان القياس بيتم على النص "[object Object]" والآية الطويلة بتتقص.
   const variants = (_verseFitWorst && _verseFitWorst.length && transEl)
-    ? (window.innerWidth <= 767 ? _verseFitWorst.map(function(x) { return (x && typeof x === 'object') ? String(x.h || '') : x; }) : _verseFitWorst)
+    ? _verseFitWorst.map(function(x) { return (x && typeof x === 'object') ? String(x.h || '') : x; })
     : [null];
   // بنبدّل محتوى الترجمة مؤقتًا بس لو فيه ترجمات نقيس عليها؛ في وضع المزامنة ما بنلمسش الـ DOM
   // (إعادة كتابة innerHTML كانت بتمسح عنصر التنبيه ومعالجاته).
@@ -3075,6 +3089,7 @@ function _autoScaleVerseFontCore() {
 
   _verseFitInfo = { s: s, overflow: overflow };
   _vfMobileScroll(box, arabicEl, transEl, avail);
+  box.classList.toggle('vs-tight', !!overflow);
   if (overflow) {
     box.style.setProperty('justify-content', 'flex-start');
     box.style.setProperty('overflow-y', 'auto');
@@ -3103,6 +3118,21 @@ function _autoScaleVerseFontCore() {
     if (document.fonts.ready) document.fonts.ready.then(sched);
     if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', sched);
   }
+})();
+
+// شبكة متقطعة: لما الاتصال يرجع (أو الصفحة ترجع للمقدمة) نعيد طلب ملف اللغة لو ما وصلش
+(function() {
+  function retry() {
+    try {
+      var c = _verseSiteLangCode(); if (!c || c === 'en') return;
+      if (_verseLangState[c] === 'ok') return;
+      delete _verseLangState[c];
+      _verseLangFile(c);
+      if (typeof verses !== 'undefined' && verses.length && document.getElementById('englishVerse')) showVerseWithTranslation(current, 0);
+    } catch (e) {}
+  }
+  window.addEventListener('online', retry);
+  document.addEventListener('visibilitychange', function() { if (!document.hidden) retry(); });
 })();
 
 /* ترجمة آية شاشة الترحيب: كل لغة في ملفها verses-lang/<code>.js (window.VERSE_TRANS[code])،
@@ -3188,7 +3218,8 @@ function _verseLangArrived(code) {
     if (code !== want && code !== 'en') return;      // الإنجليزية كمان: ممكن تكون هي البديل المعروض
     if (typeof verses === 'undefined' || !verses.length) return;
     if (!document.getElementById('englishVerse')) return;
-    showVerseWithTranslation(current, 0);
+    window.__vsInstant = true;
+    try { showVerseWithTranslation(current, 0); } finally { window.__vsInstant = false; }
   } catch (e) {}
 }
 
@@ -3226,9 +3257,11 @@ function _refreshVerseTranslation() {   // تغيير اللغة: نعيد ال�
   if (!document.getElementById('englishVerse')) return;
   var code = _verseSiteLangCode();
   try { _verseLangFile(code); } catch (e) {}
-  try { showVerseWithTranslation(current, 0); } catch (e) {}
+  try { window.__vsInstant = true; showVerseWithTranslation(current, 0); } catch (e) {}
+  window.__vsInstant = false;
 }
 
+var _VERSE_NOFILE = { da: 1, el: 1, sk: 1, fi: 1 };   // لغات الموقع اللي ملهاش ملف في verses-lang/
 function showVerseWithTranslation(verseIndex, transIndex) {
   const v = verses[verseIndex];
   if (_verseManualVerse !== verseIndex) { _verseManualVerse = verseIndex; _verseTransManual = false; _verseManualCode = null; }
@@ -3244,31 +3277,40 @@ function showVerseWithTranslation(verseIndex, transIndex) {
   var _shownCode = _code;
   var _sameVerse = (_verseFitKey === verseIndex);
   var _html = _verseEntryFor(_code, verseIndex);
+  var _vsPending = false;
   if (_html === null) {
     var _st = _verseLangState[_code];
-    if (_st === 'ok' || _st === 'fail') {            // الملف موجود بس النص فاضي/مش موجود للآية دي → إنجليزي
+    if (_VERSE_NOFILE[_code]) _st = 'ok';            // لغات ملهاش ملف ترجمة آيات أصلًا: إنجليزي بشارة "English" واضحة (مش تحميل بلا نهاية)
+    if (_st === 'ok') {                              // الملف موجود بس مفيش نص للآية دي → إنجليزي بشارة واضحة
       if (_code !== 'en') { _shownCode = 'en'; _html = _verseEntryFor('en', verseIndex); if (_html === null) _verseLangFile('en'); }
-    } else {                                         // ملف اللغة لسه بيتحمّل
+    } else if (_st === 'fail') {                     // فشل التحميل (شبكة): نعيد المحاولة فورًا ونعرض حالة تحميل
+      try { delete _verseLangState[_code]; } catch (e0) {}
       _verseLangFile(_code);
-      if (_sameVerse && transEl.innerText && transEl.innerText.trim()) return;   // نفس الآية: نكمل بالنص المعروض لحد ما يوصل
-      if (_code !== 'en') { _shownCode = 'en'; _html = _verseEntryFor('en', verseIndex); if (_html === null) _verseLangFile('en'); }
+      _vsPending = true; _shownCode = _code;
+    } else {                                         // ملف اللغة لسه بيتحمّل: حالة تحميل بلغة الآية، مش إنجليزي
+      _verseLangFile(_code);
+      if (_sameVerse && _verseFitCode === _code && transEl.innerText && transEl.innerText.trim()) return;   // نفس الآية ونفس اللغة: نكمل بالنص المعروض
+      _vsPending = true; _shownCode = _code;
     }
   }
 
-  const langLabel = _html === null ? '' : _verseLangLabel(_shownCode);
+  var langLabel = (_html === null && !_vsPending) ? '' : _verseLangLabel(_shownCode);
+  if (_shownCode === 'en' && _verseSiteLangCode() !== 'en') langLabel = 'English';
   const langBadge = langLabel ?
     `<span style="display:inline-block;font-size:11px;background:rgba(46,134,193,0.12);color:var(--theme-c3);border-radius:20px;padding:2px 10px;margin-bottom:6px;font-style:normal;letter-spacing:0.5px;">${langLabel}</span><br>` :
     '';
 
   // ضبط الخط: بيتحسب لكل آية/لغة مرة واحدة على أطول نص معروض
-  if (_verseFitKey !== verseIndex || _verseFitCode !== _shownCode) {
+  if (_verseFitKey !== verseIndex || _verseFitCode !== _shownCode || _verseFitPending) {
     _verseFitKey = verseIndex;
     _verseFitCode = _shownCode;
+    _verseFitPending = !!_vsPending;
     _verseFitWorst = [{ h: _html || '', n: (_html || '').replace(/<[^>]*>/g, ' ').length }];
     autoScaleVerseFont();
   }
 
-  fadeElement(transEl, _html === null ? '' : langBadge + _html);
+  var _vsBody = (_html !== null) ? _html : (_vsPending ? '<span class="vs-loading"><span class="vs-loading-dot"></span><span class="vs-loading-dot"></span><span class="vs-loading-dot"></span></span>' : '');
+  fadeElement(transEl, _vsBody === '' ? '' : langBadge + _vsBody);
 }
 
 function scheduleNextTranslation() {
@@ -45377,6 +45419,18 @@ if ('serviceWorker' in navigator && location.hostname === 'magziko.github.io') {
 
   function currentlyPlayingSurah() {
     if (!curBtn || !curBtn.classList.contains('playing') || !curInfo) return 0;
+    // المصدر الحقيقي: الرابط اللي بيتشغّل فعلًا (بيتظبط صح مع التالي/السابق/الانتقال التلقائي/الروابط العشوائية)
+    try {
+      var _src = String(window._currentPlayingUrl || '');
+      if (_src) {
+        var _us = JSON.parse(curBtn.getAttribute('data-urls') || '[]');
+        for (var _k = 0; _k < _us.length; _k++) {
+          if (typeof _us[_k] === 'string' && _us[_k] === _src) {
+            for (var _s in curInfo.map) { if (curInfo.map[_s] === _k) return parseInt(_s, 10); }
+          }
+        }
+      }
+    } catch (e) {}
     var idx = parseInt(curBtn.getAttribute('data-current-index'), 10);
     if (isNaN(idx)) return 0;
     var playingIdx = (idx - 1 + curInfo.len) % curInfo.len;   // الزر بيحفظ "التالي"، فالشغّال هو اللي قبله
@@ -45429,6 +45483,19 @@ if ('serviceWorker' in navigator && location.hostname === 'magziko.github.io') {
   }
 
   function close() { if (overlay) overlay.classList.remove('open'); }
+
+  // العلامة الخضرا تتبع السورة الشغّالة حتى لو اتغيّرت والشاشة مفتوحة (تالي/سابق/انتقال تلقائي)
+  setInterval(function () {
+    try {
+      if (!overlay || !overlay.classList.contains('open') || !curInfo) return;
+      var now = currentlyPlayingSurah();
+      var chips = grid.querySelectorAll('.surah-pick-chip');
+      for (var i = 0; i < chips.length; i++) {
+        var on = parseInt(chips[i].getAttribute('data-s'), 10) === now;
+        if (chips[i].classList.contains('now') !== on) chips[i].classList.toggle('now', on);
+      }
+    } catch (e) {}
+  }, 700);
 
   function submit() {
     var q = input.value.trim();
@@ -45643,6 +45710,15 @@ if ('serviceWorker' in navigator && location.hostname === 'magziko.github.io') {
 
   function playingNow(btn, info) {
     if (!btn.classList.contains('playing') || !info) return false;
+    try {
+      var _src = String(window._currentPlayingUrl || '');
+      if (_src) {
+        var _us = JSON.parse(btn.getAttribute('data-urls') || '[]');
+        var _at = info.map[curN];
+        if (_at !== undefined && _us[_at] === _src) return true;
+        if (_us.indexOf(_src) !== -1) return false;
+      }
+    } catch (e) {}
     var idx = parseInt(btn.getAttribute('data-current-index'), 10);
     if (isNaN(idx)) return false;
     var playingIdx = (idx - 1 + info.len) % info.len;
@@ -45694,6 +45770,21 @@ if ('serviceWorker' in navigator && location.hostname === 'magziko.github.io') {
   }
 
   function close() { if (overlay) overlay.classList.remove('open'); }
+
+  // العلامة الخضرا تتبع القارئ الشغّال حتى لو اتغيّر والشاشة مفتوحة
+  setInterval(function () {
+    try {
+      if (!overlay || !overlay.classList.contains('open') || !curN) return;
+      var btns = allReciterBtns();
+      var chips = grid.querySelectorAll('.reciter-pick-chip');
+      for (var i = 0; i < chips.length; i++) {
+        var b = btns[parseInt(chips[i].getAttribute('data-r'), 10)];
+        var inf = b ? surahMapFor(b) : null;
+        var on = !!(b && inf && playingNow(b, inf));
+        if (chips[i].classList.contains('now') !== on) chips[i].classList.toggle('now', on);
+      }
+    } catch (e) {}
+  }, 700);
 
   function play(btn, info) {
     close();
