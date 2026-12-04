@@ -3110,8 +3110,11 @@ function _autoScaleVerseFontCore() {
 var _verseTransManual = false;    // سحب يدوي على الترجمة: بنحترمه لحد ما تتغير الآية أو اللغة
 var _verseManualCode = null;      // اللغة اللي المستخدم اختارها بالسحب
 var _verseManualVerse = -1;       // الآية اللي عليها الاختيار اليدوي
-var _verseLangState = {};         // code -> loading | ok | fail
-var _verseLangWaiters = {};
+/* مهم: طبقة الترجمة في الموقع بتعرّف خصائص بأسماء أكواد اللغات (ru, es, ...) على Object.prototype، فأي كائن عادي فيه مفتاح 'en'
+   بيرجّع قيمة لـ obj.ru حتى لو مفيش ru فعلًا. عشان كده كائنات الآيات بتتقرأ بفحص الملكية المباشرة بس، والحالة/الانتظار كائنات من غير prototype. */
+function _own(o, k) { return !!o && Object.prototype.hasOwnProperty.call(o, k); }
+var _verseLangState = Object.create(null);         // code -> loading | ok | fail
+var _verseLangWaiters = Object.create(null);
 var _VERSE_TRANS_LABELS = { ar: 'التفسير الميسر' };   // العربية: تفسير مكان الترجمة
 var _VERSE_LANG_NAMES = {
   am: 'አማርኛ', as: 'অসমীয়া', az: 'Azərbaycan', bg: 'Български', bn: 'বাংলা', bs: 'Bosanski', ca: 'Català',
@@ -3132,13 +3135,13 @@ function _verseSiteLangCode() {
   return (typeof isArabic !== 'undefined' && isArabic) ? 'ar' : 'en';
 }
 function _verseLangLabel(code) {
-  if (_VERSE_TRANS_LABELS[code]) return _VERSE_TRANS_LABELS[code];
+  if (_own(_VERSE_TRANS_LABELS, code)) return _VERSE_TRANS_LABELS[code];
   if (code === 'en') return '';                 // الإنجليزية بدون شارة (زي الأول)
-  return _VERSE_LANG_NAMES[code] || String(code || '').toUpperCase();
+  return (_own(_VERSE_LANG_NAMES, code) ? _VERSE_LANG_NAMES[code] : '') || String(code || '').toUpperCase();
 }
 function _verseTransFromData(code, verseIndex) {
   try {
-    var T = window.VERSE_TRANS && window.VERSE_TRANS[code];
+    var T = _own(window.VERSE_TRANS, code) ? window.VERSE_TRANS[code] : null;
     if (T) {
       var e = T[verseIndex];
       if (e !== undefined && e !== null) {
@@ -3169,7 +3172,7 @@ function _verseLangFile(code) {   // تحميل ملف ترجمة اللغة (م
         setTimeout(function() { if (_verseLangState[code] === 'fail') delete _verseLangState[code]; }, 20000);
       };
       sc.onload = function() {
-        if (!(window.VERSE_TRANS && window.VERSE_TRANS[code])) { _failLater(); resolve(false); return; }   // الملف وصل بس مفيهوش بيانات (رد غير متوقع)
+        if (!(_own(window.VERSE_TRANS, code) && window.VERSE_TRANS[code])) { _failLater(); resolve(false); return; }   // الملف وصل بس مفيهوش بيانات (رد غير متوقع)
         _verseLangState[code] = 'ok'; delete _verseLangWaiters[code]; resolve(true); _verseLangArrived(code);
       };
       sc.onerror = function() { _failLater(); resolve(false); };
@@ -3199,7 +3202,7 @@ function _paintStaticOpeningVerse() {
     var ar = document.getElementById('arabicVerse');
     if (!el || !ar) return;
     var code = _verseSiteLangCode();
-    var html = _VERSE9_STATIC[code];
+    var html = _own(_VERSE9_STATIC, code) ? _VERSE9_STATIC[code] : null;
     if (!html) return;                                                          // عربي/إنجليزي/لغة بدون ترجمة: النص الأصلي زي ما هو
     if (el.getAttribute('data-static-verse') === code) return;
     var label = _verseLangLabel(code);
