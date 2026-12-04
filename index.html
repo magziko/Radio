@@ -8125,7 +8125,7 @@ setTimeout(function(){document.querySelectorAll('[data-qrname]').forEach(functio
     try { fm = (typeof window.wsFriMode === 'function') ? window.wsFriMode() : null; } catch (e) {}
     var hidden = false;
     try { hidden = sessionStorage.getItem('friCardHide') === '1'; } catch (e) {}
-    card.style.display = (fm && !hidden) ? '' : 'none';
+    card.style.display = (fm && !hidden) ? 'block' : 'none';
     if (fm) {
       applyLang();
       if (urge) {
