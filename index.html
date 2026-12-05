@@ -2246,14 +2246,14 @@ function nextSource() {
 
 // ── نصوص "الراديو متوقف" و"يعمل الآن" بكل اللغات المدعومة في شاشة الترحيب ──
 var RADIO_STOPPED_TEXT = {
-  ar: "الراديو متوقف", en: "Radio Stopped"
+  ar: "الراديو متوقف", en: "Radio Stopped", pt: "Rádio parada", de: "Radio gestoppt", es: "Radio detenida", fr: "Radio arrêtée"
 };
 var NOW_PLAYING_TEXT = {
-  ar: "يعمل الآن", en: "Now Playing"
+  ar: "يعمل الآن", en: "Now Playing", pt: "Tocando agora", de: "Spielt jetzt", es: "Reproduciendo ahora", fr: "En cours de lecture"
 };
 // نص "اختر محطة..." الافتراضي في شريط المشغل السفلي بكل اللغات المدعومة في شاشة الترحيب
 var PNB_PLACEHOLDER_TEXT = {
-  ar: "اختر محطة...", en: "Choose a station..."
+  ar: "اختر محطة...", en: "Choose a station...", pt: "Escolha uma estação...", de: "Wähle einen Sender...", es: "Elige una emisora...", fr: "Choisissez une station..."
 };
 function _pnbPlaceholderText() {
   return PNB_PLACEHOLDER_TEXT[_curWelcomeLang()] || PNB_PLACEHOLDER_TEXT.ar;
@@ -2362,7 +2362,7 @@ function _nowPlayingSuffix() {
 }
 
 // ── ترجمة أسماء المحطات في الشاشة الترحيبية حسب لغة الموقع/المتصفح (welcomeDisplayLang) ──
-var STATION_NAME_I18N = {"seerah": {"en": "Prophetic Biography (Seerah)"}, "anbiya": {"en": "Stories of the Prophets & Companions"}, "hadith": {"en": "Prophetic Hadith"}, "variety": {"en": "Quran Radio – Variety"}, "radio": {"en": "Holy Quran Radio"}, "quran": {"en": "Holy Quran"}, "sheikh": {"en": "Sheikh Radio"}};
+var STATION_NAME_I18N = {"seerah": {"en": "Prophetic Biography (Seerah)", "pt": "Biografia do Profeta (Sira)", "de": "Biografie des Propheten (Sira)", "es": "Biografía del Profeta (Sira)", "fr": "Biographie du Prophète (Sira)"}, "anbiya": {"en": "Stories of the Prophets & Companions", "pt": "Histórias dos Profetas e Companheiros", "de": "Geschichten der Propheten und Gefährten", "es": "Historias de los profetas y compañeros", "fr": "Histoires des prophètes et des compagnons"}, "hadith": {"en": "Prophetic Hadith", "pt": "Hadith Profético", "de": "Prophetische Hadithe", "es": "Hadiz profético", "fr": "Hadith prophétique"}, "variety": {"en": "Quran Radio – Variety", "pt": "Rádio Alcorão – Variado", "de": "Koran-Radio – Vielfalt", "es": "Radio Corán – Variada", "fr": "Radio Coran – Variété"}, "radio": {"en": "Holy Quran Radio", "pt": "Rádio do Sagrado Alcorão", "de": "Radio des Heiligen Korans", "es": "Radio del Sagrado Corán", "fr": "Radio du Saint Coran"}, "quran": {"en": "Holy Quran", "pt": "O Sagrado Alcorão", "de": "Der Heilige Koran", "es": "El Sagrado Corán", "fr": "Le Saint Coran"}, "sheikh": {"en": "Sheikh Radio", "pt": "Rádio do Xeique", "de": "Radio des Scheichs", "es": "Radio del Sheij", "fr": "Radio du Cheikh"}};
 function _normStationAr(s) {
   return String(s || '').replace(/[\u064B-\u0652\u0670\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
     .replace(/[^\u0600-\u06FF\s]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -4420,6 +4420,17 @@ setTimeout(autoScaleVerseFont, 100);
 <button class="sira-sub-btn"        data-sub="anbiya"  data-ar="📖 قصص الأنبياء"       data-en="Prophets Stories"  onclick="filterSiraSub('anbiya',this)">📖 قصص الأنبياء</button>
 <button class="sira-sub-btn"        data-sub="sahabah" data-ar="🌹 سير الصحابة"         data-en="Companions"        onclick="filterSiraSub('sahabah',this)">🌹 سير الصحابة</button>
 <button class="sira-sub-btn"        data-sub="tabi3een" data-ar="🌿 التابعون"           data-en="Tabi'een"          onclick="filterSiraSub('tabi3een',this)">🌿 التابعون</button>
+</div>
+</div>
+
+<div class="subfilter-scroll-wrap" id="scholars-subfilter">
+<div class="subfilter-scroll-strip">
+<button class="scholars-sub-btn active" data-sub="all"     data-ar="📚 الكل"                data-en="All"                onclick="filterScholarsSub('all',this)">📚 الكل</button>
+<button class="scholars-sub-btn"        data-sub="raheloun" data-ar="🕊️ العلماء الراحلون"    data-en="Late Scholars"      onclick="filterScholarsSub('raheloun',this)">🕊️ العلماء الراحلون</button>
+<button class="scholars-sub-btn"        data-sub="senior"   data-ar="🕌 كبار العلماء"        data-en="Senior Scholars"    onclick="filterScholarsSub('senior',this)">🕌 كبار العلماء</button>
+<button class="scholars-sub-btn"        data-sub="ulama"    data-ar="📚 علماء الحديث والفقه" data-en="Hadith & Fiqh Scholars" onclick="filterScholarsSub('ulama',this)">📚 علماء الحديث والفقه</button>
+<button class="scholars-sub-btn"        data-sub="duat"     data-ar="🎙️ الدعاة والخطباء"     data-en="Preachers & Orators" onclick="filterScholarsSub('duat',this)">🎙️ الدعاة والخطباء</button>
+<button class="scholars-sub-btn"        data-sub="qurra"    data-ar="🎧 القراء والأئمة"      data-en="Reciters & Imams"   onclick="filterScholarsSub('qurra',this)">🎧 القراء والأئمة</button>
 </div>
 </div>
 
@@ -8273,6 +8284,7 @@ function renderStationButtons(arr, container, opts) {
 
     if (s.sira_sub) btn.setAttribute('data-sira-sub', s.sira_sub);
     if (s.mix_sub) btn.setAttribute('data-mix-sub', s.mix_sub);
+    if (s.scholars_sub) btn.setAttribute('data-scholars-sub', s.scholars_sub);
 
     var inner = '';
     var stationEsc = s.station.replace(/'/g, "\\'").replace(/\\/g, "\\\\");
@@ -20419,7 +20431,7 @@ body.dark-mode .footer-share #flagToggle {
     'more-subfilter': 'More', 'livetv-subfilter': 'LiveTV', 'sira-subfilter': 'sira',
     'adhkar-subfilter': 'Adhkar', 'quransciences-subfilter': 'QuranSciences',
     'qurankarim-subfilter': 'QuranKarim', 'radio-subfilter': 'Radio',
-    'mix-subfilter': 'mix', 'reciters-subfilter': 'reciters',
+    'mix-subfilter': 'mix', 'reciters-subfilter': 'reciters', 'scholars-subfilter': 'scholars',
     // فلاتر فرعية تحت فلتر فرعي (شرائط الشيوخ داخل "قراء")
     'banna-subfilter': 'reciters', 'hussary-subfilter': 'reciters',
     'minshawi-subfilter': 'reciters', 'basit-subfilter': 'reciters'
@@ -22779,6 +22791,14 @@ function filterStations(category) {
     _hideSubfilter('mix-subfilter');
   }
 
+  if (category === 'scholars') {
+    _showSubfilter('scholars-subfilter', 'scholars-sub-btn', 'all');
+    if (typeof applyFilterButtonsLang === 'function')
+      applyFilterButtonsLang(typeof welcomeDisplayLang !== 'undefined' ? welcomeDisplayLang : (isArabic ? 'ar' : 'en'));
+  } else {
+    _hideSubfilter('scholars-subfilter');
+  }
+
   if (category === 'Adhkar') {
     var autoSub = getAdhkarSubByTime();
     var targetSub = autoSub || 'all';
@@ -22794,7 +22814,7 @@ function filterStations(category) {
   // ── 7. indices + scroll ───────────────────────────────────────────────
   var _hasSubFilter = (category === 'Adhkar' || category === 'More' || category === 'LiveTV' ||
     category === 'QuranSciences' || category === 'QuranKarim' || category === 'sira' ||
-    category === 'mix' || category === 'reciters' || category === 'Radio');
+    category === 'mix' || category === 'reciters' || category === 'Radio' || category === 'scholars');
   // للفلاتر بدون subfilter: _showSubfilter مش بتتنادى فنحدّث الـ indices هنا
   if (!_hasSubFilter) updateButtonIndices();
 
@@ -23460,7 +23480,7 @@ document.addEventListener('DOMContentLoaded', function() {
     document.querySelectorAll(
       '.reciters-sub-btn, .qurankarim-sub-btn, .quransciences-sub-btn, .adhkar-sub-btn, .sira-sub-btn, ' +
       '.more-sub-btn, .livetv-sub-btn, .banna-sub-btn, .hussary-sub-btn, .basit-sub-btn, .minshawi-sub-btn, ' +
-      '.mix-sub-btn, .radio-sub-btn'
+      '.mix-sub-btn, .radio-sub-btn, .scholars-sub-btn'
     ).forEach(function(btn) {
       var text = isArabic ? btn.getAttribute('data-ar') : btn.getAttribute('data-en');
       if (!text) return;
@@ -26811,7 +26831,7 @@ function applyFilterButtonsLang(lang) {
     '#filters-container .filter-button, ' +
     '.reciters-sub-btn, .qurankarim-sub-btn, .quransciences-sub-btn, .adhkar-sub-btn, .sira-sub-btn, ' +
     '.more-sub-btn, .livetv-sub-btn, .banna-sub-btn, .hussary-sub-btn, .basit-sub-btn, .minshawi-sub-btn, ' +
-    '.mix-sub-btn, .radio-sub-btn'
+    '.mix-sub-btn, .radio-sub-btn, .scholars-sub-btn'
   ).forEach(function(btn) {
     var text = btn.getAttribute('data-' + lang) || btn.getAttribute('data-en');
     if (!text) return;
@@ -27911,6 +27931,12 @@ function getContrastYIQ(hexcolor) {
     return true;
   }
 
+  function isLiveRadioUrl(url) {
+    if (!url) return false;
+    if (/archive[.]org/i.test(url)) return false;
+    return true;
+  }
+
   function isRealRadioButton(btn) {
 
     const id = btn.id;
@@ -27932,11 +27958,10 @@ function getContrastYIQ(hexcolor) {
   function getRandomStation() {
 
     const isolatedAllowedCategories = [
-      'Quran', 'mojawwad', 'rewayat', 'Monshawiiyat', 'surah', 'teachers',
-      'reciters',
-      'Translation', 'tafsir', 'tajweed',
-      'Radio',
-      'mix', 'Foreign'
+      'Radio', 'Foreign', 'Quran', 'Translation',
+      'mojawwad', 'teachers', 'reciters',
+      'rewayat', 'tafsir', 'tajweed',
+      'mix', 'scholars', 'sira'
     ];
 
     const allButtons = Array.from(document.querySelectorAll('.button[data-category]'));
@@ -27944,7 +27969,10 @@ function getContrastYIQ(hexcolor) {
       if (!isRealRadioButton(btn)) return false;
       const cat = btn.getAttribute('data-category');
       if (cat === 'Radio' && btn.getAttribute('data-foreign') === 'true') return true;
+      if (cat === 'reciters' && btn.getAttribute('data-reciter-type') !== 'radio') return false;
       return isolatedAllowedCategories.includes(cat);
+    }).filter(function(btn) {
+      return isLiveRadioUrl(btn.getAttribute('data-url'));
     });
 
     if (radioButtons.length === 0) return null;
@@ -28127,8 +28155,10 @@ function getContrastYIQ(hexcolor) {
 
   function buildIsoList() {
     var isolatedAllowedCategories = [
-      'Quran', 'mojawwad', 'rewayat', 'Monshawiiyat', 'surah', 'teachers',
-      'reciters', 'Translation', 'tafsir', 'tajweed', 'Radio', 'mix', 'Foreign'
+      'Radio', 'Foreign', 'Quran', 'Translation',
+      'mojawwad', 'teachers', 'reciters',
+      'rewayat', 'tafsir', 'tajweed',
+      'mix', 'scholars', 'sira'
     ];
     var allButtons = Array.from(document.querySelectorAll('.button[data-category]'));
     _isoList = allButtons
@@ -28136,7 +28166,11 @@ function getContrastYIQ(hexcolor) {
         if (!isRealRadioButton(btn)) return false;
         var cat = btn.getAttribute('data-category');
         if (cat === 'Radio' && btn.getAttribute('data-foreign') === 'true') return true;
+        if (cat === 'reciters' && btn.getAttribute('data-reciter-type') !== 'radio') return false;
         return isolatedAllowedCategories.indexOf(cat) !== -1;
+      })
+      .filter(function(btn) {
+        return isLiveRadioUrl(btn.getAttribute('data-url'));
       })
       .map(function(btn) {
         return {
@@ -32434,6 +32468,30 @@ function filterSiraSub(subType, btn) {
       if (!_siraTarget && b.style.display !== 'none') _siraTarget = b;
     });
     smartScrollToStations(_siraTarget, 80);
+  }
+}
+
+function filterScholarsSub(subType, btn) {
+  _highlightParentFilter('scholars');
+  document.querySelectorAll('.scholars-sub-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+
+  document.querySelectorAll('button[data-category="scholars"]').forEach(function(b) {
+    var show = (subType === 'all') ? true : (b.getAttribute('data-scholars-sub') === subType);
+    b.style.display = show ? 'block' : 'none';
+    var wrap = b.parentElement;
+    if (wrap && wrap.classList.contains('pl-check-wrap')) wrap.style.display = show ? 'inline-block' : 'none';
+  });
+
+  if (typeof updateButtonIndices === 'function') updateButtonIndices();
+  _scrollActiveBtnInStrip(btn);
+
+  if (_userPickedFilter) {
+    var _schTarget = null;
+    document.querySelectorAll('button[data-category="scholars"]').forEach(function(b) {
+      if (!_schTarget && b.style.display !== 'none') _schTarget = b;
+    });
+    smartScrollToStations(_schTarget, 80);
   }
 }
 
@@ -38693,7 +38751,7 @@ document.addEventListener('DOMContentLoaded', function() {
       '<span id="pnb-name">اختر محطة...</span>',
       '</span>',
 
-      '<span id="pnb-flag" role="button" aria-label="علم فلسطين - اضغط لفتح شاشة الترحيب" title="🇵🇸" onclick="openWelcomeScreen()"></span>',
+      '<span id="pnb-flag" role="button" aria-label="علم فلسطين - اضغط للانتقال إلى العلم الكبير أو فتح شاشة الترحيب" title="🇵🇸" onclick="pnbFlagAction(event)"></span>',
 
       '<button id="pnb-copy" title="نسخ رابط المحطة" aria-label="نسخ رابط المحطة">',
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">',
@@ -46349,6 +46407,39 @@ body.dark-mode #settings-panel #startup-notif-toggle-btn{background:rgba(255,255
   }
   window._deFullLayer = { sweep: sweepAll, translit: translit };
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+})();
+</script>
+<style id="pnbFlagJumpStyle">
+/* العلم الصغير في شريط المشغّل: لما يودّيك للعلم الكبير، بيلمّع عليه لحظة عشان تعرف إنه هو */
+#isolatedRadioWrapper.flag-glow{ box-shadow:0 0 0 4px #ce1126, 0 0 34px rgba(206,17,38,.6); }
+</style>
+<script id="pnbFlagJumpScript">
+/* العلم الصغير (شريط المشغّل): لو الشاشة الترحيبية مفتوحة يودّيك للعلم الكبير، ولو مقفولة يفتح الشاشة الترحيبية */
+(function(){
+  function _shown(el){
+    try{
+      if(!el) return false;
+      var cs=getComputedStyle(el);
+      if(cs.display==='none'||cs.visibility==='hidden') return false;
+      var r=el.getBoundingClientRect();
+      return r.width>0 && r.height>0;
+    }catch(e){ return false; }
+  }
+  window.pnbFlagAction=function(ev){
+    if(ev){ if(ev.preventDefault) ev.preventDefault(); if(ev.stopPropagation) ev.stopPropagation(); }
+    var wsOpen=false;
+    try{ var ws=document.getElementById('welcomeScreen'); wsOpen=!!ws && getComputedStyle(ws).display!=='none'; }catch(e){}
+    if(wsOpen){
+      var big=document.getElementById('isolatedRadioWrapper');
+      if(_shown(big)){
+        try{ big.scrollIntoView({behavior:'smooth',block:'center'}); }catch(e){ try{ big.scrollIntoView(); }catch(e2){} }
+        big.classList.add('flag-glow');
+        setTimeout(function(){ big.classList.remove('flag-glow'); },2000);
+        return;
+      }
+    }
+    if(typeof window.openWelcomeScreen==='function'){ window.openWelcomeScreen(); }
+  };
 })();
 </script>
 </body>
