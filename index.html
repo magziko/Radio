@@ -30751,8 +30751,8 @@ document.addEventListener("keydown", function(e) {
     "Digit4": "الشيخ علي عبد الله جابر 1",
     "Numpad4": "الشيخ علي عبد الله جابر 1",
 
-    "Digit5": "(حفلات) الشيخ محمد صديق المنشاوي",
-    "Numpad5": "(حفلات) الشيخ محمد صديق المنشاوي",
+    "Digit5": "الشيخ محمد صديق المنشاوي (حفلات)",
+    "Numpad5": "الشيخ محمد صديق المنشاوي (حفلات)",
 
     "Digit6": "الشيخ ناصر القطامي",
     "Numpad6": "الشيخ ناصر القطامي",
@@ -33430,7 +33430,7 @@ function filterBannaSub(subType, btn) {
     document.querySelectorAll('button[data-banna="true"]').forEach(function(b) {
       var rt = b.getAttribute('data-reciter-type');
       var bt = b.getAttribute('data-banna-type');
-      _sd(b, (rt === 'radio' && !bt) || b.hasAttribute('data-mp3-top'));
+      _sd(b, (rt === 'radio' && !bt) || b.hasAttribute('data-mp3-top') || (b.getAttribute('data-ar') || '').indexOf('(حفلات)') > -1);
     });
   } else if (subType === 'muratal') {
     document.querySelectorAll('button[data-banna-type="muratal"]').forEach(function(b) {
@@ -33458,7 +33458,7 @@ function filterBasitSub(subType, btn) {
   if (subType === 'radio') {
     document.querySelectorAll('button[data-basit="true"]').forEach(function(b) {
       var bt = b.getAttribute('data-basit-type');
-      _sd(b, (b.getAttribute('data-reciter-type') === 'radio' && !bt) || b.hasAttribute('data-mp3-top'));
+      _sd(b, (b.getAttribute('data-reciter-type') === 'radio' && !bt) || b.hasAttribute('data-mp3-top') || (b.getAttribute('data-ar') || '').indexOf('(حفلات)') > -1);
     });
   } else if (subType === 'muratal') {
     document.querySelectorAll('button[data-basit-type="muratal"]').forEach(function(b) {
@@ -33550,7 +33550,7 @@ function filterRecitersSub(subType, btn) {
       _sd2(b, false);
     });
     document.querySelectorAll('button[data-category="reciters"]').forEach(function(b) {
-      if (b.hasAttribute('data-banna-type') || b.hasAttribute('data-hussary-type') || b.hasAttribute('data-minshawi-type') || b.hasAttribute('data-basit-type')) return;
+      if ((b.getAttribute('data-ar') || '').indexOf('(حفلات)') === -1 && (b.hasAttribute('data-banna-type') || b.hasAttribute('data-hussary-type') || b.hasAttribute('data-minshawi-type') || b.hasAttribute('data-basit-type'))) return;
       _sd2(b, b.getAttribute('data-reciter-type') === 'mp3');
     });
     // تثبيت محطات mp3 المميزة (محمد رفعت + مشايخ mp3 الجدد) في أول فلتر mp3
@@ -36047,6 +36047,7 @@ document.addEventListener("keydown", function(e) {
   if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
   if (document.activeElement && document.activeElement.isContentEditable) return;
   if (e.repeat) return;
+  if (e.ctrlKey || e.metaKey) return;   // اختصارات المتصفح (نسخ/بحث/لصق/تحديد الكل/طباعة/حفظ) تفضل للمتصفح
 
   // توحيد الحروف حسب موضع المفتاح الفعلي (code) حتى تعمل الاختصارات مع أي لغة كيبورد (عربي/إنجليزي/غيرها)
   if (e.code && /^Key[A-Z]$/.test(e.code)) {
@@ -36445,6 +36446,7 @@ document.addEventListener('keydown', function(e) {
   if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
   if (document.activeElement && document.activeElement.isContentEditable) return;
   if (e.repeat) return;
+  if (e.ctrlKey || e.metaKey) return;   // اختصارات المتصفح (نسخ/بحث/لصق/تحديد الكل/طباعة/حفظ) تفضل للمتصفح
 
   // G = التنقل بين الثيمات السادة
   if (e.key === 'g' || e.key === 'G') {
