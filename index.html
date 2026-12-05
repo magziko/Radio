@@ -46604,6 +46604,20 @@ body.dark-mode #settings-panel #startup-notif-toggle-btn{background:rgba(255,255
         setTimeout(function(){ big.classList.remove('flag-glow'); },2000);
         return;
       }
+      /* العلم الكبير مخفي لأن الفلتر الحالي مش بيظهره: ننقل لفلتر العلماء ونروح له مباشرة */
+      if(typeof window.filterStations==='function'){
+        try{ window.filterStations('scholars'); }catch(e){}
+        var tries=0;
+        (function go(){
+          var b2=document.getElementById('isolatedRadioWrapper');
+          if(_shown(b2)){
+            try{ b2.scrollIntoView({behavior:'smooth',block:'center'}); }catch(e){ try{ b2.scrollIntoView(); }catch(e2){} }
+            b2.classList.add('flag-glow');
+            setTimeout(function(){ b2.classList.remove('flag-glow'); },2000);
+          } else if(++tries<10){ setTimeout(go,100); }
+        })();
+        return;
+      }
     }
     if(typeof window.openWelcomeScreen==='function'){ window.openWelcomeScreen(); }
   };
