@@ -14685,8 +14685,8 @@ const scholarsStations = [
   },
   {
     "category": "scholars",
-    "station": "الشيخ جمال حامد جازية",
-    "ar": "الشيخ جمال حامد جازية",
+    "station": "إذاعة الشيخ جمال حامد جازية",
+    "ar": "إذاعة الشيخ جمال حامد جازية",
     "en": "Sheikh Gamal Hamed Gaziya",
     "urls": [
       "https://archive.org/download/15_20260314_202603/%28%2015%20%29%20%D9%84%D9%8A%D9%84%D8%A9%20%D8%A7%D9%84%D9%82%D8%AF%D8%B1.mp3",
@@ -14994,8 +14994,8 @@ const scholarsStations = [
   },
   {
     "category": "scholars",
-    "station": "الشيخ عمر عبد الكافي",
-    "ar": "الشيخ عمر عبد الكافي",
+    "station": "إذاعة الشيخ عمر عبد الكافي",
+    "ar": "إذاعة الشيخ عمر عبد الكافي",
     "en": "Sheikh Omar Abdelkafy",
     "url": "https://stream.zeno.fm/66geh5zntp8uv",
     "scholars_sub": "duat"
@@ -17855,8 +17855,8 @@ const scholarsStations = [
   },
   {
     "category": "scholars",
-    "station": "الشيخ سمير مصطفى",
-    "ar": "الشيخ سمير مصطفى",
+    "station": "إذاعة الشيخ سمير مصطفى",
+    "ar": "إذاعة الشيخ سمير مصطفى",
     "en": "Sheikh Samir Mostafa",
     "urls": [
       "https://archive.org/download/islami-109_202309/%D8%A5%D8%B5%D9%84%D8%A7%D8%AD%20%D8%A7%D9%84%D8%B5%D9%84%D8%A7%D8%A9%20%20%D9%84%D9%84%D8%B4%D9%8A%D8%AE%20%D8%B3%D9%85%D9%8A%D8%B1%20%D9%85%D8%B5%D8%B7%D9%81%D9%89.mp3",
@@ -18567,8 +18567,8 @@ const scholarsStations = [
   },
   {
     "category": "scholars",
-    "station": "الشيخ أمجد سمير",
-    "ar": "الشيخ أمجد سمير",
+    "station": "إذاعة الشيخ أمجد سمير",
+    "ar": "إذاعة الشيخ أمجد سمير",
     "en": "Sheikh Amjad Sameer",
     "urls": [
       "https://archive.org/download/20250830_20250830_1114/%D8%A5%D9%86%D9%8A%20%D8%A3%D8%AD%D8%A8%D9%87%D8%A7%20%EF%BD%9C%20%D8%AA%D8%A3%D9%85%D9%84%D8%A7%D8%AA%20%D9%81%D9%8A%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%A5%D8%AE%D9%84%D8%A7%D8%B5.mp3",
