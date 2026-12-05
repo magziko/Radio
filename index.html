@@ -226,7 +226,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://magziko.github.io/Radio/">
 <meta property="og:site_name" content="Quran Radio">
-<meta property="og:image" content="https://magziko.github.io/Radio/og-image.jpg">
+<meta property="og:image" content="https://magziko.github.io/Radio/og-image.png">
 <meta property="og:image:width" content="1672">
 <meta property="og:image:height" content="941">
 
@@ -234,7 +234,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="إذاعة القرآن الكريم | Quran Radio">
 <meta name="twitter:description" content="Listen to Quran recitations, daily adhkar, duas, and تفسير القرآن live 24/7 on Quran Radio.">
-<meta name="twitter:image" content="https://magziko.github.io/Radio/og-image.jpg">
+<meta name="twitter:image" content="https://magziko.github.io/Radio/og-image.png">
 <meta name="twitter:url" content="https://magziko.github.io/Radio/">
 
 <link rel="canonical" href="https://magziko.github.io/Radio/">
@@ -46161,7 +46161,7 @@ if ('serviceWorker' in navigator && location.hostname === 'magziko.github.io') {
 var INTRO_VIDEOS = {
   ar: { full: ['w1HFy8DRlMI','_RE45kR7_wE'][Math.floor(Math.random()*2)], short: 'UMSszk-Wz9k' }, /* desktop full: random pick per page load */
   fr: (Math.random()<0.5 ? { full: 'X1TV_A_Ryms', short: 'uoOXVwH4Vlw' } : { full: 'fbMQLRbMexY', short: '4EjGzPXJlyI' }), /* paire aleatoire par chargement: ancienne ou nouvelle */
-  es: { full: '-bKIQ0-8CqE', short: 'iG1PturduaM' },
+  es: { full: ['DQDeFxFTZ_Y','-bKIQ0-8CqE'], short: ['I6iKzrsOk5U','iG1PturduaM'] }, /* new first then old */
   de: { full: '6b_lHDcvFO4', short: 'Qr8ozDstnEk' },
   en: (Math.random()<0.5 ? { full: 'ksTmjo0j8xw', short: 'wyTPNfre-aE' } : { full: 'gKAUvCFwBhk', short: 'nbGkmiywFE4' }) /* random pair per page load: old or new */
 };
@@ -46185,7 +46185,8 @@ function openIntroVideo(mode, legacyVertical){
   var set = INTRO_VIDEOS[lang];
   var vertical = (mode === 'short') ? true : (mode === 'full') ? false : _introVideoIsMobile();
   var id = vertical ? set.short : set.full;
-  if (!id || /PLACEHOLDER/.test(id)) { id = set.short; vertical = true; } /* full video not set yet: use the same-language short */
+  if (Array.isArray(id)) { var _rk='__introRot_'+(vertical?'s':'f'); var _ri=(window[_rk]||0)%id.length; window[_rk]=_ri+1; id=id[_ri]; }
+  if (!id || /PLACEHOLDER/.test(id)) { var _fb = Array.isArray(set.short)?set.short[0]:set.short; id = _fb; vertical = true; } /* full video not set yet: use the same-language short */
   var h=document.getElementById('introVideoHolder');
   var wrap=document.getElementById('introVideoWrap');
   var box=document.getElementById('introVideoBox');
