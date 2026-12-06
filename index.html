@@ -4426,10 +4426,10 @@ setTimeout(autoScaleVerseFont, 100);
 <div class="subfilter-scroll-wrap" id="scholars-subfilter">
 <div class="subfilter-scroll-strip">
 <button class="scholars-sub-btn active" data-sub="all"     data-ar="📚 الكل"                data-en="All"                onclick="filterScholarsSub('all',this)">📚 الكل</button>
-<button class="scholars-sub-btn"        data-sub="raheloun" data-ar="🕊️ العلماء الراحلون"    data-en="Late Scholars"      onclick="filterScholarsSub('raheloun',this)">🕊️ العلماء الراحلون</button>
-<button class="scholars-sub-btn"        data-sub="senior"   data-ar="🕌 كبار العلماء"        data-en="Senior Scholars"    onclick="filterScholarsSub('senior',this)">🕌 كبار العلماء</button>
-<button class="scholars-sub-btn"        data-sub="ulama"    data-ar="📚 علماء الحديث والفقه" data-en="Hadith & Fiqh Scholars" onclick="filterScholarsSub('ulama',this)">📚 علماء الحديث والفقه</button>
-<button class="scholars-sub-btn"        data-sub="duat"     data-ar="🎙️ الدعاة والخطباء"     data-en="Preachers & Orators" onclick="filterScholarsSub('duat',this)">🎙️ الدعاة والخطباء</button>
+<button class="scholars-sub-btn"        data-sub="tafsir"  data-ar="📖 علماء التفسير"       data-en="Tafsir Scholars"    onclick="filterScholarsSub('tafsir',this)">📖 علماء التفسير</button>
+<button class="scholars-sub-btn"        data-sub="hadith"  data-ar="📜 علماء الحديث"        data-en="Hadith Scholars"    onclick="filterScholarsSub('hadith',this)">📜 علماء الحديث</button>
+<button class="scholars-sub-btn"        data-sub="fiqh"    data-ar="⚖️ علماء الفقه"         data-en="Fiqh Scholars"      onclick="filterScholarsSub('fiqh',this)">⚖️ علماء الفقه</button>
+<button class="scholars-sub-btn"        data-sub="duat"    data-ar="🎙️ الدعاة والخطباء"     data-en="Preachers & Orators" onclick="filterScholarsSub('duat',this)">🎙️ الدعاة والخطباء</button>
 </div>
 </div>
 
@@ -32860,7 +32860,10 @@ function filterScholarsSub(subType, btn) {
   if (btn) btn.classList.add('active');
 
   document.querySelectorAll('button[data-category="scholars"]').forEach(function(b) {
-    var show = (subType === 'all') ? true : (b.getAttribute('data-scholars-sub') === subType);
+    // حقل scholars_sub بيقبل أكتر من تخصص مفصول بفاصلة (مثال: "tafsir,fiqh")،
+    // والشيخ اللي ليه تخصصين بيظهر تحت الاتنين.
+    var _subs = (b.getAttribute('data-scholars-sub') || '').split(',').map(function(x){ return x.trim(); }).filter(Boolean);
+    var show = (subType === 'all') ? true : (_subs.indexOf(subType) !== -1);
     b.style.display = show ? 'block' : 'none';
     var wrap = b.parentElement;
     if (wrap && wrap.classList.contains('pl-check-wrap')) wrap.style.display = show ? 'inline-block' : 'none';
