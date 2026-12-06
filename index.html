@@ -8171,6 +8171,47 @@ setTimeout(function(){document.querySelectorAll('[data-qrname]').forEach(functio
 
 <script>
 // (بيانات quranRadioStations انتقلت لملف stations.js)
+// Keep station identity and stored Arabic names unchanged; localize only the visible label.
+function _syncStationNames(root, lang) {
+  root = root || document;
+  lang = lang || ((typeof isArabic !== 'undefined' && !isArabic) ? 'en' : 'ar');
+  if (lang !== 'ar' && lang !== 'en') return;
+  root.querySelectorAll('button[data-station] .station-text').forEach(function(label) {
+    var btn = label.closest('button[data-station]');
+    if (!btn || btn.hasAttribute('data-hidden-sub')) return;
+    if (label._stationArabicHTML === undefined) label._stationArabicHTML = label.innerHTML;
+    if (lang === 'ar') {
+      if (label.innerHTML !== label._stationArabicHTML) {
+        var icon = label.querySelector('.multi-icon');
+        if (icon) icon.remove();
+        label.innerHTML = label._stationArabicHTML;
+        var savedIcon = label.querySelector('.multi-icon');
+        if (icon && savedIcon) savedIcon.replaceWith(icon);
+        else if (icon) label.appendChild(icon);
+      }
+      label._stationEnglishApplied = false;
+      return;
+    }
+    // Quran verses and dhikr themselves stay in Arabic; these are not station titles.
+    if (btn.classList.contains('has-tasbih')) return;
+    var name = btn.getAttribute('data-en');
+    if (!name || name === 'undefined' || name === 'null') {
+      name = btn.getAttribute('data-ar') || btn.getAttribute('data-station');
+    }
+    if (!name) return;
+    if (label._stationEnglishApplied && label.innerHTML === label._stationEnglishHTML) return;
+    if (typeof _applyStationTextLang === 'function') _applyStationTextLang(label, name);
+    else {
+      var marker = label.querySelector('.multi-icon');
+      if (marker) marker.remove();
+      label.textContent = name;
+      if (marker) { label.appendChild(document.createTextNode(' ')); label.appendChild(marker); }
+    }
+    label._stationEnglishApplied = true;
+    label._stationEnglishHTML = label.innerHTML;
+  });
+}
+
 (function renderRadioStations() {
   const container = document.currentScript.parentElement;
 
@@ -8231,6 +8272,7 @@ setTimeout(function(){document.querySelectorAll('[data-qrname]').forEach(functio
     btn.innerHTML = inner;
     container.appendChild(btn);
   });
+  _syncStationNames(container);
 })();
 </script>
 
@@ -8385,6 +8427,7 @@ function renderStationButtons(arr, container, opts) {
     btn.innerHTML = inner;
     if (container) container.appendChild(btn);
   });
+  if (container) _syncStationNames(container);
 }
 
 function lazyRender(arr, container) {
@@ -8541,6 +8584,7 @@ function lazyRender(arr, container) {
 
     container.appendChild(btn);
   });
+  _syncStationNames(container);
 })();
 </script>
 
@@ -8568,6 +8612,7 @@ function lazyRender(arr, container) {
       '<span class="favorite-icon" onclick="toggleFavorite(event, \'' + s.station.replace(/'/g, "\\'") + '\'); event.stopPropagation(); return false;">&#x2764;</span>';
     container.appendChild(btn);
   });
+  _syncStationNames(container);
 })();
 </script>
 
@@ -8605,6 +8650,7 @@ function lazyRender(arr, container) {
 
     container.appendChild(btn);
   });
+  _syncStationNames(container);
 })();
 </script>
 
@@ -8737,6 +8783,7 @@ function lazyRender(arr, container) {
       '<span class="favorite-icon" onclick="toggleFavorite(event, \'' + s.station.replace(/'/g, "\\'") + '\'); event.stopPropagation(); return false;">&#x2764;</span>';
     container.appendChild(btn);
   });
+  _syncStationNames(container);
 })();
 </script>
 
@@ -8777,6 +8824,7 @@ function lazyRender(arr, container) {
       '<span class="favorite-icon" onclick="toggleFavorite(event, \'' + s.station.replace(/'/g, "\\'") + '\'); event.stopPropagation(); return false;">&#x2764;</span>';
     container.appendChild(btn);
   });
+  _syncStationNames(container);
 })();
 </script>
 
@@ -8808,12 +8856,19 @@ function lazyRender(arr, container) {
       btn.setAttribute('onclick', (/youtu\.?be/i.test(s.externalUrl) ? "window.stopRadiosForMedia && window.stopRadiosForMedia();" : "") + "window.open('" + s.externalUrl + "', '_blank')");
     } else if (s.iframeSrc) {
       btn.setAttribute('data-url', s.iframeSrc);
-      btn.setAttribute('onclick', "openModal(null, '" + modalTitle.replace(/'/g, "\\'") + "', true, false, undefined, '" + s.iframeSrc.replace(/'/g, "\\'") + "')");
+      if (s.tripleClick) {
+        btn.setAttribute('onclick', "handleClickWithCounter(event, this, null, '" + modalTitle.replace(/'/g, "\\'") + "', '" + s.iframeSrc.replace(/'/g, "\\'") + "');");
+      } else {
+        btn.setAttribute('onclick', "openModal(null, '" + modalTitle.replace(/'/g, "\\'") + "', true, false, undefined, '" + s.iframeSrc.replace(/'/g, "\\'") + "')");
+      }
+    } else if (s.hlsUrl) {
+      btn.setAttribute('data-url', s.hlsUrl);
+      btn.setAttribute('onclick', "openModal(null, '" + modalTitle.replace(/'/g, "\\'") + "', true, false, undefined, null, '" + s.hlsUrl.replace(/'/g, "\\'") + "')");
     } else if (s.tripleClick) {
-      btn.setAttribute('data-url', 'https://www.youtube.com/live/' + s.videoId);
+      btn.setAttribute('data-url', 'https://www.youtube.com/live/' + String(s.videoId || '').split('?')[0]);
       btn.setAttribute('onclick', "handleClickWithCounter(event, this, '" + s.videoId + "', '" + s.station.replace(/'/g, "\'") + "');");
     } else {
-      btn.setAttribute('data-url', 'https://www.youtube.com/embed/' + s.videoId);
+      btn.setAttribute('data-url', 'https://www.youtube.com/embed/' + String(s.videoId || '').split('?')[0]);
       btn.setAttribute('onclick', "openModal('" + s.videoId + "', '" + modalTitle.replace(/'/g, "\'") + "', true)");
     }
 
@@ -8824,6 +8879,7 @@ function lazyRender(arr, container) {
 
     container.appendChild(btn);
   });
+  _syncStationNames(container);
 })();
 </script>
 
@@ -10619,6 +10675,7 @@ const moreTranslations = [{
       container.appendChild(btn);
     });
   });
+  _syncStationNames(container);
 })();
 </script>
 
@@ -26892,6 +26949,7 @@ function toggleLanguage() {
   if (typeof window.spApplyWelcomeLang === 'function') window.spApplyWelcomeLang(lang);
 
   applySettingsStaticLang(isArabic ? 'ar' : 'en');
+  _syncStationNames(document, isArabic ? 'ar' : 'en');
 }
 
 // ── دعم اللغة الفرنسية لشاشة الترحيب فقط (الموقع نفسه يفضل عربي/إنجليزي) ──
@@ -26907,6 +26965,7 @@ function updateLangToggleLabel() {
 
 // ── تحديث نصوص أزرار الفلاتر (الرئيسية والفرعية) ومربع البحث وزر المفضلة حسب لغة عرض شاشة الترحيب (ar/en/fr/es/sv/nl/ga/de/ru/tr/pt/zh/ur) ──
 function applyFilterButtonsLang(lang) {
+  _syncStationNames(document, lang);
   if (typeof window._gsetHeadLang === 'function') window._gsetHeadLang(lang);
   document.querySelectorAll(
     '#filters-container .filter-button, ' +
@@ -29291,6 +29350,45 @@ function openQuranFlash(event, url) {
   }
 }
 
+/* HLS: تشغيل روابط .m3u8 جوه نافذة المودال. hls.js بيتحمّل من CDN (نسخة مثبتة) أول مرة بس. */
+var HLS_JS_URL = 'https://cdn.jsdelivr.net/npm/hls.js@1.7.4/dist/hls.min.js';
+var _hlsJsPromise = null;
+function loadHlsJs() {
+  if (window.Hls) return Promise.resolve(window.Hls);
+  if (_hlsJsPromise) return _hlsJsPromise;
+  _hlsJsPromise = new Promise(function(resolve, reject) {
+    var s = document.createElement('script');
+    s.src = HLS_JS_URL;
+    s.onload = function() { window.Hls ? resolve(window.Hls) : reject(new Error('Hls missing')); };
+    s.onerror = function() { _hlsJsPromise = null; reject(new Error('hls.js load failed')); };
+    document.head.appendChild(s);
+  });
+  return _hlsJsPromise;
+}
+function attachHlsToVideo(video, url) {
+  var state = { hls: null };
+  var start = function() { var p = video.play(); if (p && p.catch) p.catch(function() {}); };
+  loadHlsJs().then(function(Hls) {
+    if (!video.isConnected) return;
+    if (Hls.isSupported()) {
+      var h = new Hls({ enableWorker: true, maxBufferLength: 30 });
+      state.hls = h;
+      h.on(Hls.Events.MANIFEST_PARSED, start);
+      h.on(Hls.Events.ERROR, function(ev, data) {
+        if (!data || !data.fatal) return;
+        if (data.type === Hls.ErrorTypes.NETWORK_ERROR) { h.startLoad(); return; }
+        if (data.type === Hls.ErrorTypes.MEDIA_ERROR) { h.recoverMediaError(); return; }
+      });
+      h.loadSource(url);
+      h.attachMedia(video);
+    } else {
+      video.src = url;
+      start();
+    }
+  }).catch(function() { video.src = url; start(); });
+  return state;
+}
+
 const YTModalManager = (function() {
   let modalCounter = 0;
   const openModals = {};
@@ -29359,7 +29457,21 @@ const YTModalManager = (function() {
     });
   }
 
-  function open(videoId, title, iframeSrc) {
+  function open(videoId, title, iframeSrc, hlsUrl) {
+    // نفس القناة مفتوحة بالفعل؟ نركّز على نفس النافذة بدل فتح نافذة وصوت تانيين
+    const _key = hlsUrl || iframeSrc || videoId || '';
+    if (_key) {
+      const _found = Object.keys(openModals).find(function(k) {
+        const m = openModals[k];
+        return (m.hlsUrl || m.iframeSrc || m.videoId || '') === _key;
+      });
+      if (_found !== undefined) {
+        const eid = +_found;
+        if (openModals[eid].win.classList.contains('minimized')) restore(eid);
+        else bringToFront(eid);
+        return eid;
+      }
+    }
     const id = ++modalCounter;
     const vw = window.innerWidth;
     const vh = window.innerHeight;
@@ -29389,6 +29501,17 @@ const YTModalManager = (function() {
     win.id = 'yt-win-' + id;
     win.style.cssText = `width:${W}px;height:${H}px;left:${left}px;top:${top}px;`;
 
+    const bodyHTML = hlsUrl ?
+      '<video playsinline controls autoplay style="width:100%;height:100%;display:block;background:#000;"></video>' :
+      `<iframe
+              src="${iframeSrc || 'https://www.youtube.com/embed/' + String(videoId || '').split('?')[0] + '?autoplay=1'}"
+              title="${title}"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>`;
+
     win.innerHTML = `
           <div class="yt-modal-titlebar" id="yt-titlebar-${id}">
             <svg class="yt-modal-yt-logo" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -29403,16 +29526,7 @@ const YTModalManager = (function() {
               <button class="yt-modal-btn yt-btn-cls"  title="إغلاق"           id="yt-cls-${id}">✕</button>
             </div>
           </div>
-          <div class="yt-modal-body">
-            <iframe
-              src="${iframeSrc || 'https://www.youtube.com/embed/' + videoId + '?autoplay=1'}"
-              title="${title}"
-              frameborder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen>
-            </iframe>
-          </div>`;
+          <div class="yt-modal-body">${bodyHTML}</div>`;
 
     overlay().appendChild(win);
     makeDraggable(win, win.querySelector('#yt-titlebar-' + id));
@@ -29444,7 +29558,7 @@ const YTModalManager = (function() {
     win.querySelector('#yt-min-' + id).addEventListener('click', () => minimize(id));
     win.querySelector('#yt-max-' + id).addEventListener('click', () => toggleMaximize(id));
     win.querySelector('#yt-ext-' + id).addEventListener('click', () => {
-      window.open(openModals[id].iframeSrc || 'https://www.youtube.com/watch?v=' + videoId, '_blank');
+      window.open(openModals[id].iframeSrc || openModals[id].hlsUrl || 'https://www.youtube.com/watch?v=' + String(videoId || '').split('?')[0], '_blank');
     });
     win.querySelector('#yt-cls-' + id).addEventListener('click', () => close(id));
 
@@ -29455,7 +29569,9 @@ const YTModalManager = (function() {
       taskbarItem: tbItem,
       title,
       videoId,
-      iframeSrc
+      iframeSrc,
+      hlsUrl: hlsUrl || null,
+      hlsState: hlsUrl ? attachHlsToVideo(win.querySelector('.yt-modal-body video'), hlsUrl) : null
     };
     bringToFront(id);
     return id;
@@ -29510,6 +29626,13 @@ const YTModalManager = (function() {
 
     const iframe = m.win.querySelector('iframe');
     if (iframe) iframe.src = 'about:blank';
+    if (m.hlsState && m.hlsState.hls) { try { m.hlsState.hls.destroy(); } catch (e) {} m.hlsState.hls = null; }
+    const vid = m.win.querySelector('video');
+    if (vid) {
+      try { vid.pause(); } catch (e) {}
+      try { vid.removeAttribute('src'); } catch (e) {}
+      try { vid.load(); } catch (e) {}
+    }
     if (m.win.parentNode) m.win.parentNode.removeChild(m.win);
     if (m.taskbarItem.parentNode) m.taskbarItem.parentNode.removeChild(m.taskbarItem);
     delete openModals[id];
@@ -29907,11 +30030,11 @@ function scrollPastWelcomeScreen() {
 }
 window.scrollPastWelcomeScreen = scrollPastWelcomeScreen;
 
-function openModal(url, title, isYouTube = false, fullSize = false, bgColor = 'rgba(0, 0, 0, 0.8)', iframeSrc = null) {
+function openModal(url, title, isYouTube = false, fullSize = false, bgColor = 'rgba(0, 0, 0, 0.8)', iframeSrc = null, hlsUrl = null) {
   if (isYouTube || !fullSize) window.stopRadiosForMedia();
   scrollPastWelcomeScreen();
   if (isYouTube) {
-    YTModalManager.open(url, title, iframeSrc);
+    YTModalManager.open(url, title, iframeSrc, hlsUrl);
   } else {
     SiteModalManager.open(url, title, fullSize);
   }
@@ -30496,14 +30619,20 @@ document.addEventListener('play', function(e) {
   _syncEqUI();
 })();
 
-function handleClickWithCounter(event, btn, videoId, title) {
+function handleClickWithCounter(event, btn, videoId, title, iframeSrc) {
 
-  if (!btn.classList.contains("triple-click")) {
+  function _openIt() {
     if (event.ctrlKey || event.metaKey) {
-      window.stopRadiosForMedia(); window.open(`https://www.youtube.com/live/${videoId}`, '_blank');
+      window.stopRadiosForMedia(); window.open(iframeSrc || `https://www.youtube.com/live/${String(videoId || '').split('?')[0]}`, '_blank');
+    } else if (iframeSrc) {
+      openModal(null, title, true, false, undefined, iframeSrc);
     } else {
       openModal(videoId, title, true);
     }
+  }
+
+  if (!btn.classList.contains("triple-click")) {
+    _openIt();
     return;
   }
 
@@ -30513,11 +30642,7 @@ function handleClickWithCounter(event, btn, videoId, title) {
     return;
   }
 
-  if (event.ctrlKey || event.metaKey) {
-    window.stopRadiosForMedia(); window.open(`https://www.youtube.com/live/${videoId}`, '_blank');
-  } else {
-    openModal(videoId, title, true);
-  }
+  _openIt();
 }
 
 const toggle = document.getElementById('flagToggle');
@@ -32529,6 +32654,7 @@ function setSiteLanguage(lang) {
   clearTimeout(toggleTimeout);
   updateFilterLanguage(lang);
   if (typeof window.spApplyWelcomeLang === 'function') window.spApplyWelcomeLang(lang);
+  _syncStationNames(document, lang);
 }
 
 var currentAdhkarSub = 'all';
@@ -46706,6 +46832,11 @@ body.dark-mode #settings-panel #startup-notif-toggle-btn{background:rgba(255,255
     if(typeof window.openWelcomeScreen==='function'){ window.openWelcomeScreen(); }
   };
 })();
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  _syncStationNames(document);
+});
 </script>
 </body>
 </html>
