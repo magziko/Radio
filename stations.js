@@ -27647,22 +27647,6 @@ const siraStations = [
     "sira_sub": "hadith"
   },
 {
-  "category": "sira",
-  "station": "اذاعة الصلاة على النبي ﷺ",
-  "ar": "اذاعة الصلاة على النبي ﷺ",
-  "en": "Salat Ala Nabi Broadcast",
-  "urls": [
-    "https://archive.org/download/salawat-radio-combined/Salawat_Radio_combined.mp3",
-    "https://archive.org/download/salawat-radio-combined/Salawat-by-archive-date.mp3",
-    "https://archive.org/download/salawat-radio-combined/Salawat-newest-first.mp3",
-    "https://archive.org/download/mix-92m-25s/mix_92m25s%20%28%D8%A5%D9%86%20%D8%A7%D9%84%D9%84%D9%87%20%D9%88%D9%85%D9%84%D8%A7%D8%A6%D9%83%D8%AA%D9%87%20%D9%8A%D8%B5%D9%84%D9%88%D9%86%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D9%86%D8%A8%D9%8A%29.mp3",
-    "https://archive.org/download/20260108_20260108_2016/%D8%A7%D9%84%D8%B5%D9%84%D8%A7%D8%A9%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D9%86%D8%A8%D9%89%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B5%D9%84%20%D8%A7%D9%84%D9%84%D9%87%20%D8%B9%D9%84%D9%8A%D9%87%20%D9%88%D8%B3%D9%84%D9%85%20.mp3",
-    "https://archive.org/download/mix-18m-41s/%D9%86%20%D8%A7%D9%84%D9%84%D9%87%20%D9%88%D9%85%D9%84%D8%A7%D8%A6%D9%83%D8%AA%D9%87%20%D9%8A%D8%B5%D9%84%D9%88%D9%86%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D9%86%D8%A8%D9%8A%20%20mix_18m41s.mp3",
-    "https://archive.org/download/mix-84m-28s-joiner/mix_84m28s%20%D8%A5%D9%86%20%D8%A7%D9%84%D9%84%D9%87%20%D9%88%D9%85%D9%84%D8%A7%D8%A6%D9%83%D8%AA%D9%87%20%D9%8A%D8%B5%D9%84%D9%88%D9%86%20%D8%B9%D9%84%D9%89%20%D8%A7%20%D9%84%D9%86%D8%A8%D9%8Ajoiner.mp3"
-  ],
-  "sira_sub": "hadith"
- },
-{
     "category": "sira",
     "station": "رحمة للعالمين Sirah",
     "ar": "رحمة للعالمين Sirah",
@@ -27678,6 +27662,30 @@ const siraStations = [
     "url": "https://backup.qurango.net/radio/alanbiya",
     "sira_sub": "anbiya"
   },
+{
+    "category": "sira",
+    "station": "إذاعة سير الصحابة",
+    "ar": "إذاعة سير الصحابة",
+    "en": "Sahabah Radio",
+    "url": "https://backup.qurango.net/radio/sahabah",
+    "sira_sub": "sahabah"
+  },
+{
+  "category": "sira",
+  "station": "اذاعة الصلاة على النبي ﷺ",
+  "ar": "اذاعة الصلاة على النبي ﷺ",
+  "en": "Salat Ala Nabi Broadcast",
+  "urls": [
+    "https://archive.org/download/salawat-radio-combined/Salawat_Radio_combined.mp3",
+    "https://archive.org/download/salawat-radio-combined/Salawat-by-archive-date.mp3",
+    "https://archive.org/download/salawat-radio-combined/Salawat-newest-first.mp3",
+    "https://archive.org/download/mix-92m-25s/mix_92m25s%20%28%D8%A5%D9%86%20%D8%A7%D9%84%D9%84%D9%87%20%D9%88%D9%85%D9%84%D8%A7%D8%A6%D9%83%D8%AA%D9%87%20%D9%8A%D8%B5%D9%84%D9%88%D9%86%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D9%86%D8%A8%D9%8A%29.mp3",
+    "https://archive.org/download/20260108_20260108_2016/%D8%A7%D9%84%D8%B5%D9%84%D8%A7%D8%A9%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D9%86%D8%A8%D9%89%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B5%D9%84%20%D8%A7%D9%84%D9%84%D9%87%20%D8%B9%D9%84%D9%8A%D9%87%20%D9%88%D8%B3%D9%84%D9%85%20.mp3",
+    "https://archive.org/download/mix-18m-41s/%D9%86%20%D8%A7%D9%84%D9%84%D9%87%20%D9%88%D9%85%D9%84%D8%A7%D8%A6%D9%83%D8%AA%D9%87%20%D9%8A%D8%B5%D9%84%D9%88%D9%86%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D9%86%D8%A8%D9%8A%20%20mix_18m41s.mp3",
+    "https://archive.org/download/mix-84m-28s-joiner/mix_84m28s%20%D8%A5%D9%86%20%D8%A7%D9%84%D9%84%D9%87%20%D9%88%D9%85%D9%84%D8%A7%D8%A6%D9%83%D8%AA%D9%87%20%D9%8A%D8%B5%D9%84%D9%88%D9%86%20%D8%B9%D9%84%D9%89%20%D8%A7%20%D9%84%D9%86%D8%A8%D9%8Ajoiner.mp3"
+  ],
+  "sira_sub": "hadith"
+ },
 {
   "category": "sira",
   "station": "قصة آدم عليه السلام - د. علي بشير أحمد",
@@ -27846,22 +27854,15 @@ const siraStations = [
 },
 {
     "category": "sira",
-    "station": "إذاعة سير الصحابة",
-    "ar": "إذاعة سير الصحابة",
-    "en": "Sahabah Radio",
-    "url": "https://backup.qurango.net/radio/sahabah",
-    "sira_sub": "sahabah"
-  },
-{
-    "category": "sira",
     "station": "أبو بكر الصديق رضي الله عنه",
     "ar": "أبو بكر الصديق رضي الله عنه",
     "en": "Abu Bakr Al-Siddiq",
     "urls": [
-    "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/01.mp3",
-    "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/02.mp3",
-    "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/03.mp3",
-    "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/04.mp3"
+  "https://list.qurango.net/sahabah/Abu-Baker.mp3",
+  "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/01.mp3",
+  "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/02.mp3",
+  "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/03.mp3",
+  "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/04.mp3"
   ],
     "sira_sub": "sahabah,ashara"
   },
@@ -27871,12 +27872,13 @@ const siraStations = [
     "ar": "عمر بن الخطاب رضي الله عنه",
     "en": "Umar ibn Al-Khattab",
     "urls": [
-    "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/05.mp3",
-    "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/06.mp3",
-    "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/07.mp3",
-    "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/08.mp3",
-    "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/09.mp3",
-    "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/10.mp3"
+  "https://list.qurango.net/sahabah/omar.mp3",
+  "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/05.mp3",
+  "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/06.mp3",
+  "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/07.mp3",
+  "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/08.mp3",
+  "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/09.mp3",
+  "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/10.mp3"
   ],
     "sira_sub": "sahabah,ashara"
   },
@@ -27886,10 +27888,11 @@ const siraStations = [
     "ar": "عثمان بن عفان رضي الله عنه",
     "en": "Uthman ibn Affan",
     "urls": [
-    "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/11.mp3",
-    "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/12.mp3",
-    "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/13.mp3",
-    "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/14.mp3"
+  "https://list.qurango.net/sahabah/outhman-affan.mp3",
+  "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/11.mp3",
+  "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/12.mp3",
+  "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/13.mp3",
+  "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/14.mp3"
   ],
     "sira_sub": "sahabah,ashara"
   },
@@ -27899,13 +27902,14 @@ const siraStations = [
   "ar": "علي بن أبي طالب رضي الله عنه",
   "en": "Ali ibn Abi Talib",
   "urls": [
-    "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/15.mp3",
-    "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/16.mp3",
-    "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/17.mp3",
-    "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/18.mp3",
-    "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/19.mp3",
-    "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/20.mp3",
-    "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/21.mp3"
+  "https://archive.org/download/KholefaaErrachidine_sheikhNabilAl3awadhy/4.mp3",
+  "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/15.mp3",
+  "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/16.mp3",
+  "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/17.mp3",
+  "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/18.mp3",
+  "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/19.mp3",
+  "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/20.mp3",
+  "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/21.mp3"
   ],
   "sira_sub": "sahabah,ashara"
 },
@@ -27928,8 +27932,9 @@ const siraStations = [
     "ar": "طلحة بن عبيدالله التيمي رضي الله عنه",
     "en": "Talhah ibn Ubaydullah Al-Taymi",
     "urls": [
-    "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/22.mp3",
-    "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/23.mp3"
+  "https://list.qurango.net/sahabah/talhah-abdullah.mp3",
+  "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/22.mp3",
+  "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/23.mp3"
   ],
     "sira_sub": "sahabah,ashara"
   },
@@ -27939,8 +27944,9 @@ const siraStations = [
     "ar": "الزبير بن العوام رضي الله عنه",
     "en": "Al-Zubayr ibn Al-Awwam",
     "urls": [
-    "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/24.mp3",
-    "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/25.mp3"
+  "https://list.qurango.net/sahabah/zubair-auoam.mp3",
+  "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/24.mp3",
+  "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/25.mp3"
   ],
     "sira_sub": "sahabah,ashara"
   },
@@ -27950,7 +27956,8 @@ const siraStations = [
     "ar": "سعد بن أبي وقاص رضي الله عنه",
     "en": "Saad ibn Abi Waqqas",
     "urls": [
-    "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/29.mp3"
+  "https://list.qurango.net/sahabah/saed-waqas.mp3",
+  "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/29.mp3"
   ],
     "sira_sub": "sahabah,ashara"
   },
@@ -27960,7 +27967,8 @@ const siraStations = [
     "ar": "سعيد بن زيد رضي الله عنه",
     "en": "Said ibn Zayd",
     "urls": [
-    "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/30.mp3"
+  "https://list.qurango.net/sahabah/saead-zid.mp3",
+  "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/30.mp3"
   ],
     "sira_sub": "sahabah,ashara"
   },
@@ -27970,7 +27978,8 @@ const siraStations = [
     "ar": "عبدالرحمن بن عوف رضي الله عنه",
     "en": "Abdulrahman ibn Awf",
     "urls": [
-    "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/26.mp3"
+  "https://list.qurango.net/sahabah/Bin-aouf.mp3",
+  "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/26.mp3"
   ],
     "sira_sub": "sahabah,ashara"
   },
@@ -27980,8 +27989,11 @@ const siraStations = [
     "ar": "أبو عبيدة بن الجراح رضي الله عنه",
     "en": "Abu Ubaidah ibn al-Jarrah",
     "urls": [
-    "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/27.mp3",
-    "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/28.mp3"
+  "https://list.qurango.net/sahabah/abu-aobidah.mp3",
+  "https://archive.org/download/27-1-128-kbps/-%20%D8%A7%D9%84%D8%B9%D8%B4%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D8%A8%D8%B4%D8%B1%D9%88%D9%86%20%D8%A8%D8%A7%D9%84%D8%AC%D9%86%D8%A9%20-%20%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9%20%2827%29%20-%20%D8%A3%D8%A8%D9%88%20%D8%B9%D8%A8%D9%8A%D8%AF%D8%A9%20%D8%A8%D9%86%20%D8%A7%D9%84%D8%AC%D8%B1%D8%A7%D8%AD%20%D8%B1%D8%B6%D9%8A%20%D8%A7%D9%84%D9%84%D9%87%20%D8%B9%D9%86%D9%87%20%28%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%201%29%20%28128%20kbps%29.mp3",
+  "https://archive.org/download/28-2-128-kbps/-%20%D8%A7%D9%84%D8%B9%D8%B4%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D8%A8%D8%B4%D8%B1%D9%88%D9%86%20%D8%A8%D8%A7%D9%84%D8%AC%D9%86%D8%A9%20-%20%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9%20%2828%29%20-%20%D8%A3%D8%A8%D9%88%20%D8%B9%D8%A8%D9%8A%D8%AF%D8%A9%20%D8%A8%D9%86%20%D8%A7%D9%84%D8%AC%D8%B1%D8%A7%D8%AD%20%D8%B1%D8%B6%D9%8A%20%D8%A7%D9%84%D9%84%D9%87%20%D8%B9%D9%86%D9%87%20%28%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%202%29%20%28128%20kbps%29.mp3",
+  "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/27.mp3",
+  "https://archive.org/download/ashara-mubasharun-bil-janna-ali-bashir/28.mp3"
   ],
     "sira_sub": "sahabah,ashara"
   },
