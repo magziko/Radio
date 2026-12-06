@@ -122,6 +122,13 @@ const quranRadioStations = [
     "en": "Makkah Quran Radio",
     "url": "https://r7.tarat.com:8004/stream?type=http&nocache=129"
   },
+  {
+    "category": "Radio",
+    "station": "إذاعة القرآن الكريم - ترتيل، السعودية",
+    "ar": "إذاعة القرآن الكريم - ترتيل، السعودية",
+    "en": "Holy Quran Radio - Tartil, Saudi Arabia",
+    "url": "https://live.trtel.vip/live"
+  },
  
  
 
@@ -155,6 +162,13 @@ const quranRadioStations = [
   "en": "Kuwait Holy Quran Radio",
   "url": "https://kwtkrdota.cdn.mangomolo.com/qrrdo/qrrdo.stream_aac/chunklist.m3u8"
 },
+  {
+    "category": "Radio",
+    "station": "إذاعة القرآن الكريم - الكويت",
+    "ar": "إذاعة القرآن الكريم - الكويت",
+    "en": "Holy Quran Radio - Kuwait",
+    "url": "https://radio.mp3islam.com/listen/quran_radio/radio.mp3"
+  },
 
   {
     "category": "Radio",
@@ -203,6 +217,13 @@ const quranRadioStations = [
     "url": "https://stream-155.zeno.fm/snczwewpsg0uv"
   },
   {
+  "category": "Radio",
+  "station": "إذاعة القرآن الكريم - المنير، ليبيا",
+  "ar": "إذاعة القرآن الكريم - المنير، ليبيا",
+  "en": "Holy Quran Radio - Al Muneer, Libya",
+  "url": "https://live.munir.ly/proxy/almunirtip/stream"
+},
+  {
     "category": "Radio",
     "station": "إذاعة القرآن الكريم من تونس",
     "ar": "إذاعة القرآن الكريم من تونس",
@@ -239,6 +260,13 @@ const quranRadioStations = [
   "url": "https://azura.boepemans.nl/listen/quran_247/radio.mp3"
   },
   {
+    "category": "Radio",
+    "station": "إذاعة القرآن الكريم - تركيا",
+    "ar": "إذاعة القرآن الكريم - تركيا",
+    "en": "Holy Quran Radio - Turkey",
+    "url": "https://anadolu.liderhost.com.tr:8555/stream"
+  },
+  {
   "category": "Radio",
   "station": "Al-Quran FM 89.1 Brunei",
   "ar": "إذاعة القرآن الكريم 89.1 - بروناي",
@@ -252,6 +280,13 @@ const quranRadioStations = [
   "en": "Radio Sayang Quran Indonesia",
   "url": "https://radio.sayangquran.com/listen/radiosq/radio.mp3"
 },
+  {
+    "category": "Radio",
+    "station": "إذاعة القرآن الكريم - إندونيسيا (إنداه سيار)",
+    "ar": "إذاعة القرآن الكريم - إندونيسيا (إنداه سيار)",
+    "en": "Holy Quran Radio - Indonesia (Indah Siar)",
+    "url": "https://az2.radioislam.my.id:8150/;stream.nsv"
+  },
 
   {
     "category": "Radio",
@@ -324,35 +359,7 @@ const quranRadioStations = [
     "ar": "إذاعة القرآن الكريم 2 - قطر (106 FM)",
     "en": "Qatar Holy Quran Radio 2 (106 FM)",
     "url": "https://live.kwikmotion.com/qmcquranradio2live/quranradio2/playlist.m3u8"
-  },
-  {
-    "category": "Radio",
-    "station": "1. إذاعة ترتيل — السعودية",
-    "ar": "1. إذاعة ترتيل — السعودية",
-    "en": "Saudi Arabia - Tartel Radio",
-    "url": "https://live.trtel.vip/live"
-  },
-  {
-    "category": "Radio",
-    "station": "2. Radyo Kuran — تركيا",
-    "ar": "2. Radyo Kuran — تركيا",
-    "en": "Turkey - Radyo Kuran",
-    "url": "https://anadolu.liderhost.com.tr:8555/stream"
-  },
-  {
-    "category": "Radio",
-    "station": "3. Radio Indah Siar — إندونيسيا",
-    "ar": "3. Radio Indah Siar — إندونيسيا",
-    "en": "Indonesia - Radio Indah Siar",
-    "url": "https://az2.radioislam.my.id:8150/;stream.nsv"
-  },
-  {
-    "category": "Radio",
-    "station": "4. راديو القرآن — الكويت",
-    "ar": "4. راديو القرآن — الكويت",
-    "en": "Kuwait - Radio Quran",
-    "url": "https://radio.mp3islam.com/listen/quran_radio/radio.mp3"
-  },
+  }
 ];
 
 // ----- foreignStations -----
@@ -14782,20 +14789,91 @@ const scholarsStations = [
   },
   {
     "category": "scholars",
-    "station": "إذاعة الشيخ ابو اسحاق الحوينى",
-    "ar": "إذاعة الشيخ ابو اسحاق الحوينى",
-    "stationText": "إذاعة الشيخ ابو اسحاق الحوينى <span style='font-size:0.68em;opacity:.8'>رحمه الله</span>",
-    "en": "Sheikh Abu Ishaq Al-Huwaini Radio",
+    "station": "إذاعة أبو إسحاق الحويني",
+    "ar": "إذاعة أبو إسحاق الحويني",
+    "stationText": "إذاعة أبو إسحاق الحويني <span style='font-size:0.68em;opacity:.8'>رحمه الله</span>",
+    "en": "Abu Ishaq Al-Huwaini Radio",
+    "url": "https://radio.alhuwayni.com/listen/alhuwayni/radio.mp3",
+    "scholars_sub": "raheloun"
+  },
+  {
+    "category": "scholars",
+    "station": "إذاعة الحويني (zeno)",
+    "ar": "إذاعة الحويني (zeno)",
+    "stationText": "إذاعة الحويني (zeno) <span style='font-size:0.68em;opacity:.8'>رحمه الله</span>",
+    "en": "Al-Huwaini Radio (zeno)",
     "url": "https://stream-176.zeno.fm/c2uvmrknmolvv",
     "scholars_sub": "raheloun"
   },
   {
     "category": "scholars",
-    "station": "إذاعة الشيخ الحويني",
-    "ar": "إذاعة الشيخ الحويني",
-    "stationText": "إذاعة الشيخ الحويني <span style='font-size:0.68em;opacity:.8'>رحمه الله</span>",
-    "en": "Sheikh Al-Huwaini Radio",
-    "url": "https://radio.alhuwayni.com/listen/alhuwayni/radio.mp3",
+    "station": "إذاعة الحويني (MP3)",
+    "ar": "إذاعة الحويني (MP3)",
+    "stationText": "إذاعة الحويني (MP3) <span style='font-size:0.68em;opacity:.8'>رحمه الله</span>",
+    "en": "Al-Huwaini Radio (MP3)",
+    "urls": [
+      "https://archive.org/download/by_hassan_alhowayni/001-.mp3",
+      "https://archive.org/download/by_hassan_alhowayni/002-.mp3",
+      "https://archive.org/download/by_hassan_alhowayni/003-12.mp3",
+      "https://archive.org/download/by_hassan_alhowayni/004-.mp3",
+      "https://archive.org/download/by_hassan_alhowayni/005-1.mp3",
+      "https://archive.org/download/by_hassan_alhowayni/006-2.mp3",
+      "https://archive.org/download/by_hassan_alhowayni/007-1.mp3",
+      "https://archive.org/download/by_hassan_alhowayni/008-2.mp3",
+      "https://archive.org/download/by_hassan_alhowayni/009-.mp3",
+      "https://archive.org/download/by_hassan_alhowayni/010-.mp3",
+      "https://archive.org/download/by_hassan_alhowayni/011-1-2.mp3",
+      "https://archive.org/download/by_hassan_alhowayni/012-.mp3",
+      "https://archive.org/download/by_hassan_alhowayni/013-.mp3",
+      "https://archive.org/download/by_hassan_alhowayni/014-.mp3",
+      "https://archive.org/download/by_hassan_alhowayni/015-.mp3",
+      "https://archive.org/download/by_hassan_alhowayni/016-.mp3",
+      "https://archive.org/download/by_hassan_alhowayni/017-.mp3",
+      "https://archive.org/download/by_hassan_alhowayni/018-1.mp3",
+      "https://archive.org/download/by_hassan_alhowayni/019-2.mp3",
+      "https://archive.org/download/by_hassan_alhowayni/020-12.mp3",
+      "https://archive.org/download/by_hassan_alhowayni/021-.mp3",
+      "https://archive.org/download/by_hassan_alhowayni/022-1.mp3",
+      "https://archive.org/download/by_hassan_alhowayni/023-2.mp3",
+      "https://archive.org/download/by_hassan_alhowayni/024-3.mp3",
+      "https://archive.org/download/by_hassan_alhowayni/025-.mp3",
+      "https://archive.org/download/by_hassan_alhowayni/026-.mp3",
+      "https://archive.org/download/by_hassan_alhowayni/027-.mp3",
+      "https://archive.org/download/by_hassan_alhowayni/028-.mp3",
+      "https://archive.org/download/by_hassan_alhowayni/029-.mp3",
+      "https://archive.org/download/by_hassan_alhowayni/030-1.mp3",
+      "https://archive.org/download/by_hassan_alhowayni/031-2.mp3",
+      "https://archive.org/download/by_hassan_alhowayni/032-.mp3",
+      "https://archive.org/download/by_hassan_alhowayni/033-1.mp3",
+      "https://archive.org/download/by_hassan_alhowayni/034-2.mp3",
+      "https://archive.org/download/by_hassan_alhowayni/035-.mp3",
+      "https://archive.org/download/by_hassan_alhowayni/036-.mp3",
+      "https://archive.org/download/by_hassan_alhowayni/037-.mp3",
+      "https://archive.org/download/by_hassan_alhowayni/038-.mp3",
+      "https://archive.org/download/by_hassan_alhowayni/039-.mp3",
+      "https://archive.org/download/by_hassan_alhowayni/040-.mp3",
+      "https://archive.org/download/by_hassan_alhowayni/041-1.mp3",
+      "https://archive.org/download/by_hassan_alhowayni/042-2.mp3",
+      "https://archive.org/download/by_hassan_alhowayni/043-.mp3",
+      "https://archive.org/download/by_hassan_alhowayni/044-.mp3",
+      "https://archive.org/download/by_hassan_alhowayni/045-.mp3",
+      "https://archive.org/download/by_hassan_alhowayni/046-.mp3",
+      "https://archive.org/download/by_hassan_alhowayni/047-.mp3",
+      "https://archive.org/download/by_hassan_alhowayni/048-.mp3",
+      "https://archive.org/download/Bsaer3/bsaer%20(1).mp3",
+      "https://archive.org/download/Bsaer3/bsaer%20(2).mp3",
+      "https://archive.org/download/Bsaer3/bsaer%20(3).mp3",
+      "https://archive.org/download/Bsaer3/bsaer%20(4).mp3",
+      "https://archive.org/download/Bsaer3/bsaer%20(5).mp3",
+      "https://archive.org/download/Bsaer3/bsaer%20(6).mp3",
+      "https://archive.org/download/Bsaer3/bsaer%20(7).mp3",
+      "https://archive.org/download/Bsaer3/bsaer%20(8).mp3",
+      "https://archive.org/download/Bsaer3/bsaer%20(9).mp3",
+      "https://archive.org/download/Bsaer3/bsaer%20(10).mp3",
+      "https://archive.org/download/Bsaer3/bsaer%20(11).mp3",
+      "https://archive.org/download/Bsaer3/bsaer%20(12).mp3"
+    ],
+    "random": true,
     "scholars_sub": "raheloun"
   },
   {
@@ -28526,6 +28604,7 @@ const ltvStations = [
   { category: "ltv-best", station: "أروع تلاوات القارئ إسلام صبحي", ar: "أروع تلاوات القارئ إسلام صبحي", en: "Best Recitations – Sheikh Islam Sobhi", videoId: "ftZSUw0zZEU" },
   { category: "ltv-best", station: "أروع تلاوات القارئ على محمد – سورة الإنسان", ar: "أروع تلاوات القارئ على محمد – سورة الإنسان", en: "Best Recitations – Ali Muhammad – Surah Al-Insan", videoId: "-GYRW7zufo8" },
   { category: "ltv-best", station: "أروع تلاوات القارئ شريف مصطفى", ar: "أروع تلاوات القارئ شريف مصطفى", en: "Best Recitations – Sheikh Sharif Mustafa", videoId: "pm3YyRc2hZE" },
+  { category: "ltv-best", station: "تلاوات بث مباشر ٢٤ ساعة", ar: "تلاوات بث مباشر ٢٤ ساعة", en: "Live Recitations 24/7", videoId: "F3LwfR_g1gI", modalTitle: "تلاوات بث مباشر ٢٤ ساعة" },
 
   { category: "ltv-salawat", station: "الصلاة على النبي ﷺ", ar: "الصلاة على النبي ﷺ", en: "Sending Prayers upon the Prophet ﷺ", videoId: "ALy82xiXmXg" },
   { category: "ltv-salawat", station: "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ", ar: "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ", en: "Allahumma Salli wa Sallim ala Muhammad wa ala Aali Muhammad", videoId: "JFIk9YyD3u0" },
@@ -28570,8 +28649,6 @@ const ltvStations = [
   tripleClick: true
 },
   { category: "ltv-learn", station: "تعلم الإنجليزية الأمريكية المستوى الثاني", ar: "تعلم الإنجليزية الأمريكية المستوى الثاني", en: "Learn American English Level 2", videoId: "EsURHmDJ86U", modalTitle: "The $2,000 Rotten Wood Lesson! | Learn English Through Story (A2-B1)", tripleClick: true }
-,
-  { category: "ltv-best", station: "تلاوات الشيخ مشاري راشد العفاسي - بث ٢٤ ساعة", ar: "تلاوات الشيخ مشاري راشد العفاسي - بث ٢٤ ساعة", en: "Sheikh Mishary Rashid Alafasy Recitations - 24/7", videoId: "F3LwfR_g1gI", modalTitle: "تلاوات الشيخ مشاري راشد العفاسي — بث ٢٤ ساعة" }
 ];
 
 // ----- quranRadioStationsExtra -----
@@ -28813,12 +28890,6 @@ const quranRadioStationsExtra = [{
     "https://archive.org/download/2_20250602_20250602_1810/2%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%A8%D9%82%D8%B1%D8%A9-%20%D9%85%D8%AD%D8%A7%D9%83%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%86%D8%A7%D8%B5%D8%B1%20%D8%A7%D9%84%D9%82%D8%B7%D8%A7%D9%85%D9%8A%20%D9%84%D8%B9%D9%84%D9%8A%20%D8%AC%D8%A7%D8%A8%D8%B1%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%D8%A8%D8%B1%D9%88%D8%A7%D9%8A%D8%A9%20%D8%B4%D8%B9%D8%A8%D8%A9%20%D8%B9%D9%86%20%D8%B9%D8%A7%D8%B5%D9%85.mp3",
     "https://archive.org/download/20260612_20260612_2217/%D9%88%D9%84%D9%84%D9%87%20%D8%BA%D9%8A%D8%A8%20%D8%A7%D9%84%D8%B3%D9%85%D9%88%D8%A7%D8%AA.mp3"
   ]
-}, {
-  "category": "Quran",
-  "station": "إذاعة المنير 94.5 - ليبيا",
-  "ar": "إذاعة المنير 94.5 - ليبيا",
-  "en": "Almunir Radio 94.5 - Libya",
-  "url": "https://live.munir.ly/proxy/almunirtip/stream"
 }];
 
 // ===== قاموس ترجمة نصوص الواجهة الثابتة (شاشة الترحيب/الإشعارات) لكل لغات الموقع غير العربية =====

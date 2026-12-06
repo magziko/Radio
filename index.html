@@ -8688,6 +8688,9 @@ function lazyRender(arr, container) {
     "إذاعة الشيخ عبد الحميد كشك": 1933,
     "إذاعة الشيخ ابو اسحاق الحوينى": 1956,
     "إذاعة الشيخ الحويني": 1956,
+    "إذاعة الحويني (zeno)": 1956,
+    "إذاعة أبو إسحاق الحويني": 1956,
+    "إذاعة الحويني (MP3)": 1956,
     "إذاعة الشيخ صالح الفوزان": 1935,
     "قناة الشيخ محمد راتب النابلسي": 1938,
     "إذاعة الشيخ محمد صالح المنجد": 1961,
@@ -8733,7 +8736,10 @@ function lazyRender(arr, container) {
   // ترتيب ثابت داخل سنة الميلاد الواحدة، بقرار صاحب الموقع: جازية يجي جنب النقيب في نفس المكان.
   var SCHOLAR_PIN = {
     "إذاعة الشيخ جمال حامد جازية": 1,
-    "إذاعة الشيخ أحمد النقيب": 2
+    "إذاعة الشيخ أحمد النقيب": 2,
+    "إذاعة أبو إسحاق الحويني": 1,
+    "إذاعة الحويني (zeno)": 2,
+    "إذاعة الحويني (MP3)": 3
   };
   try {
     if (typeof scholarsStations !== 'undefined' && scholarsStations.length) {
@@ -8741,7 +8747,11 @@ function lazyRender(arr, container) {
       var _born = function(s) { var y = SCHOLAR_BORN[s.station]; return (typeof y === 'number' && y > 0) ? y : 0; };
       var _pin = function(s) { var p = SCHOLAR_PIN[s.station]; return (typeof p === 'number') ? p : 0; };
       var _order = scholarsStations.map(function(s, i) { return { s: s, i: i }; });
+      // المتوفون (المكتوب عليهم «رحمه الله») في مجموعة واحدة متصلة في أول التبويب
+      var _dec = function(s) { return /رحمه الله/.test(s.stationText || '') ? 0 : 1; };
       _order.sort(function(a, b) {
+        var da = _dec(a.s), db = _dec(b.s);
+        if (da !== db) return da - db;
         var ya = _born(a.s), yb = _born(b.s);
         if (ya && yb && ya !== yb) return ya - yb;
         if (ya && !yb) return -1;
