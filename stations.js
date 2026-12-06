@@ -28173,34 +28173,6 @@ const quranRadioStationsExtra = [
 },
 {
   "category": "Quran",
-  "station": "eQuran مباشر",
-  "ar": "إذاعة إي قرآن المباشرة",
-  "en": "eQuran Live Radio",
-  "url": "https://radio.equran.me/listen/quran_live_me/radio.mp3"
-},
-{
-  "category": "Quran",
-  "station": "إذاعة Mix",
-  "ar": "إذاعة القرآن الكريم - قراء متنوعون (Qurango)",
-  "en": "Holy Quran Radio - Various Reciters (Qurango)",
-  "url": "https://backup.qurango.net/radio/mix"
-},
-{
-  "category": "Quran",
-  "station": "إذاعة الألوكة القرآن الكريم",
-  "ar": "إذاعة الألوكة للقرآن الكريم",
-  "en": "Alukah Holy Quran Radio",
-  "url": "https://radio.alukah.net/quran"
-},
-{
-  "category": "Quran",
-  "station": "الارتقاء قرآن كريم",
-  "ar": "الارتقاء قرآن كريم",
-  "en": "Al-Irtikaa Holy Quran",
-  "url": "https://streaming.radio.co/s596b42805/listen"
-},
-{
-  "category": "Quran",
   "station": "إذاعة Tarateel",
   "ar": "إذاعة تراتيل (Qurango)",
   "en": "radio Tarateel (Qurango)",
@@ -28236,31 +28208,31 @@ const quranRadioStationsExtra = [
 },
 {
   "category": "Quran",
+  "station": "إذاعة Mix",
+  "ar": "إذاعة القرآن الكريم - قراء متنوعون (Qurango)",
+  "en": "Holy Quran Radio - Various Reciters (Qurango)",
+  "url": "https://backup.qurango.net/radio/mix"
+},
+{
+  "category": "Quran",
+  "station": "إذاعة الألوكة القرآن الكريم",
+  "ar": "إذاعة الألوكة للقرآن الكريم",
+  "en": "Alukah Holy Quran Radio",
+  "url": "https://radio.alukah.net/quran"
+},
+{
+  "category": "Quran",
+  "station": "الارتقاء قرآن كريم",
+  "ar": "الارتقاء قرآن كريم",
+  "en": "Al-Irtikaa Holy Quran",
+  "url": "https://streaming.radio.co/s596b42805/listen"
+},
+{
+  "category": "Quran",
   "station": "إذاعة قرآن كريم",
   "ar": "إذاعة راديو قرآن",
   "en": "Radio Quraan",
   "url": "https://radio.radioquraan.com:9994/stream/1/"
-},
-{
-  "category": "Quran",
-  "station": "قرآن إذاعة 24*7",
-  "ar": "إذاعة القرآن الكريم على مدار الساعة (zeno)",
-  "en": "Holy Quran Radio 24/7 (zeno)",
-  "url": "https://stream-153.zeno.fm/dok66ovac9guv"
-},
-{
-  "category": "Quran",
-  "station": "إذاعة القرآن FM",
-  "ar": "إذاعة القرآن FM (zeno)",
-  "en": "Quran FM (zeno)",
-  "url": "https://stream-175.zeno.fm/pn1b9y56h0hvv"
-},
-{
-  "category": "Quran",
-  "station": "القرآن الكريم",
-  "ar": "إذاعة القرآن الكريم المباشرة (zeno)",
-  "en": "Holy Quran Live Radio (zeno)",
-  "url": "https://stream-176.zeno.fm/f5ve851shm8uv"
 },
 {
   "category": "Quran",
@@ -28282,6 +28254,41 @@ const quranRadioStationsExtra = [
   "ar": "إذاعة زهرة الرحمن للقرآن الكريم",
   "en": "Zahrat Al-Rahman Holy Quran Radio",
   "url": "https://stream-176.zeno.fm/5nmws512ag0uv"
+},
+{
+  "category": "Quran",
+  "station": "eQuran مباشر",
+  "ar": "إذاعة إي قرآن المباشرة",
+  "en": "eQuran Live Radio",
+  "url": "https://radio.equran.me/listen/quran_live_me/radio.mp3"
+},
+{
+  "category": "Quran",
+  "station": "إذاعة راديو القرآن (mp3islam)",
+  "ar": "إذاعة راديو القرآن (mp3islam)",
+  "en": "Radio Quran (mp3islam)",
+  "url": "https://radio.mp3islam.com/listen/quran_radio/radio.mp3"
+},
+{
+  "category": "Quran",
+  "station": "القرآن الكريم",
+  "ar": "إذاعة القرآن الكريم المباشرة (zeno)",
+  "en": "Holy Quran Live Radio (zeno)",
+  "url": "https://stream-176.zeno.fm/f5ve851shm8uv"
+},
+{
+  "category": "Quran",
+  "station": "قرآن إذاعة 24*7",
+  "ar": "إذاعة القرآن الكريم على مدار الساعة (zeno)",
+  "en": "Holy Quran Radio 24/7 (zeno)",
+  "url": "https://stream-153.zeno.fm/dok66ovac9guv"
+},
+{
+  "category": "Quran",
+  "station": "إذاعة القرآن FM",
+  "ar": "إذاعة القرآن FM (zeno)",
+  "en": "Quran FM (zeno)",
+  "url": "https://stream-175.zeno.fm/pn1b9y56h0hvv"
 },
 {
   "category": "Quran",
@@ -28417,13 +28424,6 @@ const quranRadioStationsExtra = [
     "https://archive.org/download/2_20250602_20250602_1810/2%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%A8%D9%82%D8%B1%D8%A9-%20%D9%85%D8%AD%D8%A7%D9%83%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%86%D8%A7%D8%B5%D8%B1%20%D8%A7%D9%84%D9%82%D8%B7%D8%A7%D9%85%D9%8A%20%D9%84%D8%B9%D9%84%D9%8A%20%D8%AC%D8%A7%D8%A8%D8%B1%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%D8%A8%D8%B1%D9%88%D8%A7%D9%8A%D8%A9%20%D8%B4%D8%B9%D8%A8%D8%A9%20%D8%B9%D9%86%20%D8%B9%D8%A7%D8%B5%D9%85.mp3",
     "https://archive.org/download/20260612_20260612_2217/%D9%88%D9%84%D9%84%D9%87%20%D8%BA%D9%8A%D8%A8%20%D8%A7%D9%84%D8%B3%D9%85%D9%88%D8%A7%D8%AA.mp3"
   ]
-},
-{
-  "category": "Quran",
-  "station": "إذاعة راديو القرآن (mp3islam)",
-  "ar": "إذاعة راديو القرآن (mp3islam)",
-  "en": "Radio Quran (mp3islam)",
-  "url": "https://radio.mp3islam.com/listen/quran_radio/radio.mp3"
 }
 ];
 
