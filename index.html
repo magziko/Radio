@@ -4414,12 +4414,14 @@ setTimeout(autoScaleVerseFont, 100);
 
 <div class="subfilter-scroll-wrap" id="sira-subfilter">
 <div class="subfilter-scroll-strip">
-<button class="sira-sub-btn active" data-sub="all"     data-ar="📚 الكل"              data-en="All"               onclick="filterSiraSub('all',this)">📚 الكل</button>
-<button class="sira-sub-btn"        data-sub="seerah"  data-ar="🌟 السيرة النبوية"     data-en="Prophet's Seerah"  onclick="filterSiraSub('seerah',this)">🌟 السيرة النبوية</button>
-<button class="sira-sub-btn"        data-sub="hadith"  data-ar="📜 الحديث والسنة"      data-en="Hadith & Sunnah"   onclick="filterSiraSub('hadith',this)">📜 الحديث والسنة</button>
-<button class="sira-sub-btn"        data-sub="anbiya"  data-ar="📖 قصص الأنبياء"       data-en="Prophets Stories"  onclick="filterSiraSub('anbiya',this)">📖 قصص الأنبياء</button>
-<button class="sira-sub-btn"        data-sub="sahabah" data-ar="🌹 سير الصحابة"         data-en="Companions"        onclick="filterSiraSub('sahabah',this)">🌹 سير الصحابة</button>
-<button class="sira-sub-btn"        data-sub="tabi3een" data-ar="🌿 التابعون"           data-en="Tabi'een"          onclick="filterSiraSub('tabi3een',this)">🌿 التابعون</button>
+<button class="sira-sub-btn active" data-sub="all"       data-ar="📚 كل شيء"                 data-en="All"                       onclick="filterSiraSub('all',this)">📚 كل شيء</button>
+<button class="sira-sub-btn"        data-sub="seerah"    data-ar="🌟 السيرة النبوية"          data-en="Prophet's Seerah"          onclick="filterSiraSub('seerah',this)">🌟 السيرة النبوية</button>
+<button class="sira-sub-btn"        data-sub="ashara"    data-ar="🏅 العشرة المبشرون بالجنة"  data-en="The Ten Promised Paradise" onclick="filterSiraSub('ashara',this)">🏅 العشرة المبشرون بالجنة</button>
+<button class="sira-sub-btn"        data-sub="sahabah"   data-ar="🌹 الصحابة"                 data-en="Companions"                onclick="filterSiraSub('sahabah',this)">🌹 الصحابة</button>
+<button class="sira-sub-btn"        data-sub="sahabiyat" data-ar="🌸 الصحابيات"               data-en="Female Companions"         onclick="filterSiraSub('sahabiyat',this)">🌸 الصحابيات</button>
+<button class="sira-sub-btn"        data-sub="tabi3een"  data-ar="🌿 التابعين"                data-en="Tabi'een"                  onclick="filterSiraSub('tabi3een',this)">🌿 التابعين</button>
+<button class="sira-sub-btn"        data-sub="hadith"    data-ar="📜 الحديث والسنة"           data-en="Hadith &amp; Sunnah"       onclick="filterSiraSub('hadith',this)">📜 الحديث والسنة</button>
+<button class="sira-sub-btn"        data-sub="anbiya"    data-ar="📖 قصص الأنبياء"            data-en="Prophets Stories"          onclick="filterSiraSub('anbiya',this)">📖 قصص الأنبياء</button>
 </div>
 </div>
 
@@ -32836,7 +32838,8 @@ function filterSiraSub(subType, btn) {
   if (btn) btn.classList.add('active');
 
   document.querySelectorAll('button[data-category="sira"]').forEach(function(b) {
-    var show = (subType === 'all') ? true : (b.getAttribute('data-sira-sub') === subType);
+    var _subs = (b.getAttribute('data-sira-sub') || '').split(',');
+    var show = (subType === 'all') ? true : (_subs.indexOf(subType) !== -1);
     b.style.display = show ? 'block' : 'none';
     var wrap = b.parentElement;
     if (wrap && wrap.classList.contains('pl-check-wrap')) wrap.style.display = show ? 'inline-block' : 'none';

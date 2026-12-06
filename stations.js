@@ -26992,7 +26992,7 @@ const tafsirStations = [
 
 // ----- siraStations -----
 const siraStations = [
-  {
+{
     "category": "sira",
     "station": "إذاعة المختصر في السيرة",
     "ar": "إذاعة المختصر في السيرة",
@@ -27000,7 +27000,7 @@ const siraStations = [
     "url": "https://backup.qurango.net/radio/almukhtasar_fi_alsiyra",
     "sira_sub": "seerah"
   },
-  {
+{
     "category": "sira",
     "station": "إذاعة في ظلال السيرة",
     "ar": "إذاعة في ظلال السيرة",
@@ -27008,7 +27008,7 @@ const siraStations = [
     "url": "https://backup.qurango.net/radio/fi_zilal_alsiyra",
     "sira_sub": "seerah"
   },
-  {
+{
     "category": "sira",
     "station": "الارتقاء للحديث النبوي لبنان",
     "ar": "الارتقاء للحديث النبوي لبنان",
@@ -27016,7 +27016,7 @@ const siraStations = [
     "url": "https://s4.radio.co/s5a0c81b0f/listen",
     "sira_sub": "hadith"
   },
-  {
+{
     "category": "sira",
     "station": "صحيح البخاري",
     "ar": "صحيح البخاري",
@@ -27024,7 +27024,7 @@ const siraStations = [
     "url": "https://backup.qurango.net/radio/saheh-bokharee",
     "sira_sub": "hadith"
   },
-  {
+{
     "category": "sira",
     "station": "صحيح مسلم",
     "ar": "صحيح مسلم",
@@ -27032,7 +27032,7 @@ const siraStations = [
     "url": "https://backup.qurango.net/radio/saheh-muslim",
     "sira_sub": "hadith"
   },
-  {
+{
     "category": "sira",
     "station": "رياض الصالحين",
     "ar": "رياض الصالحين",
@@ -27040,7 +27040,7 @@ const siraStations = [
     "url": "https://backup.qurango.net/radio/riyad",
     "sira_sub": "hadith"
   },
-  {
+{
     "category": "sira",
     "station": "إذاعة السنة",
     "ar": "إذاعة السنة",
@@ -27048,7 +27048,7 @@ const siraStations = [
     "url": "https://radiosunna.radioca.st/stream",
     "sira_sub": "hadith"
   },
- {
+{
   "category": "sira",
   "station": "اذاعة الصلاة على النبي ﷺ",
   "ar": "اذاعة الصلاة على النبي ﷺ",
@@ -27064,7 +27064,7 @@ const siraStations = [
   ],
   "sira_sub": "hadith"
  },
-  {
+{
     "category": "sira",
     "station": "رحمة للعالمين Sirah",
     "ar": "رحمة للعالمين Sirah",
@@ -27072,7 +27072,7 @@ const siraStations = [
     "url": "https://islamicbulletin.site:8054/stream",
     "sira_sub": "seerah"
   },
-  {
+{
     "category": "sira",
     "station": "إذاعة قصص الأنبياء",
     "ar": "إذاعة قصص الأنبياء",
@@ -27080,15 +27080,87 @@ const siraStations = [
     "url": "https://backup.qurango.net/radio/alanbiya",
     "sira_sub": "anbiya"
   },
-  {
+{
     "category": "sira",
-    "station": "إذاعة سير الصحابة",
-    "ar": "إذاعة سير الصحابة",
-    "en": "Sahabah Radio",
-    "url": "https://backup.qurango.net/radio/sahabah",
-    "sira_sub": "sahabah"
+    "station": "أبو بكر الصديق رضي الله عنه",
+    "ar": "أبو بكر الصديق رضي الله عنه",
+    "en": "Abu Bakr Al-Siddiq",
+    "url": "https://list.qurango.net/sahabah/Abu-Baker.mp3",
+    "sira_sub": "sahabah,ashara"
   },
-  {
+{
+    "category": "sira",
+    "station": "عمر بن الخطاب رضي الله عنه",
+    "ar": "عمر بن الخطاب رضي الله عنه",
+    "en": "Umar ibn Al-Khattab",
+    "url": "https://list.qurango.net/sahabah/omar.mp3",
+    "sira_sub": "sahabah,ashara"
+  },
+{
+    "category": "sira",
+    "station": "عثمان بن عفان رضي الله عنه",
+    "ar": "عثمان بن عفان رضي الله عنه",
+    "en": "Uthman ibn Affan",
+    "url": "https://list.qurango.net/sahabah/outhman-affan.mp3",
+    "sira_sub": "sahabah,ashara"
+  },
+{
+  "category": "sira",
+  "station": "علي بن أبي طالب رضي الله عنه",
+  "ar": "علي بن أبي طالب رضي الله عنه",
+  "en": "Ali ibn Abi Talib",
+  "url": "https://archive.org/download/KholefaaErrachidine_sheikhNabilAl3awadhy/4.mp3",
+  "sira_sub": "sahabah,ashara"
+},
+{
+  "category": "sira",
+  "station": "الحسن بن علي رضي الله عنه",
+  "ar": "الحسن بن علي رضي الله عنه",
+  "en": "Al-Hasan ibn Ali",
+  "url": "https://archive.org/download/20231127_20231127_0210/%D8%A2%D9%84%20%D8%A7%D9%84%D8%A8%D9%8A%D8%AA%20%20%D8%B3%D9%8A%D8%AF%D9%86%D8%A7%20%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D9%85%20%D8%A7%D9%84%D8%AD%D8%B3%D9%86%20%D8%A8%D9%86%20%D8%B9%D9%84%D9%8A%20%D8%B1%D8%B6%D9%8A%20%D8%A7%D9%84%D9%84%D9%87%20%D8%B9%D9%86%D9%87%D9%85%D8%A7.mp3",
+  "sira_sub": "sahabah"
+},
+{
+    "category": "sira",
+    "station": "طلحة بن عبيدالله التيمي رضي الله عنه",
+    "ar": "طلحة بن عبيدالله التيمي رضي الله عنه",
+    "en": "Talhah ibn Ubaydullah Al-Taymi",
+    "url": "https://list.qurango.net/sahabah/talhah-abdullah.mp3",
+    "sira_sub": "sahabah,ashara"
+  },
+{
+    "category": "sira",
+    "station": "الزبير بن العوام رضي الله عنه",
+    "ar": "الزبير بن العوام رضي الله عنه",
+    "en": "Al-Zubayr ibn Al-Awwam",
+    "url": "https://list.qurango.net/sahabah/zubair-auoam.mp3",
+    "sira_sub": "sahabah,ashara"
+  },
+{
+    "category": "sira",
+    "station": "سعد بن أبي وقاص رضي الله عنه",
+    "ar": "سعد بن أبي وقاص رضي الله عنه",
+    "en": "Saad ibn Abi Waqqas",
+    "url": "https://list.qurango.net/sahabah/saed-waqas.mp3",
+    "sira_sub": "sahabah,ashara"
+  },
+{
+    "category": "sira",
+    "station": "سعيد بن زيد رضي الله عنه",
+    "ar": "سعيد بن زيد رضي الله عنه",
+    "en": "Said ibn Zayd",
+    "url": "https://list.qurango.net/sahabah/saead-zid.mp3",
+    "sira_sub": "sahabah,ashara"
+  },
+{
+    "category": "sira",
+    "station": "عبدالرحمن بن عوف رضي الله عنه",
+    "ar": "عبدالرحمن بن عوف رضي الله عنه",
+    "en": "Abdulrahman ibn Awf",
+    "url": "https://list.qurango.net/sahabah/Bin-aouf.mp3",
+    "sira_sub": "sahabah,ashara"
+  },
+{
     "category": "sira",
     "station": "أبو عبيدة بن الجراح رضي الله عنه",
     "ar": "أبو عبيدة بن الجراح رضي الله عنه",
@@ -27098,9 +27170,9 @@ const siraStations = [
       "https://archive.org/download/27-1-128-kbps/-%20%D8%A7%D9%84%D8%B9%D8%B4%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D8%A8%D8%B4%D8%B1%D9%88%D9%86%20%D8%A8%D8%A7%D9%84%D8%AC%D9%86%D8%A9%20-%20%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9%20%2827%29%20-%20%D8%A3%D8%A8%D9%88%20%D8%B9%D8%A8%D9%8A%D8%AF%D8%A9%20%D8%A8%D9%86%20%D8%A7%D9%84%D8%AC%D8%B1%D8%A7%D8%AD%20%D8%B1%D8%B6%D9%8A%20%D8%A7%D9%84%D9%84%D9%87%20%D8%B9%D9%86%D9%87%20%28%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%201%29%20%28128%20kbps%29.mp3",
       "https://archive.org/download/28-2-128-kbps/-%20%D8%A7%D9%84%D8%B9%D8%B4%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D8%A8%D8%B4%D8%B1%D9%88%D9%86%20%D8%A8%D8%A7%D9%84%D8%AC%D9%86%D8%A9%20-%20%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9%20%2828%29%20-%20%D8%A3%D8%A8%D9%88%20%D8%B9%D8%A8%D9%8A%D8%AF%D8%A9%20%D8%A8%D9%86%20%D8%A7%D9%84%D8%AC%D8%B1%D8%A7%D8%AD%20%D8%B1%D8%B6%D9%8A%20%D8%A7%D9%84%D9%84%D9%87%20%D8%B9%D9%86%D9%87%20%28%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%202%29%20%28128%20kbps%29.mp3"
     ],
-    "sira_sub": "sahabah"
+    "sira_sub": "sahabah,ashara"
   },
-  {
+{
     "category": "sira",
     "station": "حذيفة بن اليمان رضي الله عنه",
     "ar": "حذيفة بن اليمان رضي الله عنه",
@@ -27108,7 +27180,7 @@ const siraStations = [
     "url": "https://list.qurango.net/sahabah/huthaifa-yaman.mp3",
     "sira_sub": "sahabah"
   },
-  {
+{
     "category": "sira",
     "station": "أنس بن مالك رضي الله عنه",
     "ar": "أنس بن مالك رضي الله عنه",
@@ -27116,7 +27188,7 @@ const siraStations = [
     "url": "https://list.qurango.net/sahabah/anas-malik.mp3",
     "sira_sub": "sahabah"
   },
-  {
+{
     "category": "sira",
     "station": "خالد بن الوليد رضي الله عنه",
     "ar": "خالد بن الوليد رضي الله عنه",
@@ -27124,31 +27196,839 @@ const siraStations = [
     "url": "https://list.qurango.net/sahabah/khaled-alwaleed.mp3",
     "sira_sub": "sahabah"
   },
-  {
+{
     "category": "sira",
-    "station": "صفية بنت عبد المطلب رضي الله عنها",
-    "ar": "صفية بنت عبد المطلب رضي الله عنها",
-    "en": "Safiyyah bint Abdul-Muttalib",
-    "url": "https://list.qurango.net/sahabah/safeah.mp3",
+    "station": "مصعب بن عمير رضي الله عنه",
+    "ar": "مصعب بن عمير رضي الله عنه",
+    "en": "Musab ibn Umair",
+    "url": "https://list.qurango.net/sahabah/mosab.mp3",
     "sira_sub": "sahabah"
   },
-  {
+{
+    "category": "sira",
+    "station": "عبدالله بن عتيك رضي الله عنه",
+    "ar": "عبدالله بن عتيك رضي الله عنه",
+    "en": "Abdullah ibn Atik",
+    "url": "https://list.qurango.net/sahabah/abdullah-bin-ateek.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "عبدالله بن جحش رضي الله عنه",
+    "ar": "عبدالله بن جحش رضي الله عنه",
+    "en": "Abdullah ibn Jahsh",
+    "url": "https://list.qurango.net/sahabah/abdullah-bin-gahsh.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "الصحابي العلاء بن الحضرمي رضي الله عنه — الجزء الأول",
+    "ar": "الصحابي العلاء بن الحضرمي رضي الله عنه — الجزء الأول",
+    "en": "Al-Ala ibn Al-Hadrami (Part 1) (Part 1)",
+    "url": "https://list.qurango.net/sahabah/alala-hadrami-1.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "الصحابي العلاء بن الحضرمي رضي الله عنه — الجزء الثاني",
+    "ar": "الصحابي العلاء بن الحضرمي رضي الله عنه — الجزء الثاني",
+    "en": "Al-Ala ibn Al-Hadrami (Part 2) (Part 2)",
+    "url": "https://list.qurango.net/sahabah/alala-hadrami-2.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "الصحابي العلاء بن الحضرمي رضي الله عنه — الجزء الثالث",
+    "ar": "الصحابي العلاء بن الحضرمي رضي الله عنه — الجزء الثالث",
+    "en": "Al-Ala ibn Al-Hadrami (Part 3) (Part 3)",
+    "url": "https://list.qurango.net/sahabah/alala-hadrami-3.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "المغيرة بن شعبة رضي الله عنه",
+    "ar": "المغيرة بن شعبة رضي الله عنه",
+    "en": "Al-Mughirah ibn Shubah",
+    "url": "https://list.qurango.net/sahabah/almugerh.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "معاذ بن عمرو بن الجموح وأخوه معوّذ رضي الله عنهما",
+    "ar": "معاذ بن عمرو بن الجموح وأخوه معوّذ رضي الله عنهما",
+    "en": "Muadh ibn Amr ibn Al-Jamuh and Muawwidh",
+    "url": "https://list.qurango.net/sahabah/muath-gamoh-b.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "المقداد بن عمرو رضي الله عنه",
+    "ar": "المقداد بن عمرو رضي الله عنه",
+    "en": "Al-Miqdad ibn Amr",
+    "url": "https://list.qurango.net/sahabah/mqdad.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "عمرو بن أمية الضمري رضي الله عنه",
+    "ar": "عمرو بن أمية الضمري رضي الله عنه",
+    "en": "Amr ibn Umayyah Al-Damri",
+    "url": "https://list.qurango.net/sahabah/amru-aomih.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "عبدالله بن مسعود رضي الله عنه",
+    "ar": "عبدالله بن مسعود رضي الله عنه",
+    "en": "Abdullah ibn Masud",
+    "url": "https://list.qurango.net/sahabah/abdullah-masaud.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "سلمان الفارسي رضي الله عنه",
+    "ar": "سلمان الفارسي رضي الله عنه",
+    "en": "Salman Al-Farisi",
+    "url": "https://list.qurango.net/sahabah/salman-farisi.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "عكرمة بن أبي جهل رضي الله عنه",
+    "ar": "عكرمة بن أبي جهل رضي الله عنه",
+    "en": "Ikrimah ibn Abi Jahl",
+    "url": "https://list.qurango.net/sahabah/ekremah.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "زيد الخير رضي الله عنه",
+    "ar": "زيد الخير رضي الله عنه",
+    "en": "Zayd Al-Khayr",
+    "url": "https://list.qurango.net/sahabah/zid.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "عدي بن حاتم الطائي رضي الله عنه",
+    "ar": "عدي بن حاتم الطائي رضي الله عنه",
+    "en": "Adi ibn Hatim Al-Tai",
+    "url": "https://list.qurango.net/sahabah/auday-taei.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "أبو ذر الغفاري رضي الله عنه",
+    "ar": "أبو ذر الغفاري رضي الله عنه",
+    "en": "Abu Dharr Al-Ghifari",
+    "url": "https://list.qurango.net/sahabah/abu-thar.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "عبدالله بن أم مكتوم رضي الله عنه",
+    "ar": "عبدالله بن أم مكتوم رضي الله عنه",
+    "en": "Abdullah ibn Umm Maktum",
+    "url": "https://list.qurango.net/sahabah/abdullah-maktom.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "مجزأة بن ثور السدوسي رضي الله عنه",
+    "ar": "مجزأة بن ثور السدوسي رضي الله عنه",
+    "en": "Mujza'ah ibn Thawr Al-Sadusi",
+    "url": "https://list.qurango.net/sahabah/mujzah.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "سعيد بن عامر الجمحي رضي الله عنه",
+    "ar": "سعيد بن عامر الجمحي رضي الله عنه",
+    "en": "Said ibn Amir Al-Jumahi",
+    "url": "https://list.qurango.net/sahabah/saed-jmahe.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "أسيد بن الحضير رضي الله عنه",
+    "ar": "أسيد بن الحضير رضي الله عنه",
+    "en": "Usayd ibn Al-Hudayr",
+    "url": "https://list.qurango.net/sahabah/ausaid.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "عبدالله بن عباس رضي الله عنه",
+    "ar": "عبدالله بن عباس رضي الله عنه",
+    "en": "Abdullah ibn Abbas",
+    "url": "https://list.qurango.net/sahabah/abdullah-abas.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "النعمان بن مقرن المزني رضي الله عنه",
+    "ar": "النعمان بن مقرن المزني رضي الله عنه",
+    "en": "Al-Nu'man ibn Muqarrin Al-Muzani",
+    "url": "https://list.qurango.net/sahabah/alnuaman.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "صهيب الرومي رضي الله عنه",
+    "ar": "صهيب الرومي رضي الله عنه",
+    "en": "Suhayb Al-Rumi",
+    "url": "https://list.qurango.net/sahabah/alromi.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "أبو الدرداء رضي الله عنه",
+    "ar": "أبو الدرداء رضي الله عنه",
+    "en": "Abu Al-Darda",
+    "url": "https://list.qurango.net/sahabah/Abu-drda.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "زيد بن حارثة رضي الله عنه",
+    "ar": "زيد بن حارثة رضي الله عنه",
+    "en": "Zayd ibn Harithah",
+    "url": "https://list.qurango.net/sahabah/zaid-harithah.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "أسامة بن زيد رضي الله عنه",
+    "ar": "أسامة بن زيد رضي الله عنه",
+    "en": "Usamah ibn Zayd",
+    "url": "https://list.qurango.net/sahabah/osama-zid.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "عمير بن سعد رضي الله عنه — في صغره",
+    "ar": "عمير بن سعد رضي الله عنه — في صغره",
+    "en": "Umayr ibn Saad (In His Youth) (In His Youth)",
+    "url": "https://list.qurango.net/sahabah/omair-saed.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "عمير بن سعد رضي الله عنه — في كبرة",
+    "ar": "عمير بن سعد رضي الله عنه — في كبرة",
+    "en": "Umayr ibn Saad (In His Adulthood) (In His Adulthood)",
+    "url": "https://list.qurango.net/sahabah/omair-saed-2.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "الطفيل بن عمرو الدوسي رضي الله عنه",
+    "ar": "الطفيل بن عمرو الدوسي رضي الله عنه",
+    "en": "Al-Tufayl ibn Amr Al-Dawsi",
+    "url": "https://list.qurango.net/sahabah/tofail.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "جعفر بن أبي طالب رضي الله عنه",
+    "ar": "جعفر بن أبي طالب رضي الله عنه",
+    "en": "Jafar ibn Abi Talib",
+    "url": "https://list.qurango.net/sahabah/jafar-taleb.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "أبو سفيان بن الحارث رضي الله عنه",
+    "ar": "أبو سفيان بن الحارث رضي الله عنه",
+    "en": "Abu Sufyan ibn Al-Harith",
+    "url": "https://list.qurango.net/sahabah/abu-sofian-harith.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "عقبة بن عامر الجهني رضي الله عنه",
+    "ar": "عقبة بن عامر الجهني رضي الله عنه",
+    "en": "Uqbah ibn Amir Al-Juhani",
+    "url": "https://list.qurango.net/sahabah/auqbah-jhani.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "بلال بن رباح رضي الله عنه",
+    "ar": "بلال بن رباح رضي الله عنه",
+    "en": "Bilal ibn Rabah",
+    "url": "https://list.qurango.net/sahabah/bilal.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "حبيب بن زيد الأنصاري رضي الله عنه",
+    "ar": "حبيب بن زيد الأنصاري رضي الله عنه",
+    "en": "Habib ibn Zayd Al-Ansari",
+    "url": "https://list.qurango.net/sahabah/zid-ansari.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "أبو طلحة الأنصاري رضي الله عنه",
+    "ar": "أبو طلحة الأنصاري رضي الله عنه",
+    "en": "Abu Talhah Al-Ansari",
+    "url": "https://list.qurango.net/sahabah/abu-talhah.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "وحشي بن حرب رضي الله عنه",
+    "ar": "وحشي بن حرب رضي الله عنه",
+    "en": "Wahshi ibn Harb",
+    "url": "https://list.qurango.net/sahabah/wahshy.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "عبدالله بن حذافة السهمي رضي الله عنه",
+    "ar": "عبدالله بن حذافة السهمي رضي الله عنه",
+    "en": "Abdullah ibn Hudhafah Al-Sahmi",
+    "url": "https://list.qurango.net/sahabah/abdullah-sahme.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "حكيم بن حزام رضي الله عنه",
+    "ar": "حكيم بن حزام رضي الله عنه",
+    "en": "Hakim ibn Hizam",
+    "url": "https://list.qurango.net/sahabah/hakim.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "عباد بن بشر رضي الله عنه",
+    "ar": "عباد بن بشر رضي الله عنه",
+    "en": "Abbad ibn Bishr",
+    "url": "https://list.qurango.net/sahabah/abad-bsher.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "زيد بن ثابت الأنصاري رضي الله عنه",
+    "ar": "زيد بن ثابت الأنصاري رضي الله عنه",
+    "en": "Zayd ibn Thabit Al-Ansari",
+    "url": "https://list.qurango.net/sahabah/zid-thabit.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "ربيعة بن كعب رضي الله عنه",
+    "ar": "ربيعة بن كعب رضي الله عنه",
+    "en": "Rabiah ibn Kaab",
+    "url": "https://list.qurango.net/sahabah/rabiah-kab.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "ذو البجادين رضي الله عنه",
+    "ar": "ذو البجادين رضي الله عنه",
+    "en": "Dhu Al-Bijadayn",
+    "url": "https://list.qurango.net/sahabah/tho-bagadain.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "أبو العاص بن الربيع رضي الله عنه",
+    "ar": "أبو العاص بن الربيع رضي الله عنه",
+    "en": "Abu Al-As ibn Al-Rabi",
+    "url": "https://list.qurango.net/sahabah/abu-alas-rabie.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "عاصم بن ثابت رضي الله عنه",
+    "ar": "عاصم بن ثابت رضي الله عنه",
+    "en": "Asim ibn Thabit",
+    "url": "https://list.qurango.net/sahabah/asem-thabit.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "عتبة بن غزوان رضي الله عنه",
+    "ar": "عتبة بن غزوان رضي الله عنه",
+    "en": "Utbah ibn Ghazwan",
+    "url": "https://list.qurango.net/sahabah/autbah-gazwan.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "نعيم بن مسعود رضي الله عنه",
+    "ar": "نعيم بن مسعود رضي الله عنه",
+    "en": "Nuaym ibn Masud",
+    "url": "https://list.qurango.net/sahabah/naem-masaud.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "خباب بن الأرت رضي الله عنه",
+    "ar": "خباب بن الأرت رضي الله عنه",
+    "en": "Khabbab ibn Al-Aratt",
+    "url": "https://list.qurango.net/sahabah/kabab-arat.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "الربيع بن زياد الحارثي رضي الله عنه",
+    "ar": "الربيع بن زياد الحارثي رضي الله عنه",
+    "en": "Al-Rabi ibn Ziyad Al-Harithi",
+    "url": "https://list.qurango.net/sahabah/alrabea-ziad.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "عمير بن وهب رضي الله عنه",
+    "ar": "عمير بن وهب رضي الله عنه",
+    "en": "Umayr ibn Wahb",
+    "url": "https://list.qurango.net/sahabah/aumair-wahb.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "عبدالله بن سلام رضي الله عنه",
+    "ar": "عبدالله بن سلام رضي الله عنه",
+    "en": "Abdullah ibn Salam",
+    "url": "https://list.qurango.net/sahabah/abdullah-salam.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "خالد بن سعيد بن العاص رضي الله عنه",
+    "ar": "خالد بن سعيد بن العاص رضي الله عنه",
+    "en": "Khalid ibn Said ibn Al-As",
+    "url": "https://list.qurango.net/sahabah/khaled-saed.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "سراقة بن مالك رضي الله عنه",
+    "ar": "سراقة بن مالك رضي الله عنه",
+    "en": "Suraqah ibn Malik",
+    "url": "https://list.qurango.net/sahabah/surqah-malik.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "فيروز الديلمي رضي الله عنه",
+    "ar": "فيروز الديلمي رضي الله عنه",
+    "en": "Fayruz Al-Daylami",
+    "url": "https://list.qurango.net/sahabah/fayroz-delyme.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "ثابت بن قيس الأنصاري رضي الله عنه",
+    "ar": "ثابت بن قيس الأنصاري رضي الله عنه",
+    "en": "Thabit ibn Qays Al-Ansari",
+    "url": "https://list.qurango.net/sahabah/thabit-qys.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "أبو هريرة الدوسي رضي الله عنه",
+    "ar": "أبو هريرة الدوسي رضي الله عنه",
+    "en": "Abu Hurayrah Al-Dawsi",
+    "url": "https://list.qurango.net/sahabah/abu-horairah.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "سلمة بن قيس الأشجعي رضي الله عنه",
+    "ar": "سلمة بن قيس الأشجعي رضي الله عنه",
+    "en": "Salamah ibn Qays Al-Ashjai",
+    "url": "https://list.qurango.net/sahabah/salamh-ays.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "معاذ بن جبل رضي الله عنه",
+    "ar": "معاذ بن جبل رضي الله عنه",
+    "en": "Muadh ibn Jabal",
+    "url": "https://list.qurango.net/sahabah/muoath-jabl.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "البراء بن مالك الأنصاري رضي الله عنه",
+    "ar": "البراء بن مالك الأنصاري رضي الله عنه",
+    "en": "Al-Bara ibn Malik Al-Ansari",
+    "url": "https://list.qurango.net/sahabah/albara-malik.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "سهيل بن عمرو رضي الله عنه",
+    "ar": "سهيل بن عمرو رضي الله عنه",
+    "en": "Suhayl ibn Amr",
+    "url": "https://list.qurango.net/sahabah/suahil-amro.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "جابر بن عبدالله الأنصاري رضي الله عنه",
+    "ar": "جابر بن عبدالله الأنصاري رضي الله عنه",
+    "en": "Jabir ibn Abdullah Al-Ansari",
+    "url": "https://list.qurango.net/sahabah/jaber-abullah.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "سالم مولى أبي حذيفة رضي الله عنه",
+    "ar": "سالم مولى أبي حذيفة رضي الله عنه",
+    "en": "Salim Mawla Abi Hudhayfah",
+    "url": "https://list.qurango.net/sahabah/salem-mola.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "عمرو بن العاص رضي الله عنه",
+    "ar": "عمرو بن العاص رضي الله عنه",
+    "en": "Amr ibn Al-As",
+    "url": "https://list.qurango.net/sahabah/amro-alas.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "أبو لبابة رضي الله عنه",
+    "ar": "أبو لبابة رضي الله عنه",
+    "en": "Abu Lubabah",
+    "url": "https://list.qurango.net/sahabah/abu-lobabah.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "جرير بن عبدالله البجلي رضي الله عنه",
+    "ar": "جرير بن عبدالله البجلي رضي الله عنه",
+    "en": "Jarir ibn Abdullah Al-Bajali",
+    "url": "https://list.qurango.net/sahabah/jarir-abdullah.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "أبي بن كعب الأنصاري رضي الله عنه",
+    "ar": "أبي بن كعب الأنصاري رضي الله عنه",
+    "en": "Ubay ibn Kaab Al-Ansari",
+    "url": "https://list.qurango.net/sahabah/aby-kab.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "ثمامة بن أثال رضي الله عنه",
+    "ar": "ثمامة بن أثال رضي الله عنه",
+    "en": "Thumamah ibn Uthal",
+    "url": "https://list.qurango.net/sahabah/thomamah.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "ميسرة بن مسروق العبسي رضي الله عنه",
+    "ar": "ميسرة بن مسروق العبسي رضي الله عنه",
+    "en": "Maysarah ibn Masruq Al-Absi",
+    "url": "https://list.qurango.net/sahabah/mysarah.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "حمزة بن عبدالمطلب رضي الله عنه",
+    "ar": "حمزة بن عبدالمطلب رضي الله عنه",
+    "en": "Hamzah ibn Abdul-Muttalib",
+    "url": "https://list.qurango.net/sahabah/hamzah-abdulmotaleb.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "أبو عقيل الأنيقي رضي الله عنه",
+    "ar": "أبو عقيل الأنيقي رضي الله عنه",
+    "en": "Abu Aqil Al-Aniyqi",
+    "url": "https://list.qurango.net/sahabah/abu-aqel.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "سعيد بن العاص رضي الله عنه",
+    "ar": "سعيد بن العاص رضي الله عنه",
+    "en": "Said ibn Al-As",
+    "url": "https://list.qurango.net/sahabah/saed-alas.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "جليبيب رضي الله عنه",
+    "ar": "جليبيب رضي الله عنه",
+    "en": "Julaybib",
+    "url": "https://list.qurango.net/sahabah/jolebeb.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "سعد بن معاذ رضي الله عنه",
+    "ar": "سعد بن معاذ رضي الله عنه",
+    "en": "Saad ibn Muadh",
+    "url": "https://list.qurango.net/sahabah/saed-mouath.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "شداد بن أوس الأنصاري رضي الله عنه",
+    "ar": "شداد بن أوس الأنصاري رضي الله عنه",
+    "en": "Shaddad ibn Aws Al-Ansari",
+    "url": "https://list.qurango.net/sahabah/shadad.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "عبدالله بن الزبير رضي الله عنه",
+    "ar": "عبدالله بن الزبير رضي الله عنه",
+    "en": "Abdullah ibn Al-Zubayr",
+    "url": "https://list.qurango.net/sahabah/abdullah-zubair.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "القعقاع بن عمرو رضي الله عنه",
+    "ar": "القعقاع بن عمرو رضي الله عنه",
+    "en": "Al-Qaqa ibn Amr",
+    "url": "https://list.qurango.net/sahabah/alqaqa.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "أبو أيوب الأنصاري رضي الله عنه",
+    "ar": "أبو أيوب الأنصاري رضي الله عنه",
+    "en": "Abu Ayyub Al-Ansari",
+    "url": "https://list.qurango.net/sahabah/abu-ayob.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "أبو عبيد بن مسعود الثقفي رضي الله عنه",
+    "ar": "أبو عبيد بن مسعود الثقفي رضي الله عنه",
+    "en": "Abu Ubayd ibn Masud Al-Thaqafi",
+    "url": "https://list.qurango.net/sahabah/abu-aubaidah-masaud.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "سماك بن خرشة رضي الله عنه",
+    "ar": "سماك بن خرشة رضي الله عنه",
+    "en": "Simak ibn Kharshah",
+    "url": "https://list.qurango.net/sahabah/samak.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "المثنى بن حارثة الشيباني رضي الله عنه",
+    "ar": "المثنى بن حارثة الشيباني رضي الله عنه",
+    "en": "Al-Muthanna ibn Harithah Al-Shaybani",
+    "url": "https://list.qurango.net/sahabah/almothana.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "سلمة بن الأكوع رضي الله عنه",
+    "ar": "سلمة بن الأكوع رضي الله عنه",
+    "en": "Salamah ibn Al-Akwa",
+    "url": "https://list.qurango.net/sahabah/salamah.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "أبو بصير عتبة بن أسيد رضي الله عنه",
+    "ar": "أبو بصير عتبة بن أسيد رضي الله عنه",
+    "en": "Abu Basir Utbah ibn Usayd",
+    "url": "https://list.qurango.net/sahabah/abu-baser.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "زيد بن سعنة رضي الله عنه",
+    "ar": "زيد بن سعنة رضي الله عنه",
+    "en": "Zayd ibn Sanah",
+    "url": "https://list.qurango.net/sahabah/zaid-sanah.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "عبدالله بن عمر بن الخطاب رضي الله عنه",
+    "ar": "عبدالله بن عمر بن الخطاب رضي الله عنه",
+    "en": "Abdullah ibn Umar ibn Al-Khattab",
+    "url": "https://list.qurango.net/sahabah/abdullah-omar.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "عمرو بن الجموح رضي الله عنه",
+    "ar": "عمرو بن الجموح رضي الله عنه",
+    "en": "Amr ibn Al-Jamuh",
+    "url": "https://list.qurango.net/sahabah/amro-jamoh.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "طليحة بن خويلد الأسدي رضي الله عنه",
+    "ar": "طليحة بن خويلد الأسدي رضي الله عنه",
+    "en": "Tulayha ibn Khuwaylid Al-Asadi",
+    "url": "https://list.qurango.net/sahabah/tolaiahh.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "عبادة بن الصامت رضي الله عنه",
+    "ar": "عبادة بن الصامت رضي الله عنه",
+    "en": "Ubadah ibn Al-Samit",
+    "url": "https://list.qurango.net/sahabah/aubadah.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "يزيد بن أبي سفيان رضي الله عنه",
+    "ar": "يزيد بن أبي سفيان رضي الله عنه",
+    "en": "Yazid ibn Abi Sufyan",
+    "url": "https://list.qurango.net/sahabah/yazed-sofian.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "العباس بن عبدالمطلب رضي الله عنه",
+    "ar": "العباس بن عبدالمطلب رضي الله عنه",
+    "en": "Al-Abbas ibn Abdul-Muttalib",
+    "url": "https://list.qurango.net/sahabah/alabas.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "أنس بن النضر النجاري رضي الله عنه",
+    "ar": "أنس بن النضر النجاري رضي الله عنه",
+    "en": "Anas ibn Al-Nadr Al-Najjari",
+    "url": "https://list.qurango.net/sahabah/anas-alnjary.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "رافع بن عمير الطائي رضي الله عنه",
+    "ar": "رافع بن عمير الطائي رضي الله عنه",
+    "en": "Rafi ibn Umayr Al-Tai",
+    "url": "https://list.qurango.net/sahabah/rafa-taei.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "عثمان بن مظعون رضي الله عنه",
+    "ar": "عثمان بن مظعون رضي الله عنه",
+    "en": "Uthman ibn Mazun",
+    "url": "https://list.qurango.net/sahabah/outhman-mathon.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "كعب بن مالك رضي الله عنه",
+    "ar": "كعب بن مالك رضي الله عنه",
+    "en": "Kaab ibn Malik",
+    "url": "https://list.qurango.net/sahabah/kab-malik.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "تميم الداري رضي الله عنه",
+    "ar": "تميم الداري رضي الله عنه",
+    "en": "Tamim Al-Dari",
+    "url": "https://list.qurango.net/sahabah/tamim-dary.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "آل ياسر رضي الله عنهم",
+    "ar": "آل ياسر رضي الله عنهم",
+    "en": "The Family of Yasir",
+    "url": "https://list.qurango.net/sahabah/alyaser.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "يوم الرجيع",
+    "ar": "يوم الرجيع",
+    "en": "The Day of Al-Raji",
+    "url": "https://list.qurango.net/sahabah/yaom-arajea.mp3",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "إذاعة سير الصحابة",
+    "ar": "إذاعة سير الصحابة",
+    "en": "Sahabah Radio",
+    "url": "https://backup.qurango.net/radio/sahabah",
+    "sira_sub": "sahabah"
+  },
+{
+    "category": "sira",
+    "station": "نسيبة المازنية رضي الله عنها",
+    "ar": "نسيبة المازنية رضي الله عنها",
+    "en": "Nusaybah Al-Maziniyyah",
+    "url": "https://list.qurango.net/sahabah/nasebah.mp3",
+    "sira_sub": "sahabiyat"
+  },
+{
+    "category": "sira",
+    "station": "رملة بنت أبي سفيان رضي الله عنها",
+    "ar": "رملة بنت أبي سفيان رضي الله عنها",
+    "en": "Ramlah bint Abi Sufyan",
+    "url": "https://list.qurango.net/sahabah/ramlah.mp3",
+    "sira_sub": "sahabiyat"
+  },
+{
+    "category": "sira",
+    "station": "أم سلمة رضي الله عنها",
+    "ar": "أم سلمة رضي الله عنها",
+    "en": "Umm Salamah",
+    "url": "https://list.qurango.net/sahabah/um-salamah.mp3",
+    "sira_sub": "sahabiyat"
+  },
+{
     "category": "sira",
     "station": "فاطمة بنت رسول الله ﷺ",
     "ar": "فاطمة بنت رسول الله ﷺ",
     "en": "Fatima bint Muhammad",
     "url": "https://list.qurango.net/sahabah/fatemah.mp3",
-    "sira_sub": "sahabah"
+    "sira_sub": "sahabiyat"
   },
-  {
+{
+    "category": "sira",
+    "station": "صفية بنت عبد المطلب رضي الله عنها",
+    "ar": "صفية بنت عبد المطلب رضي الله عنها",
+    "en": "Safiyyah bint Abdul-Muttalib",
+    "url": "https://list.qurango.net/sahabah/safeah.mp3",
+    "sira_sub": "sahabiyat"
+  },
+{
+    "category": "sira",
+    "station": "حليمة السعدية رضي الله عنها",
+    "ar": "حليمة السعدية رضي الله عنها",
+    "en": "Halimah Al-Sadiyah",
+    "url": "https://list.qurango.net/sahabah/halemah.mp3",
+    "sira_sub": "sahabiyat"
+  },
+{
+    "category": "sira",
+    "station": "أسماء بنت أبي بكر رضي الله عنها",
+    "ar": "أسماء بنت أبي بكر رضي الله عنها",
+    "en": "Asma bint Abi Bakr",
+    "url": "https://list.qurango.net/sahabah/asma.mp3",
+    "sira_sub": "sahabiyat"
+  },
+{
     "category": "sira",
     "station": "الرميساء بنت ملحان رضي الله عنها",
     "ar": "الرميساء بنت ملحان رضي الله عنها",
     "en": "Rumaisa bint Milhan",
     "url": "https://list.qurango.net/sahabah/goaysa.mp3",
-    "sira_sub": "sahabah"
+    "sira_sub": "sahabiyat"
   },
-  {
+{
   "category": "sira",
   "station": "التابعي: أويس بن عامر القرني رضي الله عنه",
   "ar": "التابعي: أويس بن عامر القرني رضي الله عنه",
@@ -27196,14 +28076,262 @@ const siraStations = [
   "url": "https://archive.org/download/20260520_20260520_2140/%D9%85%D8%AD%D9%85%D8%AF%20%D8%A8%D9%86%20%D8%B3%D9%8A%D8%B1%D9%8A%D9%86%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87.mp3",
   "sira_sub": "tabi3een"
 },
-  {
+{
     "category": "sira",
     "station": "التابعي: عروة بن الزبير رضي الله عنه",
     "ar": "التابعي: عروة بن الزبير رضي الله عنه",
     "en": "Urwa ibn al-Zubayr (Tabi'i)",
     "url": "https://list.qurango.net/sahabah/auroh-zbir.mp3",
     "sira_sub": "tabi3een"
-  }
+  },
+{
+  "category": "sira",
+  "station": "التابعي: عطاء بن أبي رباح رحمه الله",
+  "ar": "التابعي: عطاء بن أبي رباح رحمه الله",
+  "en": "Ata ibn Abi Rabah (Tabi'i)",
+  "url": "https://archive.org/download/vtt-54cde7b3ab1947a3b055/%D8%B5%D9%88%D8%B1%20%D9%85%D9%86%20%D8%AD%D9%8A%D8%A7%D8%A9%20%D8%A7%D9%84%D8%AA%D8%A7%D8%A8%D8%B9%D9%8A%D9%86%20%20%D8%AF.%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86%20%D8%B1%D8%A3%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D8%A7%D8%B4%D8%A7%20%20%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9%20%281%29%20%20%D8%B9%D8%B7%D8%A7%D8%A1%20%D8%A8%D9%86%20%D8%A3%D8%A8%D9%8A%20%D8%B1%D8%A8%D8%A7%D8%AD%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87.mp3",
+  "sira_sub": "tabi3een"
+},
+{
+  "category": "sira",
+  "station": "التابعي: عامر بن عبد الله التميمي رحمه الله",
+  "ar": "التابعي: عامر بن عبد الله التميمي رحمه الله",
+  "en": "Amir ibn Abdullah Al-Tamimi (Tabi'i)",
+  "url": "https://archive.org/download/vtt-54cde7b3ab1947a3b055/%D8%B5%D9%88%D8%B1%20%D9%85%D9%86%20%D8%AD%D9%8A%D8%A7%D8%A9%20%D8%A7%D9%84%D8%AA%D8%A7%D8%A8%D8%B9%D9%8A%D9%86%20%20%D8%AF.%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86%20%D8%B1%D8%A3%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D8%A7%D8%B4%D8%A7%20%20%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9%20%282%29%20%20%20%D8%B9%D8%A7%D9%85%D8%B1%20%D8%A8%D9%86%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%84%D9%87%20%D8%A7%D9%84%D8%AA%D9%85%D9%8A%D9%85%D9%8A%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87.mp3",
+  "sira_sub": "tabi3een"
+},
+{
+  "category": "sira",
+  "station": "التابعي: الربيع بن خثيم رحمه الله",
+  "ar": "التابعي: الربيع بن خثيم رحمه الله",
+  "en": "Al-Rabi ibn Khuthaym (Tabi'i)",
+  "url": "https://archive.org/download/vtt-54cde7b3ab1947a3b055/%D8%B5%D9%88%D8%B1%20%D9%85%D9%86%20%D8%AD%D9%8A%D8%A7%D8%A9%20%D8%A7%D9%84%D8%AA%D8%A7%D8%A8%D8%B9%D9%8A%D9%86%20%20%D8%AF.%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86%20%D8%B1%D8%A3%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D8%A7%D8%B4%D8%A7%20%20%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9%20%284%29%20%20%D8%A7%D9%84%D8%B1%D8%A8%D9%8A%D8%B9%20%D8%A8%D9%86%20%D8%AE%D8%AB%D9%8A%D9%85%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87.mp3",
+  "sira_sub": "tabi3een"
+},
+{
+  "category": "sira",
+  "station": "التابعي: إياس بن معاوية المزني رحمه الله",
+  "ar": "التابعي: إياس بن معاوية المزني رحمه الله",
+  "en": "Iyas ibn Muawiyah Al-Muzani (Tabi'i)",
+  "url": "https://archive.org/download/vtt-54cde7b3ab1947a3b055/%D8%B5%D9%88%D8%B1%20%D9%85%D9%86%20%D8%AD%D9%8A%D8%A7%D8%A9%20%D8%A7%D9%84%D8%AA%D8%A7%D8%A8%D8%B9%D9%8A%D9%86%20%20%D8%AF.%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86%20%D8%B1%D8%A3%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D8%A7%D8%B4%D8%A7%20%20%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9%20%285%29%20%20%D8%A5%D9%8A%D8%A7%D8%B3%20%D8%A8%D9%86%20%D9%85%D8%B9%D8%A7%D9%88%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D8%B2%D9%86%D9%8A%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87.mp3",
+  "sira_sub": "tabi3een"
+},
+{
+  "category": "sira",
+  "station": "التابعي: الحسن البصري رحمه الله",
+  "ar": "التابعي: الحسن البصري رحمه الله",
+  "en": "Al-Hasan Al-Basri (Tabi'i)",
+  "url": "https://archive.org/download/vtt-54cde7b3ab1947a3b055/%D8%B5%D9%88%D8%B1%20%D9%85%D9%86%20%D8%AD%D9%8A%D8%A7%D8%A9%20%D8%A7%D9%84%D8%AA%D8%A7%D8%A8%D8%B9%D9%8A%D9%86%20%20%D8%AF.%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86%20%D8%B1%D8%A3%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D8%A7%D8%B4%D8%A7%20%20%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9%20%287%29%20%20%D8%A7%D9%84%D8%AD%D8%B3%D9%86%20%D8%A7%D9%84%D8%A8%D8%B5%D8%B1%D9%8A%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87.mp3",
+  "sira_sub": "tabi3een"
+},
+{
+  "category": "sira",
+  "station": "التابعي: شريح القاضي رحمه الله",
+  "ar": "التابعي: شريح القاضي رحمه الله",
+  "en": "Shurayh Al-Qadi (Tabi'i)",
+  "url": "https://archive.org/download/vtt-54cde7b3ab1947a3b055/%D8%B5%D9%88%D8%B1%20%D9%85%D9%86%20%D8%AD%D9%8A%D8%A7%D8%A9%20%D8%A7%D9%84%D8%AA%D8%A7%D8%A8%D8%B9%D9%8A%D9%86%20%20%D8%AF.%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86%20%D8%B1%D8%A3%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D8%A7%D8%B4%D8%A7%20%20%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9%20%288%29%20%20%D8%B4%D8%B1%D9%8A%D8%AD%20%D8%A7%D9%84%D9%82%D8%A7%D8%B6%D9%8A%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87.mp3",
+  "sira_sub": "tabi3een"
+},
+{
+  "category": "sira",
+  "station": "التابعي: ربيعة الرأي رحمه الله — الأول",
+  "ar": "التابعي: ربيعة الرأي رحمه الله — الأول",
+  "en": "Rabi'ah Al-Ra'y (Tabi'i) (الأول)",
+  "url": "https://archive.org/download/vtt-54cde7b3ab1947a3b055/%D8%B5%D9%88%D8%B1%20%D9%85%D9%86%20%D8%AD%D9%8A%D8%A7%D8%A9%20%D8%A7%D9%84%D8%AA%D8%A7%D8%A8%D8%B9%D9%8A%D9%86%20%20%D8%AF.%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86%20%D8%B1%D8%A3%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D8%A7%D8%B4%D8%A7%20%20%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9%20%2810%29%20%20%D8%B1%D8%A8%D9%8A%D8%B9%D8%A9%20%D8%A7%D9%84%D8%B1%D8%A3%D9%8A%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%20%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%201.mp3",
+  "sira_sub": "tabi3een"
+},
+{
+  "category": "sira",
+  "station": "التابعي: ربيعة الرأي رحمه الله — الثاني",
+  "ar": "التابعي: ربيعة الرأي رحمه الله — الثاني",
+  "en": "Rabi'ah Al-Ra'y (Tabi'i) (الثاني)",
+  "url": "https://archive.org/download/vtt-54cde7b3ab1947a3b055/%D8%B5%D9%88%D8%B1%20%D9%85%D9%86%20%D8%AD%D9%8A%D8%A7%D8%A9%20%D8%A7%D9%84%D8%AA%D8%A7%D8%A8%D8%B9%D9%8A%D9%86%20%20%D8%AF.%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86%20%D8%B1%D8%A3%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D8%A7%D8%B4%D8%A7%20%20%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9%20%2811%29%20%20%D8%B1%D8%A8%D9%8A%D8%B9%D8%A9%20%D8%A7%D9%84%D8%B1%D8%A3%D9%8A%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%20%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%202.mp3",
+  "sira_sub": "tabi3een"
+},
+{
+  "category": "sira",
+  "station": "التابعي: رجاء بن حيوة رحمه الله",
+  "ar": "التابعي: رجاء بن حيوة رحمه الله",
+  "en": "Raja ibn Haywah (Tabi'i)",
+  "url": "https://archive.org/download/vtt-54cde7b3ab1947a3b055/%D8%B5%D9%88%D8%B1%20%D9%85%D9%86%20%D8%AD%D9%8A%D8%A7%D8%A9%20%D8%A7%D9%84%D8%AA%D8%A7%D8%A8%D8%B9%D9%8A%D9%86%20%20%D8%AF.%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86%20%D8%B1%D8%A3%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D8%A7%D8%B4%D8%A7%20%20%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9%20%2812%29%20%20%D8%B1%D8%AC%D8%A7%D8%A1%20%D8%A8%D9%86%20%D8%AD%D9%8A%D9%88%D8%A9%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87.mp3",
+  "sira_sub": "tabi3een"
+},
+{
+  "category": "sira",
+  "station": "التابعي: عامر بن شراحبيل الشعبي رحمه الله",
+  "ar": "التابعي: عامر بن شراحبيل الشعبي رحمه الله",
+  "en": "Amir ibn Sharahil Al-Shabi (Tabi'i)",
+  "url": "https://archive.org/download/vtt-54cde7b3ab1947a3b055/%D8%B5%D9%88%D8%B1%20%D9%85%D9%86%20%D8%AD%D9%8A%D8%A7%D8%A9%20%D8%A7%D9%84%D8%AA%D8%A7%D8%A8%D8%B9%D9%8A%D9%86%20%20%D8%AF.%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86%20%D8%B1%D8%A3%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D8%A7%D8%B4%D8%A7%20%20%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9%20%2813%29%20%20%D8%B9%D8%A7%D9%85%D8%B1%20%D8%A8%D9%86%20%D8%B4%D8%B1%D8%A7%D8%AD%D8%A8%D9%8A%D9%84%20%28%D8%A7%D9%84%D8%B4%D8%B9%D8%A8%D9%8A%29%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87.mp3",
+  "sira_sub": "tabi3een"
+},
+{
+  "category": "sira",
+  "station": "التابعي: سلمة بن دينار (أبو حازم) رحمه الله",
+  "ar": "التابعي: سلمة بن دينار (أبو حازم) رحمه الله",
+  "en": "Salamah ibn Dinar (Abu Hazim) (Tabi'i)",
+  "url": "https://archive.org/download/vtt-54cde7b3ab1947a3b055/%D8%B5%D9%88%D8%B1%20%D9%85%D9%86%20%D8%AD%D9%8A%D8%A7%D8%A9%20%D8%A7%D9%84%D8%AA%D8%A7%D8%A8%D8%B9%D9%8A%D9%86%20%20%D8%AF.%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86%20%D8%B1%D8%A3%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D8%A7%D8%B4%D8%A7%20%20%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9%20%2814%29%20%20%D8%B3%D9%84%D9%85%D8%A9%20%D8%A8%D9%86%20%D8%AF%D9%8A%D9%86%D8%A7%D8%B1%20%28%D8%A3%D8%A8%D9%88%20%D8%AD%D8%A7%D8%B2%D9%85%29%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87.mp3",
+  "sira_sub": "tabi3een"
+},
+{
+  "category": "sira",
+  "station": "التابعي: سعيد بن جبير رحمه الله",
+  "ar": "التابعي: سعيد بن جبير رحمه الله",
+  "en": "Said ibn Jubayr (Tabi'i)",
+  "url": "https://archive.org/download/vtt-54cde7b3ab1947a3b055/%D8%B5%D9%88%D8%B1%20%D9%85%D9%86%20%D8%AD%D9%8A%D8%A7%D8%A9%20%D8%A7%D9%84%D8%AA%D8%A7%D8%A8%D8%B9%D9%8A%D9%86%20%20%D8%AF.%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86%20%D8%B1%D8%A3%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D8%A7%D8%B4%D8%A7%20%20%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9%20%2816%29%20%20%D8%B3%D8%B9%D9%8A%D8%AF%20%D8%A8%D9%86%20%D8%AC%D8%A8%D9%8A%D8%B1%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87.mp3",
+  "sira_sub": "tabi3een"
+},
+{
+  "category": "sira",
+  "station": "التابعي: محمد بن واسع الأزدي رحمه الله — الأول",
+  "ar": "التابعي: محمد بن واسع الأزدي رحمه الله — الأول",
+  "en": "Muhammad ibn Wasi Al-Azdi (Tabi'i) (الأول)",
+  "url": "https://archive.org/download/vtt-54cde7b3ab1947a3b055/%D8%B5%D9%88%D8%B1%20%D9%85%D9%86%20%D8%AD%D9%8A%D8%A7%D8%A9%20%D8%A7%D9%84%D8%AA%D8%A7%D8%A8%D8%B9%D9%8A%D9%86%20%20%D8%AF.%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86%20%D8%B1%D8%A3%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D8%A7%D8%B4%D8%A7%20%20%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9%20%2817%29%20%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%A8%D9%86%20%D9%88%D8%A7%D8%B3%D8%B9%20%D8%A7%D9%84%D8%A3%D8%B2%D8%AF%D9%8A%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%20%28%D8%AC1%29.mp3",
+  "sira_sub": "tabi3een"
+},
+{
+  "category": "sira",
+  "station": "التابعي: محمد بن واسع الأزدي رحمه الله — الثاني",
+  "ar": "التابعي: محمد بن واسع الأزدي رحمه الله — الثاني",
+  "en": "Muhammad ibn Wasi Al-Azdi (Tabi'i) (الثاني)",
+  "url": "https://archive.org/download/vtt-54cde7b3ab1947a3b055/%D8%B5%D9%88%D8%B1%20%D9%85%D9%86%20%D8%AD%D9%8A%D8%A7%D8%A9%20%D8%A7%D9%84%D8%AA%D8%A7%D8%A8%D8%B9%D9%8A%D9%86%20%20%D8%AF.%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86%20%D8%B1%D8%A3%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D8%A7%D8%B4%D8%A7%20%20%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9%20%2818%29%20%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%A8%D9%86%20%D9%88%D8%A7%D8%B3%D8%B9%20%D8%A7%D9%84%D8%A3%D8%B2%D8%AF%D9%8A%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%20%28%D8%AC2%29.mp3",
+  "sira_sub": "tabi3een"
+},
+{
+  "category": "sira",
+  "station": "التابعي: عمر بن عبد العزيز رحمه الله — الأول",
+  "ar": "التابعي: عمر بن عبد العزيز رحمه الله — الأول",
+  "en": "Umar ibn Abd al-Aziz (Tabi'i) (الأول)",
+  "url": "https://archive.org/download/vtt-54cde7b3ab1947a3b055/%D8%B5%D9%88%D8%B1%20%D9%85%D9%86%20%D8%AD%D9%8A%D8%A7%D8%A9%20%D8%A7%D9%84%D8%AA%D8%A7%D8%A8%D8%B9%D9%8A%D9%86%20%20%D8%AF.%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86%20%D8%B1%D8%A3%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D8%A7%D8%B4%D8%A7%20%20%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9%20%2819%29%20%20%D8%B9%D9%85%D8%B1%20%D8%A8%D9%86%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B9%D8%B2%D9%8A%D8%B2%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87.mp3",
+  "sira_sub": "tabi3een"
+},
+{
+  "category": "sira",
+  "station": "التابعي: طاووس بن كيسان رحمه الله — الأول",
+  "ar": "التابعي: طاووس بن كيسان رحمه الله — الأول",
+  "en": "Tawus ibn Kaysan (Tabi'i) (الأول)",
+  "url": "https://archive.org/download/vtt-54cde7b3ab1947a3b055/%D8%B5%D9%88%D8%B1%20%D9%85%D9%86%20%D8%AD%D9%8A%D8%A7%D8%A9%20%D8%A7%D9%84%D8%AA%D8%A7%D8%A8%D8%B9%D9%8A%D9%86%20%20%D8%AF.%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86%20%D8%B1%D8%A3%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D8%A7%D8%B4%D8%A7%20%20%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9%20%2821%29%20%20%20%D8%B7%D8%A7%D9%88%D9%88%D8%B3%20%D8%A8%D9%86%20%D9%83%D9%8A%D8%B3%D8%A7%D9%86%20%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%20%28%D8%AC%201%29.mp3",
+  "sira_sub": "tabi3een"
+},
+{
+  "category": "sira",
+  "station": "التابعي: طاووس بن كيسان رحمه الله — الثاني",
+  "ar": "التابعي: طاووس بن كيسان رحمه الله — الثاني",
+  "en": "Tawus ibn Kaysan (Tabi'i) (الثاني)",
+  "url": "https://archive.org/download/vtt-54cde7b3ab1947a3b055/%D8%B5%D9%88%D8%B1%20%D9%85%D9%86%20%D8%AD%D9%8A%D8%A7%D8%A9%20%D8%A7%D9%84%D8%AA%D8%A7%D8%A8%D8%B9%D9%8A%D9%86%20%20%D8%AF.%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86%20%D8%B1%D8%A3%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D8%A7%D8%B4%D8%A7%20%20%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9%20%2822%29%20%20%20%D8%B7%D8%A7%D9%88%D9%88%D8%B3%20%D8%A8%D9%86%20%D9%83%D9%8A%D8%B3%D8%A7%D9%86%20%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%20%28%D8%AC%202%29.mp3",
+  "sira_sub": "tabi3een"
+},
+{
+  "category": "sira",
+  "station": "التابعي: القاسم بن محمد بن أبي بكر رحمه الله",
+  "ar": "التابعي: القاسم بن محمد بن أبي بكر رحمه الله",
+  "en": "Al-Qasim ibn Muhammad ibn Abi Bakr (Tabi'i)",
+  "url": "https://archive.org/download/vtt-54cde7b3ab1947a3b055/%D8%B5%D9%88%D8%B1%20%D9%85%D9%86%20%D8%AD%D9%8A%D8%A7%D8%A9%20%D8%A7%D9%84%D8%AA%D8%A7%D8%A8%D8%B9%D9%8A%D9%86%20%20%D8%AF.%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86%20%D8%B1%D8%A3%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D8%A7%D8%B4%D8%A7%20%20%D8%AD%20%2823%29%20%20%D8%A7%D9%84%D9%82%D8%A7%D8%B3%D9%85%20%D8%A8%D9%86%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%A8%D9%86%20%D8%A3%D8%A8%D9%8A%20%D8%A8%D9%83%D8%B1%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87.mp3",
+  "sira_sub": "tabi3een"
+},
+{
+  "category": "sira",
+  "station": "التابعي: صلة بن أشيم العدوي رحمه الله",
+  "ar": "التابعي: صلة بن أشيم العدوي رحمه الله",
+  "en": "Silah ibn Ashim Al-Adawi (Tabi'i)",
+  "url": "https://archive.org/download/vtt-54cde7b3ab1947a3b055/%D8%B5%D9%88%D8%B1%20%D9%85%D9%86%20%D8%AD%D9%8A%D8%A7%D8%A9%20%D8%A7%D9%84%D8%AA%D8%A7%D8%A8%D8%B9%D9%8A%D9%86%20%20%D8%AF.%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86%20%D8%B1%D8%A3%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D8%A7%D8%B4%D8%A7%20%20%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9%20%2824%29%20%20%20%D8%B5%D9%84%D8%A9%20%D8%A8%D9%86%20%D8%A3%D8%B4%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D8%AF%D9%88%D9%8A%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87.mp3",
+  "sira_sub": "tabi3een"
+},
+{
+  "category": "sira",
+  "station": "التابعي: عمر بن عبد العزيز رحمه الله — الثاني",
+  "ar": "التابعي: عمر بن عبد العزيز رحمه الله — الثاني",
+  "en": "Umar ibn Abd al-Aziz (Tabi'i) (الثاني)",
+  "url": "https://archive.org/download/vtt-54cde7b3ab1947a3b055/%D8%B5%D9%88%D8%B1%20%D9%85%D9%86%20%D8%AD%D9%8A%D8%A7%D8%A9%20%D8%A7%D9%84%D8%AA%D8%A7%D8%A8%D8%B9%D9%8A%D9%86%20%20%D8%AF.%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86%20%D8%B1%D8%A3%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D8%A7%D8%B4%D8%A7%20%20%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9%20%2825%29%20%20%D8%B9%D9%85%D8%B1%20%D8%A8%D9%86%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B9%D8%B2%D9%8A%D8%B2%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87.mp3",
+  "sira_sub": "tabi3een"
+},
+{
+  "category": "sira",
+  "station": "التابعي: أبو مسلم الخولاني رحمه الله",
+  "ar": "التابعي: أبو مسلم الخولاني رحمه الله",
+  "en": "Abu Muslim Al-Khawlani (Tabi'i)",
+  "url": "https://archive.org/download/vtt-54cde7b3ab1947a3b055/%D8%B5%D9%88%D8%B1%20%D9%85%D9%86%20%D8%AD%D9%8A%D8%A7%D8%A9%20%D8%A7%D9%84%D8%AA%D8%A7%D8%A8%D8%B9%D9%8A%D9%86%20%20%D8%AF.%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86%20%D8%B1%D8%A3%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D8%A7%D8%B4%D8%A7%20%20%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9%20%2827%29%20%20%D8%A3%D8%A8%D9%88%20%D9%85%D8%B3%D9%84%D9%85%20%D8%A7%D9%84%D8%AE%D9%88%D9%84%D8%A7%D9%86%D9%8A%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87.mp3",
+  "sira_sub": "tabi3een"
+},
+{
+  "category": "sira",
+  "station": "التابعي: سالم بن عبد الله بن عمر رحمه الله — الأول",
+  "ar": "التابعي: سالم بن عبد الله بن عمر رحمه الله — الأول",
+  "en": "Salim ibn Abdullah ibn Umar (Tabi'i) (الأول)",
+  "url": "https://archive.org/download/vtt-54cde7b3ab1947a3b055/%D8%B5%D9%88%D8%B1%20%D9%85%D9%86%20%D8%AD%D9%8A%D8%A7%D8%A9%20%D8%A7%D9%84%D8%AA%D8%A7%D8%A8%D8%B9%D9%8A%D9%86%20%20%D8%AF.%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86%20%D8%B1%D8%A3%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D8%A7%D8%B4%D8%A7%20%20%D8%AD%20%2828%29%20%20%D8%B3%D8%A7%D9%84%D9%85%20%D8%A8%D9%86%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%84%D9%87%20%D8%A8%D9%86%20%D8%B9%D9%85%D8%B1%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%20%D8%AC%20%281%29.mp3",
+  "sira_sub": "tabi3een"
+},
+{
+  "category": "sira",
+  "station": "التابعي: سالم بن عبد الله بن عمر رحمه الله — الثاني",
+  "ar": "التابعي: سالم بن عبد الله بن عمر رحمه الله — الثاني",
+  "en": "Salim ibn Abdullah ibn Umar (Tabi'i) (الثاني)",
+  "url": "https://archive.org/download/vtt-54cde7b3ab1947a3b055/%D8%B5%D9%88%D8%B1%20%D9%85%D9%86%20%D8%AD%D9%8A%D8%A7%D8%A9%20%D8%A7%D9%84%D8%AA%D8%A7%D8%A8%D8%B9%D9%8A%D9%86%20%20%D8%AF.%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86%20%D8%B1%D8%A3%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D8%A7%D8%B4%D8%A7%20%20%D8%AD%20%2829%29%20%20%D8%B3%D8%A7%D9%84%D9%85%20%D8%A8%D9%86%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%84%D9%87%20%D8%A8%D9%86%20%D8%B9%D9%85%D8%B1%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%20%D8%AC%20%282%29.mp3",
+  "sira_sub": "tabi3een"
+},
+{
+  "category": "sira",
+  "station": "التابعي: عبد الرحمن الغافقي رحمه الله — الأول",
+  "ar": "التابعي: عبد الرحمن الغافقي رحمه الله — الأول",
+  "en": "Abd al-Rahman Al-Ghafiqi (Tabi'i) (الأول)",
+  "url": "https://archive.org/download/vtt-54cde7b3ab1947a3b055/%D8%B5%D9%88%D8%B1%20%D9%85%D9%86%20%D8%AD%D9%8A%D8%A7%D8%A9%20%D8%A7%D9%84%D8%AA%D8%A7%D8%A8%D8%B9%D9%8A%D9%86%20%20%D8%AF.%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86%20%D8%B1%D8%A3%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D8%A7%D8%B4%D8%A7%20%20%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9%20%2830%29%20%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86%20%D8%A7%D9%84%D8%BA%D8%A7%D9%81%D9%82%D9%8A%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%20%D8%AC%20%281%29.mp3",
+  "sira_sub": "tabi3een"
+},
+{
+  "category": "sira",
+  "station": "التابعي: عبد الرحمن الغافقي رحمه الله — الثاني",
+  "ar": "التابعي: عبد الرحمن الغافقي رحمه الله — الثاني",
+  "en": "Abd al-Rahman Al-Ghafiqi (Tabi'i) (الثاني)",
+  "url": "https://archive.org/download/vtt-54cde7b3ab1947a3b055/%D8%B5%D9%88%D8%B1%20%D9%85%D9%86%20%D8%AD%D9%8A%D8%A7%D8%A9%20%D8%A7%D9%84%D8%AA%D8%A7%D8%A8%D8%B9%D9%8A%D9%86%20%20%D8%AF.%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86%20%D8%B1%D8%A3%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D8%A7%D8%B4%D8%A7%20%20%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9%20%2831%29%20%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86%20%D8%A7%D9%84%D8%BA%D8%A7%D9%81%D9%82%D9%8A%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%20%D8%AC%20%282%29.mp3",
+  "sira_sub": "tabi3een"
+},
+{
+  "category": "sira",
+  "station": "التابعي: النجاشي (أصحمة بن أبجر) رحمه الله",
+  "ar": "التابعي: النجاشي (أصحمة بن أبجر) رحمه الله",
+  "en": "Al-Najashi (Ashamah ibn Abjar) (Tabi'i)",
+  "url": "https://archive.org/download/vtt-54cde7b3ab1947a3b055/%D8%B5%D9%88%D8%B1%20%D9%85%D9%86%20%D8%AD%D9%8A%D8%A7%D8%A9%20%D8%A7%D9%84%D8%AA%D8%A7%D8%A8%D8%B9%D9%8A%D9%86%20%20%D8%AF.%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86%20%D8%B1%D8%A3%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D8%A7%D8%B4%D8%A7%20%20%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9%20%2832%29%20%20%D8%A7%D9%84%D9%86%D8%AC%D8%A7%D8%B4%D9%8A%20%28%D8%A3%D8%B5%D8%AD%D9%85%D8%A9%20%D8%A8%D9%86%20%D8%A3%D8%A8%D8%AC%D8%B1%29%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87.mp3",
+  "sira_sub": "tabi3een"
+},
+{
+  "category": "sira",
+  "station": "التابعي: رفيع بن مهران رحمه الله",
+  "ar": "التابعي: رفيع بن مهران رحمه الله",
+  "en": "Rafi ibn Mihran (Tabi'i)",
+  "url": "https://archive.org/download/vtt-54cde7b3ab1947a3b055/%D8%B5%D9%88%D8%B1%20%D9%85%D9%86%20%D8%AD%D9%8A%D8%A7%D8%A9%20%D8%A7%D9%84%D8%AA%D8%A7%D8%A8%D8%B9%D9%8A%D9%86%20%20%D8%AF.%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86%20%D8%B1%D8%A3%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D8%A7%D8%B4%D8%A7%20%20%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9%20%2833%29%20%20%D8%B1%D9%81%D9%8A%D8%B9%20%D8%A8%D9%86%20%D9%85%D9%87%D8%B1%D8%A7%D9%86%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87.mp3",
+  "sira_sub": "tabi3een"
+},
+{
+  "category": "sira",
+  "station": "التابعي: الأحنف بن قيس رحمه الله — الأول",
+  "ar": "التابعي: الأحنف بن قيس رحمه الله — الأول",
+  "en": "Al-Ahnaf ibn Qays (Tabi'i) (الأول)",
+  "url": "https://archive.org/download/vtt-54cde7b3ab1947a3b055/%D8%B5%D9%88%D8%B1%20%D9%85%D9%86%20%D8%AD%D9%8A%D8%A7%D8%A9%20%D8%A7%D9%84%D8%AA%D8%A7%D8%A8%D8%B9%D9%8A%D9%86%20%20%D8%AF.%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86%20%D8%B1%D8%A3%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D8%A7%D8%B4%D8%A7%20%20%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9%20%2834%29%20%20%D8%A7%D9%84%D8%A3%D8%AD%D9%86%D9%81%20%D8%A8%D9%86%20%D9%82%D9%8A%D8%B3%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%20%D8%AC%20%281%29.mp3",
+  "sira_sub": "tabi3een"
+},
+{
+  "category": "sira",
+  "station": "التابعي: الأحنف بن قيس رحمه الله — الثاني",
+  "ar": "التابعي: الأحنف بن قيس رحمه الله — الثاني",
+  "en": "Al-Ahnaf ibn Qays (Tabi'i) (الثاني)",
+  "url": "https://archive.org/download/vtt-54cde7b3ab1947a3b055/%D8%B5%D9%88%D8%B1%20%D9%85%D9%86%20%D8%AD%D9%8A%D8%A7%D8%A9%20%D8%A7%D9%84%D8%AA%D8%A7%D8%A8%D8%B9%D9%8A%D9%86%20%20%D8%AF.%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86%20%D8%B1%D8%A3%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D8%A7%D8%B4%D8%A7%20%20%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9%20%2835%29%20%20%D8%A7%D9%84%D8%A3%D8%AD%D9%86%D9%81%20%D8%A8%D9%86%20%D9%82%D9%8A%D8%B3%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%20%D8%AC%20%282%29.mp3",
+  "sira_sub": "tabi3een"
+},
+{
+  "category": "sira",
+  "station": "التابعي: أبو حنيفة النعمان رحمه الله — الأول",
+  "ar": "التابعي: أبو حنيفة النعمان رحمه الله — الأول",
+  "en": "Abu Hanifah Al-Numan (Tabi'i) (الأول)",
+  "url": "https://archive.org/download/vtt-54cde7b3ab1947a3b055/%D8%B5%D9%88%D8%B1%20%D9%85%D9%86%20%D8%AD%D9%8A%D8%A7%D8%A9%20%D8%A7%D9%84%D8%AA%D8%A7%D8%A8%D8%B9%D9%8A%D9%86%20%20%D8%AF.%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86%20%D8%B1%D8%A3%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D8%A7%D8%B4%D8%A7%20%20%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9%20%2836%29%20%20%D8%A3%D8%A8%D9%88%20%D8%AD%D9%86%D9%8A%D9%81%D8%A9%20%D8%A7%D9%84%D9%86%D8%B9%D9%85%D8%A7%D9%86%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%20%D8%AC%20%281%29.mp3",
+  "sira_sub": "tabi3een"
+},
+{
+  "category": "sira",
+  "station": "التابعي: أبو حنيفة النعمان رحمه الله — الثاني",
+  "ar": "التابعي: أبو حنيفة النعمان رحمه الله — الثاني",
+  "en": "Abu Hanifah Al-Numan (Tabi'i) (الثاني)",
+  "url": "https://archive.org/download/vtt-54cde7b3ab1947a3b055/%D8%B5%D9%88%D8%B1%20%D9%85%D9%86%20%D8%AD%D9%8A%D8%A7%D8%A9%20%D8%A7%D9%84%D8%AA%D8%A7%D8%A8%D8%B9%D9%8A%D9%86%20%20%D8%AF.%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86%20%D8%B1%D8%A3%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D8%A7%D8%B4%D8%A7%20%20%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9%20%2837%29%20%20%D8%A3%D8%A8%D9%88%20%D8%AD%D9%86%D9%8A%D9%81%D8%A9%20%D8%A7%D9%84%D9%86%D8%B9%D9%85%D8%A7%D9%86%20%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%20%D8%AC%20%282%29.mp3",
+  "sira_sub": "tabi3een"
+}
 ];
 
 // ----- mixStations -----
