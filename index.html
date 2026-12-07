@@ -4435,6 +4435,7 @@ setTimeout(autoScaleVerseFont, 100);
 <button class="scholars-sub-btn"        data-sub="duat"    data-ar="🎙️ الدعاة والخطباء"     data-en="Preachers & Orators" onclick="filterScholarsSub('duat',this)">🎙️ الدعاة والخطباء</button>
 <button class="scholars-sub-btn"        data-sub="munazarat" data-ar="🛡️ المناظرات والردود"  data-en="Debates & Responses" onclick="filterScholarsSub('munazarat',this)">🛡️ المناظرات والردود</button>
 <button class="scholars-sub-btn"        data-sub="foreign"   data-ar="🌍 دعاة بلغات أخرى" data-en="Preachers in Other Languages" onclick="filterScholarsSub('foreign',this)">🌍 دعاة بلغات أخرى</button>
+<button class="scholars-sub-btn" id="scholars-alpha-btn" data-alpha="1" data-ar="🔤 أبجدي" data-en="🔤 A-Z" onclick="toggleScholarsAlpha(this)">🔤 أبجدي</button>
 </div>
 </div>
 
@@ -8684,46 +8685,46 @@ function lazyRender(arr, container) {
 // الترتيب يُطبَّق على مصفوفة العلماء نفسها، فيظهر بنفس ترتيب السن في كل تصنيف وفلتر فرعي.
 (function() {
   var SCHOLAR_BORN = {
-    "إذاعة الشيخ ابن باز": 1912,
-    "إذاعة الشيخ محمد متولى الشعراوى": 1911,
-    "إذاعة الشيخ الألباني": 1914,
-    "إذاعة الشيخ أحمد ديدات": 1918,
-    "إذاعة الشيخ ابن عثيمين": 1929,
-    "إذاعة الشيخ عبد الحميد كشك": 1933,
+    "الشيخ ابن باز": 1912,
+    "الشيخ محمد متولى الشعراوى": 1911,
+    "الشيخ الألباني": 1914,
+    "الشيخ أحمد ديدات": 1918,
+    "الشيخ ابن عثيمين": 1929,
+    "الشيخ عبد الحميد كشك": 1933,
     "إذاعة الشيخ ابو اسحاق الحوينى": 1956,
     "إذاعة الشيخ الحويني": 1956,
-    "إذاعة الحويني (zeno)": 1956,
-    "إذاعة أبو إسحاق الحويني": 1956,
-    "إذاعة الحويني (MP3)": 1956,
-    "إذاعة الشيخ صالح الفوزان": 1935,
+    "الحويني (zeno)": 1956,
+    "أبو إسحاق الحويني": 1956,
+    "الحويني (MP3)": 1956,
+    "الشيخ صالح الفوزان": 1935,
     "قناة الشيخ محمد راتب النابلسي": 1938,
-    "إذاعة الشيخ محمد صالح المنجد": 1961,
-    "إذاعة الشيخ عبد العزيز الطريفي": 1976,
-    "إذاعة الشيخ عبد الكريم الخضير": 1954,
-    "إذاعة الشيخ مصطفى العدوي": 1954,
-    "إذاعة الشيخ محمد الحسن الددو": 1963,
-    "إذاعة الشيخ عثمان الخميس": 1962,
-    "إذاعة الشيخ محمود المصري": 1962,
-    "إذاعة الشيخ عبد الله رشدي": 1984,
-    "إذاعة الشيخ عمر عبد الكافي": 1951,
-    "إذاعة الشيخ وجدي غنيم": 1951,
+    "الشيخ محمد صالح المنجد": 1961,
+    "الشيخ عبد العزيز الطريفي": 1976,
+    "الشيخ عبد الكريم الخضير": 1954,
+    "الشيخ مصطفى العدوي": 1954,
+    "الشيخ محمد الحسن الددو": 1963,
+    "الشيخ عثمان الخميس": 1962,
+    "الشيخ محمود المصري": 1962,
+    "الشيخ عبد الله رشدي": 1984,
+    "الشيخ عمر عبد الكافي": 1951,
+    "الشيخ وجدي غنيم": 1951,
     "إذاعة الشيخ عبد الملك الزغبي": 1964,
-    "إذاعة الشيخ محمد عبد الملك الزغبي": 1964,
-    "إذاعة الشيخ حازم صلاح أبو إسماعيل": 1961,
-    "إذاعة الشيخ محمد حسان": 1962,
+    "الشيخ محمد عبد الملك الزغبي": 1964,
+    "الشيخ حازم صلاح أبو إسماعيل": 1961,
+    "الشيخ محمد حسان": 1962,
     // لا يوجد تاريخ ميلاد منشور للشيخ مسعد أنور (ويكيبيديا العربية نفسها تقول إنه غير معروف).
     // وُضع بقرار صاحب الموقع (5 ديسمبر 2026) "مش من الصغيرين"، جنب الشيخ محمد حسان، فسنة 1962 هنا سنة الجار وليست سنة موثّقة،
     // وترتيب الروابط بيخليه يجي بعده على طول. لا تُصحَّح لاحقًا بالرجوع إلى مصدر، فالمصدر غير موجود.
-    "إذاعة الشيخ مسعد أنور": 1962,
-    "إذاعة الشيخ صالح المغامسي": 1963,
-    "إذاعة الدكتور ذاكر نايك": 1965,
-    "إذاعة الشيخ محمد حسين يعقوب": 1956,
-    "إذاعة الشيخ محمد العريفي": 1970,
-    "إذاعة الشيخ نبيل العوضي": 1970,
-    "إذاعة الشيخ خالد الراشد": 1970,
-    "إذاعة الشيخ بدر المشاري": 1973,
-    "إذاعة الشيخ سمير مصطفى": 1976,
-    "إذاعة الشيخ حازم شومان": 1974,
+    "الشيخ مسعد أنور": 1962,
+    "الشيخ صالح المغامسي": 1963,
+    "الشيخ ذاكر نايك": 1965,
+    "الشيخ محمد حسين يعقوب": 1956,
+    "الشيخ محمد العريفي": 1970,
+    "الشيخ نبيل العوضي": 1970,
+    "الشيخ خالد الراشد": 1970,
+    "الشيخ بدر المشاري": 1973,
+    "الشيخ سمير مصطفى": 1976,
+    "الشيخ حازم شومان": 1974,
     "إذاعة الشيخ أحمد عيسى المعصراوي": 1953,
     "إذاعة الشيخ سعود الشريم": 1966,
     "إذاعة الشيخ ماهر المعيقلي": 1969,
@@ -8731,20 +8732,20 @@ function lazyRender(arr, container) {
     // استوديو المحطة فيه 3 حلقات من تفسير سورة البقرة للشيخ مصطفى حسين (الآية 102، والآيات 13-19، والآيات 108-109)،
     // وهي نفس سلسلة "تفسير مصطفى حسين" اللي بتُذاع على إذاعة القرآن الكريم من نابلس، وصاحبها القارئ ومعلّم التجويد
     // مصطفى محمد حسين عثمان المولود بالسويس 1387هـ/1967م، فالسنة من سيرته المنشورة.
-    "إذاعة الشيخ مصطفى حسين": 1967,
+    "الشيخ مصطفى حسين": 1967,
     // سنة ميلاد الشيخ أحمد النقيب تقدير مبني على وقائع منشورة (سجنه سنة ونصف في 1981، وتخرجه من آداب المنصورة 1986/1987)، وليست سنة منشورة في مصدر.
-    "إذاعة الشيخ أحمد النقيب": 1961,
+    "الشيخ أحمد النقيب": 1961,
     // سنة ميلاد الشيخ جمال حامد جازية قرار من صاحب الموقع (5 ديسمبر 2026)، وليست سنة موثّقة في أي مصدر.
     // لا تُصحَّح لاحقًا بالرجوع إلى مصدر، فالمصدر غير موجود.
-    "إذاعة الشيخ جمال حامد جازية": 1961
+    "الشيخ جمال حامد جازية": 1961
   };
   // ترتيب ثابت داخل سنة الميلاد الواحدة، بقرار صاحب الموقع: جازية يجي جنب النقيب في نفس المكان.
   var SCHOLAR_PIN = {
-    "إذاعة الشيخ جمال حامد جازية": 1,
-    "إذاعة الشيخ أحمد النقيب": 2,
-    "إذاعة أبو إسحاق الحويني": 1,
-    "إذاعة الحويني (zeno)": 2,
-    "إذاعة الحويني (MP3)": 3
+    "الشيخ جمال حامد جازية": 1,
+    "الشيخ أحمد النقيب": 2,
+    "أبو إسحاق الحويني": 1,
+    "الحويني (zeno)": 2,
+    "الحويني (MP3)": 3
   };
   try {
     if (typeof scholarsStations !== 'undefined' && scholarsStations.length) {
@@ -32876,6 +32877,10 @@ function filterScholarsSub(subType, btn) {
     if (wrap && wrap.classList.contains('pl-check-wrap')) wrap.style.display = show ? 'inline-block' : 'none';
   });
 
+  var _alphaBtnRef = document.getElementById('scholars-alpha-btn');
+  if (_alphaBtnRef) _alphaBtnRef.classList.toggle('active', !!_scholarsAlpha);
+  if (_scholarsAlpha && typeof applyScholarsAlpha === 'function') applyScholarsAlpha();
+
   if (typeof updateButtonIndices === 'function') updateButtonIndices();
   _scrollActiveBtnInStrip(btn);
 
@@ -32886,6 +32891,52 @@ function filterScholarsSub(subType, btn) {
     });
     smartScrollToStations(_schTarget, 80);
   }
+}
+
+/* ===== ترتيب أبجدي لكروت الشيوخ (toggle) — يشتغل مع أي فلتر شغال ===== */
+var _scholarsAlpha = false;
+var _scholarsOrigOrder = null;
+
+function _scholarsCardNode(b) {
+  return (b.parentElement && b.parentElement.classList && b.parentElement.classList.contains('pl-check-wrap')) ? b.parentElement : b;
+}
+
+function _captureScholarsOrder() {
+  if (_scholarsOrigOrder && _scholarsOrigOrder.length) return;
+  _scholarsOrigOrder = Array.prototype.slice.call(document.querySelectorAll('button[data-category="scholars"]')).map(_scholarsCardNode);
+}
+
+function _scholarsSortKey(b) {
+  var n = (b.getAttribute('data-ar') || b.textContent || '').trim();
+  n = n.replace(/^(?:(?:إذاعة|قناة|الشيخ|الدكتور)\s+)+/u, '');
+  return n.trim() || (b.getAttribute('data-ar') || '');
+}
+
+function applyScholarsAlpha() {
+  var cards = Array.prototype.slice.call(document.querySelectorAll('button[data-category="scholars"]'));
+  if (!cards.length) return;
+  _captureScholarsOrder();
+  var container = _scholarsCardNode(cards[0]).parentElement;
+  if (!container) return;
+  if (!_scholarsAlpha) {
+    _scholarsOrigOrder.forEach(function (n) { if (n && n.parentElement === container) container.appendChild(n); });
+    if (typeof updateButtonIndices === 'function') updateButtonIndices();
+    return;
+  }
+  var visible = cards.filter(function (b) { return b.style.display !== 'none'; });
+  visible.sort(function (a, b) {
+    return _scholarsSortKey(a).localeCompare(_scholarsSortKey(b), 'ar');
+  });
+  var seq = cards.map(function (b) { return b.style.display !== 'none' ? visible.shift() : b; });
+  seq.forEach(function (b) { container.appendChild(_scholarsCardNode(b)); });
+  if (typeof updateButtonIndices === 'function') updateButtonIndices();
+}
+
+function toggleScholarsAlpha(btn) {
+  _scholarsAlpha = !_scholarsAlpha;
+  var b = btn || document.getElementById('scholars-alpha-btn');
+  if (b) b.classList.toggle('active', _scholarsAlpha);
+  applyScholarsAlpha();
 }
 
 function filterAdhkarSub(subType, btn) {

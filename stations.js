@@ -8884,9 +8884,9 @@ const monshawiiyatStations = [
 const scholarsStations = [
 {
     "category": "scholars",
-    "station": "إذاعة الشيخ ابن باز",
-    "ar": "إذاعة الشيخ ابن باز",
-    "stationText": "إذاعة الشيخ ابن باز <span style='font-size:0.68em;opacity:.8'>رحمه الله</span>",
+    "station": "الشيخ ابن باز",
+    "ar": "الشيخ ابن باز",
+    "stationText": "الشيخ ابن باز <span style='font-size:0.68em;opacity:.8'>رحمه الله</span>",
     "en": "Radio Sheikh Ibn Baz",
     "urls": [
       "https://archive.org/download/161-khotab-moassera-almawso3a-alsawteyya-mp3-BY-ebn-baaz/001-.mp3",
@@ -11265,9 +11265,9 @@ const scholarsStations = [
   },
 {
     "category": "scholars",
-    "station": "إذاعة الشيخ محمد متولى الشعراوى",
-    "ar": "إذاعة الشيخ محمد متولى الشعراوى",
-    "stationText": "إذاعة الشيخ محمد متولى الشعراوى <span style='font-size:0.68em;opacity:.8'>رحمه الله</span>",
+    "station": "الشيخ محمد متولى الشعراوى",
+    "ar": "الشيخ محمد متولى الشعراوى",
+    "stationText": "الشيخ محمد متولى الشعراوى <span style='font-size:0.68em;opacity:.8'>رحمه الله</span>",
     "en": "Sheikh Muhammad Metwally Al-Sha'rawi Radio",
     "urls": [
       "https://serverkw.quran-uni.com:8202/;",
@@ -12514,9 +12514,9 @@ const scholarsStations = [
   },
 {
     "category": "scholars",
-    "station": "إذاعة الشيخ الألباني",
-    "ar": "إذاعة الشيخ الألباني",
-    "stationText": "إذاعة الشيخ الألباني <span style='font-size:0.68em;opacity:.8'>رحمه الله</span>",
+    "station": "الشيخ الألباني",
+    "ar": "الشيخ الألباني",
+    "stationText": "الشيخ الألباني <span style='font-size:0.68em;opacity:.8'>رحمه الله</span>",
     "en": "Radio Sheikh Al-Albani",
     "urls": [
       "https://archive.org/download/selselat_Alhoda-wa-nnor_Torath_Cheikh_Al_Albani_up-by-muslem/001.mp3",
@@ -13218,9 +13218,9 @@ const scholarsStations = [
   },
 {
     "category": "scholars",
-    "station": "إذاعة الشيخ أحمد ديدات",
-    "ar": "إذاعة الشيخ أحمد ديدات",
-    "stationText": "إذاعة الشيخ أحمد ديدات (EN) <span style='font-size:0.68em;opacity:.8'>رحمه الله</span>",
+    "station": "الشيخ أحمد ديدات",
+    "ar": "الشيخ أحمد ديدات",
+    "stationText": "الشيخ أحمد ديدات (EN) <span style='font-size:0.68em;opacity:.8'>رحمه الله</span>",
     "en": "Radio Sheikh Ahmed Deedat",
     "urls": [
       "https://archive.org/download/ahmed-deedat-vs.-anis-sharrosh-the-quran-or-the-bible-which-is-gods-word/A%20Dire%20Warning.mp3",
@@ -13959,9 +13959,9 @@ const scholarsStations = [
   },
 {
     "category": "scholars",
-    "station": "إذاعة الشيخ ابن عثيمين",
-    "ar": "إذاعة الشيخ ابن عثيمين",
-    "stationText": "إذاعة الشيخ ابن عثيمين <span style='font-size:0.68em;opacity:.8'>رحمه الله</span>",
+    "station": "الشيخ ابن عثيمين",
+    "ar": "الشيخ ابن عثيمين",
+    "stationText": "الشيخ ابن عثيمين <span style='font-size:0.68em;opacity:.8'>رحمه الله</span>",
     "en": "Radio Sheikh Ibn Uthaymeen",
     "urls": [
       "https://archive.org/download/Kanz_Tamin_1/0001.mp3",
@@ -14756,36 +14756,36 @@ const scholarsStations = [
   },
 {
     "category": "scholars",
-    "station": "إذاعة الشيخ عبد الحميد كشك",
-    "ar": "إذاعة الشيخ عبد الحميد كشك",
-    "stationText": "إذاعة الشيخ عبد الحميد كشك <span style='font-size:0.68em;opacity:.8'>رحمه الله</span>",
+    "station": "الشيخ عبد الحميد كشك",
+    "ar": "الشيخ عبد الحميد كشك",
+    "stationText": "الشيخ عبد الحميد كشك <span style='font-size:0.68em;opacity:.8'>رحمه الله</span>",
     "en": "Sheikh Abdulhamid Kishk Radio",
     "url": "https://islamicbulletin.site:8062/stream",
     "scholars_sub": "duat"
   },
 {
     "category": "scholars",
-    "station": "إذاعة أبو إسحاق الحويني",
-    "ar": "إذاعة أبو إسحاق الحويني",
-    "stationText": "إذاعة أبو إسحاق الحويني <span style='font-size:0.68em;opacity:.8'>رحمه الله</span>",
+    "station": "أبو إسحاق الحويني",
+    "ar": "أبو إسحاق الحويني",
+    "stationText": "أبو إسحاق الحويني <span style='font-size:0.68em;opacity:.8'>رحمه الله</span>",
     "en": "Abu Ishaq Al-Huwaini Radio",
     "url": "https://radio.alhuwayni.com/listen/alhuwayni/radio.mp3",
     "scholars_sub": "hadith"
   },
 {
     "category": "scholars",
-    "station": "إذاعة الحويني (zeno)",
-    "ar": "إذاعة الحويني (zeno)",
-    "stationText": "إذاعة الحويني (zeno) <span style='font-size:0.68em;opacity:.8'>رحمه الله</span>",
+    "station": "الحويني (zeno)",
+    "ar": "الحويني (zeno)",
+    "stationText": "الحويني (zeno) <span style='font-size:0.68em;opacity:.8'>رحمه الله</span>",
     "en": "Al-Huwaini Radio (zeno)",
     "url": "https://stream-176.zeno.fm/c2uvmrknmolvv",
     "scholars_sub": "hadith"
   },
 {
     "category": "scholars",
-    "station": "إذاعة الحويني (MP3)",
-    "ar": "إذاعة الحويني (MP3)",
-    "stationText": "إذاعة الحويني (MP3) <span style='font-size:0.68em;opacity:.8'>رحمه الله</span>",
+    "station": "الحويني (MP3)",
+    "ar": "الحويني (MP3)",
+    "stationText": "الحويني (MP3) <span style='font-size:0.68em;opacity:.8'>رحمه الله</span>",
     "en": "Al-Huwaini Radio (MP3)",
     "urls": [
       "https://archive.org/download/by_hassan_alhowayni/001-.mp3",
@@ -15372,8 +15372,8 @@ const scholarsStations = [
   },
 {
     "category": "scholars",
-    "station": "إذاعة الشيخ صالح الفوزان",
-    "ar": "إذاعة الشيخ صالح الفوزان",
+    "station": "الشيخ صالح الفوزان",
+    "ar": "الشيخ صالح الفوزان",
     "en": "Radio Sheikh Saleh Al-Fawzan",
     "urls": [
       "https://archive.org/download/FawaidMontakatMinMokhtassarZadMaad119/011.mp3",
@@ -15535,8 +15535,8 @@ const scholarsStations = [
   },
 {
     "category": "scholars",
-    "station": "إذاعة الشيخ محمد صالح المنجد",
-    "ar": "إذاعة الشيخ محمد صالح المنجد",
+    "station": "الشيخ محمد صالح المنجد",
+    "ar": "الشيخ محمد صالح المنجد",
     "en": "Radio Sheikh Mohamed Saleh Al-Munajjid",
     "urls": [
       "https://archive.org/download/Mohammed_saleh_munajjid_mp3/001-100.mp3",
@@ -16445,8 +16445,8 @@ const scholarsStations = [
   },
 {
     "category": "scholars",
-    "station": "إذاعة الشيخ عبد العزيز الطريفي",
-    "ar": "إذاعة الشيخ عبد العزيز الطريفي",
+    "station": "الشيخ عبد العزيز الطريفي",
+    "ar": "الشيخ عبد العزيز الطريفي",
     "en": "Radio Sheikh Abdulaziz Al-Tarifi",
     "urls": [
       "https://archive.org/download/3azamitAllah/10-zo-al-hoja.mp3",
@@ -16487,8 +16487,8 @@ const scholarsStations = [
   },
 {
     "category": "scholars",
-    "station": "إذاعة الشيخ عبد الكريم الخضير",
-    "ar": "إذاعة الشيخ عبد الكريم الخضير",
+    "station": "الشيخ عبد الكريم الخضير",
+    "ar": "الشيخ عبد الكريم الخضير",
     "en": "Radio Sheikh Abdul Karim Al-Khudair",
     "urls": [
       "https://archive.org/download/blogh_maram_khudier/001_kitab_tahara_01.mp3",
@@ -18806,8 +18806,8 @@ const scholarsStations = [
   },
 {
     "category": "scholars",
-    "station": "إذاعة الشيخ مصطفى حسين",
-    "ar": "إذاعة الشيخ مصطفى حسين",
+    "station": "الشيخ مصطفى حسين",
+    "ar": "الشيخ مصطفى حسين",
     "en": "Radio Sheikh Mostafa Hussein",
     "urls": [
       "https://archive.org/download/mostafa-hussein-tafsir-059/059.mp3",
@@ -19510,8 +19510,8 @@ const scholarsStations = [
   },
 {
     "category": "scholars",
-    "station": "إذاعة الشيخ مصطفى العدوي",
-    "ar": "إذاعة الشيخ مصطفى العدوي",
+    "station": "الشيخ مصطفى العدوي",
+    "ar": "الشيخ مصطفى العدوي",
     "en": "Radio Sheikh Mustafa Al-Adawi",
     "urls": [
       "https://archive.org/download/Mustafa_Aadawi_Mawsoa-mp3/001-.mp3",
@@ -19859,8 +19859,8 @@ const scholarsStations = [
   },
 {
     "category": "scholars",
-    "station": "إذاعة الشيخ عبد الرحمن الصاوي",
-    "ar": "إذاعة الشيخ عبد الرحمن الصاوي",
+    "station": "الشيخ عبد الرحمن الصاوي",
+    "ar": "الشيخ عبد الرحمن الصاوي",
     "en": "Radio Sheikh Abdelrahman Al-Sawi",
     "urls": [
       "https://archive.org/download/media_125/01-.mp3",
@@ -19898,8 +19898,8 @@ const scholarsStations = [
   },
 {
     "category": "scholars",
-    "station": "إذاعة الشيخ محمد الحسن الددو",
-    "ar": "إذاعة الشيخ محمد الحسن الددو",
+    "station": "الشيخ محمد الحسن الددو",
+    "ar": "الشيخ محمد الحسن الددو",
     "en": "Radio Sheikh Mohamed Al-Hassan Al-Dado",
     "urls": [
       "https://archive.org/download/SahihAlBokhary-AlDadoo/1.mp3",
@@ -19939,8 +19939,8 @@ const scholarsStations = [
   },
 {
     "category": "scholars",
-    "station": "إذاعة الشيخ عثمان الخميس",
-    "ar": "إذاعة الشيخ عثمان الخميس",
+    "station": "الشيخ عثمان الخميس",
+    "ar": "الشيخ عثمان الخميس",
     "en": "Radio Sheikh Othman Al-Khamees",
     "urls": [
       "https://archive.org/download/islami-212/%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D8%B9%D8%AB%D9%85%D8%A7%D9%86%20%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3%20%D8%A2%D9%8A%D8%A9%206%20%D9%85%D9%86%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%A8%D9%82%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A.mp3",
@@ -20476,8 +20476,8 @@ const scholarsStations = [
   },
 {
     "category": "scholars",
-    "station": "إذاعة الشيخ محمود المصري",
-    "ar": "إذاعة الشيخ محمود المصري",
+    "station": "الشيخ محمود المصري",
+    "ar": "الشيخ محمود المصري",
     "en": "Radio Sheikh Mahmoud Al-Masry",
     "urls": [
       "https://archive.org/download/Mp3-_--------ma7mood-almasry---------almawso3ah-alsawteyyah/Kawkab1.mp3",
@@ -21124,8 +21124,8 @@ const scholarsStations = [
   },
 {
     "category": "scholars",
-    "station": "إذاعة الشيخ جمال حامد جازية",
-    "ar": "إذاعة الشيخ جمال حامد جازية",
+    "station": "الشيخ جمال حامد جازية",
+    "ar": "الشيخ جمال حامد جازية",
     "en": "Sheikh Gamal Hamed Gaziya",
     "urls": [
       "https://archive.org/download/15_20260314_202603/%28%2015%20%29%20%D9%84%D9%8A%D9%84%D8%A9%20%D8%A7%D9%84%D9%82%D8%AF%D8%B1.mp3",
@@ -21413,8 +21413,8 @@ const scholarsStations = [
   },
 {
     "category": "scholars",
-    "station": "إذاعة الشيخ أحمد سبيع",
-    "ar": "إذاعة الشيخ أحمد سبيع",
+    "station": "الشيخ أحمد سبيع",
+    "ar": "الشيخ أحمد سبيع",
     "en": "Radio Sheikh Ahmed Sabie",
     "urls": [
       "https://archive.org/download/03_20200709_20200709_2006/%D9%82%D9%86%D8%A7%D8%A9_%D8%A7%D9%84%D8%A8%D9%8A%D9%86%D8%A9_%D9%84%D9%85%D9%82%D8%A7%D8%B1%D9%86%D8%A9_%D8%A7%D9%84%D8%A3%D8%AF%D9%8A%D8%A7%D9%86_%D9%88%D8%A7%D9%84%D8%B1%D8%AF_%D8%B9%D9%84%D9%89_%D8%A7%D9%84%D8%B4%D8%A8%D9%87%D8%A7%D8%AA_01_%D9%85%D8%B5%D8%B7%D9%84%D8%AD%D8%A7%D8%AA_%D9%85%D9%87%D9%85%D8%A9_%D9%82%D8%A8%D9%84.mp3",
@@ -21441,8 +21441,8 @@ const scholarsStations = [
   },
 {
     "category": "scholars",
-    "station": "إذاعة الشيخ محمود داود",
-    "ar": "إذاعة الشيخ محمود داود",
+    "station": "الشيخ محمود داود",
+    "ar": "الشيخ محمود داود",
     "en": "Radio Sheikh Mahmoud Dawood",
     "urls": [
       "https://archive.org/download/memo-ta3rifoon_201703/01.%20%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D8%B6%D8%B1%D8%A9%2001%20%D9%85%D8%B5%D8%B7%D9%84%D8%AD%D8%A7%D8%AA%20%D8%B9%D8%A7%D9%85%D8%A9.mp3",
@@ -21474,8 +21474,8 @@ const scholarsStations = [
   },
 {
     "category": "scholars",
-    "station": "إذاعة الشيخ عبد الله رشدي",
-    "ar": "إذاعة الشيخ عبد الله رشدي",
+    "station": "الشيخ عبد الله رشدي",
+    "ar": "الشيخ عبد الله رشدي",
     "en": "Radio Sheikh Abdullah Rushdy",
     "urls": [
       "https://abdullahrushdy.com/api/media/file/-XKdo2Iwc2I.mp3",
@@ -21543,16 +21543,16 @@ const scholarsStations = [
   },
 {
     "category": "scholars",
-    "station": "إذاعة الشيخ عمر عبد الكافي",
-    "ar": "إذاعة الشيخ عمر عبد الكافي",
+    "station": "الشيخ عمر عبد الكافي",
+    "ar": "الشيخ عمر عبد الكافي",
     "en": "Sheikh Omar Abdelkafy",
     "url": "https://stream.zeno.fm/66geh5zntp8uv",
     "scholars_sub": "duat"
   },
 {
     "category": "scholars",
-    "station": "إذاعة الشيخ وجدي غنيم",
-    "ar": "إذاعة الشيخ وجدي غنيم",
+    "station": "الشيخ وجدي غنيم",
+    "ar": "الشيخ وجدي غنيم",
     "en": "Radio Sheikh Wagdi Ghoneim",
     "urls": [
       "https://archive.org/download/Wagdy_Ghoneim_uP_bY_mUSLEm/001_uP_bY_mUSLEm.Ettounssi.mp3",
@@ -21868,8 +21868,8 @@ const scholarsStations = [
   },
 {
     "category": "scholars",
-    "station": "إذاعة الشيخ محمد عبد الملك الزغبي",
-    "ar": "إذاعة الشيخ محمد عبد الملك الزغبي",
+    "station": "الشيخ محمد عبد الملك الزغبي",
+    "ar": "الشيخ محمد عبد الملك الزغبي",
     "en": "Radio Sheikh Abdelmalek Al-Zoghbi",
     "urls": [
       "https://archive.org/download/Mohammad_Abd_El_Malikk_Ezogbi_Mawsoaa_Mp3_Up-By-MusleM/001-3aqedatona.2011-08-13.mp3",
@@ -22193,8 +22193,8 @@ const scholarsStations = [
   },
 {
     "category": "scholars",
-    "station": "إذاعة الشيخ حازم صلاح أبو إسماعيل",
-    "ar": "إذاعة الشيخ حازم صلاح أبو إسماعيل",
+    "station": "الشيخ حازم صلاح أبو إسماعيل",
+    "ar": "الشيخ حازم صلاح أبو إسماعيل",
     "en": "Radio Sheikh Hazem Salah Abu Ismail",
     "urls": [
       "https://archive.org/download/sira_hazem.salah/001.mp3",
@@ -22265,8 +22265,8 @@ const scholarsStations = [
   },
 {
     "category": "scholars",
-    "station": "إذاعة الشيخ محمد حسان",
-    "ar": "إذاعة الشيخ محمد حسان",
+    "station": "الشيخ محمد حسان",
+    "ar": "الشيخ محمد حسان",
     "en": "Radio Sheikh Mohamed Hassan",
     "urls": [
       "https://archive.org/download/Mp3-___-----MAWSO3AH-428-BY-MOHAMMAD-HASSAN/001-.mp3",
@@ -22702,8 +22702,8 @@ const scholarsStations = [
   },
 {
     "category": "scholars",
-    "station": "إذاعة الشيخ صالح المغامسي",
-    "ar": "إذاعة الشيخ صالح المغامسي",
+    "station": "الشيخ صالح المغامسي",
+    "ar": "الشيخ صالح المغامسي",
     "en": "Radio Sheikh Saleh Al-Maghamsi",
     "urls": [
       "https://archive.org/download/saleh-almaghamsy/%D8%B5%D8%A7%D9%84%D8%AD%20%D8%A7%D9%84%D9%85%D8%BA%D8%A7%D9%85%D8%B3%D9%8A%20%281%29.mp3",
@@ -24131,8 +24131,8 @@ const scholarsStations = [
   },
 {
     "category": "scholars",
-    "station": "إذاعة الشيخ أحمد النقيب",
-    "ar": "إذاعة الشيخ أحمد النقيب",
+    "station": "الشيخ أحمد النقيب",
+    "ar": "الشيخ أحمد النقيب",
     "en": "Radio Sheikh Ahmed Al-Naqib",
     "urls": [
       "https://archive.org/download/Question-Alnakib/01.MP3",
@@ -24623,9 +24623,9 @@ const scholarsStations = [
   },
 {
     "category": "scholars",
-    "station": "إذاعة الدكتور ذاكر نايك",
-    "ar": "إذاعة الدكتور ذاكر نايك",
-    "stationText": "إذاعة الدكتور ذاكر نايك (EN)",
+    "station": "الشيخ ذاكر نايك",
+    "ar": "الشيخ ذاكر نايك",
+    "stationText": "الشيخ ذاكر نايك (EN)",
     "en": "Radio Dr. Zakir Naik",
     "urls": [
       "https://archive.org/download/Dr.ZakirNaik1_201812/Al-quraan-ShouldItBeReadWithUnderstandingmumbai1997.mp3",
@@ -25667,8 +25667,8 @@ const scholarsStations = [
   },
 {
     "category": "scholars",
-    "station": "إذاعة الشيخ محمد حسين يعقوب",
-    "ar": "إذاعة الشيخ محمد حسين يعقوب",
+    "station": "الشيخ محمد حسين يعقوب",
+    "ar": "الشيخ محمد حسين يعقوب",
     "en": "Radio Sheikh Mohamed Hussein Yaqoub",
     "urls": [
       "https://archive.org/download/mp3_____----MAWSO3AH______497-BY-MOHAMMAD---YA3QOOB/001-.mp3",
@@ -26173,8 +26173,8 @@ const scholarsStations = [
   },
 {
     "category": "scholars",
-    "station": "إذاعة الشيخ مسعد أنور",
-    "ar": "إذاعة الشيخ مسعد أنور",
+    "station": "الشيخ مسعد أنور",
+    "ar": "الشيخ مسعد أنور",
     "en": "Radio Sheikh Mosaad Anwar",
     "urls": [
       "https://archive.org/download/Mos3ad-Anwar_up_by_ayoub-islam/001.mp3",
@@ -26453,8 +26453,8 @@ const scholarsStations = [
   },
 {
     "category": "scholars",
-    "station": "إذاعة الشيخ محمد العريفي",
-    "ar": "إذاعة الشيخ محمد العريفي",
+    "station": "الشيخ محمد العريفي",
+    "ar": "الشيخ محمد العريفي",
     "en": "Radio Sheikh Mohamed Al-Arefe",
     "urls": [
       "https://archive.org/download/Islamic_Tape-758_uP_bY_mUSLEm/001-.mp3",
@@ -26804,8 +26804,8 @@ const scholarsStations = [
   },
 {
     "category": "scholars",
-    "station": "إذاعة الشيخ نبيل العوضي",
-    "ar": "إذاعة الشيخ نبيل العوضي",
+    "station": "الشيخ نبيل العوضي",
+    "ar": "الشيخ نبيل العوضي",
     "en": "Sheikh Nabil Al-Awadi Radio",
     "url": "https://stream.zeno.fm/mkus1h48bm8uv",
     "urls": [
@@ -26834,8 +26834,8 @@ const scholarsStations = [
   },
 {
     "category": "scholars",
-    "station": "إذاعة الشيخ خالد الراشد",
-    "ar": "إذاعة الشيخ خالد الراشد",
+    "station": "الشيخ خالد الراشد",
+    "ar": "الشيخ خالد الراشد",
     "en": "Radio Sheikh Khaled Al-Rashid",
     "urls": [
       "https://archive.org/download/kalrashed/01.mp3",
@@ -27145,8 +27145,8 @@ const scholarsStations = [
   },
 {
     "category": "scholars",
-    "station": "إذاعة الشيخ بدر المشاري",
-    "ar": "إذاعة الشيخ بدر المشاري",
+    "station": "الشيخ بدر المشاري",
+    "ar": "الشيخ بدر المشاري",
     "en": "Radio Sheikh Badr Al-Mishari",
     "urls": [
       "https://archive.org/download/20251028_20251028_0842/%D8%A2%D8%AF%D9%85%20%D8%B9%D9%84%D9%8A%D9%87%20%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85.mp3",
@@ -27360,8 +27360,8 @@ const scholarsStations = [
   },
 {
     "category": "scholars",
-    "station": "إذاعة الشيخ سمير مصطفى",
-    "ar": "إذاعة الشيخ سمير مصطفى",
+    "station": "الشيخ سمير مصطفى",
+    "ar": "الشيخ سمير مصطفى",
     "en": "Sheikh Samir Mostafa",
     "urls": [
       "https://archive.org/download/islami-109_202309/%D8%A5%D8%B5%D9%84%D8%A7%D8%AD%20%D8%A7%D9%84%D8%B5%D9%84%D8%A7%D8%A9%20%20%D9%84%D9%84%D8%B4%D9%8A%D8%AE%20%D8%B3%D9%85%D9%8A%D8%B1%20%D9%85%D8%B5%D8%B7%D9%81%D9%89.mp3",
@@ -27930,8 +27930,8 @@ const scholarsStations = [
   },
 {
     "category": "scholars",
-    "station": "إذاعة الشيخ حازم شومان",
-    "ar": "إذاعة الشيخ حازم شومان",
+    "station": "الشيخ حازم شومان",
+    "ar": "الشيخ حازم شومان",
     "en": "Radio Sheikh Hazem Shouman",
     "urls": [
       "https://archive.org/download/dr___hazem-shoman-mp3/1.mp3",
@@ -28212,8 +28212,8 @@ const scholarsStations = [
   },
 {
     "category": "scholars",
-    "station": "إذاعة الشيخ محمد الغليظ",
-    "ar": "إذاعة الشيخ محمد الغليظ",
+    "station": "الشيخ محمد الغليظ",
+    "ar": "الشيخ محمد الغليظ",
     "en": "Radio Sheikh Mohamed Al-Ghaleez",
     "urls": [
       "https://archive.org/download/uploadlessons_elghaleez/%20%D8%A7%D9%84%D9%83%D8%A8%D8%A7%D8%B1%20-%20%D8%B3%D9%84%D8%B3%D9%84%D8%A9%20%D9%84%D9%84%D9%83%D8%A8%D8%A7%D8%B1%20%D9%81%D9%82%D8%B7%20-%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%A7%D9%84%D8%BA%D9%84%D9%8A%D8%B8.mp3",
@@ -28365,8 +28365,8 @@ const scholarsStations = [
   },
 {
     "category": "scholars",
-    "station": "إذاعة الشيخ أمجد سمير",
-    "ar": "إذاعة الشيخ أمجد سمير",
+    "station": "الشيخ أمجد سمير",
+    "ar": "الشيخ أمجد سمير",
     "en": "Sheikh Amjad Sameer",
     "urls": [
       "https://archive.org/download/20250830_20250830_1114/%D8%A5%D9%86%D9%8A%20%D8%A3%D8%AD%D8%A8%D9%87%D8%A7%20%EF%BD%9C%20%D8%AA%D8%A3%D9%85%D9%84%D8%A7%D8%AA%20%D9%81%D9%8A%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%A5%D8%AE%D9%84%D8%A7%D8%B5.mp3",
@@ -29369,9 +29369,9 @@ const scholarsStations = [
   },
 {
     "category": "scholars",
-    "station": "إذاعة الشيخ سعيد عبد العظيم",
-    "ar": "إذاعة الشيخ سعيد عبد العظيم",
-    "stationText": "إذاعة الشيخ سعيد عبد العظيم <span style='font-size:0.68em;opacity:.8'>رحمه الله</span>",
+    "station": "الشيخ سعيد عبد العظيم",
+    "ar": "الشيخ سعيد عبد العظيم",
+    "stationText": "الشيخ سعيد عبد العظيم <span style='font-size:0.68em;opacity:.8'>رحمه الله</span>",
     "en": "Sheikh Saeed Abdel-Azim",
     "urls": [
       "https://archive.org/download/z20240609xxxx/002%20%D8%A3%D8%A8%D9%88%D8%A7%D8%A8%20%D8%A7%D9%84%D8%AE%D9%8A%D8%B1%20%D9%83%D8%AB%D9%8A%D8%B1%D8%A9%20%D8%AE%D8%B7%D8%A8%D8%A9%20%20%D8%B3%D8%B9%D9%8A%D8%AF%20%D8%B9%D8%A8%D8%AF%20%D8%A7%D9%84%D8%B9%D8%B8%D9%8A%D9%85.mp3",
