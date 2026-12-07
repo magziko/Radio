@@ -2,7 +2,7 @@
    Service Worker — إذاعة القرآن الكريم
    ============================================ */
 
-const CACHE_STATIC = 'quran-radio-static-v7';
+const CACHE_STATIC = 'quran-radio-static-v8';
 const CACHE_AUDIO  = 'quran-radio-audio-v2';
 const CACHE_ALARM  = 'quran-radio-alarm-v5';
 const MAX_AUDIO_FILES = 50;
@@ -36,6 +36,39 @@ const ALARM_AUDIO_URLS = [
   "https://archive.org/download/20260824_20260824_2006/%D8%A7%D9%84%D9%86%D9%81%D9%8A%D8%B3%20.mp3",
   "https://archive.org/download/20260824_20260824_2006/%D8%A7%D9%84%D9%86%D9%81%D9%8A%D8%B3%20%20%282%29.mp3"
 ];
+
+
+// ===== إشعار الصفحات بإن فيه نسخة جديدة من ملف على السيرفر (نفس فكرة equran/sw.js) =====
+// بعد أي جلب شبكي ناجح لملف من نفس الأصل بيتخزن في CACHE_STATIC، بنقارن الـ body بالنسخة المخزّنة:
+// لو فيه نسخة قديمة والمحتوى اتغيّر → { type: 'UPDATE_READY' } للصفحات. أول زيارة (مفيش نسخة مخزّنة) مفيش إشارة.
+// ومفيش إشارة متكررة لنفس التغيير (بنعلّم على آخر hash اتقارن لكل ملف).
+const _lastSentHash = new Map();
+function _hashText(s) {
+  let h1 = 0x811c9dc5, h2 = 0x1000193;
+  for (let i = 0; i < s.length; i++) {
+    const c = s.charCodeAt(i);
+    h1 = ((h1 ^ c) * 16777619) >>> 0;
+    h2 = (h2 + c * (i + 1)) >>> 0;
+  }
+  return h1.toString(16) + '-' + h2.toString(16) + '-' + s.length;
+}
+async function _sameBody(cached, fresh) {
+  try {
+    const [a, b] = await Promise.all([cached.clone().text(), fresh.clone().text()]);
+    return a === b;
+  } catch (e) { return true; }   // مش قادرين نقارن → منعتبرهاش تغيير
+}
+async function _notifyIfChanged(cached, fresh, url) {
+  try {
+    if (!cached || !fresh) return;                        // أول زيارة: مفيش نسخة مخزّنة
+    if (await _sameBody(cached, fresh)) return;           // المحتوى زي ما هو
+    const hash = _hashText(await fresh.clone().text());
+    if (_lastSentHash.get(url) === hash) return;          // نفس التغيير اتبعت قبل كده
+    _lastSentHash.set(url, hash);
+    const wins = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    wins.forEach(c => { try { c.postMessage({ type: 'UPDATE_READY', url }); } catch (e) {} });
+  } catch (e) {}
+}
 
 const ADHAN_URL = "https://archive.org/download/20260602_20260602_0726/%D8%AD%D9%89%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%B5%D9%84%D8%A9.mp3";
 
@@ -181,12 +214,20 @@ self.addEventListener('fetch', event => {
   // ملفات البيانات الكبيرة (verses.js / stations.js): بتتخزن عند أول استخدام (مش وقت التثبيت).
   // بعد كده: من الكاش فورًا، وبنتأكد في الخلفية بطلب شرطي (ETag → 304 خفيف) ولو اتغيّر الملف بنحدّث الكاش.
   // لو مفيش كاش والنت واقع: الطلب بيفشل عادي والصفحة بتتعامل مع الفشل (fallback).
-  if (/\/(verses|stations|stations-scholars|stations-reciters)\.js$/.test(new URL(url).pathname)) {
+  if (/\/(verses|stations)\.js$/.test(new URL(url).pathname)) {
     event.respondWith(
       caches.open(CACHE_STATIC).then(cache =>
         cache.match(event.request).then(cached => {
           const refresh = fetch(event.request, { cache: 'no-cache' }).then(res => {
-            if (res && res.status === 200 && res.type === 'basic') cache.put(event.request, res.clone()).catch(() => {});
+            if (res && res.status === 200 && res.type === 'basic') {
+              const forCache = res.clone(), forCmp = res.clone();
+              caches.open(CACHE_STATIC).then(cache =>
+                cache.match(event.request).then(prev => {
+                  cache.put(event.request, forCache).catch(() => {});
+                  _notifyIfChanged(prev, forCmp, event.request.url);
+                })
+              ).catch(() => {});
+            }
             return res;
           });
           if (cached) { refresh.catch(() => {}); return cached; }
@@ -205,7 +246,13 @@ self.addEventListener('fetch', event => {
       .then(response => {
         if (response && response.status === 200 && response.type === 'basic') {
           const clone = response.clone();
-          caches.open(CACHE_STATIC).then(cache => cache.put(event.request, clone)).catch(() => {});
+          const cmp = response.clone();
+          caches.open(CACHE_STATIC).then(cache =>
+            cache.match(event.request).then(prev => {
+              cache.put(event.request, clone).catch(() => {});
+              _notifyIfChanged(prev, cmp, event.request.url);   // المحتوى اتغيّر؟ إشارة UPDATE_READY
+            })
+          ).catch(() => {});
         }
         return response;
       })
