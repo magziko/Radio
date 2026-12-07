@@ -20910,37 +20910,48 @@ html body.dark-mode #welcome-top-bar #welcomeLangMenu.welcome-lang-menu button.w
 /* زرار الصوت على الموبايل (≤600px): بيفتح سلايدر عمودي فوقه.
    السلايدر الأفقي القديم (#player-vol-wrap) كان مخفي تحت 420 ومقطوع فوقها،
    فمكانه بقى الزرار ده. الديسكتوب (أكبر من 600) زي ما هو بالظبط. */
-#pnb-vol { display: none; }
-#pnb-vol-pop { display: none; }
+#pnb-vol { display: inline-flex; align-items: center; justify-content: center; }
+#pnb-vol-pop {
+  display: none; position: fixed; z-index: 100000; box-sizing: border-box;
+  width: 46px; height: 132px; border-radius: 14px;
+  background: rgba(0,0,0,0.62); border: 1px solid rgba(255,255,255,0.22);
+  box-shadow: 0 6px 22px rgba(0,0,0,0.35);
+  transform: translate(-50%, -100%);
+  align-items: center; justify-content: center;
+}
+#pnb-vol.is-open { border-color: rgba(144,202,249,0.95); }
+#pnb-vol-pop.open { display: flex; }
+#pnb-vol-pop.below { transform: translate(-50%, 0); }
+#pnb-vol-range {
+  -webkit-appearance: none; appearance: none;
+  width: 104px; height: 4px; margin: 0; border-radius: 10px;
+  background: rgba(255,255,255,0.35); direction: ltr;
+  transform: rotate(-90deg);
+}
+#pnb-vol-range::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%;
+  background: #90caf9; border: 2px solid #fff; cursor: pointer;
+}
+#pnb-vol-range::-moz-range-thumb {
+  width: 16px; height: 16px; border-radius: 50%;
+  background: #90caf9; border: 2px solid #fff; cursor: pointer;
+}
+/* سطر شريط الصوت الأفقي اتشال من التخطيط (زر الصوت بقى جنب اسم المحطة) */
+#customVolumeAutoRow { display: none !important; }
+
+/* زر الصوت في سطر الاسم: نفس شكل زرار الشير والساعة (لون النص + شفافية 0.55، من غير دايرة) */
+#customStatusRow #pnb-vol {
+  background: none !important; border: none !important; box-shadow: none !important;
+  width: auto !important; height: auto !important; min-width: 0 !important; min-height: 0 !important;
+  padding: 4px 6px !important; border-radius: 8px !important;
+  color: inherit !important; opacity: 0.55;
+  transition: opacity .2s, background .2s;
+}
+#customStatusRow #pnb-vol:hover { opacity: 1; background: rgba(var(--theme-g1-rgb),0.12) !important; }
+#customStatusRow #pnb-vol svg { width: 15px; height: 15px; }
 
 @media (max-width: 600px) {
   #player-vol-wrap { display: none; }
-  #pnb-vol { display: inline-flex; align-items: center; justify-content: center; }
-  #pnb-vol.is-open { border-color: rgba(144,202,249,0.95); }
-  #pnb-vol-pop {
-    position: fixed; z-index: 100000; box-sizing: border-box;
-    width: 46px; height: 132px; border-radius: 14px;
-    background: rgba(0,0,0,0.62); border: 1px solid rgba(255,255,255,0.22);
-    box-shadow: 0 6px 22px rgba(0,0,0,0.35);
-    transform: translate(-50%, -100%);
-    align-items: center; justify-content: center;
-  }
-  #pnb-vol-pop.open { display: flex; }
-  #pnb-vol-pop.below { transform: translate(-50%, 0); }
-  #pnb-vol-range {
-    -webkit-appearance: none; appearance: none;
-    width: 104px; height: 4px; margin: 0; border-radius: 10px;
-    background: rgba(255,255,255,0.35); direction: ltr;
-    transform: rotate(-90deg);
-  }
-  #pnb-vol-range::-webkit-slider-thumb {
-    -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%;
-    background: #90caf9; border: 2px solid #fff; cursor: pointer;
-  }
-  #pnb-vol-range::-moz-range-thumb {
-    width: 16px; height: 16px; border-radius: 50%;
-    background: #90caf9; border: 2px solid #fff; cursor: pointer;
-  }
 }
 
 /* مقاس أزرار الشريط على الموبايل بيتحسب من عدد الأزرار الظاهرة والعرض المتاح
@@ -20996,4 +21007,82 @@ html[class] body[class] #welcomeContent, html[class] body[class] #welcomeScreen 
     max-height: clamp(220px, 30vh, 340px) !important;
     min-height: 0 !important; flex: 0 0 auto !important; overflow-y: auto !important;
   }
+}
+
+/* ===== الحالة الفاتحة (ثيم خلفية صورة/فيديو بدون الوضع الغامق) =====
+   نص الكارت وسطر اسم المحطة يأخذ لون النص الغامق بتاع الثيم بدل الأبيض،
+   عشان ما يبانش باهت فوق البطاقة الفاتحة. الثيمات الغامقة زي ما هي. */
+body.media-theme-glass:not(.dark-mode) .basmala-line,
+body.media-theme-glass:not(.dark-mode) #arabicVerse,
+body.media-theme-glass:not(.dark-mode) #englishVerse,
+body.media-theme-glass:not(.dark-mode) #verseNumber,
+body.media-theme-glass:not(.dark-mode) #quranVerse p,
+body.media-theme-glass:not(.dark-mode) #customStatus,
+body.media-theme-glass:not(.dark-mode) #customStatusRow {
+    text-shadow: none !important;
+}
+body.media-theme-glass:not(.dark-mode) #quranVerse .basmala-line { color: var(--theme-c4) !important; }
+body.media-theme-glass:not(.dark-mode) #quranVerse #arabicVerse,
+body.media-theme-glass:not(.dark-mode) #quranVerse p { color: #1a3a52 !important; }
+body.media-theme-glass:not(.dark-mode) #quranVerse #englishVerse { color: #4a6275 !important; }
+body.media-theme-glass:not(.dark-mode) #quranVerse #verseNumber { color: var(--theme-c3) !important; }
+body.media-theme-glass:not(.dark-mode) #customStatus,
+body.media-theme-glass:not(.dark-mode) #customStatusRow { color: #1a3a52 !important; }
+
+/* ===== ودجت ترجمة جوجل جوّه منيو ⋮ ===== */
+#gtInMenu { padding: 8px 8px 10px; }
+#gtInMenu .gt-in-menu-label { font-size: 11.5px; opacity: 0.75; margin: 2px 0 6px; }
+#gtInMenu #google_translate_element { width: 100%; text-align: left; }
+#gtInMenu #google_translate_element select.goog-te-combo {
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+#gtInMenu .gt-in-menu-fallback { display: none; font-size: 12px; color: inherit; opacity: 0.9; text-decoration: underline; }
+
+/* ===== شاشة الترحيب: بار التشغيل 5 أزرار + سطر الاسم (شاشة الترحيب فقط) =====
+   كل القواعد دي تحت .in-welcome — الشريط السفلي مش متأثر بأي حاجة هنا. */
+#unifiedControls.in-welcome{
+  direction: ltr;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: fit-content;
+  max-width: calc(100% - 16px);
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+#unifiedControls.in-welcome > *{ flex: 0 0 auto; }
+#customStatusRow{ gap: 12px; }
+#customStatusRow > *{ flex: 0 0 auto; }
+@media (max-width: 480px){
+  #unifiedControls.in-welcome{
+    width: calc(100% - 16px);
+    max-width: calc(100% - 16px);
+    justify-content: space-between;
+    padding: 0 8px;
+  }
+  #unifiedControls.in-welcome .pnb-btn,
+  #unifiedControls.in-welcome #pnb-vol{ width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
+  #unifiedControls.in-welcome .pnb-group{ width: 44px; min-width: 44px; }
+  #customStatusRow #pnbAutoswMirror{ width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
+}
+@media (min-width: 481px){
+  #customStatusRow #pnbAutoswMirror{ width: 27px; height: 23px; min-width: 0; min-height: 0; padding: 0; }
+}
+
+/* زر المرايا في سطر الاسم: نفس شكل زرار الشير (لون النص + شفافية 0.55، من غير دايرة) */
+#customStatusRow #pnbAutoswMirror{
+  background: none !important; border: none !important; box-shadow: none !important;
+  color: inherit !important; opacity: 0.55;
+}
+#customStatusRow #pnbAutoswMirror:hover{ opacity: 1; }
+#customStatusRow #pnbAutoswMirror svg{ width: 15px; height: 15px; }
+#customStatusRow #pnbAutoswMirror.active{ color: var(--theme-c1) !important; opacity: 1; }
+@media (max-width: 480px){
+  #customStatusRow #pnbAutoswMirror{ width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
 }

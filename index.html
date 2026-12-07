@@ -39586,6 +39586,33 @@ document.addEventListener('DOMContentLoaded', function() {
       window.addEventListener('resize', closeVolPop);
     })();
 
+    /* زر الصوت بقى جنب اسم المحطة (بعد الشير)، وأيقونته بتتبع مستوى الصوت */
+    (function() {
+      var volBtn2 = document.getElementById('pnb-vol');
+      var row = document.getElementById('customStatusRow');
+      var share = document.getElementById('shareStationBtn');
+      if (!volBtn2 || !row) return;
+      if (share && share.parentNode === row) row.insertBefore(volBtn2, share.nextSibling);
+      else row.appendChild(volBtn2);
+
+      var SPK = '<path d="M3 9v6h4l5 5V4L7 9H3z"/>';
+      var W1 = '<path d="M16.5 12a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/>';
+      var W2 = '<path d="M14 3.2v2.1a6.8 6.8 0 0 1 0 13.4v2.1a8.9 8.9 0 0 0 0-17.6z"/>';
+      var W3 = '<path d="M17 1.5v2.1a9.6 9.6 0 0 1 0 16.8v2.1a11.7 11.7 0 0 0 0-21z"/>';
+      var MUTE = '<path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>';
+      var SVG = '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">';
+      function volIcon(v) {
+        v = Number(v) || 0;
+        if (v <= 0) return SVG + MUTE + '</svg>';
+        if (v <= 0.33) return SVG + SPK + W1 + '</svg>';
+        if (v <= 0.66) return SVG + SPK + W1 + W2 + '</svg>';
+        return SVG + SPK + W1 + W2 + W3 + '</svg>';
+      }
+      function renderVolIcon() { volBtn2.innerHTML = volIcon(audioEl ? audioEl.volume : 0); }
+      renderVolIcon();
+      if (audioEl) audioEl.addEventListener('volumechange', renderVolIcon);
+    })();
+
     /* مقاس أزرار الشريط على الموبايل: بيتحسب من عدد الأزرار الظاهرة والعرض المتاح
        (أكبر مقاس يدخل من غير قص)، وبيتخفي الزرار اللي مالهاش وظيفة قبل اختيار محطة */
     (function() {
@@ -42663,6 +42690,8 @@ if ('serviceWorker' in navigator && location.hostname === 'magziko.github.io') {
   // service-worker.js بينادي self.skipWaiting() + self.clients.claim() تلقائيًا،
   // فالإشارة الموثوقة للتحديث مش "installed"/"waiting" (بيعدوا بسرعة) لكن حدث
   // controllerchange نفسه: بيبقى معناه إن SW جديد بقى هو المتحكم في الصفحة دلوقتي
+  // رسالة من الـ SW: ملف اتغيّر على السيرفر (مش تحديث الـ SW نفسه) → نفس تنبيه «يوجد تحديث جديد»
+  navigator.serviceWorker.addEventListener('message', function (e) { if (e.data && e.data.type === 'UPDATE_READY') _showAppUpdateToast(); });
   navigator.serviceWorker.addEventListener('controllerchange', function() {
     if (window._radioUpdateReloading) return; // إحنا اللي عملنا reload بأنفسنا بعد ضغط "تحديث الآن"
     if (_hadControllerAtLoad) {
@@ -43197,15 +43226,55 @@ if ('serviceWorker' in navigator && location.hostname === 'magziko.github.io') {
     return b;
   }
   var SMALL_MQ = window.matchMedia ? window.matchMedia('(max-width: 768px)') : { matches: true };
+
+  // ── ودجت ترجمة جوجل جوّه القائمة تحت «تحميل التطبيق» ──
+  var gtEl = null;
+  function addGtBlock() {
+    var box = document.createElement('div');
+    box.id = 'gtInMenu';
+    var lab = document.createElement('div');
+    lab.className = 'gt-in-menu-label';
+    lab.textContent = 'ترجمة جوجل';
+    box.appendChild(lab);
+    var slot = document.createElement('div');
+    slot.className = 'gt-in-menu-slot';
+    var el = gtEl || document.getElementById('google_translate_element');
+    if (el) { gtEl = el; slot.appendChild(el); }
+    box.appendChild(slot);
+    var fb = document.createElement('a');
+    fb.className = 'gt-in-menu-fallback';
+    fb.href = 'https://translate.google.com/';
+    fb.target = '_blank';
+    fb.rel = 'noopener noreferrer';
+    fb.textContent = 'فتح ترجمة جوجل ↗';
+    box.appendChild(fb);
+    menu.appendChild(box);
+
+    var loaded = !!(el && (el.querySelector('select.goog-te-combo') || el.querySelector('iframe')));
+    slot.style.display = loaded ? '' : 'none';
+    fb.style.display = loaded ? 'none' : 'inline-block';
+    if (loaded) return;
+    var tries = 0;
+    var iv = setInterval(function() {
+      var ok = !!(el && (el.querySelector('select.goog-te-combo') || el.querySelector('iframe')));
+      if (ok) { slot.style.display = ''; fb.style.display = 'none'; clearInterval(iv); return; }
+      if (++tries >= 30) { fb.style.display = 'inline-block'; clearInterval(iv); }
+    }, 100);
+  }
   var builtSmall = SMALL_MQ.matches;
   function build() {
     var l = curLang(), t = T[l];
     builtSmall = SMALL_MQ.matches;
     try { var _htt = document.getElementById('welcomeTopHideTxt'); if (_htt && _htt.textContent.trim() === 'Hide' && hideLbl() === HIDE_LBL.ar) _htt.textContent = 'إخفاء'; } catch (e) {}
+    var _gtKeep = document.getElementById('google_translate_element');
+    if (_gtKeep) gtEl = _gtKeep;
+    if (_gtKeep && _gtKeep.parentNode) _gtKeep.parentNode.removeChild(_gtKeep);
     menu.innerHTML = '';
     menu.setAttribute('dir', RTL[l] ? 'rtl' : 'ltr');
     menu.style.textAlign = RTL[l] ? 'right' : 'left';
 
+    // سجل الاستماع (كان زر الساعة في سطر الاسم — اتنقل هنا)
+    menu.appendChild(row('🕐', l === 'ar' ? 'سجل الاستماع' : 'Listening history', function() { close(); if (typeof openListenHistory === 'function') openListenHistory(); }));
     // اختصارات الشاشات
     SCREENS.forEach(function(sc) {
       menu.appendChild(row(sc[0], sc[3][l] || sc[3].en, function() { close(); openScreen(sc[1], sc[2]); }));
@@ -43219,6 +43288,7 @@ if ('serviceWorker' in navigator && location.hostname === 'magziko.github.io') {
 
     // الشاشات الكبيرة: الست شاشات + المساعدة + إعادة التحميل + إخفاء الشاشة الترحيبية (اللغة بتفضل زر ظاهر في الشريط)
     if (!builtSmall) {
+      addGtBlock();
       menu.appendChild(row('❓', t[2], function() { close(); if (typeof toggleShortcutsModal === 'function') toggleShortcutsModal(); }));
       var rbL = document.getElementById('reloadButton');
       if (rbL && rbL.style.display !== 'none') {
@@ -43251,6 +43321,8 @@ if ('serviceWorker' in navigator && location.hostname === 'magziko.github.io') {
       sub.style.display = sub.style.display === 'none' ? 'block' : 'none';
     }));
     menu.appendChild(sub);
+
+    addGtBlock();
 
     menu.appendChild(row('❓', t[2], function() { close(); if (typeof toggleShortcutsModal === 'function') toggleShortcutsModal(); }));
 
@@ -47306,6 +47378,68 @@ body.dark-mode #settings-panel #startup-notif-toggle-btn{background:rgba(255,255
 document.addEventListener('DOMContentLoaded', function() {
   _syncStationNames(document);
 });
+</script>
+<script>
+/* ===== تنسيق أزرار شاشة الترحيب فقط — لا يمس الشريط السفلي =====
+   كل التحريك هنا مشروط بكلاس in-welcome اللي بيحطه/بيشيله place()،
+   وعشان كده الشريط السفلي بيفضل بترتيبه ومقاساته الأصلية. */
+(function () {
+  function ready(fn) { if (document.readyState !== 'loading') fn(); else document.addEventListener('DOMContentLoaded', fn); }
+  ready(function () {
+    var uc = document.getElementById('unifiedControls');
+    var vol = document.getElementById('pnb-vol');
+    var autosw = document.getElementById('pnb-autosw');
+    var row = document.getElementById('customStatusRow');
+    var history = document.getElementById('historyBtn');
+    if (!uc || !vol || !autosw || !row) return;
+    var mirror = document.getElementById('pnbAutoswMirror');
+    if (!mirror) {
+      mirror = document.createElement('button');
+      mirror.type = 'button';
+      mirror.id = 'pnbAutoswMirror';
+      mirror.className = 'pnb-btn';
+      mirror.title = autosw.title || '';
+      mirror.setAttribute('aria-label', autosw.getAttribute('aria-label') || '');
+      mirror.innerHTML = autosw.innerHTML;
+      mirror.addEventListener('click', function (e) { e.stopPropagation(); autosw.click(); syncMirror(); });
+      row.appendChild(mirror);
+    }
+    function syncMirror() {
+      var on = autosw.getAttribute('aria-pressed') === 'true' || autosw.classList.contains('active');
+      mirror.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (on) mirror.classList.add('active'); else mirror.classList.remove('active');
+    }
+    try { new MutationObserver(syncMirror).observe(autosw, { attributes: true, attributeFilter: ['aria-pressed', 'class'] }); } catch (e) {}
+    syncMirror();
+    var groups = {};
+    Array.prototype.forEach.call(uc.querySelectorAll('.pnb-group'), function (g) {
+      var b = g.querySelector('[id]');
+      if (b) groups[b.id] = g;
+    });
+    var ORDER = { 'pnb-prev': 2, 'pnb-play': 3, 'pnb-next': 4, 'pnb-random': 5 };
+    function applyWelcome() {
+      if (vol.parentNode !== uc) uc.appendChild(vol);
+      vol.style.order = '1';
+      Object.keys(ORDER).forEach(function (id) { if (groups[id]) groups[id].style.order = String(ORDER[id]); });
+      if (groups['pnb-autosw']) groups['pnb-autosw'].style.display = 'none';
+      Array.prototype.forEach.call(uc.querySelectorAll('.pnb-divider'), function (d) { d.style.display = 'none'; });
+      mirror.style.display = '';
+      if (history) history.style.display = 'none';
+    }
+    function clearWelcome() {
+      if (vol.parentNode !== row) row.insertBefore(vol, (history && history.parentNode === row) ? history : null);
+      vol.style.order = '';
+      Object.keys(groups).forEach(function (id) { if (groups[id]) { groups[id].style.order = ''; groups[id].style.display = ''; } });
+      Array.prototype.forEach.call(uc.querySelectorAll('.pnb-divider'), function (d) { d.style.display = ''; });
+      mirror.style.display = 'none';
+      if (history) history.style.display = '';
+    }
+    function sync() { if (uc.classList.contains('in-welcome')) applyWelcome(); else clearWelcome(); }
+    sync();
+    try { new MutationObserver(sync).observe(uc, { attributes: true, attributeFilter: ['class'] }); } catch (e) {}
+    window.addEventListener('resize', sync);
+  });
+})();
 </script>
 </body>
 </html>
