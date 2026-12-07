@@ -20958,3 +20958,42 @@ html body.dark-mode #welcome-top-bar #welcomeLangMenu.welcome-lang-menu button.w
   #player-nav-bar.no-station #pnb-autosw,
   #player-nav-bar.no-station #pnb-vol { display: none; }
 }
+
+/* وضوح النص: بدون ظل أو حدود على حروف التفسير/الترجمة (الحجم ماتغيّرش) */
+#quranVerse #englishVerse,
+#quranVerse #englishVerse * {
+  text-shadow: none !important;
+  -webkit-text-stroke: 0 !important;
+  text-rendering: optimizeLegibility;
+}
+
+/* الشاشة الترحيبية: القسم ينتهي عند محتواه من غير مساحة فاضية (بعض الثيمات كانت بتفرض ارتفاع 100dvh) */
+html body #welcomeContent, html body #welcomeScreen,
+html[class] body #welcomeContent, html[class] body #welcomeScreen,
+html[class] body[class] #welcomeContent, html[class] body[class] #welcomeScreen {
+  min-height: 0 !important;
+}
+
+/* ارتفاع كادر الآية ثابت في كل الثيمات: قواعد الثيمات (html.wstyle-* body #quranVerse)
+   كانت بتفرض ارتفاع أكبر بـ!important، والقاعدة دي أولى منها في الأولوية. */
+@media (max-width: 767px) {
+  html[class] body[class] #quranVerse {
+    height: clamp(260px, 40vh, 380px) !important;
+    max-height: clamp(260px, 40vh, 380px) !important;
+    min-height: 0 !important; flex: 0 0 auto !important; overflow-y: auto !important;
+  }
+}
+@media (min-width: 768px) and (max-width: 991px) {
+  html[class] body[class] #quranVerse {
+    height: clamp(240px, 36vh, 360px) !important;
+    max-height: clamp(240px, 36vh, 360px) !important;
+    min-height: 0 !important; flex: 0 0 auto !important; overflow-y: auto !important;
+  }
+}
+@media (min-width: 992px) {
+  html[class] body[class] #quranVerse {
+    height: clamp(220px, 30vh, 340px) !important;
+    max-height: clamp(220px, 30vh, 340px) !important;
+    min-height: 0 !important; flex: 0 0 auto !important; overflow-y: auto !important;
+  }
+}
