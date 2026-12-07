@@ -2962,6 +2962,9 @@ function _vfApply(arabicEl, transEl, b, s) {
   arabicEl.style.setProperty('line-height', lhAr.toFixed(3), 'important');
   if (transEl) {
     transEl.style.setProperty('font-size', (b.tr * s).toFixed(2) + 'px', 'important');
+    // وضوح النص: بدون ظل/حدود على الحروف (الحجم زي ما هو)
+    transEl.style.setProperty('text-shadow', 'none', 'important');
+    transEl.style.setProperty('-webkit-text-stroke', '0px', 'important');
     transEl.style.setProperty('line-height', String(b.lhTr), 'important');
   }
 }
