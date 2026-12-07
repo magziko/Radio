@@ -4422,12 +4422,13 @@ setTimeout(autoScaleVerseFont, 100);
 <button class="sira-sub-btn"        data-sub="sahabah"   data-ar="🌹 الصحابة"                 data-en="Companions"                onclick="filterSiraSub('sahabah',this)">🌹 الصحابة</button>
 <button class="sira-sub-btn"        data-sub="sahabiyat" data-ar="🌸 الصحابيات"               data-en="Female Companions"         onclick="filterSiraSub('sahabiyat',this)">🌸 الصحابيات</button>
 <button class="sira-sub-btn"        data-sub="tabi3een"  data-ar="🌿 التابعين"                data-en="Tabi'een"                  onclick="filterSiraSub('tabi3een',this)">🌿 التابعين</button>
+<button class="sira-sub-btn"        id="sira-alpha-btn" data-alpha="1" data-ar="🔤 أبجدي" data-en="🔤 A-Z" onclick="toggleAlpha('sira','sira',this)">🔤 أبجدي</button>
 </div>
 </div>
 
 <div class="subfilter-scroll-wrap" id="scholars-subfilter">
 <div class="subfilter-scroll-strip">
-<button class="scholars-sub-btn active" data-sub="all"     data-ar="📚 الكل"                data-en="All"                onclick="filterScholarsSub('all',this)">📚 الكل</button>
+<button class="scholars-sub-btn active" data-sub="all"     data-ar="📚 الكل"                data-en="All"                onclick="hiddenAllClick('scholars',this)">📚 الكل</button>
 <button class="scholars-sub-btn"        data-sub="tafsir"  data-ar="📖 علماء التفسير"       data-en="Tafsir Scholars"    onclick="filterScholarsSub('tafsir',this)">📖 علماء التفسير</button>
 <button class="scholars-sub-btn"        data-sub="hadith"  data-ar="📜 علماء الحديث"        data-en="Hadith Scholars"    onclick="filterScholarsSub('hadith',this)">📜 علماء الحديث</button>
 <button class="scholars-sub-btn"        data-sub="fiqh"    data-ar="⚖️ علماء الفقه"         data-en="Fiqh Scholars"      onclick="filterScholarsSub('fiqh',this)">⚖️ علماء الفقه</button>
@@ -4514,8 +4515,8 @@ setTimeout(autoScaleVerseFont, 100);
 
 <div class="subfilter-scroll-wrap" id="reciters-subfilter">
 <div class="subfilter-scroll-strip">
-<button class="reciters-sub-btn active" data-sub="radio" data-ar="قراء" data-en="Reciters" title="رواية حفص عن عاصم | Hafs 'an 'Asim" onclick="filterRecitersSub('radio',this)">قراء</button>
-<button class="reciters-sub-btn" data-sub="alpha" data-ar="🔤 ترتيب أبجدي" data-en="🔤 A–Z Sort" onclick="filterRecitersSub('alpha',this)">🔤 ترتيب أبجدي</button>
+<button class="reciters-sub-btn active" data-sub="radio" data-ar="قراء" data-en="Reciters" title="رواية حفص عن عاصم | Hafs 'an 'Asim" onclick="hiddenAllClick('reciters',this)">قراء</button>
+<button class="reciters-sub-btn" id="reciters-alpha-btn" data-alpha="1" data-ar="🔤 أبجدي" data-en="🔤 A-Z" onclick="toggleAlpha('reciters','reciters',this)">🔤 أبجدي</button>
 <button class="reciters-sub-btn" data-sub="mp3" data-ar="🎵 MP3" data-en="🎵 MP3" onclick="filterRecitersSub('mp3',this)">🎵 MP3</button>
 <button class="reciters-sub-btn" data-sub="hussary" data-ar="🌟 الشيخ الحصري" data-en="🌟 Sheikh Al-Hussary" onclick="filterRecitersSub('hussary',this)">🌟 الشيخ الحصري</button>
 <button class="reciters-sub-btn" data-sub="minshawi" data-ar="🎶 الشيخ المنشاوي" data-en="🎶 Sheikh Al-Minshawi" onclick="filterRecitersSub('minshawi',this)">🎶 الشيخ المنشاوي</button>
@@ -8562,6 +8563,7 @@ function lazyRender(arr, container) {
     if (s.pickLimit) btn.setAttribute('data-pick-limit', s.pickLimit);
     if (s.rewaya) btn.setAttribute('data-rewaya', s.rewaya);
     if (s.reciterType) btn.setAttribute('data-reciter-type', s.reciterType);
+    if (s.scholars_sub) btn.setAttribute('data-scholars-sub', s.scholars_sub);
 
     if (s.urls) {
       btn.setAttribute('data-urls', JSON.stringify(s.urls));
@@ -22882,6 +22884,9 @@ function filterStations(category) {
     }
   });
 
+  // ── 5ب. إخفاء الكروت المعلّمة بـhidden (النظام السري) ─────────────────
+  if (typeof applyHidden === 'function') { applyHidden('scholars'); applyHidden('reciters'); }
+
   // ── 6. الفلاتر الفرعية ────────────────────────────────────────────────
 
   // إخفاء subfilters الشيوخ إذا مش في القراء
@@ -22999,7 +23004,7 @@ document.getElementById('searchInput').addEventListener('input', function() {
   var query = _normSt(this.value);
   buttons.forEach(button => {
     var text = _normSt(button.textContent) + ' ' + _normSt(button.getAttribute('data-ar')||'') + ' ' + _normSt(button.getAttribute('data-en')||'');
-    var show = !query || text.includes(query);
+    var show = (!query || text.includes(query)) && !_isHiddenCard(button);
     button.style.display = show ? 'block' : 'none';
     var wrap = button.parentElement;
     if (wrap && wrap.classList.contains('pl-check-wrap')) wrap.style.display = show ? 'inline-block' : 'none';
@@ -32849,6 +32854,7 @@ function filterSiraSub(subType, btn) {
     var wrap = b.parentElement;
     if (wrap && wrap.classList.contains('pl-check-wrap')) wrap.style.display = show ? 'inline-block' : 'none';
   });
+  if (typeof _alphaSync === 'function') _alphaSync('sira', 'sira');
 
   if (typeof updateButtonIndices === 'function') updateButtonIndices();
   _scrollActiveBtnInStrip(btn);
@@ -32862,6 +32868,50 @@ function filterSiraSub(subType, btn) {
   }
 }
 
+/* ===== كروت مخفية (نظام سري) — أي كارت فيه "hidden" جوه scholars_sub مبيظهرش
+   في أي فلتر ولا في البحث، لحد ما المستخدم يدوس 3 دوسات سريعة على زرار «الكل»
+   بتاع تبويبه (الشيوخ: 📚 الكل / القراء: قراء). كل تبويب ليه عدّاده وحالته
+   المستقلة، والحالة بتفضل لحد ما الصفحة تتقفل (مفيش localStorage). ===== */
+var _hiddenState = {};
+
+function _hidState(key) {
+  if (!_hiddenState[key]) _hiddenState[key] = { revealed: false, times: [] };
+  return _hiddenState[key];
+}
+
+function _isHiddenCard(b) {
+  if (!b) return false;
+  var cat = b.getAttribute('data-category');
+  var key = (cat === 'scholars' || cat === 'reciters') ? cat : null;
+  if (!key) return false;
+  if (_hidState(key).revealed) return false;
+  var subs = (b.getAttribute('data-scholars-sub') || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean);
+  return subs.indexOf('hidden') !== -1;
+}
+
+function applyHidden(key) {
+  if (_hidState(key).revealed) return;
+  document.querySelectorAll('button[data-category="' + key + '"]').forEach(function (b) {
+    if (!_isHiddenCard(b)) return;
+    b.style.display = 'none';
+    var w = b.parentElement;
+    if (w && w.classList.contains('pl-check-wrap')) w.style.display = 'none';
+  });
+}
+
+function hiddenAllClick(key, btn) {
+  var st = _hidState(key), now = Date.now();
+  st.times = st.times.filter(function (t) { return (now - t) < 1200; });
+  st.times.push(now);
+  if (!st.revealed && st.times.length >= 3) {
+    st.revealed = true;
+    st.times = [];
+  }
+  var sub = (btn && btn.getAttribute('data-sub')) || 'all';
+  if (key === 'scholars') filterScholarsSub(sub, btn);
+  else if (key === 'reciters') filterRecitersSub(sub, btn);
+}
+
 function filterScholarsSub(subType, btn) {
   _highlightParentFilter('scholars');
   document.querySelectorAll('.scholars-sub-btn').forEach(b => b.classList.remove('active'));
@@ -32871,7 +32921,7 @@ function filterScholarsSub(subType, btn) {
     // حقل scholars_sub بيقبل أكتر من تخصص مفصول بفاصلة (مثال: "tafsir,fiqh")،
     // والشيخ اللي ليه تخصصين بيظهر تحت الاتنين.
     var _subs = (b.getAttribute('data-scholars-sub') || '').split(',').map(function(x){ return x.trim(); }).filter(Boolean);
-    var show = (subType === 'all') ? true : (_subs.indexOf(subType) !== -1);
+    var show = ((subType === 'all') ? true : (_subs.indexOf(subType) !== -1)) && !_isHiddenCard(b);
     b.style.display = show ? 'block' : 'none';
     var wrap = b.parentElement;
     if (wrap && wrap.classList.contains('pl-check-wrap')) wrap.style.display = show ? 'inline-block' : 'none';
@@ -32908,7 +32958,7 @@ function _captureScholarsOrder() {
 
 function _scholarsSortKey(b) {
   var n = (b.getAttribute('data-ar') || b.textContent || '').trim();
-  n = n.replace(/^(?:(?:إذاعة|قناة|الشيخ|الدكتور)\s+)+/u, '');
+  n = n.replace(/^(?:(?:إذاعة|قناة|الشيخ|الدكتور|القارئ)\s+)+/u, '');
   return n.trim() || (b.getAttribute('data-ar') || '');
 }
 
@@ -32937,6 +32987,49 @@ function toggleScholarsAlpha(btn) {
   var b = btn || document.getElementById('scholars-alpha-btn');
   if (b) b.classList.toggle('active', _scholarsAlpha);
   applyScholarsAlpha();
+}
+
+/* ===== ترتيب أبجدي لتبويبات تانية (القراء / الصحابة والتابعين) — كل تبويب مستقل ===== */
+var _alphaState = {};
+
+function _alphaSt(key) {
+  if (!_alphaState[key]) _alphaState[key] = { on: false, orig: null };
+  return _alphaState[key];
+}
+
+function _alphaCards(cat) {
+  return Array.prototype.slice.call(document.querySelectorAll('button[data-category="' + cat + '"]'));
+}
+
+function applyAlphaOrder(key, cat) {
+  var st = _alphaSt(key), cards = _alphaCards(cat);
+  if (!cards.length) return;
+  var container = _scholarsCardNode(cards[0]).parentElement;
+  if (!container) return;
+  if (!st.orig || !st.orig.length) st.orig = cards.map(_scholarsCardNode);
+  if (!st.on) {
+    st.orig.forEach(function (n) { if (n && n.parentElement === container) container.appendChild(n); });
+  } else {
+    var vis = cards.filter(function (b) { return b.style.display !== 'none'; });
+    vis.sort(function (a, b) { return _scholarsSortKey(a).localeCompare(_scholarsSortKey(b), 'ar'); });
+    var seq = cards.map(function (b) { return b.style.display !== 'none' ? vis.shift() : b; });
+    seq.forEach(function (b) { container.appendChild(_scholarsCardNode(b)); });
+  }
+  if (typeof updateButtonIndices === 'function') updateButtonIndices();
+}
+
+function _alphaSync(key, cat) {
+  var st = _alphaState[key];
+  var b = document.getElementById(key + '-alpha-btn');
+  if (b) b.classList.toggle('active', !!(st && st.on));
+  if (st && st.on) applyAlphaOrder(key, cat);
+}
+
+function toggleAlpha(key, cat, btn) {
+  var st = _alphaSt(key);
+  st.on = !st.on;
+  if (btn) btn.classList.toggle('active', st.on);
+  applyAlphaOrder(key, cat);
 }
 
 function filterAdhkarSub(subType, btn) {
@@ -33820,6 +33913,10 @@ function filterRecitersSub(subType, btn) {
       });
     }
   }
+
+  if (typeof applyHidden === 'function') applyHidden('reciters');
+
+  if (typeof _alphaSync === 'function') _alphaSync('reciters', 'reciters');
 
   if (typeof updateButtonIndices === 'function') updateButtonIndices();
   if (typeof _scrollActiveBtnInStrip === 'function') _scrollActiveBtnInStrip(btn);
