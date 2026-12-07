@@ -2902,6 +2902,63 @@ customAudioPlayer.addEventListener('ended', function() {
 </script>
 <script src="stations.js"></script>
 <script>
+/* ===== تحميل ملفات المحطات الكبيرة عند الحاجة (الشيوخ / القراء) =====
+   stations.js = النواة. scholarsStations في stations-scholars.js و recitersStations في stations-reciters.js
+   بيتحمّلوا أول مرة يتفتح تبويبهم أو البحث أو عرض الكل، مع مؤشر تحميل صغير. */
+window.__STATIONS_LAZY = window.__STATIONS_LAZY || { scholars: false, reciters: false };
+window.__stationsLoading = window.__stationsLoading || {};
+window.__stationsIndicator = function(on, label){
+  var id = '__stationsLoadingPill';
+  var el = document.getElementById(id);
+  if (!on) { if (el) el.remove(); return; }
+  if (!el) {
+    el = document.createElement('div'); el.id = id;
+    el.style.cssText = 'position:fixed;z-index:99999;bottom:132px;right:12px;background:rgba(20,60,45,.93);color:#fff;font:600 13px/1.7 Cairo,Arial,sans-serif;padding:8px 16px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none;direction:rtl;white-space:nowrap';
+    document.body.appendChild(el);
+  }
+  el.textContent = label || 'جاري التحميل…';
+};
+window.__loadStations = function(which){
+  var list = (which === 'all') ? ['reciters','scholars'] : (Array.isArray(which) ? which : [which]);
+  var started = [];
+  list.forEach(function(w){
+    if (window.__STATIONS_LAZY[w] || window.__stationsLoading[w]) return;
+    var src = (w === 'scholars') ? 'stations-scholars.js' : 'stations-reciters.js';
+    window.__stationsLoading[w] = new Promise(function(res){
+      var sc = document.createElement('script');
+      sc.src = src; sc.async = true;
+      sc.onload = function(){
+        window.__STATIONS_LAZY[w] = true;
+        try { if (window.__resetSurahMap) window.__resetSurahMap(); } catch(e) {}
+        try { if (window.__resetArEnMap) window.__resetArEnMap(); } catch(e) {}
+        res();
+      };
+      sc.onerror = function(){ window.__stationsLoading[w] = null; res(); };
+      document.head.appendChild(sc);
+    });
+    started.push(w);
+  });
+  if (started.length) {
+    var both = (list.indexOf('scholars') >= 0 && list.indexOf('reciters') >= 0);
+    window.__stationsIndicator(true, 'جاري تحميل ' + (both ? 'الشيوخ والقراء' : (list[0] === 'scholars' ? 'الشيوخ' : 'القراء')) + '…');
+  }
+  return Promise.all(list.map(function(w){
+    return window.__STATIONS_LAZY[w] ? Promise.resolve() : window.__stationsLoading[w];
+  })).then(function(){
+    window.__stationsIndicator(false);
+    window.__stationsRendered = window.__stationsRendered || {};
+    list.forEach(function(w){
+      if (window.__STATIONS_LAZY[w] && !window.__stationsRendered[w] && window.__lazyStationRender && window.__lazyStationRender[w]) {
+        window.__stationsRendered[w] = true;
+        try { window.__lazyStationRender[w](); } catch(e) {}
+      }
+    });
+    try { if (typeof updateButtonIndices === 'function') updateButtonIndices(); } catch(e) {}
+    try { if (window.__attachStationClickHandlers) window.__attachStationClickHandlers(document.querySelectorAll('.button:not(#prevButton):not(#nextButton):not(#randomButton)')); } catch(e) {}
+  });
+};
+</script>
+<script>
 
 // verses.js بيتحمّل عند الحاجة فقط (شوف loadVersesData تحت) بدل ما يتحمّل مع بداية الموقع؛
 // لحد ما يوصل بتفضل الآية الافتتاحية الثابتة اللي في الـ HTML ظاهرة
@@ -3660,6 +3717,7 @@ setTimeout(autoScaleVerseFont, 100);
   //  2) محطات "سورة X" (surahStations) لو الرابط ملف mp3 على archive.org: رقم السورة = ترتيب المحطة.
   //  مش بنعمّم على أي رابط: بنات البث المباشر والتفسير والأذكار والمقاطع الجزئية مستبعدة عمدًا لأن عرض آيات السورة عليها هيطلع غلط.
   var _extraSurahMap = null;
+  window.__resetSurahMap = function() { _extraSurahMap = null; };
   function _normUrl(u) { try { return new URL(u, location.href).href; } catch (e) { return String(u || ''); } }
   function _buildExtraSurahMap() {
     var map = {}, pad3 = /(\d{3})\.mp3(?:[?#]|$)/i;
@@ -8591,61 +8649,63 @@ function lazyRender(arr, container) {
 </script>
 
 <script>
-// (بيانات recitersStations انتقلت لملف stations.js)
-(function renderRecitersStations() {
+// (بيانات recitersStations في stations-reciters.js — بتتحمّل أول ما يتفتح تبويب القراء/البحث)
+window.__lazyStationRender = window.__lazyStationRender || {};
+(function() {
   var container = document.currentScript.parentElement;
+  window.__lazyStationRender.reciters = function() {
 
-  recitersStations.forEach(function(s) {
-    var btn = document.createElement('button');
-    btn.className = 'button palestine';
-    btn.setAttribute('data-category', s.category);
-    btn.setAttribute('data-station', s.station);
-    btn.setAttribute('data-ar', s.ar);
-    btn.setAttribute('data-en', s.en);
+    recitersStations.forEach(function(s) {
+      var btn = document.createElement('button');
+      btn.className = 'button palestine';
+      btn.setAttribute('data-category', s.category);
+      btn.setAttribute('data-station', s.station);
+      btn.setAttribute('data-ar', s.ar);
+      btn.setAttribute('data-en', s.en);
 
-    if (s.basit) btn.setAttribute('data-basit', 'true');
-    if (s.minshawi) btn.setAttribute('data-minshawi', 'true');
-    if (s.hussary) btn.setAttribute('data-hussary', 'true');
-    if (s.hussaryType) btn.setAttribute('data-hussary-type', s.hussaryType);
-    if (s.minshawiType) btn.setAttribute('data-minshawi-type', s.minshawiType);
-    if (s.basitType) btn.setAttribute('data-basit-type', s.basitType);
-    if (s.banna) btn.setAttribute('data-banna', 'true');
-    if (s.bannaType) btn.setAttribute('data-banna-type', s.bannaType);
-    if (s.haramain) btn.setAttribute('data-haramain', 'true');
-    if (s.rising) btn.setAttribute('data-rising', 'true');
-    if (s.mp3Top) btn.setAttribute('data-mp3-top', 'true');
-    if (s.pickLimit) btn.setAttribute('data-pick-limit', s.pickLimit);
-    if (s.rewaya) btn.setAttribute('data-rewaya', s.rewaya);
-    if (s.reciterType) btn.setAttribute('data-reciter-type', s.reciterType);
-    if (s.scholars_sub) btn.setAttribute('data-scholars-sub', s.scholars_sub);
+      if (s.basit) btn.setAttribute('data-basit', 'true');
+      if (s.minshawi) btn.setAttribute('data-minshawi', 'true');
+      if (s.hussary) btn.setAttribute('data-hussary', 'true');
+      if (s.hussaryType) btn.setAttribute('data-hussary-type', s.hussaryType);
+      if (s.minshawiType) btn.setAttribute('data-minshawi-type', s.minshawiType);
+      if (s.basitType) btn.setAttribute('data-basit-type', s.basitType);
+      if (s.banna) btn.setAttribute('data-banna', 'true');
+      if (s.bannaType) btn.setAttribute('data-banna-type', s.bannaType);
+      if (s.haramain) btn.setAttribute('data-haramain', 'true');
+      if (s.rising) btn.setAttribute('data-rising', 'true');
+      if (s.mp3Top) btn.setAttribute('data-mp3-top', 'true');
+      if (s.pickLimit) btn.setAttribute('data-pick-limit', s.pickLimit);
+      if (s.rewaya) btn.setAttribute('data-rewaya', s.rewaya);
+      if (s.reciterType) btn.setAttribute('data-reciter-type', s.reciterType);
+      if (s.scholars_sub) btn.setAttribute('data-scholars-sub', s.scholars_sub);
 
-    if (s.urls) {
-      btn.setAttribute('data-urls', JSON.stringify(s.urls));
-      btn.setAttribute('data-current-index', '0');
-      btn.setAttribute('data-url', s.urls[0]);
-      if (s.random) btn.setAttribute('data-random', 'true');
-      btn.setAttribute('title', 'Click ⏭️ / Shift+Click ⏮️ / Ctrl+Click 🔗 الرابط الحالي / Ctrl+Shift+Click 🔗 كل الروابط');
-      btn.setAttribute('onclick', 'if ((event.ctrlKey || event.metaKey) && event.shiftKey) { openAllUrls(this, event); } else if (event.ctrlKey || event.metaKey) { openRandomUrl(this, event); } else { toggleRadio(this, event); }');
-    } else if (s.url) {
-      btn.setAttribute('data-url', s.url);
-      btn.setAttribute('onclick',
-        "if (event.ctrlKey || event.metaKey) { openRandomUrl(this, event); } else { toggleRadio(this); }"
-      );
-    }
+      if (s.urls) {
+        btn.setAttribute('data-urls', JSON.stringify(s.urls));
+        btn.setAttribute('data-current-index', '0');
+        btn.setAttribute('data-url', s.urls[0]);
+        if (s.random) btn.setAttribute('data-random', 'true');
+        btn.setAttribute('title', 'Click ⏭️ / Shift+Click ⏮️ / Ctrl+Click 🔗 الرابط الحالي / Ctrl+Shift+Click 🔗 كل الروابط');
+        btn.setAttribute('onclick', 'if ((event.ctrlKey || event.metaKey) && event.shiftKey) { openAllUrls(this, event); } else if (event.ctrlKey || event.metaKey) { openRandomUrl(this, event); } else { toggleRadio(this, event); }');
+      } else if (s.url) {
+        btn.setAttribute('data-url', s.url);
+        btn.setAttribute('onclick',
+          "if (event.ctrlKey || event.metaKey) { openRandomUrl(this, event); } else { toggleRadio(this); }"
+        );
+      }
 
-    var stationLabel = s.ar;
-    if (s.multiIcon) {
-      stationLabel += ' <span class="multi-icon" title="\uD83D\uDD01 \u064A\u062D\u062A\u0648\u064A \u0639\u0644\u0649 \u0639\u062F\u0629 \u062A\u0644\u0627\u0648\u0627\u062A \u2014 \u0627\u0636\u063A\u0637 \u0645\u0631\u062A\u064A\u0646 \u23ed\ufe0f \u0623\u0648 \u0645\u0639 Shift \u23ee\ufe0f">\uD83D\uDD01</span>';
-    }
+      var stationLabel = s.ar;
+      if (s.multiIcon) {
+        stationLabel += ' <span class="multi-icon" title="\uD83D\uDD01 \u064A\u062D\u062A\u0648\u064A \u0639\u0644\u0649 \u0639\u062F\u0629 \u062A\u0644\u0627\u0648\u0627\u062A \u2014 \u0627\u0636\u063A\u0637 \u0645\u0631\u062A\u064A\u0646 \u23ed\ufe0f \u0623\u0648 \u0645\u0639 Shift \u23ee\ufe0f">\uD83D\uDD01</span>';
+      }
 
-    btn.innerHTML =
-      '<span class="station-text">' + stationLabel + '</span>' +
-      '<img src="https://cdn.instant.audio/images/equalizer.gif" class="equalizer" style="display:none;" alt="Equalizer" loading="lazy">' +
-      '<span class="favorite-icon" onclick="toggleFavorite(event, \'' + s.station.replace(/'/g, "\\'") + '\'); event.stopPropagation(); return false;">&#x2764;</span>';
+      btn.innerHTML =
+        '<span class="station-text">' + stationLabel + '</span>' +
+        '<img src="https://cdn.instant.audio/images/equalizer.gif" class="equalizer" style="display:none;" alt="Equalizer" loading="lazy">' +
+        '<span class="favorite-icon" onclick="toggleFavorite(event, \'' + s.station.replace(/'/g, "\\'") + '\'); event.stopPropagation(); return false;">&#x2764;</span>';
 
-    container.appendChild(btn);
-  });
-  _syncStationNames(container);
+      container.appendChild(btn);
+    });
+  };
 })();
 </script>
 
@@ -8740,6 +8800,7 @@ function lazyRender(arr, container) {
 // من لا يُعرف تاريخ ميلاده يأتي بعدهم، ويُرتَّب بعدد روابطه ومواده العلمية (الأكثر أولًا).
 // الترتيب يُطبَّق على مصفوفة العلماء نفسها، فيظهر بنفس ترتيب السن في كل تصنيف وفلتر فرعي.
 (function() {
+  var container = document.currentScript.parentElement;
   var SCHOLAR_BORN = {
     "الشيخ ابن باز": 1912,
     "الشيخ محمد متولى الشعراوى": 1911,
@@ -8803,8 +8864,10 @@ function lazyRender(arr, container) {
     "الحويني (zeno)": 2,
     "الحويني (MP3)": 3
   };
+  window.__lazyStationRender = window.__lazyStationRender || {};
+  window.__lazyStationRender.scholars = function() {
   try {
-    if (typeof scholarsStations !== 'undefined' && scholarsStations.length) {
+    if (scholarsStations && scholarsStations.length) {
       var _material = function(s) { return (s.urls && s.urls.length) || (s.url ? 1 : 0); };
       var _born = function(s) { var y = SCHOLAR_BORN[s.station]; return (typeof y === 'number' && y > 0) ? y : 0; };
       var _pin = function(s) { var p = SCHOLAR_PIN[s.station]; return (typeof p === 'number') ? p : 0; };
@@ -8829,8 +8892,8 @@ function lazyRender(arr, container) {
       for (var k = 0; k < _order.length; k++) scholarsStations[k] = _order[k].s;
     }
   } catch (e) {}
-  var container = document.currentScript.parentElement;
   lazyRender(scholarsStations, container);
+  };
 })();
 </script>
 
@@ -22824,6 +22887,25 @@ function moreFilterPress() {
 
 function filterStations(category) {
   window._lastActiveCategory = category;
+  // الشيوخ/القراء/الكل/المفضلة: لازم ملفاتهم تكون محمّلة قبل العرض (مؤشر تحميل صغير وقت الانتظار)
+  try {
+    var _need = (category === 'scholars') ? ['scholars']
+              : (category === 'reciters') ? ['reciters']
+              : (category === 'all' || category === 'favorites' || category === 'Favorites') ? ['reciters','scholars'] : null;
+    if (_need && typeof window.__loadStations === 'function') {
+      var _missing = _need.filter(function(w){ return !window.__STATIONS_LAZY[w]; });
+      if (_missing.length) {
+        window.__stationsPendingCat = category;
+        window.__loadStations(_missing).then(function(){
+          if (window.__stationsPendingCat === category) {
+            window.__stationsPendingCat = null;
+            try { filterStations(category); } catch(e) {}
+          }
+        });
+        return;
+      }
+    }
+  } catch(e) {}
   if (category !== 'More') { _moreSecret.count = 0; _moreSecret.unlocked = false; }
 
   // إلغاء وضع التركيز الموسّع لأي ذكر عند مغادرة قسم الأذكار
@@ -23044,6 +23126,19 @@ function filterStations(category) {
 }
 
 document.getElementById('searchInput').addEventListener('input', function() {
+  // البحث بيلف على كل الكروت: لازم الشيوخ والقراء يكونوا محمّلين، وإلا النتايج تطلع ناقصة
+  if (this.value.trim() && typeof window.__loadStations === 'function' &&
+      (!window.__STATIONS_LAZY.scholars || !window.__STATIONS_LAZY.reciters)) {
+    var _inp = this;
+    if (!window.__searchPendingLoad) {
+      window.__searchPendingLoad = true;
+      window.__loadStations(['reciters','scholars']).then(function(){
+        window.__searchPendingLoad = false;
+        try { _inp.dispatchEvent(new Event('input')); } catch(e) {}
+      });
+    }
+    return;
+  }
   var _clearBtn = document.getElementById('searchInputClearBtn');
   if (_clearBtn) _clearBtn.style.display = this.value ? 'block' : 'none';
   function _normSt(s) {
@@ -23549,9 +23644,13 @@ function updateButtonIndices() {
   });
 }
 
-buttons.forEach((button, index) => {
-  button.addEventListener('click', () => {
-    currentButtonIndex = index;
+function __attachStationClickHandlers(list) {
+  Array.prototype.forEach.call(list, function(button, index) {
+    if (button.__stationClickBound) return;
+    button.__stationClickBound = true;
+    button.setAttribute('data-index', index);
+    button.addEventListener('click', function() {
+    currentButtonIndex = (parseInt(button.getAttribute('data-index'), 10) || 0);
     var arName = button.getAttribute('data-ar') || button.querySelector('.station-text') ?
       (button.querySelector('.station-text') ? button.querySelector('.station-text').getAttribute('data-ar') || button.querySelector('.station-text').textContent : button.getAttribute('data-ar')) :
       button.textContent.trim();
@@ -23564,8 +23663,11 @@ buttons.forEach((button, index) => {
     }
     playNewAudio(button.getAttribute('data-source'), button.textContent, null, true);
     updateButtonColor();
+    });
   });
-});
+}
+__attachStationClickHandlers(buttons);
+window.__attachStationClickHandlers = __attachStationClickHandlers;
 
 const audioPlayer = document.getElementById("currentAudio");
 const toggleButton = document.getElementById("togglePlayPause");
@@ -46981,6 +47083,7 @@ body.dark-mode #settings-panel #startup-notif-toggle-btn{background:rgba(255,255
   /* Station/card English names already present in the data: arabic -> english.
      Built once on first use; used for Latin-script UI languages instead of the per-letter romanizer. */
   var _arEn = null;
+  window.__resetArEnMap = function() { _arEn = null; };
   function _arNorm(s) {
     return String(s).replace(/^[^\u0600-\u06FF]+|[^\u0600-\u06FF]+$/g, '').replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/\s+/g, ' ').trim();
   }
