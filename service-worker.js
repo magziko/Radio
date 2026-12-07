@@ -2,7 +2,7 @@
    Service Worker — إذاعة القرآن الكريم
    ============================================ */
 
-const CACHE_STATIC = 'quran-radio-static-v6';
+const CACHE_STATIC = 'quran-radio-static-v7';
 const CACHE_AUDIO  = 'quran-radio-audio-v2';
 const CACHE_ALARM  = 'quran-radio-alarm-v5';
 const MAX_AUDIO_FILES = 50;
@@ -181,7 +181,7 @@ self.addEventListener('fetch', event => {
   // ملفات البيانات الكبيرة (verses.js / stations.js): بتتخزن عند أول استخدام (مش وقت التثبيت).
   // بعد كده: من الكاش فورًا، وبنتأكد في الخلفية بطلب شرطي (ETag → 304 خفيف) ولو اتغيّر الملف بنحدّث الكاش.
   // لو مفيش كاش والنت واقع: الطلب بيفشل عادي والصفحة بتتعامل مع الفشل (fallback).
-  if (/\/(verses|stations)\.js$/.test(new URL(url).pathname)) {
+  if (/\/(verses|stations|stations-scholars|stations-reciters)\.js$/.test(new URL(url).pathname)) {
     event.respondWith(
       caches.open(CACHE_STATIC).then(cache =>
         cache.match(event.request).then(cached => {
