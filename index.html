@@ -47845,23 +47845,43 @@ var SITE_LANGS = {
       list.appendChild(mkItem(codes[i], SITE_LANGS[codes[i]][0], SITE_LANGS[codes[i]][1], codes[i] === cur));
     }
     panel.appendChild(list);
+    function sizeList() {
+      // القايمة تاخد المساحة المتاحة جوه المنيو بس، عشان تفضل ظاهرة وتتسكرول جواها
+      var menuEl = wrap.closest('.welcome-lang-menu') || wrap.parentNode;
+      var avail = window.innerHeight * 0.55;
+      if (menuEl && menuEl.getBoundingClientRect) {
+        var mr = menuEl.getBoundingClientRect();
+        var br = btn.getBoundingClientRect();
+        var space = mr.bottom - br.bottom - 18;
+        if (space > 120) avail = Math.min(avail, space);
+      }
+      list.style.maxHeight = Math.max(150, Math.round(avail)) + 'px';
+    }
     btn.addEventListener('click', function (e) {
+      e.preventDefault();
       e.stopPropagation();
-      panel.style.display = (panel.style.display === 'none') ? 'block' : 'none';
+      var opening = (panel.style.display === 'none');
+      panel.style.display = opening ? 'block' : 'none';
+      if (opening) {
+        // نرفع زرار الترجمة لفوق المنيو الأول عشان القايمة تلاقي مساحة كاملة تحتها
+        var mv = wrap.closest('.welcome-lang-menu') || wrap.parentNode;
+        if (mv && mv.scrollHeight > mv.clientHeight + 4) {
+          var mr0 = mv.getBoundingClientRect(), br0 = btn.getBoundingClientRect();
+          mv.scrollTop += (br0.top - mr0.top - 10);
+        }
+        sizeList();
+        try { btn.scrollIntoView({ block: 'nearest' }); } catch (err) {}
+      }
     });
+    panel.addEventListener('click', function (e) { e.stopPropagation(); });
+    wrap.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+    wrap.addEventListener('mousedown', function (e) { e.stopPropagation(); });
     wrap.appendChild(btn);
     wrap.appendChild(panel);
     return wrap;
   };
-  function mountPicker() {
-    if (document.getElementById('siteLangPickerRoot')) return;
-    var gt = document.getElementById('google_translate_element');
-    if (!gt || !window.buildSiteLangPicker) return;
-    gt.parentNode.insertBefore(window.buildSiteLangPicker(), gt.nextSibling);
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountPicker);
-  else mountPicker();
-  window.__mountSiteLangPicker = mountPicker;
+  // القايمة بتتبني جوه منيو ⋮ بس (مفيش أي نسخة في الشاشة الترحيبية)
+  function mountPicker() {}
 })();
 </script>
 </body>

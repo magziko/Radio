@@ -21126,7 +21126,7 @@ body.media-theme-glass:not(.dark-mode) #customStatusRow { color: #1a3a52 !import
 
 
 /* ==== قايمة لغات الترجمة (بديل ودجت جوجل) ==== */
-#gtHiddenHolder, #gtHiddenHolder #google_translate_element { position: absolute !important; left: -9999px !important; top: 0 !important;
+#google_translate_element, #gtHiddenHolder, #gtHiddenHolder #google_translate_element, .goog-te-gadget, #gtHiddenHolder .goog-te-gadget { position: absolute !important; left: -9999px !important; top: 0 !important;
   width: 1px !important; height: 1px !important; overflow: hidden !important; opacity: 0 !important; pointer-events: none !important; }
 .slp { width: 100%; margin-top: 4px; }
 .slp-btn { width: 100%; display: flex; align-items: center; justify-content: center; gap: 7px;
