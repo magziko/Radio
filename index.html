@@ -43251,46 +43251,40 @@ if ('serviceWorker' in navigator && location.hostname === 'magziko.github.io') {
   // ── ودجت ترجمة جوجل جوّه القائمة تحت «تحميل التطبيق» ──
   var gtEl = null;
   function addGtBlock() {
+    var oldBox = document.getElementById('gtInMenu');
+    if (oldBox) oldBox.remove();
+    if (window.__mountSiteLangPicker) window.__mountSiteLangPicker();
+    var pickerEl = document.getElementById('siteLangPickerRoot');
+    if (!pickerEl && window.buildSiteLangPicker) pickerEl = window.buildSiteLangPicker();
     var box = document.createElement('div');
     box.id = 'gtInMenu';
     var lab = document.createElement('div');
     lab.className = 'gt-in-menu-label';
     lab.textContent = 'ترجمة جوجل';
     box.appendChild(lab);
-    var slot = document.createElement('div');
-    slot.className = 'gt-in-menu-slot';
-    var el = gtEl || document.getElementById('google_translate_element');
-    if (el) { gtEl = el; slot.appendChild(el); }
-    box.appendChild(slot);
-    var fb = document.createElement('a');
-    fb.className = 'gt-in-menu-fallback';
-    fb.href = 'https://translate.google.com/';
-    fb.target = '_blank';
-    fb.rel = 'noopener noreferrer';
-    fb.textContent = 'فتح ترجمة جوجل ↗';
-    box.appendChild(fb);
+    if (pickerEl) box.appendChild(pickerEl);
     menu.appendChild(box);
-
-    function gtReady() { return !!(el && (el.querySelector('select.goog-te-combo') || el.querySelector('iframe'))); }
-    slot.style.display = '';
-    fb.style.display = 'none';
-    if (gtReady()) return;
-    (function ensureGt() {
-      if (gtReady()) return;
-      if (window.google && window.google.translate) { try { googleTranslateElementInit(); } catch (e) {} return; }
-      if (!document.querySelector('script[src*="translate_a/element.js"]')) {
-        var gs = document.createElement('script');
-        gs.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
-        document.body.appendChild(gs);
-      }
-    })();
-    var tries = 0;
-    var iv = setInterval(function() {
-      if (gtReady()) { fb.style.display = 'none'; clearInterval(iv); return; }
-      if (++tries === 20 && window.google && window.google.translate) { try { googleTranslateElementInit(); } catch (e) {} }
-      if (tries >= 60) { clearInterval(iv); if (!gtReady()) fb.style.display = 'inline-block'; }
-    }, 250);
-    try { new MutationObserver(function () { if (gtReady()) { fb.style.display = 'none'; clearInterval(iv); } }).observe(slot, { childList: true, subtree: true }); } catch (e) {}
+    // ودجت جوجل نفسه مبيتعرضش — بس لازم يفضل في الصفحة عشان كوكي googtrans يترجم فعلاً
+    var holder = document.getElementById('gtHiddenHolder');
+    if (!holder) {
+      holder = document.createElement('div');
+      holder.id = 'gtHiddenHolder';
+      holder.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(holder);
+    }
+    var gEl = (typeof gtEl !== 'undefined' && gtEl) ? gtEl : document.getElementById('google_translate_element');
+    if (gEl) {
+      if (!gEl.id) gEl.id = 'google_translate_element';
+      if (gEl.parentNode !== holder) holder.appendChild(gEl);
+    }
+    if (window.google && window.google.translate) {
+      var _hasWidget = gEl && (gEl.querySelector('iframe') || gEl.querySelector('select.goog-te-combo'));
+      if (!_hasWidget) { try { googleTranslateElementInit(); } catch (e) {} }
+    } else if (!document.querySelector('script[src*="translate_a/element.js"]')) {
+      var gs = document.createElement('script');
+      gs.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+      document.body.appendChild(gs);
+    }
   }
   var builtSmall = SMALL_MQ.matches;
   function build() {
@@ -47537,6 +47531,337 @@ document.addEventListener('DOMContentLoaded', function() {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paint);
   else paint();
+})();
+</script>
+
+<script>
+/* ==== قايمة لغات الترجمة (كل لغات جوجل) — بتفتح من منيو ⋮ وتشتغل بكوكي googtrans ==== */
+var SITE_LANGS = {
+  "ab": ["الأبخازية", "Abkhaz"],
+  "ace": ["الآتشية", "Acehnese"],
+  "ach": ["الأشولية", "Acholi"],
+  "aa": ["الأفار", "Afar"],
+  "af": ["الأفريقانية", "Afrikaans"],
+  "sq": ["الألبانية", "Albanian"],
+  "alz": ["الألور", "Alur"],
+  "am": ["الأمهرية", "Amharic"],
+  "ar": ["العربية", "Arabic"],
+  "hy": ["الأرمنية", "Armenian"],
+  "as": ["الأسامية", "Assamese"],
+  "av": ["الأوارية", "Avar"],
+  "awa": ["الأوادية", "Awadhi"],
+  "ay": ["الأيمارا", "Aymara"],
+  "az": ["الأذرية", "Azerbaijani"],
+  "ban": ["البالينية", "Balinese"],
+  "bal": ["البلوشية", "Baluchi"],
+  "bm": ["البامبارا", "Bambara"],
+  "bci": ["الباولية", "Baoulé"],
+  "ba": ["الباشكيرية", "Bashkir"],
+  "eu": ["الباسكية", "Basque"],
+  "btx": ["الباتاك كارو", "Batak Karo"],
+  "bts": ["الباتاك السيمالونغونية", "Batak Simalungun"],
+  "bbc": ["الباتاك توبا", "Batak Toba"],
+  "be": ["البيلاروسية", "Belarusian"],
+  "bem": ["البيمبا", "Bemba"],
+  "bn": ["البنغالية", "Bengali"],
+  "bew": ["البتاوية", "Betawi"],
+  "bho": ["البوجبورية", "Bhojpuri"],
+  "bik": ["البيكولية", "Bikol"],
+  "bs": ["البوسنية", "Bosnian"],
+  "br": ["البريتانية", "Breton"],
+  "bg": ["البلغارية", "Bulgarian"],
+  "bua": ["البوريات", "Buryat"],
+  "yue": ["الكانتوني", "Cantonese"],
+  "ca": ["القطلونية", "Catalan"],
+  "ceb": ["السيبيوانية", "Cebuano"],
+  "ch": ["التشاموروية", "Chamorro"],
+  "ce": ["الشيشانية", "Chechen"],
+  "ny": ["الشيشيوا", "Chichewa"],
+  "zh-CN": ["الصينية", "Chinese"],
+  "chk": ["التشوكية", "Chuukese"],
+  "cv": ["التشوفاشي", "Chuvash"],
+  "co": ["الكورسيكية", "Corsican"],
+  "crh": ["التتارية القرمية (السيريلية)", "Crimean Tatar (Cyrillic)"],
+  "crh-Latn": ["التتارية القرمية (اللاتينية)", "Crimean Tatar (Latin)"],
+  "hr": ["الكرواتية", "Croatian"],
+  "cs": ["التشيكية", "Czech"],
+  "da": ["الدانمركية", "Danish"],
+  "fa-AF": ["الدَرية", "Dari"],
+  "dv": ["الديفهية", "Dhivehi"],
+  "din": ["الدينكاوية", "Dinka"],
+  "doi": ["الدوغرية", "Dogri"],
+  "dov": ["الدومبي", "Dombe"],
+  "nl": ["الهولندية", "Dutch"],
+  "dyu": ["الديولية", "Dyula"],
+  "dz": ["الدزونغا", "Dzongkha"],
+  "en": ["الإنجليزية", "English"],
+  "eo": ["الإسبرانتو", "Esperanto"],
+  "et": ["الإستونية", "Estonian"],
+  "ee": ["الإيوي", "Ewe"],
+  "fo": ["الفياروسية", "Faroese"],
+  "fj": ["الفيجية", "Fijian"],
+  "tl": ["الفلبينية", "Filipino"],
+  "fi": ["الفنلندية", "Finnish"],
+  "fon": ["الفون", "Fon"],
+  "fr": ["الفرنسية", "French"],
+  "fr-CA": ["الفرنسية (كندا)", "French (Canada)"],
+  "fy": ["الفريزية", "Frisian"],
+  "fur": ["الفريولية", "Friulian"],
+  "ff": ["الفولانية", "Fulani"],
+  "gaa": ["الغا", "Ga"],
+  "gl": ["الجاليكية", "Galician"],
+  "ka": ["الجورجية", "Georgian"],
+  "de": ["الألمانية", "German"],
+  "el": ["اليونانية", "Greek"],
+  "gn": ["الجورانية", "Guarani"],
+  "gu": ["الغوجاراتية", "Gujarati"],
+  "ht": ["الكريولية الهايتية", "Haitian Creole"],
+  "cnh": ["الهاكا تشين", "Hakha Chin"],
+  "ha": ["الهوسا", "Hausa"],
+  "haw": ["الهاوائية", "Hawaiian"],
+  "iw": ["العبرية", "Hebrew"],
+  "hil": ["الهيليغاينونية", "Hiligaynon"],
+  "hi": ["الهندية", "Hindi"],
+  "hmn": ["الهمونجية", "Hmong"],
+  "hu": ["الهنغارية", "Hungarian"],
+  "hrx": ["الهانسريك", "Hunsrik"],
+  "iba": ["الإيبانية", "Iban"],
+  "is": ["الآيسلندية", "Icelandic"],
+  "ig": ["الإيغبو", "Igbo"],
+  "ilo": ["الإيلوكانو", "Ilocano"],
+  "id": ["الإندونيسية", "Indonesian"],
+  "iu-Latn": ["الإنكتيتوتية (اللاتينية)", "Inuktut (Latin)"],
+  "iu": ["الإنكتيتوتية (المقاطع)", "Inuktut (Syllabics)"],
+  "ga": ["الأيرلندية", "Irish"],
+  "it": ["الإيطالية", "Italian"],
+  "jam": ["الباتوا الجامايكية", "Jamaican Patois"],
+  "ja": ["اليابانية", "Japanese"],
+  "jw": ["الجاوية", "Javanese"],
+  "kac": ["الجينغفو", "Jingpo"],
+  "kl": ["الكالاليست", "Kalaallisut"],
+  "kn": ["الكنادية", "Kannada"],
+  "kr": ["الكانوري", "Kanuri"],
+  "pam": ["الكابامبانغانية", "Kapampangan"],
+  "kk": ["الكازاخية", "Kazakh"],
+  "kha": ["الخاسية", "Khasi"],
+  "km": ["الخميرية", "Khmer"],
+  "cgg": ["الكيغا", "Kiga"],
+  "kg": ["الكيكونغو", "Kikongo"],
+  "rw": ["الكينيارواندية", "Kinyarwanda"],
+  "ktu": ["الكيتوبا", "Kituba"],
+  "trp": ["الكوك بوروك", "Kokborok"],
+  "kv": ["الكومية", "Komi"],
+  "gom": ["الكونكانية", "Konkani"],
+  "ko": ["الكورية", "Korean"],
+  "kri": ["الكريو", "Krio"],
+  "ku": ["الكردية (الكرمانجية)", "Kurdish (Kurmanji)"],
+  "ckb": ["الكردية (السورانية)", "Kurdish (Sorani)"],
+  "ky": ["القيرغيزية", "Kyrgyz"],
+  "lo": ["اللاوو", "Lao"],
+  "ltg": ["اللاتغالية", "Latgalian"],
+  "la": ["اللاتينية", "Latin"],
+  "lv": ["اللاتفية", "Latvian"],
+  "lij": ["الليغورية", "Ligurian"],
+  "li": ["الليمبورغية", "Limburgish"],
+  "ln": ["اللينغالا", "Lingala"],
+  "lt": ["الليتوانية", "Lithuanian"],
+  "lmo": ["اللومباردية", "Lombard"],
+  "lg": ["اللوغندية", "Luganda"],
+  "luo": ["الليو", "Luo"],
+  "lb": ["اللوكسمبورغية", "Luxembourgish"],
+  "mk": ["المقدونية", "Macedonian"],
+  "mad": ["المادريز", "Madurese"],
+  "mai": ["المايثيلية", "Maithili"],
+  "mak": ["الماكاسار", "Makassar"],
+  "mg": ["المدغشقرية", "Malagasy"],
+  "ms": ["الماليزية", "Malay"],
+  "ms-Arab": ["الماليزية (جاوي)", "Malay (Jawi)"],
+  "ml": ["المالايالامية", "Malayalam"],
+  "mt": ["المالطيّة", "Maltese"],
+  "mam": ["المام", "Mam"],
+  "gv": ["المانكس", "Manx"],
+  "mi": ["الماورية", "Maori"],
+  "mr": ["الماراثية", "Marathi"],
+  "mh": ["المارشالية", "Marshallese"],
+  "mwr": ["المروادي", "Marwadi"],
+  "mfe": ["اللغة الكرييولية (موريشيوس)", "Mauritian Creole"],
+  "chm": ["المارية الشرقية", "Meadow Mari"],
+  "mni-Mtei": ["الميتية (المانيبورية)", "Meiteilon (Manipuri)"],
+  "min": ["المينانغكابو", "Minang"],
+  "lus": ["الميزو", "Mizo"],
+  "mn": ["المنغولية", "Mongolian"],
+  "my": ["البورمية (ميانمار)", "Myanmar (Burmese)"],
+  "nhe": ["الناواتل (هواستيكا الشرقية)", "Nahuatl (Eastern Huasteca)"],
+  "ndc-ZW": ["النداو", "Ndau"],
+  "nr": ["النديبيل (الجنوبية)", "Ndebele (South)"],
+  "new": ["نيبالباسا (النوارية)", "Nepalbhasa (Newari)"],
+  "ne": ["النيبالية", "Nepali"],
+  "bm-Nkoo": ["النكو", "NKo"],
+  "no": ["النرويجية", "Norwegian"],
+  "nus": ["النوير", "Nuer"],
+  "oc": ["الأوكسيتانية", "Occitan"],
+  "or": ["الأوديا (الأوريا)", "Odia (Oriya)"],
+  "om": ["الأورومية", "Oromo"],
+  "os": ["الأوسيتية", "Ossetian"],
+  "pag": ["البانغاسينية", "Pangasinan"],
+  "pap": ["البابيامنتو", "Papiamento"],
+  "ps": ["الباشتوية", "Pashto"],
+  "fa": ["الفارسية", "Persian"],
+  "pl": ["البولندية", "Polish"],
+  "pt": ["البرتغالية (البرازيل)", "Portuguese (Brazil)"],
+  "pt-PT": ["البرتغالية (البرتغال)", "Portuguese (Portugal)"],
+  "pa": ["البنجابية (الغورموخية)", "Punjabi (Gurmukhi)"],
+  "pa-Arab": ["البنجابية (الشاموخية)", "Punjabi (Shahmukhi)"],
+  "qu": ["الكيتشوا", "Quechua"],
+  "kek": ["الكيكتشي", "Qʼeqchiʼ"],
+  "rom": ["الرومنية", "Romani"],
+  "ro": ["الرومانية", "Romanian"],
+  "rn": ["الروندية", "Rundi"],
+  "ru": ["الروسية", "Russian"],
+  "se": ["السامي (الشمالية)", "Sami (North)"],
+  "sm": ["الساموانية", "Samoan"],
+  "sg": ["السانغو", "Sango"],
+  "sa": ["السنسكريتية", "Sanskrit"],
+  "sat-Latn": ["السنتالية (اللاتينية)", "Santali (Latin)"],
+  "sat": ["السنتالية (أول تشيكي)", "Santali (Ol Chiki)"],
+  "gd": ["الغيلية الأسكتلندية", "Scots Gaelic"],
+  "nso": ["السبيدية", "Sepedi"],
+  "sr": ["الصربية", "Serbian"],
+  "st": ["السيسوتو", "Sesotho"],
+  "crs": ["الكريولية السيشيلية", "Seychellois Creole"],
+  "shn": ["الشان", "Shan"],
+  "sn": ["الشونا", "Shona"],
+  "scn": ["الصقلية", "Sicilian"],
+  "szl": ["السيليزية", "Silesian"],
+  "sd": ["السندية", "Sindhi"],
+  "si": ["السنهالية", "Sinhala"],
+  "sk": ["السلوفاكية", "Slovak"],
+  "sl": ["السلوفينية", "Slovenian"],
+  "so": ["الصومالية", "Somali"],
+  "es": ["الإسبانية", "Spanish"],
+  "su": ["الساندينيزية", "Sundanese"],
+  "sus": ["السوسو", "Susu"],
+  "sw": ["السواحيلية", "Swahili"],
+  "ss": ["السواتية", "Swati"],
+  "sv": ["السويدية", "Swedish"],
+  "ty": ["التاهيتية", "Tahitian"],
+  "tg": ["الطاجيكية", "Tajik"],
+  "ber-Latn": ["الأمازيغية", "Tamazight"],
+  "ber": ["الأمازيغية (التيفيناغ)", "Tamazight (Tifinagh)"],
+  "ta": ["التاميلية", "Tamil"],
+  "tt": ["التتارية", "Tatar"],
+  "te": ["التيلوغوية", "Telugu"],
+  "tet": ["التيتومية", "Tetum"],
+  "th": ["التايلاندية", "Thai"],
+  "bo": ["التيبتية", "Tibetan"],
+  "ti": ["التيغرينية", "Tigrinya"],
+  "tiv": ["التيف", "Tiv"],
+  "tpi": ["التوك بيسين", "Tok Pisin"],
+  "to": ["التونغية", "Tongan"],
+  "lua": ["التشيلوبا", "Tshiluba"],
+  "ts": ["التسونغا", "Tsonga"],
+  "tn": ["التسوانية", "Tswana"],
+  "tcy": ["التولو", "Tulu"],
+  "tum": ["التومبوكا", "Tumbuka"],
+  "tr": ["التركية", "Turkish"],
+  "tk": ["التركمانية", "Turkmen"],
+  "tyv": ["التوفان", "Tuvan"],
+  "ak": ["التّوي", "Twi"],
+  "udm": ["الأدمورتية", "Udmurt"],
+  "uk": ["الأوكرانية", "Ukrainian"],
+  "ur": ["الأردية", "Urdu"],
+  "ug": ["الأويغورية", "Uyghur"],
+  "uz": ["الأوزبكية", "Uzbek"],
+  "ve": ["الفيندا", "Venda"],
+  "vec": ["الفينيسية", "Venetian"],
+  "vi": ["الفيتنامية", "Vietnamese"],
+  "war": ["الواراي واراي", "Waray"],
+  "cy": ["الويلزية", "Welsh"],
+  "wo": ["الوُلوفية", "Wolof"],
+  "xh": ["الخوسا", "Xhosa"],
+  "sah": ["الياقوتية", "Yakut"],
+  "yi": ["الييدية", "Yiddish"],
+  "yo": ["اليورباية", "Yoruba"],
+  "yua": ["المايا اليوكاتية", "Yucatec Maya"],
+  "zap": ["الزابوتيكية", "Zapotec"],
+  "zu": ["الزولو", "Zulu"]
+};
+
+(function () {
+  function curCode() {
+    var m = location.search.match(/[?&]_x_tr_tl=([^&]+)/);
+    if (m) return decodeURIComponent(m[1]);
+    var c = document.cookie.match(/(?:^|;\s*)googtrans=([^;]*)/);
+    if (!c) return '';
+    var v = decodeURIComponent(c[1]);
+    var parts = v.split('/');
+    return parts.length > 1 ? parts[1] : '';
+  }
+  var SITE_HOST = 'magziko.github.io';
+  var SITE_THOST = 'magziko-github-io.translate.goog';
+  function langUrl(code) {
+    if (!code) return 'https://' + SITE_HOST + '/Radio/';
+    return 'https://' + SITE_THOST + '/Radio/?_x_tr_sl=ar&_x_tr_tl=' + encodeURIComponent(code) + '&_x_tr_hl=ar';
+  }
+  function apply(code) {
+    document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+    location.href = langUrl(code);
+  }
+  window.__siteLangUrl = langUrl;
+  window.__siteLangApply = apply;
+  window.__siteLangCur = curCode;
+  window.buildSiteLangPicker = function () {
+    var wrap = document.createElement('div');
+    wrap.className = 'slp';
+    wrap.id = 'siteLangPickerRoot';
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'slp-btn';
+    var cur = curCode();
+    btn.innerHTML = '<span class="slp-globe">🌐</span><span>ترجمة الصفحة</span>' +
+      '<span class="slp-cur">' + (cur && SITE_LANGS[cur] ? SITE_LANGS[cur][0] : 'العربية') + '</span>' +
+      '<span class="slp-caret">▾</span>';
+    var panel = document.createElement('div');
+    panel.className = 'slp-panel';
+    panel.style.display = 'none';
+    var list = document.createElement('div');
+    list.className = 'slp-list';
+    list.setAttribute('role', 'listbox');
+    var codes = Object.keys(SITE_LANGS).sort(function (a, b) {
+      return SITE_LANGS[a][0].localeCompare(SITE_LANGS[b][0], 'ar');
+    });
+    function mkItem(code, arName, enName, isCur) {
+      var it = document.createElement('button');
+      it.type = 'button';
+      it.className = 'slp-item' + (isCur ? ' is-cur' : '');
+      it.setAttribute('role', 'option');
+      it.setAttribute('data-code', code);
+      it.innerHTML = '<span>' + arName + '</span>' + (enName ? '<small>' + enName + '</small>' : '');
+      it.addEventListener('click', function () { apply(code); });
+      return it;
+    }
+    list.appendChild(mkItem('', 'بدون ترجمة — العربية', '', cur === ''));
+    for (var i = 0; i < codes.length; i++) {
+      list.appendChild(mkItem(codes[i], SITE_LANGS[codes[i]][0], SITE_LANGS[codes[i]][1], codes[i] === cur));
+    }
+    panel.appendChild(list);
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      panel.style.display = (panel.style.display === 'none') ? 'block' : 'none';
+    });
+    wrap.appendChild(btn);
+    wrap.appendChild(panel);
+    return wrap;
+  };
+  function mountPicker() {
+    if (document.getElementById('siteLangPickerRoot')) return;
+    var gt = document.getElementById('google_translate_element');
+    if (!gt || !window.buildSiteLangPicker) return;
+    gt.parentNode.insertBefore(window.buildSiteLangPicker(), gt.nextSibling);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountPicker);
+  else mountPicker();
+  window.__mountSiteLangPicker = mountPicker;
 })();
 </script>
 </body>

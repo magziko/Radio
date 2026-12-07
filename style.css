@@ -21123,3 +21123,26 @@ body.media-theme-glass:not(.dark-mode) #customStatusRow { color: #1a3a52 !import
     color: #fff;
   }
 }
+
+
+/* ==== قايمة لغات الترجمة (بديل ودجت جوجل) ==== */
+#gtHiddenHolder, #gtHiddenHolder #google_translate_element { position: absolute !important; left: -9999px !important; top: 0 !important;
+  width: 1px !important; height: 1px !important; overflow: hidden !important; opacity: 0 !important; pointer-events: none !important; }
+.slp { width: 100%; margin-top: 4px; }
+.slp-btn { width: 100%; display: flex; align-items: center; justify-content: center; gap: 7px;
+  padding: 9px 12px; border-radius: 12px; border: 1px solid rgba(127,127,127,0.35);
+  background: rgba(127,127,127,0.10); color: inherit; font: 700 13px/1.4 Cairo, sans-serif; cursor: pointer; }
+.slp-btn:hover { background: rgba(127,127,127,0.18); }
+.slp-cur { font-weight: 800; opacity: 0.95; }
+.slp-caret { opacity: 0.7; font-size: 11px; }
+.slp-panel { margin-top: 6px; }
+.slp-list { max-height: 55vh; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+  border: 1px solid rgba(127,127,127,0.30); border-radius: 12px; background: rgba(127,127,127,0.06); }
+@media (min-width: 601px) { .slp-list { max-height: 62vh; } }
+.slp-item { display: block; width: 100%; text-align: start; padding: 9px 12px; border: 0;
+  border-bottom: 1px solid rgba(127,127,127,0.14); background: transparent; color: inherit;
+  font: 600 13px/1.45 Cairo, sans-serif; cursor: pointer; }
+.slp-item:last-child { border-bottom: 0; }
+.slp-item:hover { background: rgba(127,127,127,0.16); }
+.slp-item.is-cur { background: rgba(46,125,50,0.18); font-weight: 800; }
+.slp-item small { display: block; font-size: 11px; opacity: 0.62; font-weight: 500; }
