@@ -10504,24 +10504,20 @@ body:not(.dark-mode) #unifiedControls.in-welcome .pnb-divider {
 /* موبايل/تابلت: البطاقة تملا الشاشة، وصندوق الآية هو اللي بياخد المساحة الزيادة */
 @media (max-width: 991px) {
   #welcomeContent {
-    min-height: calc(100vh - 2vh);
-    min-height: calc(100dvh - 2vh);
   }
 }
 @media (max-width: 767px) {
-  #quranVerse { height: auto; flex: 1 0 440px; max-height: 520px; }
+  #quranVerse { height: auto; flex: 1 0 auto; max-height: 520px; }
 }
 @media (min-width: 768px) and (max-width: 991px) {
-  #quranVerse { height: auto; flex: 1 0 340px; max-height: 460px; }
+  #quranVerse { height: auto; flex: 1 0 auto; max-height: 460px; }
 }
 /* شاشات الكمبيوتر: نفس الفكرة — البطاقة تملا ارتفاع الشاشة وصندوق الآية ياخد المساحة الزيادة */
 @media (min-width: 992px) {
   #welcomeContent {
     margin: 1vh auto 0;
-    min-height: calc(100vh - 2vh);
-    min-height: calc(100dvh - 2vh);
   }
-  #quranVerse { height: auto; flex: 1 0 380px; max-height: 480px; }
+  #quranVerse { height: auto; flex: 1 0 auto; max-height: 480px; }
 }
 
 /* اختصار التنقل التلقائي بجانب أزرار التحكم (#pnb-autosw) */
@@ -20803,7 +20799,7 @@ html { opacity: 1 !important; }
     width: 100%;
     box-sizing: border-box;
     overflow-y: auto;
-    overscroll-behavior: contain;
+    overscroll-behavior: auto;
     -webkit-overflow-scrolling: touch;
     touch-action: pan-y;            /* التمرير الرأسي للمتصفح، والسحب الأفقي يفضل لتبديل الآية */
     scrollbar-width: thin;
@@ -20825,7 +20821,7 @@ html { opacity: 1 !important; }
   min-height: 48px !important;
   max-height: 100% !important;
   overflow-y: auto !important;
-  overscroll-behavior: contain;
+  overscroll-behavior: auto;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
   scrollbar-color: rgba(var(--theme-c3-rgb), 0.35) transparent;
@@ -20838,7 +20834,7 @@ html { opacity: 1 !important; }
 }
 /* حالة نادرة: حتى بأصغر خط النص العربي نفسه أطول من الإطار → نبدأ من فوق (البسملة تفضل ظاهرة) والنص يتمرر */
 #quranVerse.vs-tight { justify-content: flex-start !important; overflow: hidden !important; }
-#quranVerse.vs-tight > #arabicVerse { flex: 0 1 auto !important; min-height: 84px; overflow-y: auto !important; overscroll-behavior: contain; scrollbar-width: thin; }
+#quranVerse.vs-tight > #arabicVerse { flex: 0 1 auto !important; min-height: 84px; overflow-y: auto !important; overscroll-behavior: auto; scrollbar-width: thin; }
 #quranVerse.vs-tight > #englishVerse { flex: 0 1 auto !important; min-height: 44px !important; }
 #quranVerse.vs-tight > #verseNumber { flex: 0 0 auto !important; }
 /* حالة تحميل ترجمة اللغة (بدل ما يظهر إنجليزي تحت شارة لغة تانية) */
@@ -20892,3 +20888,69 @@ html body.dark-mode #welcome-top-bar #welcomeLangMenu.welcome-lang-menu button.w
     -webkit-text-fill-color: #fff !important;
 }
 
+
+/* ==========================================================================
+   شريط المشغّل على الموبايل: قاعدة «أهداف اللمس 44 بكسل» اللي تحت في الملف
+   كانت بتفرض min-width/min-height: 44px على أزرار الشريط، فبتلغي تصغير الأزرار
+   اللي في قسم «موبايل/شاشات صغيرة» ويطلع الصف أوسع من الشاشة (أول وآخر زرار
+   مقطوعين من الجنب). هنا بنرفع الحدّ الأدنى عن أزرار الشريط بس، والمقاسات
+   تفضل زي ما هي محددة في الأقسام اللي فوق. مفيش أي تغيير على الديسكتوب.
+   ========================================================================== */
+@media (max-width: 600px) {
+  #pnb-prev, #pnb-next, #pnb-random, #pnb-autosw, #pnb-copy, #pnb-share, #pnb-download {
+    min-width: 0; min-height: 0;
+  }
+  #player-nav-bar #pnb-play { min-width: 0; min-height: 0; }
+}
+
+/* زرار الصوت على الموبايل (≤600px): بيفتح سلايدر عمودي فوقه.
+   السلايدر الأفقي القديم (#player-vol-wrap) كان مخفي تحت 420 ومقطوع فوقها،
+   فمكانه بقى الزرار ده. الديسكتوب (أكبر من 600) زي ما هو بالظبط. */
+#pnb-vol { display: none; }
+#pnb-vol-pop { display: none; }
+
+@media (max-width: 600px) {
+  #player-vol-wrap { display: none; }
+  #pnb-vol { display: inline-flex; align-items: center; justify-content: center; }
+  #pnb-vol.is-open { border-color: rgba(144,202,249,0.95); }
+  #pnb-vol-pop {
+    position: fixed; z-index: 100000; box-sizing: border-box;
+    width: 46px; height: 132px; border-radius: 14px;
+    background: rgba(0,0,0,0.62); border: 1px solid rgba(255,255,255,0.22);
+    box-shadow: 0 6px 22px rgba(0,0,0,0.35);
+    transform: translate(-50%, -100%);
+    align-items: center; justify-content: center;
+  }
+  #pnb-vol-pop.open { display: flex; }
+  #pnb-vol-pop.below { transform: translate(-50%, 0); }
+  #pnb-vol-range {
+    -webkit-appearance: none; appearance: none;
+    width: 104px; height: 4px; margin: 0; border-radius: 10px;
+    background: rgba(255,255,255,0.35); direction: ltr;
+    transform: rotate(-90deg);
+  }
+  #pnb-vol-range::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%;
+    background: #90caf9; border: 2px solid #fff; cursor: pointer;
+  }
+  #pnb-vol-range::-moz-range-thumb {
+    width: 16px; height: 16px; border-radius: 50%;
+    background: #90caf9; border: 2px solid #fff; cursor: pointer;
+  }
+}
+
+/* مقاس أزرار الشريط على الموبايل بيتحسب من عدد الأزرار الظاهرة والعرض المتاح
+   (--pnb-s بيتحدد من JS: أكبر مقاس يدخل من غير قص). */
+@media (max-width: 600px) {
+  #player-nav-bar { --pnb-s: 32px; }
+  #player-nav-bar .pnb-btn { width: var(--pnb-s); height: var(--pnb-s); }
+  #player-nav-bar #pnb-play { width: calc(var(--pnb-s) * 1.28); height: calc(var(--pnb-s) * 1.28); min-width: 0; min-height: 0; }
+  #player-nav-bar #pnb-copy,
+  #player-nav-bar #pnb-share,
+  #player-nav-bar #pnb-download { width: calc(var(--pnb-s) * 0.92); height: calc(var(--pnb-s) * 0.92); }
+  /* قبل اختيار محطة: الأزرار اللي مالهاش وظيفة تتخفي عشان الصف يبقى مرتاح */
+  #player-nav-bar.no-station #pnb-copy,
+  #player-nav-bar.no-station #pnb-share,
+  #player-nav-bar.no-station #pnb-autosw,
+  #player-nav-bar.no-station #pnb-vol { display: none; }
+}

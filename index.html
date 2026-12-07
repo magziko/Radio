@@ -10802,7 +10802,7 @@ const moreTranslations = [{
     data-station="📡 / ♟️ / 📜"
     data-ar="📡 / ♟️ / 📜"
     data-en="📡 / ♟️ / 📜"
-    style="font-size: 16px; padding: 10px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;">
+    style="font-size: 16px; padding: 10px; flex-wrap: wrap; gap: 12px; justify-content: center;">
 
     <span class="station-text triple-icon"
           style="font-size: 28px; padding: 12px;"
@@ -39318,6 +39318,10 @@ document.addEventListener('DOMContentLoaded', function() {
       '</svg>',
       '</button>',
 
+      '<button class="pnb-btn" id="pnb-vol" title="مستوى الصوت" aria-label="مستوى الصوت" aria-expanded="false">',
+      '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a6.8 6.8 0 0 1 0 13.4v2.1a8.9 8.9 0 0 0 0-17.6z"/></svg>',
+      '</button>',
+
       '<div id="player-vol-wrap">',
       '<span class="vol-ico">🔈</span>',
       '<input type="range" id="player-vol-slider" min="0" max="1" step="0.05" value="1">',
@@ -39360,6 +39364,146 @@ document.addEventListener('DOMContentLoaded', function() {
         if (volSlider && !audioEl._fadeTimer && !audioEl._fadeOutTimer) volSlider.value = audioEl.volume;
       });
     }
+
+    /* زرار الصوت على الموبايل (≤600px): بيفتح سلايدر عمودي فوقه، وبيحرك نفس مستوى الصوت بتاع الديسكتوب */
+    (function() {
+      var volBtn = document.getElementById('pnb-vol');
+      if (!volBtn || !audioEl) return;
+      var volPop = document.createElement('div');
+      volPop.id = 'pnb-vol-pop';
+      volPop.innerHTML = '<input type="range" id="pnb-vol-range" min="0" max="1" step="0.05" aria-label="مستوى الصوت">';
+      document.body.appendChild(volPop);
+      var volRange = document.getElementById('pnb-vol-range');
+      volRange.value = audioEl.volume;
+
+      function applyVolume(v) {
+        if (window._syncingVol) return;
+        window._syncingVol = true;
+        try {
+          if (window.syncAllVolume) window.syncAllVolume(v);
+          else audioEl.volume = v;
+          if (volSlider) volSlider.value = v;
+        } finally { window._syncingVol = false; }
+      }
+      volRange.addEventListener('input', function() { applyVolume(this.value); });
+      audioEl.addEventListener('volumechange', function() {
+        if (!audioEl._fadeTimer && !audioEl._fadeOutTimer) volRange.value = audioEl.volume;
+      });
+
+      function closeVolPop() {
+        volPop.classList.remove('open');
+        volBtn.classList.remove('is-open');
+        volBtn.setAttribute('aria-expanded', 'false');
+      }
+      function openVolPop() {
+        volRange.value = audioEl.volume;
+        var rb = volBtn.getBoundingClientRect();
+        var pw = 46, ph = 132;
+        var left = rb.left + rb.width / 2;
+        var minLeft = pw / 2 + 4, maxLeft = window.innerWidth - pw / 2 - 4;
+        if (left < minLeft) left = minLeft;
+        if (left > maxLeft) left = maxLeft;
+        var above = (rb.top - 8 - ph) >= 4;
+        volPop.classList.toggle('below', !above);
+        volPop.style.left = Math.round(left) + 'px';
+        volPop.style.top = Math.round(above ? (rb.top - 8) : (rb.bottom + 8)) + 'px';
+        volPop.classList.add('open');
+        volBtn.classList.add('is-open');
+        volBtn.setAttribute('aria-expanded', 'true');
+      }
+      volBtn.addEventListener('click', function(ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        if (volPop.classList.contains('open')) closeVolPop();
+        else openVolPop();
+      });
+      document.addEventListener('click', function(ev) {
+        if (!volPop.classList.contains('open')) return;
+        if (volPop.contains(ev.target) || volBtn.contains(ev.target)) return;
+        closeVolPop();
+      }, true);
+      document.addEventListener('touchstart', function(ev) {
+        if (!volPop.classList.contains('open')) return;
+        if (volPop.contains(ev.target) || volBtn.contains(ev.target)) return;
+        closeVolPop();
+      }, { capture: true, passive: true });
+      window.addEventListener('resize', closeVolPop);
+    })();
+
+    /* مقاس أزرار الشريط على الموبايل: بيتحسب من عدد الأزرار الظاهرة والعرض المتاح
+       (أكبر مقاس يدخل من غير قص)، وبيتخفي الزرار اللي مالهاش وظيفة قبل اختيار محطة */
+    (function() {
+      var bar = navBar;
+      var MIN_SIZE = 24, MAX_SIZE = 36;
+
+      function hasStation() {
+        if (window._currentPlayingUrl) return true;
+        if (typeof currentStation !== 'undefined' && currentStation) return true;
+        var t = (statusEl.textContent || '').trim();
+        if (!t) return false;
+        if (typeof _isPlaceholderStatusText === 'function' && _isPlaceholderStatusText(t)) return false;
+        return true;
+      }
+
+      function flexItems() {
+        var items = [];
+        for (var i = 0; i < bar.children.length; i++) {
+          var c = bar.children[i];
+          if (c.id === 'unifiedControls') {
+            for (var j = 0; j < c.children.length; j++) items.push(c.children[j]);
+          } else {
+            items.push(c);
+          }
+        }
+        return items.filter(function(el) {
+          var cs = getComputedStyle(el);
+          if (cs.display === 'none' || cs.visibility === 'hidden') return false;
+          var r = el.getBoundingClientRect();
+          return r.width > 0 || r.height > 0;
+        });
+      }
+
+      function overflowPx() {
+        var br = bar.getBoundingClientRect();
+        var cs = getComputedStyle(bar);
+        var left = br.left + parseFloat(cs.paddingLeft) - 0.5;
+        var right = br.right - parseFloat(cs.paddingRight) + 0.5;
+        var worst = 0;
+        flexItems().forEach(function(el) {
+          var r = el.getBoundingClientRect();
+          if (r.right - right > worst) worst = r.right - right;
+          if (left - r.left > worst) worst = left - r.left;
+        });
+        return worst;
+      }
+
+      function fitButtons() {
+        if (window.innerWidth > 600) { bar.style.removeProperty('--pnb-s'); return; }
+        var s = MAX_SIZE;
+        bar.style.setProperty('--pnb-s', s + 'px');
+        while (s > MIN_SIZE && overflowPx() > 0) {
+          s -= 1;
+          bar.style.setProperty('--pnb-s', s + 'px');
+        }
+      }
+
+      function applyState() {
+        bar.classList.toggle('no-station', !hasStation());
+        fitButtons();
+      }
+
+      var mo = new MutationObserver(function() { requestAnimationFrame(applyState); });
+      mo.observe(statusEl, { childList: true, characterData: true, subtree: true });
+      ['pnb-copy', 'pnb-share', 'pnb-download', 'pnb-vol'].forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) mo.observe(el, { attributes: true, attributeFilter: ['class', 'style'] });
+      });
+      window.addEventListener('resize', applyState);
+      window.addEventListener('orientationchange', function() { setTimeout(applyState, 200); });
+      applyState();
+      setTimeout(applyState, 1200);
+      setTimeout(applyState, 3500);
+    })();
 
     function syncStationName() {
       var txt = (statusEl.textContent || '').trim();
