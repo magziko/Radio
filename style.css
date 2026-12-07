@@ -10507,17 +10507,21 @@ body:not(.dark-mode) #unifiedControls.in-welcome .pnb-divider {
   }
 }
 @media (max-width: 767px) {
-  #quranVerse { height: auto; flex: 1 0 auto; max-height: 520px; }
+  #quranVerse { height: clamp(260px, 40vh, 380px); flex: 0 0 auto; max-height: clamp(260px, 40vh, 380px); min-height: 0;
+                overflow-y: auto; overflow-x: hidden; overscroll-behavior-y: auto;
+                -webkit-overflow-scrolling: touch; }
 }
 @media (min-width: 768px) and (max-width: 991px) {
-  #quranVerse { height: auto; flex: 1 0 auto; max-height: 460px; }
+  #quranVerse { height: clamp(240px, 36vh, 360px); flex: 0 0 auto; max-height: clamp(240px, 36vh, 360px); min-height: 0;
+                overflow-y: auto; overflow-x: hidden; overscroll-behavior-y: auto; }
 }
 /* شاشات الكمبيوتر: نفس الفكرة — البطاقة تملا ارتفاع الشاشة وصندوق الآية ياخد المساحة الزيادة */
 @media (min-width: 992px) {
   #welcomeContent {
     margin: 1vh auto 0;
   }
-  #quranVerse { height: auto; flex: 1 0 auto; max-height: 480px; }
+  #quranVerse { height: clamp(220px, 30vh, 340px); flex: 0 0 auto; max-height: clamp(220px, 30vh, 340px); min-height: 0;
+                overflow-y: auto; overflow-x: hidden; overscroll-behavior-y: auto; }
 }
 
 /* اختصار التنقل التلقائي بجانب أزرار التحكم (#pnb-autosw) */
