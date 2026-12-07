@@ -2971,20 +2971,51 @@ function _vfApply(arabicEl, transEl, b, s) {
 
 var _vfTrCap = 0;           // موبايل فقط (≤767px): أقصى ارتفاع بنحسبه للترجمة وقت ضبط الخط (0 = الحساب الكامل زي الديسكتوب)
 function _vfMobileScroll(box, arabicEl, transEl, avail) {
-  // موبايل: الآية العربية ثابتة وكاملة، والترجمة/التفسير الطويل بيتمرر جوه منطقته (من غير ما الكارت يكبر)
+  // الكادر مقسوم لمنطقتين: الآية (بتمرر لو طالت) والتفسير/الترجمة (بيبان دايمًا وبتمرر لوحده).
+  // مساحة التفسير مضمونة (30% من المساحة المتاحة بحد أدنى 48px) والآية بتتسقّف بالباقي.
   try {
     if (!transEl) return;
-    if (!_vfTrCap) { transEl.style.removeProperty('max-height'); transEl.style.removeProperty('overflow-y'); transEl.classList.remove('vs-more', 'vs-end'); return; }
+    var i, c, cs;
+    var othersOnly = 0;
+    for (i = 0; i < box.children.length; i++) {
+      c = box.children[i];
+      if (c === transEl || c === arabicEl) continue;
+      cs = getComputedStyle(c);
+      if (cs.display === 'none' || cs.position === 'absolute') continue;
+      othersOnly += c.offsetHeight + (parseFloat(cs.marginTop) || 0) + (parseFloat(cs.marginBottom) || 0);
+    }
+    var minTr = Math.max(48, Math.round(avail * 0.30));
+    if (arabicEl) {
+      var _lh = parseFloat(getComputedStyle(arabicEl).lineHeight) || 0;
+      var arCap = Math.max(70, avail - minTr - othersOnly);
+      if (_lh > 8 && arCap > _lh) arCap = Math.floor(arCap / _lh) * _lh;   // نقطع عند سطر كامل مش نص سطر
+      arCap = Math.round(arCap);
+      arabicEl.style.setProperty('max-height', arCap + 'px', 'important');
+      arabicEl.style.setProperty('flex', '0 0 auto', 'important');   // من غير ضغط فليكس: الارتفاع = min(المحتوى، arCap) بالظبط
+      arabicEl.style.setProperty('min-height', '0', 'important');
+      if (arabicEl.offsetHeight > arCap || arabicEl.scrollHeight > arabicEl.clientHeight + 2) {   // المحتوى أطول من الصندوق (فليكس ضغطه) → لازم يتقص ويتتمرر
+        arabicEl.style.setProperty('overflow-y', 'auto', 'important');
+        arabicEl.style.setProperty('overscroll-behavior', 'contain', 'important');
+        // تدرّج خفيف تحت الآية = فيه باقي بيتقرأ بالسكرول (نفس فكرة تدرّج التفسير)
+        var _mask = 'linear-gradient(to bottom, #000 calc(100% - 16px), transparent)';
+        arabicEl.style.setProperty('-webkit-mask-image', _mask);
+        arabicEl.style.setProperty('mask-image', _mask);
+      } else {
+        arabicEl.style.removeProperty('overflow-y');
+        arabicEl.style.removeProperty('-webkit-mask-image');
+        arabicEl.style.removeProperty('mask-image');
+      }
+    }
     var used = 0;
-    for (var i = 0; i < box.children.length; i++) {
-      var c = box.children[i]; if (c === transEl) continue;
-      var cs = getComputedStyle(c);
+    for (i = 0; i < box.children.length; i++) {
+      c = box.children[i]; if (c === transEl) continue;
+      cs = getComputedStyle(c);
       if (cs.display === 'none' || cs.position === 'absolute') continue;
       used += c.offsetHeight + (parseFloat(cs.marginTop) || 0) + (parseFloat(cs.marginBottom) || 0);
     }
     var tcs = getComputedStyle(transEl);
     var room = avail - used - (parseFloat(tcs.marginTop) || 0) - (parseFloat(tcs.marginBottom) || 0);
-    transEl.style.setProperty('max-height', Math.max(80, Math.floor(room)) + 'px', 'important');
+    transEl.style.setProperty('max-height', Math.max(minTr, Math.floor(room)) + 'px', 'important');
     transEl.style.setProperty('overflow-y', 'auto', 'important');
     _vfScrollHint();
   } catch (e) {}
@@ -3052,6 +3083,13 @@ function _autoScaleVerseFontCore() {
   const bcs = getComputedStyle(box);
   _vfTrCap = 0;
   if (transEl) { transEl.style.setProperty('max-height', 'none', 'important'); }
+  // نمسح أي تقصير قديم على الآية قبل القياس (وإلا القياس بيشوف الآية مقصوصة والخط بيكبر غلط)
+  if (arabicEl) {
+    arabicEl.style.removeProperty('max-height');
+    arabicEl.style.removeProperty('overflow-y');
+    arabicEl.style.removeProperty('-webkit-mask-image');
+    arabicEl.style.removeProperty('mask-image');
+  }
   // مساحة النص = ارتفاع الصندوق − الحشو − مكان الخطين الزخرفيين فوق وتحت
   const avail = box.clientHeight - (parseFloat(bcs.paddingTop) || 0) - (parseFloat(bcs.paddingBottom) || 0) - 34;
   if (avail < 60) return;
