@@ -2955,9 +2955,10 @@ function _vfBase() {
   return            { ar: 16,   tr: 13.5, lhAr: 2,    lhTr: 1.75, arMin: 12,   trMin: 10.5 };
 }
 
+var _vfShortBoost = 1;      // معامل تكبير خط الآية القصيرة (1 = بدون تكبير)
 function _vfApply(arabicEl, transEl, b, s) {
   var lhAr = b.lhAr * (s < 1 ? (0.9 + 0.1 * s) : 1);
-  arabicEl.style.setProperty('font-size', (b.ar * s).toFixed(2) + 'px', 'important');
+  arabicEl.style.setProperty('font-size', (b.ar * s * _vfShortBoost).toFixed(2) + 'px', 'important');
   arabicEl.style.setProperty('line-height', lhAr.toFixed(3), 'important');
   if (transEl) {
     transEl.style.setProperty('font-size', (b.tr * s).toFixed(2) + 'px', 'important');
@@ -3035,6 +3036,14 @@ function _autoScaleVerseFontCore() {
   if (box) box.classList.remove('vs-tight');   // القياس دايمًا على التخطيط العادي (الحالة الضيقة بتتحط في آخر الدالة)
   if (!arabicEl || !box) return;
   if (!box.clientHeight) return;   // الشاشة الترحيبية مخفية حاليًا — هيتعاد الضبط أول ما تظهر
+  // الآية القصيرة: نكبّر خطها ليملا المساحة. الطول بيتقرأ من بيانات الآية (_verseFitKey) مش من النص المعروض،
+  // عشان الضبط مايعتمدش على نص آية قديمة لو اتنادى قبل ما النص الجديد يتحط.
+  var _aLen = 0;
+  try {
+    var _vv = (_verseFitKey >= 0 && typeof verses !== 'undefined' && verses) ? verses[_verseFitKey] : null;
+    _aLen = (_vv && _vv.arabic) ? _vv.arabic.join(' ').trim().length : (arabicEl.textContent || '').trim().length;
+  } catch (e0) { _aLen = (arabicEl.textContent || '').trim().length; }
+  _vfShortBoost = _aLen <= 60 ? 1.5 : (_aLen <= 120 ? 1.3 : (_aLen <= 220 ? 1.12 : 1));
 
   const b = _vfBase();
   const bcs = getComputedStyle(box);
@@ -3315,6 +3324,10 @@ function showVerseWithTranslation(verseIndex, transIndex) {
 
   var _vsBody = (_html !== null) ? _html : (_vsPending ? '<span class="vs-loading"><span class="vs-loading-dot"></span><span class="vs-loading-dot"></span><span class="vs-loading-dot"></span></span>' : '');
   fadeElement(transEl, _vsBody === '' ? '' : langBadge + _vsBody);
+  // إعادة ضبط الخط بعد ما نص الآية الجديدة يتحط فعلاً (الضبط كان ساعات بيسبق النص)
+  if (window.requestAnimationFrame) requestAnimationFrame(function() {
+    if (_verseFitKey === verseIndex) autoScaleVerseFont();
+  });
 }
 
 function scheduleNextTranslation() {
