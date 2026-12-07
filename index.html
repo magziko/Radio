@@ -23698,31 +23698,6 @@ function updateButtonIndices() {
   }
 }
 
-function __attachStationClickHandlers(list) {
-  Array.prototype.forEach.call(list, function(button, index) {
-    if (button.__stationClickBound) return;
-    button.__stationClickBound = true;
-    button.setAttribute('data-index', index);
-    button.addEventListener('click', function() {
-    currentButtonIndex = (parseInt(button.getAttribute('data-index'), 10) || 0);
-    var arName = button.getAttribute('data-ar') || button.querySelector('.station-text') ?
-      (button.querySelector('.station-text') ? button.querySelector('.station-text').getAttribute('data-ar') || button.querySelector('.station-text').textContent : button.getAttribute('data-ar')) :
-      button.textContent.trim();
-    var enName = button.getAttribute('data-en') || (button.querySelector('.station-text') ? button.querySelector('.station-text').getAttribute('data-en') : null) || button.textContent.trim();
-
-    var nameEl2 = document.getElementById('pnb-name');
-    if (nameEl2) {
-      nameEl2.dataset.arName = arName;
-      nameEl2.dataset.enName = enName;
-    }
-    playNewAudio(button.getAttribute('data-source'), button.textContent, null, true);
-    updateButtonColor();
-    });
-  });
-}
-__attachStationClickHandlers(buttons);
-window.__attachStationClickHandlers = __attachStationClickHandlers;
-
 const audioPlayer = document.getElementById("currentAudio");
 const toggleButton = document.getElementById("togglePlayPause");
 
@@ -47562,7 +47537,6 @@ document.addEventListener('DOMContentLoaded', function() {
     try { if (window.__resetSurahMap) window.__resetSurahMap(); } catch (e) {}
     try { if (window.__resetArEnMap) window.__resetArEnMap(); } catch (e) {}
     try { if (typeof updateButtonIndices === 'function') updateButtonIndices(); } catch (e) {}
-    try { if (window.__attachStationClickHandlers) window.__attachStationClickHandlers(document.querySelectorAll('.button:not(#prevButton):not(#nextButton):not(#randomButton)')); } catch (e) {}
     window.__stationsPaintedAt = Math.round(performance.now());
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paint);
