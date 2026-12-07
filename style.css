@@ -21086,3 +21086,7 @@ body.media-theme-glass:not(.dark-mode) #customStatusRow { color: #1a3a52 !import
 @media (max-width: 480px){
   #customStatusRow #pnbAutoswMirror{ width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
 }
+/* زر الصوت في بار الترحيب: نفس قطر السابق/التالي بالظبط — ومن غير تكبير الهوفر اللي بيلزق على التاتش */
+#unifiedControls.in-welcome #pnb-vol:hover,
+#unifiedControls.in-welcome #pnb-vol:active { transform: none !important; }
+
