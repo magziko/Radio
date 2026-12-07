@@ -21090,3 +21090,36 @@ body.media-theme-glass:not(.dark-mode) #customStatusRow { color: #1a3a52 !import
 #unifiedControls.in-welcome #pnb-vol:hover,
 #unifiedControls.in-welcome #pnb-vol:active { transform: none !important; }
 
+
+
+/* ==== العدّاد المتبقي تحت زر التنقل التلقائي في شريط الترحيب (نفس شكل #pnb-autosw-time) ==== */
+#pnbAutoswMirrorWrap { position: relative; }
+#pnbAutoswMirrorWrap #pnbAutoswMirrorTime {
+  display: block;
+  color: inherit;
+  opacity: 0.9;
+  min-width: 36px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  font-weight: 700;
+}
+#pnbAutoswMirror:not(.is-on) + #pnbAutoswMirrorTime { display: none; }
+@media (max-width: 600px) {
+  #pnbAutoswMirror:not(.is-on) + #pnbAutoswMirrorTime { display: none !important; }
+  #pnbAutoswMirror.is-on + #pnbAutoswMirrorTime {
+    display: block !important;
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 0;
+    padding: 0 5px;
+    border-radius: 7px;
+    font-size: 9px;
+    line-height: 13px;
+    font-weight: 700;
+    background: #2e7d32;
+    color: #fff;
+  }
+}

@@ -2905,58 +2905,13 @@ customAudioPlayer.addEventListener('ended', function() {
 /* ===== تحميل ملفات المحطات الكبيرة عند الحاجة (الشيوخ / القراء) =====
    stations.js = النواة. scholarsStations في stations-scholars.js و recitersStations في stations-reciters.js
    بيتحمّلوا أول مرة يتفتح تبويبهم أو البحث أو عرض الكل، مع مؤشر تحميل صغير. */
-window.__STATIONS_LAZY = window.__STATIONS_LAZY || { scholars: false, reciters: false };
-window.__stationsLoading = window.__stationsLoading || {};
-window.__stationsIndicator = function(on, label){
-  var id = '__stationsLoadingPill';
-  var el = document.getElementById(id);
-  if (!on) { if (el) el.remove(); return; }
-  if (!el) {
-    el = document.createElement('div'); el.id = id;
-    el.style.cssText = 'position:fixed;z-index:99999;bottom:132px;right:12px;background:rgba(20,60,45,.93);color:#fff;font:600 13px/1.7 Cairo,Arial,sans-serif;padding:8px 16px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none;direction:rtl;white-space:nowrap';
-    document.body.appendChild(el);
-  }
-  el.textContent = label || 'جاري التحميل…';
-};
-window.__loadStations = function(which){
-  var list = (which === 'all') ? ['reciters','scholars'] : (Array.isArray(which) ? which : [which]);
-  var started = [];
-  list.forEach(function(w){
-    if (window.__STATIONS_LAZY[w] || window.__stationsLoading[w]) return;
-    var src = (w === 'scholars') ? 'stations-scholars.js' : 'stations-reciters.js';
-    window.__stationsLoading[w] = new Promise(function(res){
-      var sc = document.createElement('script');
-      sc.src = src; sc.async = true;
-      sc.onload = function(){
-        window.__STATIONS_LAZY[w] = true;
-        try { if (window.__resetSurahMap) window.__resetSurahMap(); } catch(e) {}
-        try { if (window.__resetArEnMap) window.__resetArEnMap(); } catch(e) {}
-        res();
-      };
-      sc.onerror = function(){ window.__stationsLoading[w] = null; res(); };
-      document.head.appendChild(sc);
-    });
-    started.push(w);
-  });
-  if (started.length) {
-    var both = (list.indexOf('scholars') >= 0 && list.indexOf('reciters') >= 0);
-    window.__stationsIndicator(true, 'جاري تحميل ' + (both ? 'الشيوخ والقراء' : (list[0] === 'scholars' ? 'الشيوخ' : 'القراء')) + '…');
-  }
-  return Promise.all(list.map(function(w){
-    return window.__STATIONS_LAZY[w] ? Promise.resolve() : window.__stationsLoading[w];
-  })).then(function(){
-    window.__stationsIndicator(false);
-    window.__stationsRendered = window.__stationsRendered || {};
-    list.forEach(function(w){
-      if (window.__STATIONS_LAZY[w] && !window.__stationsRendered[w] && window.__lazyStationRender && window.__lazyStationRender[w]) {
-        window.__stationsRendered[w] = true;
-        try { window.__lazyStationRender[w](); } catch(e) {}
-      }
-    });
-    try { if (typeof updateButtonIndices === 'function') updateButtonIndices(); } catch(e) {}
-    try { if (window.__attachStationClickHandlers) window.__attachStationClickHandlers(document.querySelectorAll('.button:not(#prevButton):not(#nextButton):not(#randomButton)')); } catch(e) {}
-  });
-};
+/* ملف واحد: كل بيانات المحطات بقت في stations.js وبتتحمّل مع الصفحة —
+   مفيش تحميل مؤجّل ومفيش مؤشر «جاري تحميل». */
+window.__STATIONS_LAZY = { scholars: true, reciters: true };
+window.__stationsLoading = {};
+window.__stationsRendered = {};
+window.__stationsIndicator = function(){};
+window.__loadStations = function(){ return Promise.resolve(); };
 </script>
 <script>
 
@@ -22974,32 +22929,36 @@ function filterStations(category) {
   var moreSubCats = ['more-mushaf', 'more-azkar', 'more-translations', 'more-hadith', 'more-radio', 'more-sites'];
   var ltvSubCats = ['ltv-channels', 'ltv-full', 'ltv-best', 'ltv-salawat', 'ltv-lectures', 'ltv-news', 'ltv-learn'];
 
-  document.querySelectorAll('.button:not(#prevButton):not(#nextButton):not(#randomButton)').forEach(function(button) {
-    var cat = button.getAttribute('data-category');
-    var isHiddenSub = button.hasAttribute('data-hidden-sub');
-    var hasSpecialAttr = button.hasAttribute('data-minshawi-type') || button.hasAttribute('data-hussary-type') ||
-      button.hasAttribute('data-banna-type') || button.hasAttribute('data-basit-type');
+  var _live = document.querySelectorAll('.button:not(#prevButton):not(#nextButton):not(#randomButton)');
+  var _cache = __buildBtnCache();
+  if (_cache.arr.length !== _live.length) _cache = __buildBtnCache(true);
+  var _map = _cache.map;
+  for (var _ci = 0; _ci < _live.length; _ci++) {
+    var _e = _map.get(_live[_ci]) || __entryFor(_live[_ci]);
+    var cat = _e.cat;
+    var isHiddenSub = _e.hiddenSub;
+    var hasSpecialAttr = _e.special;
     var shouldShow;
 
     if (category === 'all') {
       shouldShow = !(isHiddenSub || hasSpecialAttr ||
         cat === 'Foreign' || cat === 'radio-external' ||
-        button.hasAttribute('data-adhkar-morning') || button.hasAttribute('data-adhkar-evening') ||
         cat === 'surah' || cat === 'Monshawiiyat' ||
+        _e.el.hasAttribute('data-adhkar-morning') || _e.el.hasAttribute('data-adhkar-evening') ||
         cat === 'ltv-news' || cat === 'ltv-learn' ||
         cat === 'more-azkar' || cat === 'more-translations' || cat === 'more-hadith' ||
         cat === 'more-radio' || cat === 'more-sites');
     } else if (category === 'More') {
-      shouldShow = moreSubCats.includes(cat);
+      shouldShow = moreSubCats.indexOf(cat) !== -1;
     } else if (category === 'LiveTV') {
-      shouldShow = ltvSubCats.includes(cat) && cat !== 'ltv-news';
+      shouldShow = ltvSubCats.indexOf(cat) !== -1 && cat !== 'ltv-news';
     } else if (category === 'mix') {
       shouldShow = (cat === 'mix');
     } else if (category === 'Radio') {
       shouldShow = (cat === 'Radio');
     } else if (category === 'reciters') {
       // القراء: أظهر فقط radio بشكل افتراضي، المرتل/المجود تتحكم بهم الفلاتر الفرعية
-      shouldShow = (cat === 'reciters' && button.getAttribute('data-reciter-type') === 'radio' && !hasSpecialAttr);
+      shouldShow = (cat === 'reciters' && _e.el.getAttribute('data-reciter-type') === 'radio' && !hasSpecialAttr);
     } else if (category === 'QuranKarim') {
       // افتراضي: أظهر Quran فقط، الباقي يتحكم بهم الفلتر الفرعي
       shouldShow = (cat === 'Quran' && !hasSpecialAttr);
@@ -23009,16 +22968,10 @@ function filterStations(category) {
       shouldShow = (cat === realCat) && !hasSpecialAttr;
     }
 
-    if (button.hasAttribute('data-more-secret') && !_moreSecret.unlocked) shouldShow = false;
+    if (_e.moreSecret && !_moreSecret.unlocked) shouldShow = false;
 
-    if (shouldShow !== undefined) {
-      button.style.display = shouldShow ? 'block' : 'none';
-      var wrap = button.parentElement;
-      if (wrap && wrap.classList.contains('pl-check-wrap')) {
-        wrap.style.display = shouldShow ? 'inline-block' : 'none';
-      }
-    }
-  });
+    if (shouldShow !== undefined) __setBtnDisp(_e, shouldShow);
+  }
 
   // ── 5ب. إخفاء الكروت المعلّمة بـhidden (النظام السري) ─────────────────
   if (typeof applyHidden === 'function') { applyHidden('scholars'); applyHidden('reciters'); }
@@ -23116,11 +23069,10 @@ function filterStations(category) {
   // الفلاتر اللي ليها فلتر فرعي (القراء/إذاعات/سيرة/...) مكانتش بتسكرول لأن _showSubfilter بتتنادى من غير callback
   // (على عكس الأذكار اللي بتسكرول من filterAdhkarSub) — فبنسكرول هنا لكل الفلاتر ما عدا الأذكار
   if (_userPickedFilter && category !== 'Adhkar') {
-    var _firstVisible = Array.from(
-      document.querySelectorAll('.button:not(#prevButton):not(#nextButton):not(#randomButton)')
-    ).find(function(b) {
-      return b.style.display !== 'none';
-    });
+    var _firstVisible = null;
+    for (var _fi = 0; _fi < _live.length; _fi++) {
+      if (_live[_fi].style.display !== 'none') { _firstVisible = _live[_fi]; break; }
+    }
     smartScrollToStations(_firstVisible, 60);
   }
 }
@@ -23629,19 +23581,85 @@ document.getElementById('randomButton').addEventListener('click', function() {
   visibleButtons[randomIndex].click();
 });
 
+/* ===== كاش أزرار المحطات =====
+   بيتبني مرة واحدة بعد ما كل الأزرار تترسم، وضغطة الفلتر بعد كده بتقرأ منه
+   بدل ما تعمل getAttribute على 2000+ زرار كل مرة. الترتيب بيتقرأ لايف من الصفحة
+   عشان لو الأزرار اترتبت من جديد (أبجدي/حفلات) المؤشرات تفضل صح. */
+var __btnCache = null;
+function __mkEntry(b) {
+  var w = b.parentElement;
+  var cat = b.getAttribute('data-category');
+  var subs = b.getAttribute('data-scholars-sub') || '';
+  return {
+    el: b,
+    cat: cat,
+    hiddenSub: b.hasAttribute('data-hidden-sub'),
+    special: b.hasAttribute('data-minshawi-type') || b.hasAttribute('data-hussary-type') ||
+             b.hasAttribute('data-banna-type') || b.hasAttribute('data-basit-type'),
+    moreSecret: b.hasAttribute('data-more-secret'),
+    wrap: (w && w.classList.contains('pl-check-wrap')) ? w : null,
+    hiddenCard: ((cat === 'scholars' || cat === 'reciters') &&
+                 subs.split(',').map(function (x) { return x.trim(); }).indexOf('hidden') !== -1)
+  };
+}
+function __buildBtnCache(force) {
+  if (__btnCache && !force) return __btnCache;
+  var all = document.querySelectorAll('.button:not(#prevButton):not(#nextButton):not(#randomButton)');
+  var arr = [], byCat = {}, map = new Map();
+  for (var i = 0; i < all.length; i++) {
+    var e = __mkEntry(all[i]);
+    arr.push(e); map.set(e.el, e);
+    var c = e.cat || '';
+    if (!byCat[c]) byCat[c] = [];
+    byCat[c].push(e);
+  }
+  __btnCache = { arr: arr, byCat: byCat, map: map };
+  return __btnCache;
+}
+function __entryFor(el) {
+  var c = __buildBtnCache();
+  var e = c.map.get(el);
+  if (e) return e;
+  e = __mkEntry(el);
+  c.arr.push(e); c.map.set(el, e);
+  var k = e.cat || '';
+  if (!c.byCat[k]) c.byCat[k] = [];
+  c.byCat[k].push(e);
+  return e;
+}
+function __catBtns(cat) { var c = __buildBtnCache(); return c.byCat[cat] || []; }
+function __setBtnDisp(e, show) {
+  var v = show ? 'block' : 'none';
+  if (e.el.style.display !== v) e.el.style.display = v;
+  if (e.wrap) {
+    var wv = show ? 'inline-block' : 'none';
+    if (e.wrap.style.display !== wv) e.wrap.style.display = wv;
+  }
+}
+function __hideAllStations() {
+  var a = __buildBtnCache().arr;
+  for (var i = 0; i < a.length; i++) __setBtnDisp(a[i], false);
+}
+window.__buildBtnCache = __buildBtnCache;
+window.__hideAllStations = __hideAllStations;
+
+
 function updateButtonIndices() {
-  buttons = document.querySelectorAll('.button:not(#prevButton):not(#nextButton):not(#randomButton)');
+  // الترتيب لايف من الصفحة (مش من الكاش) عشان أي إعادة ترتيب للأزرار تتاخد في الحسبان
+  buttons = Array.prototype.slice.call(
+    document.querySelectorAll('.button:not(#prevButton):not(#nextButton):not(#randomButton)'));
   if (showingFavorites) {
     // بترتيب المفضلة المرئي (CSS order) عشان أزرار التالي/السابق تتبع نفس ترتيب السحب
-    buttons = Array.prototype.slice.call(buttons).sort(function(a, b) {
+    buttons = buttons.slice().sort(function(a, b) {
       var oa = a.style.order === '' ? 0 : parseInt(a.style.order, 10) || 0;
       var ob = b.style.order === '' ? 0 : parseInt(b.style.order, 10) || 0;
       return oa - ob;
     });
   }
-  buttons.forEach((button, index) => {
-    button.setAttribute('data-index', index);
-  });
+  for (var _i = 0; _i < buttons.length; _i++) {
+    var _b = buttons[_i], _want = '' + _i;
+    if (_b.getAttribute('data-index') !== _want) _b.setAttribute('data-index', _want);
+  }
 }
 
 function __attachStationClickHandlers(list) {
@@ -33047,12 +33065,11 @@ function _isHiddenCard(b) {
 
 function applyHidden(key) {
   if (_hidState(key).revealed) return;
-  document.querySelectorAll('button[data-category="' + key + '"]').forEach(function (b) {
-    if (!_isHiddenCard(b)) return;
-    b.style.display = 'none';
-    var w = b.parentElement;
-    if (w && w.classList.contains('pl-check-wrap')) w.style.display = 'none';
-  });
+  var _l = __catBtns(key);
+  for (var _i = 0; _i < _l.length; _i++) {
+    if (!_l[_i].hiddenCard) continue;
+    __setBtnDisp(_l[_i], false);
+  }
 }
 
 function hiddenAllClick(key, btn) {
@@ -33792,9 +33809,13 @@ function filterMixSub(subType, btn) {
 }
 
 function _setButtonDisplay(b, show) {
-  b.style.display = show ? 'block' : 'none';
+  var v = show ? 'block' : 'none';
+  if (b.style.display !== v) b.style.display = v;
   var w = b.parentElement;
-  if (w && w.classList.contains('pl-check-wrap')) w.style.display = show ? 'inline-block' : 'none';
+  if (w && w.classList.contains('pl-check-wrap')) {
+    var wv = show ? 'inline-block' : 'none';
+    if (w.style.display !== wv) w.style.display = wv;
+  }
 }
 
 function filterHussarySub(subType, btn) {
@@ -47403,7 +47424,12 @@ document.addEventListener('DOMContentLoaded', function() {
     var history = document.getElementById('historyBtn');
     if (!uc || !vol || !autosw || !row) return;
     var mirror = document.getElementById('pnbAutoswMirror');
+    var mirrorWrap = document.getElementById('pnbAutoswMirrorWrap');
+    var mirrorTime = document.getElementById('pnbAutoswMirrorTime');
     if (!mirror) {
+      mirrorWrap = document.createElement('div');
+      mirrorWrap.id = 'pnbAutoswMirrorWrap';
+      mirrorWrap.className = 'pnb-group';
       mirror = document.createElement('button');
       mirror.type = 'button';
       mirror.id = 'pnbAutoswMirror';
@@ -47411,13 +47437,28 @@ document.addEventListener('DOMContentLoaded', function() {
       mirror.title = autosw.title || '';
       mirror.setAttribute('aria-label', autosw.getAttribute('aria-label') || '');
       mirror.innerHTML = autosw.innerHTML;
+      mirrorWrap.appendChild(mirror);
+      mirrorTime = document.createElement('span');
+      mirrorTime.className = 'pnb-lbl';
+      mirrorTime.id = 'pnbAutoswMirrorTime';
+      mirrorTime.innerHTML = '&nbsp;';
+      mirrorWrap.appendChild(mirrorTime);
       mirror.addEventListener('click', function (e) { e.stopPropagation(); autosw.click(); syncMirror(); });
-      row.appendChild(mirror);
+      row.appendChild(mirrorWrap);
+      var _asTimeSrc = document.getElementById('pnb-autosw-time');
+      if (_asTimeSrc) {
+        var _syncTime = function () {
+          if (mirrorTime.textContent !== _asTimeSrc.textContent) mirrorTime.textContent = _asTimeSrc.textContent;
+        };
+        try { new MutationObserver(_syncTime).observe(_asTimeSrc, { childList: true, characterData: true, subtree: true }); } catch (e) {}
+        _syncTime();
+      }
     }
     function syncMirror() {
-      var on = autosw.getAttribute('aria-pressed') === 'true' || autosw.classList.contains('active');
+      var on = autosw.getAttribute('aria-pressed') === 'true' || autosw.classList.contains('active') || autosw.classList.contains('is-on');
       mirror.setAttribute('aria-pressed', on ? 'true' : 'false');
-      if (on) mirror.classList.add('active'); else mirror.classList.remove('active');
+      if (on) { mirror.classList.add('active'); mirror.classList.add('is-on'); }
+      else { mirror.classList.remove('active'); mirror.classList.remove('is-on'); }
     }
     try { new MutationObserver(syncMirror).observe(autosw, { attributes: true, attributeFilter: ['aria-pressed', 'class'] }); } catch (e) {}
     syncMirror();
@@ -47434,6 +47475,7 @@ document.addEventListener('DOMContentLoaded', function() {
       if (groups['pnb-autosw']) groups['pnb-autosw'].style.display = 'none';
       Array.prototype.forEach.call(uc.querySelectorAll('.pnb-divider'), function (d) { d.style.display = 'none'; });
       mirror.style.display = '';
+      if (mirrorWrap) mirrorWrap.style.display = '';
       if (history) history.style.display = 'none';
     }
     function clearWelcome() {
@@ -47442,6 +47484,7 @@ document.addEventListener('DOMContentLoaded', function() {
       Object.keys(groups).forEach(function (id) { if (groups[id]) { groups[id].style.order = ''; groups[id].style.display = ''; } });
       Array.prototype.forEach.call(uc.querySelectorAll('.pnb-divider'), function (d) { d.style.display = ''; });
       mirror.style.display = 'none';
+      if (mirrorWrap) mirrorWrap.style.display = 'none';
       if (history) history.style.display = '';
     }
     /* زر الصوت: نفس قطر السابق/التالي بالظبط ونفس مركزه الرأسي (في الترحيب بس) */
@@ -47476,6 +47519,24 @@ document.addEventListener('DOMContentLoaded', function() {
     setTimeout(sync, 300); setTimeout(sync, 900); setTimeout(sync, 1800);
     try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ setTimeout(sync, 60); }); } catch (e) {}
   });
+})();
+</script>
+
+<script>
+/* كل البيانات موجودة مع الصفحة → نرسم أزرار القراء والشيوخ فورًا (زي ما كان قبل التقسيم) */
+(function () {
+  function paint() {
+    try { if (window.__lazyStationRender && window.__lazyStationRender.reciters) window.__lazyStationRender.reciters(); } catch (e) {}
+    try { if (window.__lazyStationRender && window.__lazyStationRender.scholars) window.__lazyStationRender.scholars(); } catch (e) {}
+    window.__stationsRendered = { reciters: true, scholars: true };
+    try { if (window.__resetSurahMap) window.__resetSurahMap(); } catch (e) {}
+    try { if (window.__resetArEnMap) window.__resetArEnMap(); } catch (e) {}
+    try { if (typeof updateButtonIndices === 'function') updateButtonIndices(); } catch (e) {}
+    try { if (window.__attachStationClickHandlers) window.__attachStationClickHandlers(document.querySelectorAll('.button:not(#prevButton):not(#nextButton):not(#randomButton)')); } catch (e) {}
+    window.__stationsPaintedAt = Math.round(performance.now());
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paint);
+  else paint();
 })();
 </script>
 </body>
