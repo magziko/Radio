@@ -18279,27 +18279,27 @@ var scholarsStations = [
   },
 {
     "category": "scholars",
-    "station": "أبو إسحاق الحويني",
-    "ar": "أبو إسحاق الحويني",
-    "stationText": "أبو إسحاق الحويني <span style='font-size:0.68em;opacity:.8'>رحمه الله</span>",
+    "station": "الشيخ أبو إسحاق الحويني",
+    "ar": "الشيخ أبو إسحاق الحويني",
+    "stationText": "الشيخ أبو إسحاق الحويني <span style='font-size:0.68em;opacity:.8'>رحمه الله</span>",
     "en": "Abu Ishaq Al-Huwaini Radio",
     "url": "https://radio.alhuwayni.com/listen/alhuwayni/radio.mp3",
     "scholars_sub": "hadith"
   },
 {
     "category": "scholars",
-    "station": "الحويني (zeno)",
-    "ar": "الحويني (zeno)",
-    "stationText": "الحويني (zeno) <span style='font-size:0.68em;opacity:.8'>رحمه الله</span>",
+    "station": "الشيخ الحويني (zeno)",
+    "ar": "الشيخ الحويني (zeno)",
+    "stationText": "الشيخ الحويني (zeno) <span style='font-size:0.68em;opacity:.8'>رحمه الله</span>",
     "en": "Al-Huwaini Radio (zeno)",
     "url": "https://stream-176.zeno.fm/c2uvmrknmolvv",
     "scholars_sub": "hadith"
   },
 {
     "category": "scholars",
-    "station": "الحويني (MP3)",
-    "ar": "الحويني (MP3)",
-    "stationText": "الحويني (MP3) <span style='font-size:0.68em;opacity:.8'>رحمه الله</span>",
+    "station": "الشيخ الحويني (MP3)",
+    "ar": "الشيخ الحويني (MP3)",
+    "stationText": "الشيخ الحويني (MP3) <span style='font-size:0.68em;opacity:.8'>رحمه الله</span>",
     "en": "Al-Huwaini Radio (MP3)",
     "urls": [
       "https://archive.org/download/by_hassan_alhowayni/001-.mp3",

@@ -1015,6 +1015,12 @@ if(!window.__langRaw[c])window.__langRaw[c]=fetch('lang/'+c+'.json?v=1').then(fu
         <button id="fridayVidFb" type="button" aria-label="الصلاة على النبي ﷺ · فيسبوك" title="فيسبوك" style="border:none;border-inline-start:1px solid rgba(30,144,255,0.45);cursor:pointer;padding:7px 16px;font:inherit;color:inherit;background:rgba(24,119,242,0.16);display:inline-flex;align-items:center;justify-content:center;"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" style="flex:none;display:block;"><circle cx="12" cy="12" r="11" fill="#1877F2"/><path d="M15.9 12.2h-2.2v6.8h-2.9v-6.8H9.3V9.7h1.5V8c0-1.9 1-3.5 3.3-3.5h1.9v2.4h-1.2c-.9 0-1.1.4-1.1 1.1v1.7h2.3l-.3 2.5z" fill="#fff"/></svg></button>
     </span>
 </div>
+<div id="downArrow" style="order:3;text-align:center; margin-top:4px; cursor:pointer;" title="انتقل للراديو الرئيسي / Go to main radio">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--theme-c3)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="12" y1="5" x2="12" y2="19"></line>
+        <polyline points="6 13 12 19 18 13"></polyline>
+    </svg>
+</div>
 <script>
 /* استثناء الجمعة: زر الفيديو في شاشة الترحيب يتحول لفيديو الصلاة على النبي ﷺ — زر واحد منقسم نصفين (يوتيوب | فيسبوك)
    في نفس مكان زر الفيديو التعريفي، ويشتغل في المشغّل الداخلي نفسه. الموبايل: شورت طولي. الديسكتوب: عريض كامل. */
@@ -1138,13 +1144,6 @@ if(!window.__langRaw[c])window.__langRaw[c]=fetch('lang/'+c+'.json?v=1').then(fu
           <div id="google_translate_element"></div>
 
             
-            <div id="downArrow" style="text-align:center; margin-top:4px; cursor:pointer;" title="انتقل للراديو الرئيسي / Go to main radio">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--theme-c3)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="12" y1="5" x2="12" y2="19"></line>
-                    <polyline points="6 13 12 19 18 13"></polyline>
-                </svg>
-            </div>
-
             </div>
         </div>
     </div>
@@ -8768,6 +8767,9 @@ window.__lazyStationRender = window.__lazyStationRender || {};
     "الحويني (zeno)": 1956,
     "أبو إسحاق الحويني": 1956,
     "الحويني (MP3)": 1956,
+    "الشيخ الحويني (zeno)": 1956,
+    "الشيخ الحويني (MP3)": 1956,
+    "الشيخ أبو إسحاق الحويني": 1956,
     "الشيخ صالح الفوزان": 1935,
     "قناة الشيخ محمد راتب النابلسي": 1938,
     "الشيخ محمد صالح المنجد": 1961,
@@ -8817,7 +8819,10 @@ window.__lazyStationRender = window.__lazyStationRender || {};
     "الشيخ أحمد النقيب": 2,
     "أبو إسحاق الحويني": 1,
     "الحويني (zeno)": 2,
-    "الحويني (MP3)": 3
+    "الحويني (MP3)": 3,
+    "الشيخ الحويني (zeno)": 2,
+    "الشيخ الحويني (MP3)": 3,
+    "الشيخ أبو إسحاق الحويني": 1
   };
   window.__lazyStationRender = window.__lazyStationRender || {};
   window.__lazyStationRender.scholars = function() {
@@ -20880,6 +20885,37 @@ let favorites = JSON.parse(localStorage.getItem('favorites')) || [];
     if (isExistingUser) return;
     favorites = DEFAULT_FAVS.slice();
     localStorage.setItem('favorites', JSON.stringify(favorites));
+  } catch (e) {}
+})();
+
+// ===== ترحيل أسماء المفضلة: كارتا الحويني اتضاف لهم «الشيخ» (7 ديسمبر 2026) =====
+// المفضلة محفوظة بالاسم، فلو كان فيه قلب على الاسم القديم بيتحوّل للجديد عشان ما يضيعش.
+(function migrateFavNamesHuwaini() {
+  var MAP = { 'الحويني (zeno)': 'الشيخ الحويني (zeno)', 'الحويني (MP3)': 'الشيخ الحويني (MP3)', 'أبو إسحاق الحويني': 'الشيخ أبو إسحاق الحويني' };
+  try {
+    var changed = false, seen = {};
+    favorites = favorites.map(function (n) {
+      var nn = (typeof n === 'string' && MAP[n]) ? MAP[n] : n;
+      if (nn !== n) changed = true;
+      return nn;
+    }).filter(function (n) {
+      if (seen[n]) return false;
+      seen[n] = 1; return true;
+    });
+    if (changed) localStorage.setItem('favorites', JSON.stringify(favorites));
+    var fo = JSON.parse(localStorage.getItem('favoritesOrder') || '[]');
+    if (Array.isArray(fo) && fo.length) {
+      var ch2 = false, seen2 = {};
+      fo = fo.map(function (n) {
+        var nn = (typeof n === 'string' && MAP[n]) ? MAP[n] : n;
+        if (nn !== n) ch2 = true;
+        return nn;
+      }).filter(function (n) {
+        if (seen2[n]) return false;
+        seen2[n] = 1; return true;
+      });
+      if (ch2) localStorage.setItem('favoritesOrder', JSON.stringify(fo));
+    }
   } catch (e) {}
 })();
 
