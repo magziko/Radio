@@ -263,7 +263,7 @@
   <link rel="preload" href="stations.js" as="script">
   <script src="hls-support.js"></script>
   <link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 
   <!-- PWA -->
   <link rel="manifest" href="manifest.json">
@@ -3147,9 +3147,17 @@ function autoScaleVerseFont() {
   var lo = lim.min, hi = lim.max;
   for (var i = 0; i < 7; i++) { var mid = (lo + hi) / 2; apply(mid); if (fits()) lo = mid; else hi = mid; }
   apply(Math.floor(lo * 2) / 2);
-  var over = !fits();   // نص طويل جدًا: يفضل الخط مقروء والكارت يتمرر من جواه
+  var over = !fits();   // نص طويل جدًا حتى بأصغر حجم خط
   if (!over) { set(box, 'justify-content', 'center'); set(box, 'overflow-y', 'hidden'); }
   if (saved !== null) tr.innerHTML = saved;
+  if (over && w <= 767) {
+    // موبايل: الكارت نفسه مايبقاش صندوق تمرير — لما كان بيبقى overflow-y:auto كان بياكل
+    // سحب الإصبع على الكارت (الصفحة مش بتتسحب غير بعد ما تمرير الكارت يخلص). بدل كده
+    // بنقسّم مساحة الكارت على الآية والترجمة، وكل واحدة تتمرر جوّها لو احتاجت.
+    set(box, 'justify-content', 'flex-start');
+    set(box, 'overflow-y', 'hidden');
+    _vfMobileScroll(box, ar, tr, room);
+  }
   box.scrollTop = 0;
   _verseFitInfo = { s: lo, overflow: over };
   _vfInk();

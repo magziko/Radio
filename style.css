@@ -21423,3 +21423,14 @@ html body #quranVerse#quranVerse #englishVerse > span[style*="border-radius:20px
 html:is(.wstyle-arabesque,.wstyle-azkarday,.wstyle-fajr,.wstyle-isra) body #quranVerse#quranVerse :is(#arabicVerse,#verseNumber,.basmala-line) { color: #fff6e0 !important; -webkit-text-fill-color: #fff6e0 !important; }
 html.wstyle-jumuaeve body.dark-mode #quranVerse#quranVerse { background: #151c3a !important; }
 html.wstyle-arabesque body #quranVerse#quranVerse { --ar-b: 22px; padding: 20px 10px !important; }
+
+/* ===== الشاشة الترحيبية: مش صندوق تمرير — التمرير على الصفحة نفسها =====
+   تصاميم الشاشة الترحيبية (html.wstyle-*) بتحطّ overflow-y:auto على #welcomeScreen، فبقت
+   صندوق تمرير جوه الصفحة (ارتفاعها أطول من الشاشة + طبقة الزخرفة ::after بـ inset:-15%
+   = ~176px تمرير داخلي). النتيجة: أول سحب بالإصبع على كارت الآية أو تحت المشغل كان بيحرّك
+   الصندوق الداخلي ده بدل الصفحة، والصفحة مش بتتسحب غير بعد ما الـ176px يخلصوا، والفراغ اللي
+   في آخر الشاشة هو نفس الـ176px دول. clip مش بيعمل صندوق تمرير خالص، فالسحب بيروح للصفحة
+   على طول، والزخرفة بتتقصّ على حدود الشاشة زي ما بتتقصّ أفقيًا. */
+#welcomeScreen,
+html[class*="wstyle-"] body #welcomeScreen,
+html[class*="wstyle-"] body.dark-mode #welcomeScreen { overflow: clip !important; }
