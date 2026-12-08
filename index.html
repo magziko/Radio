@@ -261,7 +261,7 @@
   <link rel="preload" href="stations.js" as="script">
   <script src="hls-support.js"></script>
   <link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 
   <!-- PWA -->
   <link rel="manifest" href="manifest.json">
@@ -3030,7 +3030,7 @@ function _vfMobileScroll(box, arabicEl, transEl, avail) {
       arabicEl.style.setProperty('min-height', '0', 'important');
       if (arabicEl.offsetHeight > arCap || arabicEl.scrollHeight > arabicEl.clientHeight + 2) {   // المحتوى أطول من الصندوق (فليكس ضغطه) → لازم يتقص ويتتمرر
         arabicEl.style.setProperty('overflow-y', 'auto', 'important');
-        arabicEl.style.setProperty('overscroll-behavior', 'contain', 'important');
+        arabicEl.style.removeProperty('overscroll-behavior');   // السحب على الكارت لازم يعدّي للصفحة (scroll chaining)
         // تدرّج خفيف تحت الآية = فيه باقي بيتقرأ بالسكرول (نفس فكرة تدرّج التفسير)
         var _mask = 'linear-gradient(to bottom, #000 calc(100% - 16px), transparent)';
         arabicEl.style.setProperty('-webkit-mask-image', _mask);
@@ -3406,8 +3406,46 @@ function showVerseWithTranslation(verseIndex, transIndex) {
   });
 }
 
+// ───── مدة عرض الآية: بتتحسب من طول الآية + الترجمة/التفسير (٦ حروف/ث للعربي، ٩ للإنجليزي) ─────
+var _vrcLastTouch = 0, _vrcBound = false;
+function _verseReadMs() {
+  try {
+    if (typeof verses === 'undefined' || !verses || !verses[current]) return 60000;
+    var arLen = (verses[current].arabic || []).join(' ').replace(/\s+/g, ' ').trim().length;
+    var trLen = 0;
+    var tEl = document.getElementById('englishVerse');
+    if (tEl) trLen = (tEl.textContent || '').replace(/\s+/g, ' ').trim().length;
+    var ms = Math.round(1000 * (arLen / 6 + trLen / 9));
+    return Math.max(60000, Math.min(120000, ms));
+  } catch (e) { return 60000; }
+}
+function _verseCardActivity() {
+  if (!verseTimer) return;                 // مفيش دورة شغالة، مفيش حاجة تتصفّر
+  var now = Date.now();
+  if (now - _vrcLastTouch < 1000) return;  // مش بنعيد الجدولة أكتر من مرة في الثانية
+  _vrcLastTouch = now;
+  scheduleNextTranslation();               // المؤقت يرجع من الأول
+}
+function _bindVerseRotationReset() {
+  if (_vrcBound) return;
+  var card = document.getElementById('quranVerse');
+  if (!card) return;
+  _vrcBound = true;
+  ['touchstart', 'scroll', 'mousemove'].forEach(function (ev) {
+    card.addEventListener(ev, _verseCardActivity, true);
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) {                 // الصفحة اختفت: نوقف المؤقت
+      if (verseTimer) { clearTimeout(verseTimer); verseTimer = null; }
+    } else {
+      scheduleNextTranslation();           // رجعت: نبدأ من الأول
+    }
+  });
+}
+
 function scheduleNextTranslation() {
   if (verseTimer) clearTimeout(verseTimer);
+  _bindVerseRotationReset();
 
   verseTimer = setTimeout(() => {
     if (typeof verses === 'undefined') {   // verses.js لسه بيتحمّل
@@ -3434,7 +3472,7 @@ function scheduleNextTranslation() {
       showVerseWithTranslation(current, 0);
       scheduleNextTranslation();
     });
-  }, 12000);
+  }, _verseReadMs());
 }
 
 function _startVerseRotation() {
