@@ -21247,3 +21247,9 @@ html body label:has(> input[type=checkbox]):has(> span) > input[type=checkbox]{
 
 /* ===== 4) font size slider must shrink like the dim slider ===== */
 html body #fontSizeSlider{ min-width: 0 !important; }
+
+/* fallback: solid menu background when backdrop-filter is unsupported */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html body #welcome-top-bar #welcomeMoreMenu.welcome-lang-menu { background: rgba(255, 255, 255, 0.95) !important; }
+  html body.dark-mode #welcome-top-bar #welcomeMoreMenu.welcome-lang-menu { background: rgba(30, 30, 30, 0.96) !important; }
+}
