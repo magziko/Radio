@@ -263,7 +263,7 @@
   <link rel="preload" href="stations.js" as="script">
   <script src="hls-support.js"></script>
   <link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 
   <!-- PWA -->
   <link rel="manifest" href="manifest.json">
@@ -3111,15 +3111,65 @@ function _vfContentHeight(box) {
 var _vfMode = 'full';       // موبايل: 'full' = الترجمة كلها تتسع (الخط مش بيصغر عن الحجم الأساسي)، 'cap' = الترجمة بتتمرر جوه منطقتها
 var _vfMinOverride = 0;
 function autoScaleVerseFont() {
-  _vfMode = 'full'; _vfMinOverride = 0;
-  // كل المقاسات: البسملة والنص ثابتين، والترجمة تتمرر جوه منطقتها (الديسكتوب كان بيقص برضه)
-  _vfMinOverride = 1.0;                      // موبايل: نحاول نسيب كل المحتوى ظاهر من غير تصغير الخط عن الحجم الأساسي
-  _autoScaleVerseFontCore();
-  if (_verseFitInfo && _verseFitInfo.overflow) {   // ما اتسعش: الآية كاملة وثابتة والترجمة تتمرر
-    _vfMode = 'cap'; _vfMinOverride = 0;
-    _autoScaleVerseFontCore();
+  var box = document.getElementById('quranVerse'), ar = document.getElementById('arabicVerse'), tr = document.getElementById('englishVerse');
+  if (!box || !ar || !tr || !box.clientHeight) return;
+  var w = window.innerWidth;
+  // أقل وأكبر حجم لخط الآية (موبايل / تابلت / كمبيوتر)
+  var lim = w <= 767 ? { min: 16, max: 34 } : (w <= 991 ? { min: 18, max: 40 } : { min: 18, max: 42 });
+  var worst = _verseFitWorst && _verseFitWorst[0] && _verseFitWorst[0].h;
+  var saved = null;
+  if (worst) {   // نقيس على النص الجديد حتى لو لسه ما ظهرش (تأثير التلاشي)
+    saved = tr.innerHTML;
+    var badge = tr.querySelector('span[style*="border-radius:20px"]');
+    tr.innerHTML = (badge ? badge.outerHTML + '<br>' : '') + worst;
   }
+  function set(el, k, v) { el.style.setProperty(k, v, 'important'); }
+  box.classList.remove('vs-tight');
+  set(box, 'justify-content', 'flex-start'); set(box, 'overflow-y', 'auto');
+  [ar, tr].forEach(function(el) {
+    set(el, 'max-height', 'none'); set(el, 'min-height', '0'); set(el, 'flex', '0 0 auto'); set(el, 'overflow', 'visible');
+    el.style.removeProperty('-webkit-mask-image'); el.style.removeProperty('mask-image');
+  });
+  function apply(s) {
+    set(ar, 'font-size', s + 'px');
+    set(ar, 'line-height', s > 26 ? '1.75' : '1.85');
+    // التفسير/الترجمة أصغر من الآية، بين 13.5 و 21 بكسل
+    set(tr, 'font-size', Math.max(13.5, Math.min(21, s * 0.7)).toFixed(1) + 'px');
+    set(tr, 'line-height', '1.65');
+  }
+  var bs = getComputedStyle(box);
+  var room = box.clientHeight - parseFloat(bs.paddingTop) - parseFloat(bs.paddingBottom) - 8;
+  function fits() { return _vfContentHeight(box) <= room; }
+  var lo = lim.min, hi = lim.max;
+  for (var i = 0; i < 7; i++) { var mid = (lo + hi) / 2; apply(mid); if (fits()) lo = mid; else hi = mid; }
+  apply(Math.floor(lo * 2) / 2);
+  var over = !fits();   // نص طويل جدًا: يفضل الخط مقروء والكارت يتمرر من جواه
+  if (!over) { set(box, 'justify-content', 'center'); set(box, 'overflow-y', 'hidden'); }
+  if (saved !== null) tr.innerHTML = saved;
+  box.scrollTop = 0;
+  _verseFitInfo = { s: lo, overflow: over };
+  _vfInk();
 }
+// لون التفسير/الترجمة = نفس لون الآية في الثيم الحالي (فاتح أو غامق تلقائيًا)
+function _vfInk() {
+  var ar = document.getElementById('arabicVerse'), tr = document.getElementById('englishVerse');
+  if (!ar || !tr) return;
+  var cs = getComputedStyle(ar), col = cs.webkitTextFillColor || cs.color;
+  if (!col || /rgba\([^)]*,\s*0\)$/.test(col) || col === 'transparent') col = cs.color;
+  tr.style.setProperty('color', col, 'important');
+  tr.style.setProperty('-webkit-text-fill-color', col, 'important');
+}
+(function() {   // تغيير الثيم أو الوضع الليلي: نعيد ضبط اللون والحجم
+  var t;
+  function go() { clearTimeout(t); t = setTimeout(function() { if (!window._quranLiveSyncActive) autoScaleVerseFont(); _vfInk(); }, 450); }
+  function init() {
+    var mo = new MutationObserver(go);
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    mo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    go();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
 function _autoScaleVerseFontCore() {
   const arabicEl = document.getElementById('arabicVerse');
   const transEl = document.getElementById('englishVerse');

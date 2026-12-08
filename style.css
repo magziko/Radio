@@ -21406,3 +21406,20 @@ html.glass-blur-off body.media-theme-glass #settings-toggle-bar-bottom {
   backdrop-filter: blur(8px) !important;
   -webkit-backdrop-filter: blur(8px) !important;
 }
+
+/* ===== كارت آية الترحيب: ارتفاع ثابت لكل الآيات + وضوح (لازم يفضل آخر الملف) ===== */
+html body #quranVerse#quranVerse {
+  height: clamp(300px, 46svh, 420px) !important; max-height: clamp(300px, 46svh, 420px) !important;
+  min-height: 0 !important; flex: 0 0 auto !important; overscroll-behavior: auto; scrollbar-width: thin;
+}
+@media (min-width: 768px) {
+  html body #quranVerse#quranVerse { height: clamp(360px, 52svh, 490px) !important; max-height: clamp(360px, 52svh, 490px) !important; }
+}
+html body #quranVerse#quranVerse #englishVerse { font-weight: 600 !important; font-style: normal !important; opacity: 1 !important; }
+html body #quranVerse#quranVerse #englishVerse > span[style*="border-radius:20px"] {
+  color: inherit !important; -webkit-text-fill-color: inherit !important; border: 1px solid currentColor; font-size: .75em !important;
+}
+/* ثيمات كارتها غامق حتى في الوضع العادي: كان نص الآية كحلي على خلفية غامقة */
+html:is(.wstyle-arabesque,.wstyle-azkarday,.wstyle-fajr,.wstyle-isra) body #quranVerse#quranVerse :is(#arabicVerse,#verseNumber,.basmala-line) { color: #fff6e0 !important; -webkit-text-fill-color: #fff6e0 !important; }
+html.wstyle-jumuaeve body.dark-mode #quranVerse#quranVerse { background: #151c3a !important; }
+html.wstyle-arabesque body #quranVerse#quranVerse { --ar-b: 22px; padding: 20px 10px !important; }
