@@ -263,7 +263,7 @@
   <link rel="preload" href="stations.js" as="script">
   <script src="hls-support.js"></script>
   <link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 
   <!-- PWA -->
   <link rel="manifest" href="manifest.json">
@@ -31379,31 +31379,44 @@ document.addEventListener("keydown", function(e) {
     e.stopImmediatePropagation();
     actions.KeyD();
   });
-  /* Shift+T: يلف على تصاميم الشاشة الترحيبية كلها — ديسكتوب فقط، إضافة مش تغيير */
-  function _wsCycleThemes() {
-    var els = document.querySelectorAll('.ws-opt[data-style]'), list = [], i;
+  /* Shift+T = التصميم التالي، Shift+Z = التصميم السابق — ديسكتوب فقط، إضافة مش تغيير */
+  var _wsCycleList = null, _wsCycleIdx = -1;
+  function _wsCycleThemesList() {
+    if (_wsCycleList && _wsCycleList.length) return _wsCycleList;   // قايمة مجمّدة: ترتيب المنيو بيتغيّر مع كل تبديل، فلو قريناها كل مرة الدورة تلف بين تصميمين
+    var els = document.querySelectorAll('.ws-opt[data-style]'), out = [], i, v;
     for (i = 0; i < els.length; i++) {
-      var v = els[i].getAttribute('data-style');
-      if (v && list.indexOf(v) === -1) list.push(v);
+      v = els[i].getAttribute('data-style');
+      if (v && out.indexOf(v) === -1) out.push(v);
     }
-    if (!list.length) return;
-    var cur = null, m = (document.documentElement.className || '').match(/wstyle-([a-z]+)/);
-    if (m) cur = m[1];
-    if (!cur) { try { cur = localStorage.getItem('welcomeStyle'); } catch (e) {} }
-    var idx = list.indexOf(cur);
-    var next = list[(idx + 1) % list.length];
-    if (typeof window.setWelcomeStyle === 'function') window.setWelcomeStyle(next);   // هو نفسه بيوري اسم التصميم
+    _wsCycleList = out;
+    return out;
   }
-  document.addEventListener('keydown', function (e) {
-    if (e.code !== 'KeyT' || !e.shiftKey || e.altKey || e.ctrlKey || e.metaKey || e.repeat) return;
+  function _wsCycleThemes(dir) {
+    var list = _wsCycleThemesList();
+    if (!list.length) return;
+    if (_wsCycleIdx < 0 || _wsCycleIdx >= list.length) {   // أول ضغطة: نبدأ من التصميم الظاهر حاليًا
+      var cur = null, m = (document.documentElement.className || '').match(/wstyle-([a-z]+)/);
+      if (m) cur = m[1];
+      if (!cur) { try { cur = localStorage.getItem('welcomeStyle'); } catch (e) {} }
+      var at = list.indexOf(cur);
+      _wsCycleIdx = at < 0 ? (dir > 0 ? -1 : 0) : at;
+    }
+    _wsCycleIdx = (_wsCycleIdx + (dir || 1) + list.length) % list.length;   // المؤشر بيتحرك بنفسه، مش معتمد على قراءة الثيم الحالي
+    if (typeof window.setWelcomeStyle === 'function') window.setWelcomeStyle(list[_wsCycleIdx]);   // هو نفسه بيوري اسم التصميم
+  }
+  function _wsCycleKey(e, code, dir) {
+    if (e.code !== code || !e.shiftKey || e.altKey || e.ctrlKey || e.metaKey || e.repeat) return;
     var a = document.activeElement;
     if (a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.isContentEditable)) return;
     try { if (window.matchMedia('(pointer: coarse)').matches) return; } catch (err) {}
     if (window.innerWidth < 768) return;   // ديسكتوب فقط
     e.preventDefault();
     e.stopImmediatePropagation();
-    _wsCycleThemes();
-  });
+    _wsCycleThemes(dir);
+  }
+  document.addEventListener('keydown', function (e) { _wsCycleKey(e, 'KeyT', 1); });
+  document.addEventListener('keydown', function (e) { _wsCycleKey(e, 'KeyZ', -1); });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', _wsCycleThemesList); else _wsCycleThemesList();
 })();
 
 /* old single-modal JS removed — now handled by SiteModalManager */
@@ -37063,7 +37076,7 @@ document.addEventListener("keydown", function(e) {
   }
 
   // T = نافذة مواقيت الصلاة المنبثقة
-  if (e.key === 't' || e.key === 'T') {
+  if ((e.key === 't' || e.key === 'T') && !e.shiftKey) {
     e.preventDefault();
     var ar = (typeof isArabic !== 'undefined') ? isArabic : true;
     if (typeof openPrayerTimesPopup === 'function') openPrayerTimesPopup();
@@ -37072,7 +37085,7 @@ document.addEventListener("keydown", function(e) {
   }
 
   // Z = حاسبة الزكاة
-  if (e.key === 'z' || e.key === 'Z') {
+  if ((e.key === 'z' || e.key === 'Z') && !e.shiftKey) {
     e.preventDefault();
     var ar = (typeof isArabic !== 'undefined') ? isArabic : true;
     if (typeof openZakatCalculator === 'function') openZakatCalculator();
@@ -37202,6 +37215,10 @@ document.addEventListener('keydown', function(e) {
     r_theme: {
       ar: 'تبديل تصميم شاشة الترحيب (التالي)',
       en: 'Cycle welcome screen design (next)'
+    },
+    r_theme_prev: {
+      ar: 'تبديل تصميم شاشة الترحيب (السابق)',
+      en: 'Cycle welcome screen design (previous)'
     },
     r_p: {
       ar: 'تشغيل / إيقاف المحطة الرئيسية',
@@ -37831,6 +37848,7 @@ document.addEventListener('keydown', function(e) {
       '<div class="kb-rows">',
       kbRow('r_space', ['Space'], lang),
       kbRow('r_theme', ['Shift', 'T'], lang),
+      kbRow('r_theme_prev', ['Shift', 'Z'], lang),
       kbRow('r_p', ['P'], lang),
       kbRow('r_k', ['K'], lang),
       kbRow('r_plus', ['+'], lang),
