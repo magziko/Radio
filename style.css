@@ -20989,22 +20989,22 @@ html[class] body[class] #welcomeContent, html[class] body[class] #welcomeScreen 
    كانت بتفرض ارتفاع أكبر بـ!important، والقاعدة دي أولى منها في الأولوية. */
 @media (max-width: 767px) {
   html[class] body[class] #quranVerse {
-    height: clamp(260px, 40vh, 380px) !important;
-    max-height: clamp(260px, 40vh, 380px) !important;
+    height: clamp(260px, 40svh, 380px) !important;
+    max-height: clamp(260px, 40svh, 380px) !important;
     min-height: 0 !important; flex: 0 0 auto !important; overflow-y: auto !important;
   }
 }
 @media (min-width: 768px) and (max-width: 991px) {
   html[class] body[class] #quranVerse {
-    height: clamp(240px, 36vh, 360px) !important;
-    max-height: clamp(240px, 36vh, 360px) !important;
+    height: clamp(240px, 36svh, 360px) !important;
+    max-height: clamp(240px, 36svh, 360px) !important;
     min-height: 0 !important; flex: 0 0 auto !important; overflow-y: auto !important;
   }
 }
 @media (min-width: 992px) {
   html[class] body[class] #quranVerse {
-    height: clamp(220px, 30vh, 340px) !important;
-    max-height: clamp(220px, 30vh, 340px) !important;
+    height: clamp(220px, 30svh, 340px) !important;
+    max-height: clamp(220px, 30svh, 340px) !important;
     min-height: 0 !important; flex: 0 0 auto !important; overflow-y: auto !important;
   }
 }
@@ -21146,3 +21146,32 @@ body.media-theme-glass:not(.dark-mode) #customStatusRow { color: #1a3a52 !import
 .slp-item:hover { background: rgba(127,127,127,0.16); }
 .slp-item.is-cur { background: rgba(46,125,50,0.18); font-weight: 800; }
 .slp-item small { display: block; font-size: 11px; opacity: 0.62; font-weight: 500; }
+
+/* ===== نص الترجمة في كارت الآية: لون مقروء (لون + opacity بس، من غير حجم أو مكان) =====
+   الكارت الفاتح: أزرق غامق بدل الباهت. الكارت الغامق: أبيض مائل.
+   -webkit-text-fill-color لازم كمان لأن الكود بيلوّن النص بيه مش بـcolor. */
+#quranVerse #englishVerse {
+    color: #22384a !important;
+    -webkit-text-fill-color: #22384a !important;
+    opacity: 1 !important;
+}
+body.dark-mode #quranVerse #englishVerse,
+html.wstyle-arabesque #quranVerse #englishVerse,
+html.wstyle-lantern #quranVerse #englishVerse,
+html.wstyle-isra #quranVerse #englishVerse,
+html.wstyle-maghrib #quranVerse #englishVerse,
+html.wstyle-azkarday #quranVerse #englishVerse {
+    color: #e6edf6 !important;
+    -webkit-text-fill-color: #e6edf6 !important;
+    opacity: 1 !important;
+}
+
+/* ===== إصلاح منيو ⋮ : الحاوية المخفية لودجت جوجل ما توسّعش عرض الصفحة =====
+   القاعدة الأصلية (سطر ~21129) بتعمل #gtHiddenHolder بـposition:absolute و left:-9999px،
+   والقاعدة دي بتخلّي الـabsolute يتسجّل في مساحة السكرول بتاعة الصفحة، فالعرض بيقفز
+   من 360 لـ10,359 (8919 + 1440) وبالتالي الـlayout viewport بيتزوّم على الموبايل
+   وplace() بتقيس المنيو على عرض غلط. الـfixed مش بيدخل في مساحة سكرول المستند. */
+#gtHiddenHolder,
+#gtHiddenHolder #google_translate_element {
+  position: fixed !important;
+}

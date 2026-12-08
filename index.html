@@ -20919,6 +20919,37 @@ let favorites = JSON.parse(localStorage.getItem('favorites')) || [];
   } catch (e) {}
 })();
 
+
+// ===== ترحيل اسم المفضلة: محطة «مصحف القراء» اتقصّر اسمها (7 ديسمبر 2026) =====
+// المفضلة محفوظة بالاسم، فلو كان فيه قلب على أي اسم قديم بيتحوّل للجديد عشان ما يضيعش.
+(function migrateFavNamesMushafReaders() {
+  var MAP = {
+    'القرآن الكريم – مصحف القراء وروائع التلاوات': 'إذاعة القراء والتلاوات',
+    'القرآن الكريم - مصحف القراء وروائع التلاوات': 'إذاعة القراء والتلاوات',
+    'مصحف القراء وروائع التلاوات': 'إذاعة القراء والتلاوات',
+    'مصحف القراء والتلاوات': 'إذاعة القراء والتلاوات'
+  };
+  try {
+    var changed = false, seen = {};
+    favorites = favorites.map(function (n) {
+      var nn = (typeof n === 'string' && MAP[n]) ? MAP[n] : n;
+      if (nn !== n) changed = true;
+      return nn;
+    }).filter(function (n) { if (seen[n]) return false; seen[n] = 1; return true; });
+    if (changed) localStorage.setItem('favorites', JSON.stringify(favorites));
+    var fo = JSON.parse(localStorage.getItem('favoritesOrder') || '[]');
+    if (Array.isArray(fo) && fo.length) {
+      var ch2 = false, seen2 = {};
+      fo = fo.map(function (n) {
+        var nn = (typeof n === 'string' && MAP[n]) ? MAP[n] : n;
+        if (nn !== n) ch2 = true;
+        return nn;
+      }).filter(function (n) { if (seen2[n]) return false; seen2[n] = 1; return true; });
+      if (ch2) localStorage.setItem('favoritesOrder', JSON.stringify(fo));
+    }
+  } catch (e) {}
+})();
+
 let showingFavorites = false;
 
 // ===== تشغيل محطة باسمها مباشرة =====
@@ -22086,13 +22117,32 @@ function updateFavCountBadge() {
 function pruneStaleFavorites() {
   if (!favorites || favorites.length === 0) return;
   var validKeys = new Set();
+  // أسماء المحطات المعروفة من البيانات نفسها (مش من الكروت المرسومة)،
+  // عشان الاسم ما يتمسحش لمجرد إن التبويب بتاعه لسه ما اترسمش.
+  var knownNames = new Set();
+  try {
+    Object.keys(window).forEach(function (k) {
+      if (!/Stations$/.test(k)) return;
+      var arr = window[k];
+      if (!Array.isArray(arr)) return;
+      arr.forEach(function (s) {
+        if (!s || typeof s !== 'object') return;
+        ['station', 'name', 'stationText', 'ar'].forEach(function (p) {
+          if (typeof s[p] === 'string' && s[p]) knownNames.add(s[p]);
+        });
+      });
+    });
+  } catch (e) {}
+  var _isKnown = function (f) { return validKeys.has(f) || knownNames.has(f); };
+
   document.querySelectorAll('.button:not(#prevButton):not(#nextButton):not(#randomButton)').forEach(function(button) {
     var key = getButtonStationKey(button);
     if (key) validKeys.add(key);
   });
   var seen = new Set();
   var cleaned = favorites.filter(function(f) {
-    if (!validKeys.has(f) || seen.has(f)) return false;
+    if (seen.has(f)) return false;
+    if (!_isKnown(f)) return false;   // شبح حقيقي: مش في الكروت ولا في بيانات المحطات
     seen.add(f);
     return true;
   });
@@ -27156,6 +27206,7 @@ function toggleLanguage() {
 
   applySettingsStaticLang(isArabic ? 'ar' : 'en');
   _syncStationNames(document, isArabic ? 'ar' : 'en');
+  try { if (typeof window._adhkarBannerRefreshLang === 'function') window._adhkarBannerRefreshLang(); } catch (e) {}
 }
 
 // ── دعم اللغة الفرنسية لشاشة الترحيب فقط (الموقع نفسه يفضل عربي/إنجليزي) ──
@@ -27664,6 +27715,7 @@ function selectWelcomeLang(target) {
   }
   try { window._verseSiteLang = welcomeDisplayLang; } catch (e) {}
   try { if (typeof _refreshVerseTranslation === 'function') _refreshVerseTranslation(); } catch (e) {}
+  try { if (typeof window._adhkarBannerRefreshLang === 'function') window._adhkarBannerRefreshLang(); } catch (e) {}
 }
 
 // عناصر شاشة الترحيب اللي مش تابعة لنظام isArabic الثنائي (ثابتة إنجليزي/ثنائي أصلًا)
@@ -41041,7 +41093,21 @@ document.addEventListener('DOMContentLoaded', function() {
       } catch (e) {}
       return out;
     }
-    try { window._abT = _abT; window.showInPageBanner = showInPageBanner; window.hideBanner = hideBanner; window.stopNudgeCycle = stopNudgeCycle; window.setActedDebug = setActed; window._nudgeState = function() { return { active: _nudgeActive, deadlineMorning: getNudgeDeadline('morning'), deadlineEvening: getNudgeDeadline('evening'), actedMorning: getActed('morning'), actedEvening: getActed('evening') }; }; } catch (e) {}
+    function refreshBannerLang() {
+      try {
+        if (!_bannerEl || _bannerEl.style.display === 'none' || _bannerEl.dataset.hiding === '1') return;
+        var _bt = (_bannerEl.dataset.type === 'evening') ? 'evening' : 'morning';
+        document.getElementById('banner-icon').textContent = (_bt === 'evening') ? '\uD83C\uDF19' : '\uD83C\uDF05';
+        document.getElementById('banner-title').textContent = _abT(_bt === 'evening' ? 'titleEvening' : 'titleMorning');
+        document.getElementById('banner-body').textContent = _abT(_bt === 'evening' ? 'bodyEvening' : 'bodyMorning');
+        document.getElementById('banner-btn-go').textContent = _abT('btnGo');
+        document.getElementById('banner-btn-tasbih').textContent = _abT('btnTasbih');
+        document.getElementById('banner-btn-close').textContent = _abT('btnClose');
+        document.getElementById('banner-btn-later').textContent = _abT('btnLater');
+        document.getElementById('banner-btn-share').textContent = _abT('btnShare');
+      } catch (e) {}
+    }
+    try { window._abT = _abT; window._adhkarBannerRefreshLang = refreshBannerLang; window.showInPageBanner = showInPageBanner; window.hideBanner = hideBanner; window.stopNudgeCycle = stopNudgeCycle; window.setActedDebug = setActed; window._nudgeState = function() { return { active: _nudgeActive, deadlineMorning: getNudgeDeadline('morning'), deadlineEvening: getNudgeDeadline('evening'), actedMorning: getActed('morning'), actedEvening: getActed('evening') }; }; } catch (e) {}
 
     function snoozeBanner(ms) {
       ms = (typeof ms === 'number' && ms > 0) ? ms : SNOOZE_MS;
