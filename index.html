@@ -43673,6 +43673,14 @@ if ('serviceWorker' in navigator && location.hostname === 'magziko.github.io') {
   // يفتح القائمة جوّه حدود الشاشة (يمين/شمال حسب المساحة)
   function place() {
     menu.style.left = 'auto'; menu.style.right = '0';
+    // LTR (الإنجليزي وأي لغة زيها): على الموبايل والتابلت القائمة تتلزق في أقصى يمين الشاشة.
+    // بنقيس الفرق الحقيقي لحافة الشاشة، لأن الشريط العلوي مساحته بتختلف حسب الثيم وعرض الجهاز.
+    if (menu.getAttribute('dir') === 'ltr' && window.innerWidth <= 1024) {
+      menu.style.marginLeft = '';
+      var edge = window.innerWidth - menu.getBoundingClientRect().right;
+      menu.style.transform = edge > 0 ? 'translateX(' + edge + 'px)' : '';
+      return;
+    }
     var r = menu.getBoundingClientRect();
     if (r.left < 6) { menu.style.right = 'auto'; menu.style.left = '0'; r = menu.getBoundingClientRect(); }
     if (r.right > window.innerWidth - 6) {
