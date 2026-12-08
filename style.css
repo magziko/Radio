@@ -21434,3 +21434,8 @@ html.wstyle-arabesque body #quranVerse#quranVerse { --ar-b: 22px; padding: 20px 
 #welcomeScreen,
 html[class*="wstyle-"] body #welcomeScreen,
 html[class*="wstyle-"] body.dark-mode #welcomeScreen { overflow: clip !important; }
+
+/* إصلاح ٢: شريط أعلى شاشة الترحيب كان ملتصقًا (sticky) بالنسبة للتمرير الداخلي
+   للشاشة. بعد منع التمرير الداخلي كان ممكن يفضل معلّق فوق المحتوى أثناء تمرير
+   الصفحة فيبان مختلف عن قبل. هنا رجّعناه يتصرّف زي قبل بالظبط: بيتحرك مع المحتوى. */
+#welcomeScreen #welcome-top-bar { position: relative !important; top: auto !important; }
