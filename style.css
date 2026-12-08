@@ -21300,3 +21300,42 @@ html body #fontSizeSlider{ min-width: 0 !important; }
   html body #welcome-top-bar #welcomeMoreMenu.welcome-lang-menu { background: rgba(255, 255, 255, 0.95) !important; }
   html body.dark-mode #welcome-top-bar #welcomeMoreMenu.welcome-lang-menu { background: rgba(30, 30, 30, 0.96) !important; }
 }
+
+/* verse-card tafsir ink: one --vv-fg per theme, contrast >= 4.5 on every theme's own card */
+html body #quranVerse#quranVerse #englishVerse{color:var(--vv-fg,#22384a) !important;-webkit-text-fill-color:var(--vv-fg,#22384a) !important}
+html.wstyle-adha body #quranVerse#quranVerse #englishVerse{--vv-fg:#22384a;color:var(--vv-fg) !important;-webkit-text-fill-color:var(--vv-fg) !important}
+html.wstyle-andalus body #quranVerse#quranVerse #englishVerse{--vv-fg:#22384a;color:var(--vv-fg) !important;-webkit-text-fill-color:var(--vv-fg) !important}
+html.wstyle-arabesque body #quranVerse#quranVerse #englishVerse{--vv-fg:#e6edf6;color:var(--vv-fg) !important;-webkit-text-fill-color:var(--vv-fg) !important}
+html.wstyle-arafah body #quranVerse#quranVerse #englishVerse{--vv-fg:#22384a;color:var(--vv-fg) !important;-webkit-text-fill-color:var(--vv-fg) !important}
+html.wstyle-ashr body #quranVerse#quranVerse #englishVerse{--vv-fg:#22384a;color:var(--vv-fg) !important;-webkit-text-fill-color:var(--vv-fg) !important}
+html.wstyle-ashura body #quranVerse#quranVerse #englishVerse{--vv-fg:#22384a;color:var(--vv-fg) !important;-webkit-text-fill-color:var(--vv-fg) !important}
+html.wstyle-athkar body #quranVerse#quranVerse #englishVerse{--vv-fg:#22384a;color:var(--vv-fg) !important;-webkit-text-fill-color:var(--vv-fg) !important}
+html.wstyle-azkarday body #quranVerse#quranVerse #englishVerse{--vv-fg:#22384a;color:var(--vv-fg) !important;-webkit-text-fill-color:var(--vv-fg) !important}
+html.wstyle-bayd body #quranVerse#quranVerse #englishVerse{--vv-fg:#22384a;color:var(--vv-fg) !important;-webkit-text-fill-color:var(--vv-fg) !important}
+html.wstyle-bold body #quranVerse#quranVerse #englishVerse{--vv-fg:#22384a;color:var(--vv-fg) !important;-webkit-text-fill-color:var(--vv-fg) !important}
+html.wstyle-duha body #quranVerse#quranVerse #englishVerse{--vv-fg:#22384a;color:var(--vv-fg) !important;-webkit-text-fill-color:var(--vv-fg) !important}
+html.wstyle-editorial body #quranVerse#quranVerse #englishVerse{--vv-fg:#22384a;color:var(--vv-fg) !important;-webkit-text-fill-color:var(--vv-fg) !important}
+html.wstyle-eid body #quranVerse#quranVerse #englishVerse{--vv-fg:#22384a;color:var(--vv-fg) !important;-webkit-text-fill-color:var(--vv-fg) !important}
+html.wstyle-fajr body #quranVerse#quranVerse #englishVerse{--vv-fg:#ffffff;color:var(--vv-fg) !important;-webkit-text-fill-color:var(--vv-fg) !important}
+html.wstyle-hajj body #quranVerse#quranVerse #englishVerse{--vv-fg:#22384a;color:var(--vv-fg) !important;-webkit-text-fill-color:var(--vv-fg) !important}
+html.wstyle-hijri body #quranVerse#quranVerse #englishVerse{--vv-fg:#22384a;color:var(--vv-fg) !important;-webkit-text-fill-color:var(--vv-fg) !important}
+html.wstyle-isra body #quranVerse#quranVerse #englishVerse{--vv-fg:#e6edf6;color:var(--vv-fg) !important;-webkit-text-fill-color:var(--vv-fg) !important}
+html.wstyle-jumuaeve body #quranVerse#quranVerse #englishVerse{--vv-fg:#22384a;color:var(--vv-fg) !important;-webkit-text-fill-color:var(--vv-fg) !important}
+html.wstyle-jumuah body #quranVerse#quranVerse #englishVerse{--vv-fg:#22384a;color:var(--vv-fg) !important;-webkit-text-fill-color:var(--vv-fg) !important}
+html.wstyle-khatt body #quranVerse#quranVerse #englishVerse{--vv-fg:#22384a;color:var(--vv-fg) !important;-webkit-text-fill-color:var(--vv-fg) !important}
+html.wstyle-kiswa body #quranVerse#quranVerse #englishVerse{--vv-fg:#ffffff;color:var(--vv-fg) !important;-webkit-text-fill-color:var(--vv-fg) !important}
+html.wstyle-lantern body #quranVerse#quranVerse #englishVerse{--vv-fg:#e6edf6;color:var(--vv-fg) !important;-webkit-text-fill-color:var(--vv-fg) !important}
+html.wstyle-maghrib body #quranVerse#quranVerse #englishVerse{--vv-fg:#e6edf6;color:var(--vv-fg) !important;-webkit-text-fill-color:var(--vv-fg) !important}
+html.wstyle-mawlid body #quranVerse#quranVerse #englishVerse{--vv-fg:#22384a;color:var(--vv-fg) !important;-webkit-text-fill-color:var(--vv-fg) !important}
+html.wstyle-mushaf body #quranVerse#quranVerse #englishVerse{--vv-fg:#22384a;color:var(--vv-fg) !important;-webkit-text-fill-color:var(--vv-fg) !important}
+html.wstyle-noor body #quranVerse#quranVerse #englishVerse{--vv-fg:#22384a;color:var(--vv-fg) !important;-webkit-text-fill-color:var(--vv-fg) !important}
+html.wstyle-player body #quranVerse#quranVerse #englishVerse{--vv-fg:#22384a;color:var(--vv-fg) !important;-webkit-text-fill-color:var(--vv-fg) !important}
+html.wstyle-qadr body #quranVerse#quranVerse #englishVerse{--vv-fg:#22384a;color:var(--vv-fg) !important;-webkit-text-fill-color:var(--vv-fg) !important}
+html.wstyle-rain body #quranVerse#quranVerse #englishVerse{--vv-fg:#22384a;color:var(--vv-fg) !important;-webkit-text-fill-color:var(--vv-fg) !important}
+html.wstyle-rajab body #quranVerse#quranVerse #englishVerse{--vv-fg:#22384a;color:var(--vv-fg) !important;-webkit-text-fill-color:var(--vv-fg) !important}
+html.wstyle-ramadan body #quranVerse#quranVerse #englishVerse{--vv-fg:#ffffff;color:var(--vv-fg) !important;-webkit-text-fill-color:var(--vv-fg) !important}
+html.wstyle-sabah body #quranVerse#quranVerse #englishVerse{--vv-fg:#22384a;color:var(--vv-fg) !important;-webkit-text-fill-color:var(--vv-fg) !important}
+html.wstyle-sakina body #quranVerse#quranVerse #englishVerse{--vv-fg:#22384a;color:var(--vv-fg) !important;-webkit-text-fill-color:var(--vv-fg) !important}
+html.wstyle-shaaban body #quranVerse#quranVerse #englishVerse{--vv-fg:#22384a;color:var(--vv-fg) !important;-webkit-text-fill-color:var(--vv-fg) !important}
+html.wstyle-sitt body #quranVerse#quranVerse #englishVerse{--vv-fg:#22384a;color:var(--vv-fg) !important;-webkit-text-fill-color:var(--vv-fg) !important}
+html.wstyle-tahajjud body #quranVerse#quranVerse #englishVerse{--vv-fg:#22384a;color:var(--vv-fg) !important;-webkit-text-fill-color:var(--vv-fg) !important}
