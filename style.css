@@ -21441,3 +21441,60 @@ html[class*="wstyle-"] body.dark-mode #welcomeScreen { overflow: clip !important
    للشاشة. بعد منع التمرير الداخلي كان ممكن يفضل معلّق فوق المحتوى أثناء تمرير
    الصفحة فيبان مختلف عن قبل. هنا رجّعناه يتصرّف زي قبل بالظبط: بيتحرك مع المحتوى. */
 #welcomeScreen #welcome-top-bar { position: relative !important; top: auto !important; }
+
+/* ==========================================================================
+   زر (i) بتاع «إظهار الشرح»: مايكونش في أول الأوبشن ولا يزق الاسم —
+   ينزل جنب المفتاح/العنصر المتحكم في صف واحد تحت، أو في آخر الكارت.
+   الاسم ياخد عرض البطاقة كامل؛ لو هو نفسه طويل بيلتف عادي.
+   ========================================================================== */
+
+/* 1) بطاقات شبكة الإعدادات (عام / الترحيب / المظهر) اللي فيها مفتاح أو حقل */
+#settings-panel #settingsQuickGrid .welcome-toggle-btn:has(> .lbl-tip-btn):has(> :is(.wtb-switch, .wtb-switch-visual, .mini-toggle-switch, select, input, button)) {
+  flex-wrap: wrap !important;
+}
+#settings-panel #settingsQuickGrid .welcome-toggle-btn:has(> .lbl-tip-btn):has(> :is(.wtb-switch, .wtb-switch-visual, .mini-toggle-switch, select, input, button)) > .wtb-text {
+  flex: 1 1 100% !important;
+  min-width: 100% !important;
+  max-width: 100% !important;
+}
+/* لو في أيقونة قبل الاسم: الأيقونة تفضل معاه في نفس السطر (بنخصم عرضها بس) */
+#settings-panel #settingsQuickGrid .welcome-toggle-btn:has(> .wtb-icon):has(> .lbl-tip-btn):has(> :is(.wtb-switch, .wtb-switch-visual, .mini-toggle-switch, select, input, button)) > .wtb-text {
+  flex: 1 1 calc(100% - 22px) !important;
+  min-width: calc(100% - 22px) !important;
+  max-width: calc(100% - 22px) !important;
+}
+/* زر i يلزق في العنصر المتحكم في آخر صف */
+#settings-panel #settingsQuickGrid .welcome-toggle-btn:has(> .lbl-tip-btn):has(> :is(.wtb-switch, .wtb-switch-visual, .mini-toggle-switch, select, input, button)) > .lbl-tip-btn {
+  order: 2;
+  margin-inline-start: auto !important;
+  margin-inline-end: 2px !important;
+}
+#settings-panel #settingsQuickGrid .welcome-toggle-btn:has(> .lbl-tip-btn):has(> :is(.wtb-switch, .wtb-switch-visual, .mini-toggle-switch, select, input, button)) > :is(.wtb-switch, .wtb-switch-visual, .mini-toggle-switch, select, input, button) {
+  order: 3;
+  margin-inline-start: 0 !important;
+}
+/* كارت مفيهوش عنصر متحكم (زي «استعادة الافتراضي»): الاسم ياخد الباقي وزر i في آخر السطر */
+#settings-panel #settingsQuickGrid .welcome-toggle-btn:has(> .lbl-tip-btn):not(:has(> :is(.wtb-switch, .wtb-switch-visual, .mini-toggle-switch, select, input, button))) > .wtb-text {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+/* 2) لوحة الأذكار: صفوف التهليل/تلميح الذكر — الاسم سطر كامل وزر i في آخر صف */
+#adhkar-settings-drawer .tahlil-row > .tip2-head {
+  display: contents;
+}
+#adhkar-settings-drawer .tahlil-row > .tip2-head > span {
+  order: 1;
+  flex: 1 1 100% !important;
+  min-width: 0;
+}
+#adhkar-settings-drawer .tahlil-row > :is(.tahlil-count-group, .mini-toggle-switch) {
+  order: 2;
+  margin-inline-start: 0 !important;
+}
+#adhkar-settings-drawer .tahlil-row > .tip2-head > .tip2-btn {
+  order: 3;
+  margin-inline-start: auto !important;
+  margin-inline-end: 0 !important;
+}
