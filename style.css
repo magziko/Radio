@@ -20731,7 +20731,9 @@ body:has(#welcomeScreen:not([style*="display: none"])) #welcomeReopenBtn { displ
 #lang-picker .lp-btn.lp-on{background:var(--theme-c4,#0a7);color:#fff}
 
 /* ---- moved from index.html <style id="reciterPickStyle"> (all CSS lives here) ---- */
-.reciter-pick-icon{cursor:pointer;margin-inline-start:2px}
+.reciter-pick-icon{cursor:pointer;float:left;margin-left:5px}
+/* علامة 🔁 (multi-icon) مالهاش وظيفة: مخفية على كروت السور بس، المايك واخد مكانها */
+.button[data-category="surah"] .multi-icon{display:none}
 .reciter-pick-icon:hover{filter:brightness(1.25)}
 #reciterPickOverlay{position:fixed;inset:0;z-index:999991;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55);padding:12px;box-sizing:border-box}
 #reciterPickOverlay.open{display:flex}

@@ -263,7 +263,7 @@
   <link rel="preload" href="stations.js" as="script">
   <script src="hls-support.js"></script>
   <link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=17">
 
   <!-- PWA -->
   <link rel="manifest" href="manifest.json">
@@ -47124,8 +47124,9 @@ if ('serviceWorker' in navigator && location.hostname === 'magziko.github.io') {
       sp.className = 'reciter-pick-icon';
       sp.textContent = '\uD83C\uDF99\uFE0F';
       sp.setAttribute('title', T('🎙️ اختر القارئ لهذه السورة', '🎙️ Choose a reciter for this surah'));
-      var fav = c.querySelector('.favorite-icon');
-      if (fav && fav.parentNode === c) c.insertBefore(sp, fav); else c.appendChild(sp);
+      // المايك بياخد مكان علامة 🔁 في آخر الكارت (العلامة مخفية على كروت السور من style.css)
+      var anchor = c.querySelector('.read-icon') || c.querySelector('.favorite-icon');
+      if (anchor && anchor.parentNode === c) c.insertBefore(sp, anchor); else c.appendChild(sp);
     }
   }
 
