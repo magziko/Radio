@@ -263,7 +263,7 @@
   <link rel="preload" href="stations.js" as="script">
   <script src="hls-support.js"></script>
   <link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="style.css?v=16">
 
   <!-- PWA -->
   <link rel="manifest" href="manifest.json">
@@ -47029,6 +47029,11 @@ if ('serviceWorker' in navigator && location.hostname === 'magziko.github.io') {
     var q = norm(input.value.trim());
     var btns = allReciterBtns();
     var rows = [], avail = 0;
+    if (!btns.length) {   // أمان: مفيش أزرار قراء مرسومة = لسه بتتحمّل، مش «0 من 0»
+      grid.innerHTML = '<div class="no-results">' + T('جاري التحميل…', 'Loading…') + '</div>';
+      note.textContent = '';
+      return;
+    }
     for (var i = 0; i < btns.length; i++) {
       var name = reciterName(btns[i]);
       if (q && norm(name).indexOf(q) === -1 && norm(btns[i].getAttribute('data-ar')).indexOf(q) === -1 && norm(btns[i].getAttribute('data-en')).indexOf(q) === -1) continue;
@@ -47059,7 +47064,18 @@ if ('serviceWorker' in navigator && location.hostname === 'magziko.github.io') {
     titleEl.textContent = T('اختر القارئ —', 'Choose a reciter —') + ' ' + sname;
     input.placeholder = T('اكتب اسم القارئ', 'Type reciter name');
     input.value = '';
-    renderGrid();
+    // أزرار القراء بتترسم عند الطلب: لو لسه ما اترسمتش نحمّلها الأول بدل ما تظهر القائمة فاضية («0 من 0»)
+    var _needLoad = !!(window.__STATIONS_LAZY && !window.__STATIONS_LAZY.reciters && typeof window.__loadStations === 'function');
+    if (_needLoad) {
+      grid.innerHTML = '<div class="no-results">' + T('جاري التحميل…', 'Loading…') + '</div>';
+      note.textContent = '';
+      var _mine = surahBtn;
+      window.__loadStations(['reciters']).then(function () {
+        if (curSurahBtn === _mine && overlay.classList.contains('open')) renderGrid();
+      });
+    } else {
+      renderGrid();
+    }
     overlay.classList.add('open');
     var cs = getComputedStyle(document.body);
     var bg = cs.backgroundColor;
