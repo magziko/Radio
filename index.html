@@ -263,7 +263,7 @@
   <link rel="preload" href="stations.js" as="script">
   <script src="hls-support.js"></script>
   <link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="style.css?v=15">
 
   <!-- PWA -->
   <link rel="manifest" href="manifest.json">
@@ -1360,7 +1360,8 @@ function _forceUpdateAppFiles() {
         once: false
       });
       document.addEventListener('touchstart', _onFirstInteraction, {
-        once: false
+        once: false,
+        passive: true
       });
     });
   }
@@ -29482,7 +29483,7 @@ function toggleRadio(button, event = null) {
       btn.addEventListener('touchmove', function() {
         clearTimeout(timer);
         longPress = false;
-      });
+      }, { passive: true });
     });
 
     if (!window._repeatToggleWrapped) {   // نغلّف مرة واحدة بس (قبل كده كل ضغطة كانت بتضيف طبقة جديدة)
@@ -31088,7 +31089,7 @@ toggle.addEventListener('click', () => {
 
 toggle.addEventListener('touchstart', () => {
   longPressTimer = setTimeout(__flagStatsToggle, 2000);
-});
+}, { passive: true });
 
 container.addEventListener('click', (e) => { if (e.target === container) container.style.display = 'none'; });
 document.getElementById('flagModalClose').addEventListener('click', () => { container.style.display = 'none'; });
