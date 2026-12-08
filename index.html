@@ -261,7 +261,7 @@
   <link rel="preload" href="stations.js" as="script">
   <script src="hls-support.js"></script>
   <link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 
   <!-- PWA -->
   <link rel="manifest" href="manifest.json">
@@ -31294,6 +31294,31 @@ document.addEventListener("keydown", function(e) {
     e.stopImmediatePropagation();
     actions.KeyD();
   });
+  /* Shift+T: يلف على تصاميم الشاشة الترحيبية كلها — ديسكتوب فقط، إضافة مش تغيير */
+  function _wsCycleThemes() {
+    var els = document.querySelectorAll('.ws-opt[data-style]'), list = [], i;
+    for (i = 0; i < els.length; i++) {
+      var v = els[i].getAttribute('data-style');
+      if (v && list.indexOf(v) === -1) list.push(v);
+    }
+    if (!list.length) return;
+    var cur = null, m = (document.documentElement.className || '').match(/wstyle-([a-z]+)/);
+    if (m) cur = m[1];
+    if (!cur) { try { cur = localStorage.getItem('welcomeStyle'); } catch (e) {} }
+    var idx = list.indexOf(cur);
+    var next = list[(idx + 1) % list.length];
+    if (typeof window.setWelcomeStyle === 'function') window.setWelcomeStyle(next);   // هو نفسه بيوري اسم التصميم
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.code !== 'KeyT' || !e.shiftKey || e.altKey || e.ctrlKey || e.metaKey || e.repeat) return;
+    var a = document.activeElement;
+    if (a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.isContentEditable)) return;
+    try { if (window.matchMedia('(pointer: coarse)').matches) return; } catch (err) {}
+    if (window.innerWidth < 768) return;   // ديسكتوب فقط
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    _wsCycleThemes();
+  });
 })();
 
 /* old single-modal JS removed — now handled by SiteModalManager */
@@ -37089,6 +37114,10 @@ document.addEventListener('keydown', function(e) {
       ar: 'تشغيل / إيقاف',
       en: 'Play / Pause'
     },
+    r_theme: {
+      ar: 'تبديل تصميم شاشة الترحيب (التالي)',
+      en: 'Cycle welcome screen design (next)'
+    },
     r_p: {
       ar: 'تشغيل / إيقاف المحطة الرئيسية',
       en: 'Play / Pause main station'
@@ -37716,6 +37745,7 @@ document.addEventListener('keydown', function(e) {
       '<p class="kb-section-title">' + T.sec1[lang] + '</p>',
       '<div class="kb-rows">',
       kbRow('r_space', ['Space'], lang),
+      kbRow('r_theme', ['Shift', 'T'], lang),
       kbRow('r_p', ['P'], lang),
       kbRow('r_k', ['K'], lang),
       kbRow('r_plus', ['+'], lang),
