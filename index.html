@@ -261,7 +261,7 @@
   <link rel="preload" href="stations.js" as="script">
   <script src="hls-support.js"></script>
   <link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 
   <!-- PWA -->
   <link rel="manifest" href="manifest.json">
@@ -568,6 +568,27 @@ if(!window.__langRaw[c])window.__langRaw[c]=fetch('lang/'+c+'.json?v=1').then(fu
     var box = document.createElement('div');
     var wide = window.innerWidth >= 560;
     box.className = 'lp-card' + (dark ? ' lp-dark' : '') + (wide ? ' lp-wide' : '');
+    var q = document.createElement('input');
+    q.type = 'search'; q.className = 'lp-search';
+    q.placeholder = (cur() === 'ar' ? 'ابحث عن لغة…' : 'Search language…');
+    q.setAttribute('aria-label', 'search');
+    box.appendChild(q);
+    q.addEventListener('input', function () {
+      var v = (q.value || '').trim().toLowerCase();
+      var nodes = box.querySelectorAll('.lp-head, .lp-btn');
+      var lastHead = null, shown = 0;
+      for (var i = 0; i < nodes.length; i++) {
+        var el = nodes[i];
+        if (el.classList.contains('lp-head')) { if (lastHead) lastHead.style.display = shown ? '' : 'none'; lastHead = el; shown = 0; continue; }
+        var c = el.getAttribute('data-lang') || '';
+        var nm = (el.textContent || '').toLowerCase();
+        var en = (window.SITE_LANGS && SITE_LANGS[c] && SITE_LANGS[c][1] ? SITE_LANGS[c][1] : '').toLowerCase();
+        var hit = !v || nm.indexOf(v) >= 0 || en.indexOf(v) >= 0 || c.toLowerCase().indexOf(v) >= 0;
+        el.style.display = hit ? '' : 'none';
+        if (hit) shown++;
+      }
+      if (lastHead) lastHead.style.display = shown ? '' : 'none';
+    });
     GROUPS.forEach(function(g) {
       var list = g[1].filter(function(c) { return c === 'en' || c === 'ar' || AVAIL[c] !== undefined; });
       if (IDX && IDX.length) list.sort(function(a, b2) {
@@ -43389,7 +43410,7 @@ if ('serviceWorker' in navigator && location.hostname === 'magziko.github.io') {
     menu.appendChild(sep);
 
     // الشاشات الكبيرة: الست شاشات + المساعدة + إعادة التحميل + إخفاء الشاشة الترحيبية (اللغة بتفضل زر ظاهر في الشريط)
-    if (!builtSmall) {
+    if (false) {   /* desktop builds the same menu as mobile (language row included) */
       addGtBlock();
       menu.appendChild(row('❓', t[2], function() { close(); if (typeof toggleShortcutsModal === 'function') toggleShortcutsModal(); }));
       var rbL = document.getElementById('reloadButton');
@@ -43420,7 +43441,7 @@ if ('serviceWorker' in navigator && location.hostname === 'magziko.github.io') {
       })(opts[i]);
     }
     menu.appendChild(row('🌐', t[1] + (curName ? ': ' + curName : '') + '  ▾', function() {
-      sub.style.display = sub.style.display === 'none' ? 'block' : 'none';
+      close(); if (typeof window.toggleWelcomeLangMenu === 'function') window.toggleWelcomeLangMenu();
     }));
     menu.appendChild(sub);
 
