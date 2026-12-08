@@ -23391,6 +23391,7 @@ function __srchGroupReset() {
   var h = document.getElementById('srchOtherHeading');
   if (h && h.parentNode) h.parentNode.removeChild(h);
   st.on = false;
+  __srchNumberClear();
 }
 /* كروت التاب الحالي بتتسجّل وقت تطبيق الفلتر نفسه (مش وقت البحث)، عشان تفضل صح
    حتى لو المستخدم مسح البحث قبل كده أو أي حاجة غيّرت الكروت الظاهرة. */
@@ -23409,6 +23410,10 @@ function __srchCaptureTabSet(key) {
 }
 window.__srchCaptureTabSet = __srchCaptureTabSet;
 function __srchGroupRelang() {
+  if (__srchNums.length) {
+    var _nq = document.getElementById('searchInput');
+    if (_nq && _nq.value.trim()) __srchNumberApply(_nq.value);
+  }
   if (!__srchGrp.on) return;
   var h = document.getElementById('srchOtherHeading');
   if (h) h.textContent = _srchHeadText(h);
@@ -23487,6 +23492,95 @@ function __srchGroupApply(query, wasVisible) {
 window.__srchGroupReset = __srchGroupReset;
 window.__srchGroupRelang = __srchGroupRelang;
 
+/* ===== ترقيم نتايج البحث + أمر «شغّل رقم N» =====
+   كل نتيجة ظاهرة بتاخد رقم صغير بالترتيب اللي المستخدم شايفه (بما فيهم سكشن
+   «من تبويبات أخرى»)، والرقم بيتشال أول ما البحث يتمسح. الأمر بيشغّل صاحب الرقم. */
+var __srchNums = [];
+
+var __SRCH_NUM_WORDS = {
+  'واحد':1,'واحده':1,'اول':1,'الاول':1,
+  'اتنين':2,'اثنين':2,'اثنان':2,'تاني':2,'ثاني':2,'التاني':2,'الثاني':2,
+  'تلاته':3,'ثلاثه':3,'ثلاثة':3,'تلات':3,'ثلاث':3,'التالت':3,'الثالث':3,
+  'اربعه':4,'أربعة':4,'اربع':4,'أربع':4,'الرابع':4,
+  'خمسه':5,'خمسة':5,'خمس':5,'الخامس':5,
+  'سته':6,'ستة':6,'ست':6,'السادس':6,
+  'سبعه':7,'سبعة':7,'سبع':7,'السابع':7,
+  'تمانيه':8,'ثمانيه':8,'ثمانية':8,'تمان':8,'الثامن':8,
+  'تسعه':9,'تسعة':9,'تسع':9,'التاسع':9,
+  'عشره':10,'عشرة':10,'عشر':10,'العاشر':10
+};
+
+function _srchNumDigits(n) {
+  var s = String(n);
+  if (_srchUiLang() !== 'ar') return s;
+  return s.replace(/[0-9]/g, function(d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; });
+}
+function __srchNumberClear() {
+  var b = document.querySelectorAll('.srch-num-badge');
+  for (var i = 0; i < b.length; i++) { if (b[i].parentNode) b[i].parentNode.removeChild(b[i]); }
+  var c = document.querySelectorAll('.button.srch-num-card');
+  for (var j = 0; j < c.length; j++) c[j].classList.remove('srch-num-card');
+  __srchNums = [];
+}
+/* نفس ترتيب العرض اللي المستخدم شايفه: CSS order ثم ترتيب الـ DOM */
+function __srchNumberApply(query) {
+  __srchNumberClear();
+  if (!query) return;
+  var items = [], seen = new Set();
+  var all = document.querySelectorAll('.buttons-container .button');
+  for (var i = 0; i < all.length; i++) {
+    var b = all[i];
+    if (!b.getClientRects().length) continue;
+    if (!b.hasAttribute('data-category')) continue;
+    var item = _srchGridItem(b);
+    if (seen.has(item)) continue;
+    seen.add(item);
+    items.push({ btn: b, el: item, ord: item.style.order === '' ? 999999 : (parseInt(item.style.order, 10) || 0), dom: i });
+  }
+  items.sort(function(a, b) { return (a.ord - b.ord) || (a.dom - b.dom); });
+  for (var k = 0; k < items.length; k++) {
+    var n = k + 1;
+    items[k].btn.classList.add('srch-num-card');
+    var sp = document.createElement('span');
+    sp.className = 'srch-num-badge';
+    sp.textContent = _srchNumDigits(n);
+    items[k].btn.appendChild(sp);
+    __srchNums.push({ n: n, btn: items[k].btn });
+  }
+}
+window.__srchNumberApply = __srchNumberApply;
+window.__srchNumberClear = __srchNumberClear;
+
+/* جملة أمر تشغيل بالرقم: مش بنفلتر عليها ولا بنغيّر الترقيم، عشان النتايج تفضل
+   مرقّمة قدام المستخدم وهو بيقول الرقم */
+function __srchIsPlayNumberPhrase(raw) {
+  var v = (raw || '').toString().trim().toLowerCase().replace(/[\u064B-\u0652\u0670\u0640]/g, '');
+  if (!v) return false;
+  var parts = v.split(/\s+/);
+  var verbs = ['شغل', 'شغلي', 'تشغيل', 'افتح', 'ابدا', 'play', 'open', 'start'];
+  if (verbs.indexOf(parts[0]) === -1) return false;
+  var rest = parts.slice(1).join(' ');
+  if (!rest) return true;
+  if (rest.indexOf('رقم') === 0) return true;
+  if (/^(number|no\.?|#)/.test(rest)) return true;
+  if (/^[0-9\u0660-\u0669\u06F0-\u06F9]+$/.test(rest)) return true;
+  return false;
+}
+function _srchVoiceNumber(tok) {
+  var s = (tok || '').toString().trim();
+  if (!s) return 0;
+  s = s.replace(/[\u0660-\u0669]/g, function(c) { return String(c.charCodeAt(0) - 0x0660); })
+       .replace(/[\u06F0-\u06F9]/g, function(c) { return String(c.charCodeAt(0) - 0x06F0); });
+  var m = s.match(/[0-9]+/);
+  if (m) return parseInt(m[0], 10);
+  var w = s.replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي')
+           .replace(/[\u064B-\u0652\u0670\u0640]/g, '').replace(/^ال/, '').trim();
+  if (__SRCH_NUM_WORDS[w]) return __SRCH_NUM_WORDS[w];
+  if (__SRCH_NUM_WORDS[s]) return __SRCH_NUM_WORDS[s];
+  return 0;
+}
+
+
 /* أي ضغطة على فلتر أو فلتر فرعي أو زر ترتيب أبجدي: نرجّع ترتيب الكروت الأصلي
    (الفلتر نفسه بيلغي تأثير البحث زي ما كان بيحصل قبل كده) */
 document.addEventListener('click', function(e) {
@@ -23527,6 +23621,8 @@ document.getElementById('searchInput').addEventListener('input', function() {
       .toLowerCase().trim();
   }
   var query = _normSt(this.value);
+  /* أمر «شغل رقم N»: ما نفلترش عليه ولا نغيّر الترقيم — النتايج المرقّمة تفضل قدامه */
+  if (__srchIsPlayNumberPhrase(this.value)) return;
   /* لقطة للكروت الظاهرة قبل الفلترة: دي نتايج التاب اللي المستخدم جواه دلوقتي */
   var _srchWasVisible = null;
   if (query && !__srchGrp.on) {
@@ -23545,6 +23641,7 @@ document.getElementById('searchInput').addEventListener('input', function() {
   });
   __srchGroupApply(query, _srchWasVisible);
   updateButtonIndices();
+  __srchNumberApply(query);
 });
 
 // تطبيع نص لمطابقة أسماء المحطات (نفس منطق خانة البحث النصي) — على مستوى الملف عشان تتستخدم من أكتر من مكان
@@ -23607,6 +23704,38 @@ function _handleVoiceCommand(rawText) {
     return list.some(function(w) {
       return w.indexOf(' ') !== -1 ? t.indexOf(w) !== -1 : words.indexOf(w) !== -1;
     });
+  }
+
+  // تشغيل نتيجة بحث بالرقم: "شغل رقم ٢" / "play number 2"
+  var _numCmd = t.match(/^(?:شغل|شغلي|تشغيل|افتح|ابدا)\s+رقم\s+(.+)$/) ||
+                t.match(/^(?:play|open|start)\s+(?:number|no\.?|#)\s*(.+)$/) ||
+                t.match(/^(?:شغل|شغلي|تشغيل|افتح|ابدا)\s+([0-9\u0660-\u0669\u06F0-\u06F9]+|واحد|اتنين|اثنين|تلاته|ثلاثه|اربعه|خمسه|سته|سبعه|تمانيه|تسعه|عشره)$/) ||
+                t.match(/^(?:play|open|start)\s+([0-9]+)$/);
+  if (_numCmd && _numCmd[1]) {
+    var _numN = _srchVoiceNumber(_numCmd[1]);
+    if (_numN > 0) {
+      if (!__srchNums.length) {
+        if (typeof showToast === 'function') showToast(_tAE('مفيش نتايج بحث مرقّمة — ابحث الأول وبعدين قول «شغل رقم …»','No numbered results — search first, then say "play number …"'));
+        return true;
+      }
+      var _numPick = null;
+      for (var _ni = 0; _ni < __srchNums.length; _ni++) {
+        if (__srchNums[_ni].n === _numN) { _numPick = __srchNums[_ni].btn; break; }
+      }
+      if (!_numPick) {
+        if (typeof showToast === 'function') {
+          showToast(_tAE('مفيش نتيجة رقم ' + _srchNumDigits(_numN) + ' — عندك ' + _srchNumDigits(__srchNums.length) + ' نتيجة',
+                         'No result number ' + _numN + ' — you have ' + __srchNums.length + ' results'));
+        }
+        return true;
+      }
+      playFromNotification(_numPick);
+      if (typeof showToast === 'function') {
+        var _numName = (_numPick.getAttribute('data-ar') || _numPick.textContent || '').replace(/\s+/g, ' ').trim();
+        showToast(_tAE('▶️ نتيجة ' + _srchNumDigits(_numN) + ': ', '▶️ Result ' + _numN + ': ') + _numName);
+      }
+      return true;
+    }
   }
 
   // طلب محطة/سورة بالاسم مباشرة: "شغل قناة كذا" / "افتح سورة البقرة" / "play station ..."

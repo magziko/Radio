@@ -21542,3 +21542,28 @@ html[class*="wstyle-"] body.dark-mode #welcomeScreen { overflow: clip !important
   pointer-events: none;
 }
 body.media-theme-glass .buttons-container .srch-other-tabs-heading{ color: #eaf0ff; }
+
+/* ===== ترقيم نتايج البحث (١، ٢، ٣…) =====
+   رقم صغير على كل نتيجة ظاهرة بالترتيب اللي قدام المستخدم، في الركن المقابل لبادج
+   اسم التاب عشان ميتعارضوش. الأرقام بتتشال أول ما البحث يتمسح. */
+.buttons-container .button.srch-num-card{ position: relative; }
+.buttons-container .srch-num-badge{
+  position: absolute;
+  inset-inline-end: 5px;
+  top: 2px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1;
+  border-radius: 9px;
+  color: #ffffff;
+  background: rgba(37, 99, 235, .88);
+  pointer-events: none;
+  z-index: 2;
+}
+body.media-theme-glass .buttons-container .srch-num-badge{ background: rgba(37, 99, 235, .95); }
