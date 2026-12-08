@@ -21343,3 +21343,46 @@ html.wstyle-tahajjud body #quranVerse#quranVerse #englishVerse{--vv-fg:#22384a;c
 /* ── كارت الآية: السكرول شغال عادي والشريط مخفي ── */
 #arabicVerse, #englishVerse { scrollbar-width: none !important; -ms-overflow-style: none !important; }
 #arabicVerse::-webkit-scrollbar, #englishVerse::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
+
+/* ===== PERF PATCH — ضيف الكتلة دي في آخر style.css (بعد كل شيء) =====
+
+   المشكلة: نبضة الفلتر المختار (selectedPing / selectedPingRed) بتحرّك box-shadow للأبد،
+   فالمتصفح بيعيد رسم الزر كل فريم حتى والصفحة ساكنة (حوالي ٣٠٪ من المعالج في القياس،
+   وعلى معالج بطيء بتبقى الصفحة مشغولة طول الوقت).
+
+   الحل: حلقة في ::before بتتحرك بـ transform + opacity بس، وده بيتنفذ على الـ GPU من غير إعادة رسم. */
+
+.filter-button.selected,
+#viewFavoritesButton.selected {
+  animation: none !important;      /* بدل selectedPing / selectedPingRed اللي كانت infinite */
+  overflow: visible !important;    /* عشان الحلقة تظهر برّه حدود الزر */
+}
+
+.filter-button.selected::before,
+#viewFavoritesButton.selected::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 2px solid rgba(var(--theme-c1-rgb), 0.55);
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: center;
+  will-change: transform, opacity;
+  animation: selectedRing 1.8s ease-out infinite;
+}
+
+#viewFavoritesButton.selected::before {
+  border-color: rgba(229, 57, 53, 0.55);
+}
+
+@keyframes selectedRing {
+  0%        { opacity: .7; transform: scale(1); }
+  60%, 100% { opacity: 0;  transform: scale(1.14, 1.5); }
+}
+
+/* احترام إعداد "تقليل الحركة" في الجهاز */
+@media (prefers-reduced-motion: reduce) {
+  .filter-button.selected::before,
+  #viewFavoritesButton.selected::before { animation: none; }
+}
