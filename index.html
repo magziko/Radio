@@ -23322,6 +23322,9 @@ function filterStations(category) {
     }
     smartScrollToStations(_firstVisible, 60);
   }
+
+  /* تسجيل كروت التاب الحالي: دي "نتايج التاب اللي المستخدم جواه" اللي البحث بيرتّبها الأول */
+  __srchCaptureTabSet(category);
 }
 
 
@@ -23329,7 +23332,7 @@ function filterStations(category) {
    البحث نفسه (المطابقة وعدد النتايج) زي ما هو — الترتيب والتقسيم بس.
    الترتيب بيتعمل بـ CSS order على عناصر الـ grid نفسها، فمفيش أي نقل للكروت في الـ DOM:
    ترتيب التالي/السابق وترتيب المفضلة وسلوك الكروت كلهم بيفضلوا زي ما هما. */
-var __srchGrp = { on: false, touched: null, badged: null, inTab: null };
+var __srchGrp = { on: false, touched: null, badged: null, inTab: null, tabSet: null, tabKey: null };
 
 /* data-category ← الفلتر الرئيسي المقابل (نفس خريطة catToMain الموجودة في الموقع) */
 var __SRCH_CAT_TAB = {
@@ -23389,6 +23392,22 @@ function __srchGroupReset() {
   if (h && h.parentNode) h.parentNode.removeChild(h);
   st.on = false;
 }
+/* كروت التاب الحالي بتتسجّل وقت تطبيق الفلتر نفسه (مش وقت البحث)، عشان تفضل صح
+   حتى لو المستخدم مسح البحث قبل كده أو أي حاجة غيّرت الكروت الظاهرة. */
+function __srchCaptureTabSet(key) {
+  var set = new Set();
+  var list = document.querySelectorAll('.buttons-container .button');
+  for (var i = 0; i < list.length; i++) {
+    var b = list[i];
+    if (b.style.display === 'none') continue;
+    var w = b.parentElement;
+    if (w && w.classList && w.classList.contains('pl-check-wrap') && w.style.display === 'none') continue;
+    set.add(b);
+  }
+  __srchGrp.tabSet = set;
+  __srchGrp.tabKey = key || (typeof window._lastActiveCategory !== 'undefined' && window._lastActiveCategory) || 'all';
+}
+window.__srchCaptureTabSet = __srchCaptureTabSet;
 function __srchGroupRelang() {
   if (!__srchGrp.on) return;
   var h = document.getElementById('srchOtherHeading');
@@ -23406,8 +23425,18 @@ function __srchGroupApply(query, wasVisible) {
     __srchGroupReset();
     return;
   }
-  if (wasVisible) __srchGrp.inTab = new Set(wasVisible);
-  var inTab = __srchGrp.inTab;
+  /* مجموعة التاب الحالي بتيجي من الفلتر نفسه (__srchCaptureTabSet). اللقطة (wasVisible)
+     خطة بديلة بس: كانت بتضيع لما كل الكروت تكون ظاهرة قبل البحث (مثلاً بعد مسح بحث
+     قديم بزرار ✕)، فكل النتايج تتحسب "من التاب" ومفيش سكشن ولا بادجات. */
+  var inTab = null;
+  if (__srchGrp.tabSet && __srchGrp.tabKey === key) {
+    inTab = __srchGrp.tabSet;
+  } else if (wasVisible) {
+    __srchGrp.inTab = new Set(wasVisible);
+    inTab = __srchGrp.inTab;
+  } else {
+    inTab = __srchGrp.inTab;
+  }
 
   var cur = [], oth = [], seen = new Set();
   var all = document.querySelectorAll('.buttons-container .button');
