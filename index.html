@@ -2417,6 +2417,10 @@ function _localizeStationName(st, enFallback) {
   if (hit) return hit;
   // لغة غير العربية ومفيش ترجمة جاهزة: الاسم الإنجليزي أوضح للمستخدم من العربي
   var en = (st && typeof st === 'object' && (st.en || st.nameEn || st.name_en)) || enFallback;
+  // الاسم ممكن يوصل كنص من غير بيانات المحطة (رابط مباشر/إشعار): نجيبه من جدول الأسماء العربي↔الإنجليزي
+  if ((!en || en === name) && typeof window.__arEnName === 'function') {
+    try { var _m = window.__arEnName(name); if (_m) en = _m; } catch (e) {}
+  }
   return (en && en !== name) ? en : name;
 }
 // النص الافتراضي الثابت عند فتح الموقع (قبل تشغيل أي محطة) بلغة الموقع/المتصفح
@@ -8388,7 +8392,8 @@ setTimeout(function(){document.querySelectorAll('[data-qrname]').forEach(functio
 function _syncStationNames(root, lang) {
   root = root || document;
   lang = lang || ((typeof isArabic !== 'undefined' && !isArabic) ? 'en' : 'ar');
-  if (lang !== 'ar' && lang !== 'en') return;
+  // أي لغة واجهة غير العربية: الاسم الإنجليزي من بيانات المحطة، ومفيش رجوع للعربي
+  lang = (lang === 'ar') ? 'ar' : 'en';
   root.querySelectorAll('button[data-station] .station-text').forEach(function(label) {
     var btn = label.closest('button[data-station]');
     if (!btn || btn.hasAttribute('data-hidden-sub')) return;
@@ -8800,6 +8805,8 @@ window.__lazyStationRender = window.__lazyStationRender || {};
 
       container.appendChild(btn);
     });
+    // زي باقي مجموعات المحطات: الأسماء تتظبّط على لغة الواجهة وقت الرسم نفسه (مش بس وقت تغيير اللغة)
+    _syncStationNames(container);
   };
 })();
 </script>
@@ -47539,7 +47546,7 @@ body.dark-mode #settings-panel #startup-notif-toggle-btn{background:rgba(255,255
     var hit = D && D[core];
     if (hit === undefined && D) { var c2 = core.replace(/\s*\u200f|\u200e/g, ''); hit = D[c2]; }
     if (hit === undefined) {
-      if (!AR.test(core) || !latin()) return raw;
+      if (!AR.test(core)) return raw;   /* أي لغة غير العربية: الاسم الإنجليزي من بيانات المحطة بدل ما يفضل عربي */
       /* ready-made English name from the data instead of the broken letter-map; no English name -> keep original script */
       var enName = arEnName(core);
       if (enName) { var pe = D && D[enName]; hit = (pe !== undefined) ? pe : enName; }
@@ -47627,6 +47634,7 @@ body.dark-mode #settings-panel #startup-notif-toggle-btn{background:rgba(255,255
     if (active()) { wasActive = true; try { document.documentElement.setAttribute('data-ui-lang', welcomeDisplayLang); } catch (e) {} sweepAll(); }
   }
   window._deFullLayer = { sweep: sweepAll, translit: translit };
+  window.__arEnName = arEnName;   // جدول الأسماء العربي↔الإنجليزي للكود التاني (اسم المحطة في المشغل مثلًا)
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
 })();
 </script>
