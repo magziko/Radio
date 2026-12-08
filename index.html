@@ -652,6 +652,31 @@ if(!window.__langRaw[c])window.__langRaw[c]=fetch('lang/'+c+'.json?v=1').then(fu
             y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
         })(window, document, "clarity", "script", "zn6gtvxgwe");
     </script>
+<style id="srch-numbers-css">
+/* ===== ترقيم نتايج البحث (١، ٢، ٣…) =====
+   رقم صغير على كل نتيجة ظاهرة بالترتيب اللي قدام المستخدم، في الركن المقابل لبادج
+   اسم التاب عشان ميتعارضوش. الأرقام بتتشال أول ما البحث يتمسح. */
+.buttons-container .button.srch-num-card{ position: relative; }
+.buttons-container .srch-num-badge{
+  position: absolute;
+  inset-inline-end: 5px;
+  top: 2px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1;
+  border-radius: 9px;
+  color: #ffffff;
+  background: rgba(37, 99, 235, .88);
+  pointer-events: none;
+  z-index: 2;
+}
+</style>
 </head>
 
 <body class="main-content">
