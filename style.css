@@ -21175,3 +21175,75 @@ html.wstyle-azkarday #quranVerse #englishVerse {
 #gtHiddenHolder #google_translate_element {
   position: fixed !important;
 }
+
+/* ===== 1) top-bar menus (⋮ and language): same glass as the welcome card, stick left, height cap ===== */
+html body #welcome-top-bar #welcomeMoreMenu.welcome-lang-menu,
+html body #welcome-top-bar #welcomeLangMenu.welcome-lang-menu{
+  --mm-fg: #2b2620;
+  --mm-sub: rgba(255,255,255,.5);
+  --mm-bdc: rgba(255,255,255,.45);
+  background: rgba(255,255,255,.6) !important;
+  border: 1px solid rgba(255,255,255,.4) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 0 25px rgba(0,0,0,.08) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  backdrop-filter: blur(10px) !important;
+  color: var(--mm-fg) !important;
+  max-height: calc(100vh - 70px) !important;
+  overflow-y: auto !important;
+}
+html body.dark-mode #welcome-top-bar #welcomeMoreMenu.welcome-lang-menu,
+html body.dark-mode #welcome-top-bar #welcomeLangMenu.welcome-lang-menu{
+  --mm-fg: #f3efe4;
+  --mm-sub: rgba(255,255,255,.1);
+  --mm-bdc: rgba(255,255,255,.16);
+  background: rgba(30,30,30,.92) !important;
+  border: 1px solid rgba(255,255,255,.1) !important;
+  box-shadow: 0 0 30px rgba(0,0,0,.6) !important;
+}
+html body #welcome-top-bar #welcomeMoreMenu > div[style*="190px"]{
+  background: var(--mm-sub) !important;
+  border: 1px solid var(--mm-bdc) !important;
+  border-radius: 14px !important;
+  max-height: 300px !important;
+}
+html body #welcome-top-bar #welcomeMoreMenu.welcome-lang-menu button.welcome-lang-option:not(#zz1):not(#zz2),
+html body #welcome-top-bar #welcomeMoreMenu.welcome-lang-menu button.welcome-lang-option:not(#zz1):not(#zz2) span,
+html body #welcome-top-bar #welcomeMoreMenu.welcome-lang-menu button.welcome-lang-option:not(#zz1):not(#zz2) small,
+html body #welcome-top-bar #welcomeMoreMenu > div[style*="190px"] button:not(#zz1):not(#zz2),
+html body #welcome-top-bar #welcomeMoreMenu > div[style*="190px"] button:not(#zz1):not(#zz2) span,
+html body #welcome-top-bar #welcomeMoreMenu > div[style*="190px"] button:not(#zz1):not(#zz2) small,
+html body #welcome-top-bar #welcomeMoreMenu .gt-in-menu-label:not(#zz1){
+  color: var(--mm-fg) !important;
+  -webkit-text-fill-color: var(--mm-fg) !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+
+/* ===== 2) down arrow: last element under the verse card ===== */
+html body #customRadioBox{ order: 4 !important; }
+html body #downArrow{ order: 5 !important; }
+
+/* ===== 3) every toggle row: switch at the inline end, text wraps, switch never wraps ===== */
+html body div:has(> .mini-toggle-switch){ flex-wrap: nowrap !important; }
+html body div:has(> .mini-toggle-switch) > .tip2-head{
+  flex: 1 1 auto !important; min-width: 0 !important;
+  display: flex !important; flex-wrap: nowrap !important; align-items: center !important; gap: 8px !important;
+}
+html body div:has(> .mini-toggle-switch) > .tip2-head > *{ min-width: 0 !important; }
+html body div:has(> .mini-toggle-switch) > .mini-toggle-switch{
+  flex: 0 0 auto !important; margin-inline-start: 8px !important; margin-inline-end: 0 !important;
+}
+html body label:has(> input[type=checkbox]):has(> span){
+  display: flex !important; width: 100% !important; box-sizing: border-box !important;
+  flex-wrap: nowrap !important; align-items: center !important; justify-content: flex-start !important; gap: 8px !important;
+}
+html body label:has(> input[type=checkbox]):has(> span) > span{
+  flex: 1 1 auto !important; min-width: 0 !important; white-space: normal !important; order: 1 !important;
+}
+html body label:has(> input[type=checkbox]):has(> span) > input[type=checkbox]{
+  flex: 0 0 auto !important; margin: 0 !important; order: 2 !important;
+}
+
+/* ===== 4) font size slider must shrink like the dim slider ===== */
+html body #fontSizeSlider{ min-width: 0 !important; }
