@@ -2956,6 +2956,7 @@ window.__loadStations = function(list){
     /* نسيب المتصفح يرسم frame الأول، وبعدين نرسم الأزرار (من غير ما نمسح اللي ظاهر قبلها) */
     requestAnimationFrame(function(){ setTimeout(function(){
       need.forEach(window.__renderStationGroup);
+      try { if (typeof refreshStationButtonColor === 'function') refreshStationButtonColor(); } catch (e) {}
       try { if (window.__resetSurahMap) window.__resetSurahMap(); } catch (e) {}
       try { if (window.__resetArEnMap) window.__resetArEnMap(); } catch (e) {}
       try { if (typeof updateButtonIndices === 'function') updateButtonIndices(); } catch (e) {}
@@ -28447,6 +28448,17 @@ function changeRadioButtonColor(color, save) {
     if (autoSwitchCheckbox) autoSwitchCheckbox.parentElement.style.background = color;
   }
 
+}
+
+/* أزرار المحطات اللي بتترسم بعد تطبيق الثيم (كروت القراء والعلماء بتترسم متأخر
+   أول ما التبويب يتفتح) مش بتاخد لون الثيم، لأن changeRadioButtonColor بتشتغل على
+   الأزرار الموجودة وقت تغيير الثيم بس. الدالة دي بتعيد تلوينها بلون الثيم الحالي. */
+function refreshStationButtonColor() {
+  var t = localStorage.getItem('siteTheme') || 'default';
+  var preset = (typeof SITE_THEMES !== 'undefined' && SITE_THEMES[t]) || {};
+  var isMedia = !!preset.video || (typeof PHOTO_SHOWCASE_THEMES !== 'undefined' && PHOTO_SHOWCASE_THEMES.indexOf(t) !== -1);
+  var isDark = (t === 'dark') || document.body.classList.contains('dark-mode');
+  changeRadioButtonColor((isMedia || isDark) ? '' : (preset.btn || ''), false);
 }
 
 function getContrastYIQ(hexcolor) {
