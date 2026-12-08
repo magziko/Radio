@@ -93,6 +93,8 @@
   /* اتجاه الصفحة من أول رسم: كان dir يُضبط بعد تحميل السكريبت الكبير (applyDirection)، فتظهر أزرار الشريط العلوي
      على اليمين (اتجاه LTR) ثم تقفز لمكانها. نضبطه هنا فورًا بنفس قاعدة applyDirection (عربي = rtl، غير ذلك = ltr). */
   try { document.documentElement.setAttribute('dir', isArabic ? 'rtl' : 'ltr'); document.documentElement.setAttribute('lang', isArabic ? 'ar' : 'en'); } catch (e) {}
+  /* التمويه الزجاجي للأزرار: الافتراضي شغّال، ولو اتقفل من الإعدادات نضيف الكلاس من أول رسم */
+  try { if (localStorage.getItem('glassBlurButtons') === 'false') document.documentElement.classList.add('glass-blur-off'); } catch (e) {}
 
   /* اختيار النص بحسب لغة الواجهة (عربي/إنجليزي) — تُستخدم في رسائل الإعدادات */
   function _tAE(ar, en) {
@@ -261,7 +263,7 @@
   <link rel="preload" href="stations.js" as="script">
   <script src="hls-support.js"></script>
   <link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 
   <!-- PWA -->
   <link rel="manifest" href="manifest.json">
@@ -5430,6 +5432,12 @@ setTimeout(autoScaleVerseFont, 100);
       <input type="checkbox" id="floatPlayBtnToggle" class="wtb-switch" onchange="toggleFloatPlayBtnSetting()">
     </div>
     <script>(function(){var _cb=document.getElementById('floatPlayBtnToggle');if(_cb){_cb.checked=(localStorage.getItem('showTogglePlayBtn')==='true');}})();</script>
+    <div id="settings-glassblur-item" data-stab="general" class="welcome-toggle-btn" style="gap:7px;"
+         title="تمويه خلفية الأزرار في الثيم الزجاجي. إيقافه يجعل السكرول أخف وأنعم / Blur behind buttons in the glass theme. Turning it off makes scrolling lighter and smoother">
+      <label for="glassBlurToggle" class="wtb-text" data-ar="تمويه الأزرار الزجاجي" data-en="Glass blur on buttons">تمويه الأزرار الزجاجي</label>
+      <input type="checkbox" id="glassBlurToggle" class="wtb-switch" onchange="toggleGlassBlurSetting()">
+    </div>
+    <script>(function(){var _cb=document.getElementById('glassBlurToggle');if(_cb){_cb.checked=(localStorage.getItem('glassBlurButtons')!=='false');}})();</script>
     <div id="settings-stopradiomedia-item" data-stab="general" class="welcome-toggle-btn" style="gap:7px;"
          title="عند الضغط على زر يفتح فيديو يوتيوب أو بث في نافذة، يتوقف أي راديو شغّال تلقائيًا / Opening a YouTube video or a stream window stops any playing radio">
       <label for="stopRadioOnMediaToggle" class="wtb-text"  data-en="⏹️ Stop radio for YouTube" data-ar="⏹️ إيقاف الراديو عند يوتيوب">⏹️ إيقاف الراديو عند يوتيوب</label><span class="lbl-tip-btn" role="button" tabindex="0" aria-expanded="false" aria-label="info">i</span>
@@ -24022,6 +24030,12 @@ function toggleFloatPlayBtnSetting() {
   if (window.updateTogglePlayBtnVisibility) window.updateTogglePlayBtnVisibility();
 }
 
+function toggleGlassBlurSetting() {
+  var cb = document.getElementById('glassBlurToggle');
+  var on = !!(cb && cb.checked);
+  try { localStorage.setItem('glassBlurButtons', on ? 'true' : 'false'); } catch (e) {}
+  document.documentElement.classList.toggle('glass-blur-off', !on);
+}
 function toggleFullRandomUrlSetting() {
   var cb = document.getElementById('fullRandomUrlToggle');
   var enabled = cb ? cb.checked : false;
