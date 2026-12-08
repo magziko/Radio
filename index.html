@@ -261,7 +261,7 @@
   <link rel="preload" href="stations.js" as="script">
   <script src="hls-support.js"></script>
   <link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 
   <!-- PWA -->
   <link rel="manifest" href="manifest.json">
@@ -573,6 +573,9 @@ if(!window.__langRaw[c])window.__langRaw[c]=fetch('lang/'+c+'.json?v=1').then(fu
     q.placeholder = (cur() === 'ar' ? 'ابحث عن لغة…' : 'Search language…');
     q.setAttribute('aria-label', 'search');
     box.appendChild(q);
+    var grid = document.createElement('div');
+    grid.className = 'lp-grid';
+    box.appendChild(grid);
     q.addEventListener('input', function () {
       var v = (q.value || '').trim().toLowerCase();
       var nodes = box.querySelectorAll('.lp-head, .lp-btn');
@@ -600,7 +603,7 @@ if(!window.__langRaw[c])window.__langRaw[c]=fetch('lang/'+c+'.json?v=1').then(fu
         var h = document.createElement('div');
         h.textContent = (GH[g[0]] && GH[g[0]][cur() === 'ar' ? 'ar' : 'en']) || g[0];
         h.className = 'lp-head';
-        box.appendChild(h);
+        grid.appendChild(h);
       }
       list.forEach(function(c) {
         var b = document.createElement('button');
@@ -608,7 +611,7 @@ if(!window.__langRaw[c])window.__langRaw[c]=fetch('lang/'+c+'.json?v=1').then(fu
         var on = c === curL;
         b.className = 'lp-btn' + (on ? ' lp-on' : '');
         b.onclick = function() { closePicker(); window.selectWelcomeLang(c); };
-        box.appendChild(b);
+        grid.appendChild(b);
       });
     });
     ov.appendChild(box);
