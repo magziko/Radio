@@ -21387,22 +21387,22 @@ html.wstyle-tahajjud body #quranVerse#quranVerse #englishVerse{--vv-fg:#22384a;c
   #viewFavoritesButton.selected::before { animation: none; }
 }
 
-/* ===== أداء السكرول (تعديل) =====
+/* ===== أداء السكرول (اختياري من الإعدادات: «تمويه الأزرار الزجاجي») =====
    السبب: كل زر محطة كان عليه backdrop-filter (تمويه الخلفية) في الثيم الزجاجي، يعني مئات الطبقات بتتمّوه من أول وجديد
-   مع كل frame أثناء السكرول. هنا الأزرار بتفضل شفافة بنفس الشكل بس من غير تمويه (أخف 5-10 مرات).
-   لو عايز ترجّع التمويه القديم احذف هذا القسم كله. */
-body.media-theme-glass .button,
-body.media-theme-glass .palestine,
-body.media-theme-glass #prevButton,
-body.media-theme-glass #nextButton,
-body.media-theme-glass #randomButton {
+   مع كل frame أثناء السكرول. لما المستخدم يقفل الخيار من الإعدادات يضاف الكلاس glass-blur-off على <html> والأزرار بتفضل شفافة من غير تمويه (أخف 5-10 مرات).
+   الافتراضي: التمويه شغّال زي الأول. */
+html.glass-blur-off body.media-theme-glass .button,
+html.glass-blur-off body.media-theme-glass .palestine,
+html.glass-blur-off body.media-theme-glass #prevButton,
+html.glass-blur-off body.media-theme-glass #nextButton,
+html.glass-blur-off body.media-theme-glass #randomButton {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
   background: rgba(255,255,255,0.20) !important;
 }
 /* الشريطان الثابتان (علوي/سفلي) بيتمّوهوا فوق المحتوى المتحرك: نخفف التمويه ونشيل saturate */
-body.media-theme-glass #settings-toggle-bar,
-body.media-theme-glass #settings-toggle-bar-bottom {
+html.glass-blur-off body.media-theme-glass #settings-toggle-bar,
+html.glass-blur-off body.media-theme-glass #settings-toggle-bar-bottom {
   backdrop-filter: blur(8px) !important;
   -webkit-backdrop-filter: blur(8px) !important;
 }
