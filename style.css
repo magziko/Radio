@@ -21341,5 +21341,5 @@ html.wstyle-sitt body #quranVerse#quranVerse #englishVerse{--vv-fg:#22384a;color
 html.wstyle-tahajjud body #quranVerse#quranVerse #englishVerse{--vv-fg:#22384a;color:var(--vv-fg) !important;-webkit-text-fill-color:var(--vv-fg) !important}
 
 /* ── كارت الآية: السكرول شغال عادي والشريط مخفي ── */
-#arabicVerse, #englishVerse { scrollbar-width: none; -ms-overflow-style: none; }
-#arabicVerse::-webkit-scrollbar, #englishVerse::-webkit-scrollbar { display: none; width: 0; height: 0; }
+#arabicVerse, #englishVerse { scrollbar-width: none !important; -ms-overflow-style: none !important; }
+#arabicVerse::-webkit-scrollbar, #englishVerse::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
