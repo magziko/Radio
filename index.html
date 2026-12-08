@@ -23582,7 +23582,7 @@ function _handleVoiceCommand(rawText) {
 
   // طلب محطة/سورة بالاسم مباشرة: "شغل قناة كذا" / "افتح سورة البقرة" / "play station ..."
   var _stationReqMatch =
-    t.match(/^(?:شغل|شغلي|شغّل|افتح|إفتح|ابدأ|إبدأ|ابدا)\s+(?:قناة|إذاعة|اذاعة|محطة|راديو|سورة|قارئ|الشيخ|شيخ)\s+(.+)$/) ||
+    t.match(/^(?:شغل|شغلي|شغّل|تشغيل|افتح|إفتح|ابدأ|إبدأ|ابدا)\s+(?:قناة|إذاعة|اذاعة|محطة|راديو|سورة|قارئ|الشيخ|شيخ)\s+(.+)$/) ||
     t.match(/^(?:play|open|start)\s+(?:station|channel|radio|surah|sura|reciter)\s+(.+)$/i);
   if (_stationReqMatch && _stationReqMatch[1]) {
     var _reqName = _stationReqMatch[1].trim();
@@ -23610,7 +23610,7 @@ function _handleVoiceCommand(rawText) {
   // لو لقينا محطة باسم يطابق نشغّلها، ولو مفيش تطابق منوقفش هنا، بنكمل لباقي الأوامر
   // (زي "شغل الصوت" اللي معناها إلغاء الكتم مش اسم محطة)
   var _looseStationMatch =
-    t.match(/^(?:شغل|شغلي|شغّل|افتح|إفتح|ابدأ|إبدأ|ابدا)\s+(.+)$/) ||
+    t.match(/^(?:شغل|شغلي|شغّل|تشغيل|افتح|إفتح|ابدأ|إبدأ|ابدا)\s+(.+)$/) ||
     t.match(/^(?:play|open|start)\s+(.+)$/i);
   if (_looseStationMatch && _looseStationMatch[1]) {
     var _looseName = _looseStationMatch[1].trim();
@@ -23885,19 +23885,11 @@ window.startVoiceSearch = _createVoiceSearchController({
     en: 'Voice search, or say: play / stop / next / previous / volume up / volume down / mute / unmute / play channel X'
   },
   onFinalTranscript: function(transcript, input, _isAr) {
-    if (_handleVoiceCommand(transcript)) return; // كان أمر صوتي (تشغيل/إيقاف/التالي...) وتم تنفيذه
+    if (_handleVoiceCommand(transcript)) return; // كان أمر صوتي صريح (تشغيل/إيقاف/التالي...) وتم تنفيذه
 
-    // مفيش أمر صوتي معروف، بس ممكن يكون قال اسم محطة مباشرة (من غير "شغل")
-    // فنجرب نلاقي محطة مطابقة ونشغلها على طول بدل ما نكتفي بالفلترة بس
-    if (typeof _findStationButtonByVoiceName !== 'function') return;
-    var _directBtn = _findStationButtonByVoiceName(transcript);
-    if (_directBtn) {
-      playFromNotification(_directBtn);
-      if (typeof showToast === 'function') {
-        showToast((_tAE('▶️ جارِ تشغيل: ','▶️ Playing: ')) + (_directBtn.getAttribute('data-ar') || _directBtn.getAttribute('data-station') || transcript));
-      }
-      return;
-    }
+    // غير كده: الكلام العادي (اسم محطة أو قارئ) بيفلتر خانة البحث بس وخلاص — مفيش أي
+    // تشغيل تلقائي بالاسم. الفلترة نفسها بتحصل من حدث input اللي فوق. التشغيل بيحصل
+    // فقط لو الجملة فيها كلمة أمر صريحة: شغّل / شغل / تشغيل / play / open
 
     // مفيش تطابق مباشر ولا حتى الفلترة النصية لقت حاجة — نقترح أقرب محطة بدل ما نسكت
     if (_countVisibleStationButtons() === 0 && typeof _fuzzyBestStationMatch === 'function') {
