@@ -23087,6 +23087,7 @@ function moreFilterPress() {
 }
 
 function filterStations(category) {
+  if (typeof window.__srchGroupReset === 'function') window.__srchGroupReset();
   window._lastActiveCategory = category;
   // الشيوخ/القراء/الكل/المفضلة: لازم ملفاتهم تكون محمّلة قبل العرض (مؤشر تحميل صغير وقت الانتظار)
   try {
@@ -23323,6 +23324,154 @@ function filterStations(category) {
   }
 }
 
+
+/* ===== ترتيب نتايج البحث: نتايج التاب اللي المستخدم جواه الأول، وبعدها باقي التابات =====
+   البحث نفسه (المطابقة وعدد النتايج) زي ما هو — الترتيب والتقسيم بس.
+   الترتيب بيتعمل بـ CSS order على عناصر الـ grid نفسها، فمفيش أي نقل للكروت في الـ DOM:
+   ترتيب التالي/السابق وترتيب المفضلة وسلوك الكروت كلهم بيفضلوا زي ما هما. */
+var __srchGrp = { on: false, touched: null, badged: null, inTab: null };
+
+/* data-category ← الفلتر الرئيسي المقابل (نفس خريطة catToMain الموجودة في الموقع) */
+var __SRCH_CAT_TAB = {
+  'Quran': 'QuranKarim', 'mojawwad': 'QuranKarim', 'rewayat': 'QuranKarim',
+  'surah': 'QuranKarim', 'teachers': 'QuranKarim',
+  'Translation': 'QuranSciences', 'tafsir': 'QuranSciences', 'tajweed': 'QuranSciences',
+  'Monshawiiyat': 'reciters', 'reciters': 'reciters',
+  'Foreign': 'Radio', 'radio-external': 'Radio', 'Radio': 'Radio',
+  'Adhkar': 'Adhkar', 'sira': 'sira', 'scholars': 'scholars', 'mix': 'mix',
+  'ltv-channels': 'LiveTV', 'ltv-full': 'LiveTV', 'ltv-best': 'LiveTV', 'ltv-salawat': 'LiveTV',
+  'ltv-lectures': 'LiveTV', 'ltv-news': 'LiveTV', 'ltv-learn': 'LiveTV',
+  'more-mushaf': 'More', 'more-azkar': 'More', 'more-translations': 'More',
+  'more-hadith': 'More', 'more-radio': 'More', 'more-sites': 'More'
+};
+
+function _srchGridItem(b) {
+  var p = b.parentElement;
+  return (p && p.classList && p.classList.contains('pl-check-wrap')) ? p : b;
+}
+function _srchUiLang() {
+  try { if (typeof _curWelcomeLang === 'function') { var l = _curWelcomeLang(); if (l) return l; } } catch (e) {}
+  return (typeof isArabic !== 'undefined' && !isArabic) ? 'en' : 'ar';
+}
+function _srchHeadText(el) {
+  el = el || document.getElementById('srchOtherHeading');
+  if (!el) return '';
+  var l = _srchUiLang();
+  return el.getAttribute('data-' + l) || el.getAttribute('data-en') || '';
+}
+function _srchTabKeyOf(btn) {
+  return __SRCH_CAT_TAB[btn.getAttribute('data-category') || ''] || '';
+}
+function _srchTabLabel(key) {
+  if (!key) return '';
+  var list = document.querySelectorAll('#filters-container .filter-button'), btn = null;
+  for (var i = 0; i < list.length; i++) {
+    var oc = list[i].getAttribute('onclick') || '';
+    if (oc.indexOf("'" + key + "'") !== -1) { btn = list[i]; break; }
+  }
+  if (!btn) return '';
+  var l = _srchUiLang();
+  var t = btn.getAttribute('data-' + l) || btn.getAttribute('data-en') || btn.textContent || '';
+  return t.replace(/\s+/g, ' ').trim();
+}
+function __srchGroupReset() {
+  var st = __srchGrp;
+  if (st.touched) st.touched.forEach(function(v, el) { el.style.order = v; });
+  st.touched = null;
+  if (st.badged) st.badged.forEach(function(el) {
+    el.classList.remove('srch-other-card');
+    el.removeAttribute('data-srch-tab');
+    el.removeAttribute('data-srch-tabkey');
+  });
+  st.badged = null;
+  st.inTab = null;
+  var h = document.getElementById('srchOtherHeading');
+  if (h && h.parentNode) h.parentNode.removeChild(h);
+  st.on = false;
+}
+function __srchGroupRelang() {
+  if (!__srchGrp.on) return;
+  var h = document.getElementById('srchOtherHeading');
+  if (h) h.textContent = _srchHeadText(h);
+  if (__srchGrp.badged) __srchGrp.badged.forEach(function(el) {
+    el.setAttribute('data-srch-tab', _srchTabLabel(el.getAttribute('data-srch-tabkey') || ''));
+  });
+}
+/* wasVisible: الكروت اللي كانت ظاهرة قبل ما البحث يفلتر — هي "نتايج التاب اللي هو جواه" */
+function __srchGroupApply(query, wasVisible) {
+  var key = (typeof window._lastActiveCategory !== 'undefined' && window._lastActiveCategory) || 'all';
+  var favMode = false;
+  try { favMode = (typeof showingFavorites !== 'undefined') && !!showingFavorites; } catch (e) {}
+  if (!query || !key || key === 'all' || key === 'favorites' || key === 'Favorites' || favMode) {
+    __srchGroupReset();
+    return;
+  }
+  if (wasVisible) __srchGrp.inTab = new Set(wasVisible);
+  var inTab = __srchGrp.inTab;
+
+  var cur = [], oth = [], seen = new Set();
+  var all = document.querySelectorAll('.buttons-container .button');
+  for (var i = 0; i < all.length; i++) {
+    var b = all[i];
+    if (!b.getClientRects().length) continue;
+    if (!b.hasAttribute('data-category')) continue;
+    var item = _srchGridItem(b);
+    if (seen.has(item)) continue;
+    seen.add(item);
+    var tk = _srchTabKeyOf(b);
+    if (tk === key || (inTab && inTab.has(b))) cur.push(item);
+    else oth.push({ el: item, key: tk });
+  }
+  if (!oth.length) { __srchGroupReset(); return; }
+
+  if (!__srchGrp.touched) __srchGrp.touched = new Map();
+  if (!__srchGrp.badged) __srchGrp.badged = new Set();
+  var n = 1;
+  function _ord(el, v) {
+    if (!__srchGrp.touched.has(el)) __srchGrp.touched.set(el, el.style.order);
+    el.style.order = String(v);
+  }
+  for (var c = 0; c < cur.length; c++) _ord(cur[c], n++);
+
+  var container = oth[0].el.parentNode;
+  var heading = document.getElementById('srchOtherHeading');
+  if (!heading) {
+    heading = document.createElement('div');
+    heading.id = 'srchOtherHeading';
+    heading.className = 'srch-other-tabs-heading';
+    heading.setAttribute('data-ar', 'من تبويبات أخرى');
+    heading.setAttribute('data-en', 'From other tabs');
+  }
+  if (heading.parentNode !== container) container.appendChild(heading);
+  heading.textContent = _srchHeadText(heading);
+  _ord(heading, n++);
+
+  for (var o = 0; o < oth.length; o++) {
+    _ord(oth[o].el, n++);
+    oth[o].el.classList.add('srch-other-card');
+    oth[o].el.setAttribute('data-srch-tabkey', oth[o].key || '');
+    oth[o].el.setAttribute('data-srch-tab', _srchTabLabel(oth[o].key));
+    __srchGrp.badged.add(oth[o].el);
+  }
+  __srchGrp.on = true;
+}
+window.__srchGroupReset = __srchGroupReset;
+window.__srchGroupRelang = __srchGroupRelang;
+
+/* أي ضغطة على فلتر أو فلتر فرعي أو زر ترتيب أبجدي: نرجّع ترتيب الكروت الأصلي
+   (الفلتر نفسه بيلغي تأثير البحث زي ما كان بيحصل قبل كده) */
+document.addEventListener('click', function(e) {
+  var t = e.target;
+  while (t && t !== document) {
+    if (t.classList && (t.classList.contains('filter-button') || t.hasAttribute('data-sub') ||
+        t.hasAttribute('data-alpha') || t.id === 'viewFavoritesButton')) {
+      __srchGroupReset();
+      return;
+    }
+    t = t.parentElement;
+  }
+}, true);
+
 document.getElementById('searchInput').addEventListener('input', function() {
   // البحث بيلف على كل الكروت: لازم الشيوخ والقراء يكونوا محمّلين، وإلا النتايج تطلع ناقصة
   if (this.value.trim() && typeof window.__loadStations === 'function' &&
@@ -23349,6 +23498,15 @@ document.getElementById('searchInput').addEventListener('input', function() {
       .toLowerCase().trim();
   }
   var query = _normSt(this.value);
+  /* لقطة للكروت الظاهرة قبل الفلترة: دي نتايج التاب اللي المستخدم جواه دلوقتي */
+  var _srchWasVisible = null;
+  if (query && !__srchGrp.on) {
+    _srchWasVisible = [];
+    for (var _sv = 0; _sv < buttons.length; _sv++) {
+      /* getClientRects أدق من inline style: الكروت المخفية بقاعدة CSS مش عندها inline display */
+      if (buttons[_sv].getClientRects().length) _srchWasVisible.push(buttons[_sv]);
+    }
+  }
   buttons.forEach(button => {
     var text = _normSt(button.textContent) + ' ' + _normSt(button.getAttribute('data-ar')||'') + ' ' + _normSt(button.getAttribute('data-en')||'');
     var show = (!query || text.includes(query)) && !_isHiddenCard(button);
@@ -23356,6 +23514,7 @@ document.getElementById('searchInput').addEventListener('input', function() {
     var wrap = button.parentElement;
     if (wrap && wrap.classList.contains('pl-check-wrap')) wrap.style.display = show ? 'inline-block' : 'none';
   });
+  __srchGroupApply(query, _srchWasVisible);
   updateButtonIndices();
 });
 
@@ -33099,6 +33258,7 @@ let toggleTimeout = null;
 // والدالة دي بقت مجرد alias للحفاظ على توافق كل الاستدعاءات القديمة.
 function updateFilterLanguage(lang) {
   applyFilterButtonsLang(lang);
+  if (typeof window.__srchGroupRelang === 'function') window.__srchGroupRelang();
 }
 
 function startAutoToggle() {

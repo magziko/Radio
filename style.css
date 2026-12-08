@@ -21498,3 +21498,47 @@ html[class*="wstyle-"] body.dark-mode #welcomeScreen { overflow: clip !important
   margin-inline-start: auto !important;
   margin-inline-end: 0 !important;
 }
+
+/* ===== بحث المحطات: نتايج التاب الحالي الأول، وبعدها قسم صغير "من تبويبات أخرى"
+   (الترتيب بـ CSS order على عناصر الـ grid — مفيش نقل كروت في الـ DOM) ===== */
+.buttons-container .srch-other-tabs-heading{
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 0;
+  padding: 0 2px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.7;
+  color: #6b7280;
+}
+.buttons-container .srch-other-tabs-heading::after{
+  content: "";
+  flex: 1 1 auto;
+  height: 1px;
+  background: currentColor;
+  opacity: .3;
+}
+.buttons-container .button.srch-other-card{
+  position: relative;
+}
+.buttons-container .button.srch-other-card::after{
+  content: attr(data-srch-tab);
+  position: absolute;
+  inset-inline-start: 5px;
+  top: 2px;
+  max-width: calc(100% - 10px);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1.55;
+  padding: 0 6px;
+  border-radius: 7px;
+  color: #ffffff;
+  background: rgba(17, 24, 39, .62);
+  pointer-events: none;
+}
+body.media-theme-glass .buttons-container .srch-other-tabs-heading{ color: #eaf0ff; }
