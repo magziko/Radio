@@ -2930,11 +2930,32 @@ customAudioPlayer.addEventListener('ended', function() {
    بيتحمّلوا أول مرة يتفتح تبويبهم أو البحث أو عرض الكل، مع مؤشر تحميل صغير. */
 /* ملف واحد: كل بيانات المحطات بقت في stations.js وبتتحمّل مع الصفحة —
    مفيش تحميل مؤجّل ومفيش مؤشر «جاري تحميل». */
-window.__STATIONS_LAZY = { scholars: true, reciters: true };
+window.__STATIONS_LAZY = { scholars: false, reciters: false };   /* false = أزرارها لسه ما اترسمتش */
 window.__stationsLoading = {};
 window.__stationsRendered = {};
 window.__stationsIndicator = function(){};
-window.__loadStations = function(){ return Promise.resolve(); };
+/* بيرسم أزرار مجموعة (reciters / scholars) مرة واحدة فقط وقت الحاجة */
+window.__renderStationGroup = function(w){
+  if (window.__STATIONS_LAZY[w]) return;
+  window.__STATIONS_LAZY[w] = true;
+  try { var f = window.__lazyStationRender && window.__lazyStationRender[w]; if (f) f(); } catch (e) { console.error(e); }
+  window.__stationsRendered[w] = true;
+};
+window.__loadStations = function(list){
+  list = [].concat(list || []);
+  var need = list.filter(function(w){ return !window.__STATIONS_LAZY[w]; });
+  if (!need.length) return Promise.resolve();
+  return new Promise(function(resolve){
+    /* نسيب المتصفح يرسم frame الأول، وبعدين نرسم الأزرار (من غير ما نمسح اللي ظاهر قبلها) */
+    requestAnimationFrame(function(){ setTimeout(function(){
+      need.forEach(window.__renderStationGroup);
+      try { if (window.__resetSurahMap) window.__resetSurahMap(); } catch (e) {}
+      try { if (window.__resetArEnMap) window.__resetArEnMap(); } catch (e) {}
+      try { if (typeof updateButtonIndices === 'function') updateButtonIndices(); } catch (e) {}
+      resolve();
+    }, 0); });
+  });
+};
 </script>
 <script>
 
@@ -39052,28 +39073,36 @@ window.addEventListener('load', function() {
     var scrolled = window.scrollY > 300;
     var playing = !mainAudioForBtn.paused && !!mainAudioForBtn.src && mainAudioForBtn.src !== window.location.href;
     var floatOn = localStorage.getItem('showTogglePlayBtn') === 'true';   // الافتراضي: مغلق
-    playBtn.style.display = (floatOn && scrolled) ? 'flex' : 'none';
-
+    var vis = (floatOn && scrolled) ? 'flex' : 'none';
+    if (playBtn.style.display !== vis) playBtn.style.display = vis;
     var icon = document.getElementById('togglePlayPauseIcon');
-    if (icon) {
+    // نكتب الأيقونة فقط لو حالة التشغيل اتغيّرت (كانت بتتعاد كتابتها مع كل حركة سكرول وبتصحّي كل الـ MutationObservers)
+    if (icon && icon._playing !== playing) {
+      icon._playing = playing;
       icon.innerHTML = playing ?
         '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>' :
         '<path d="M8 5v14l11-7z"/>';
     }
   }
-
   // الزر يظهر فقط لو المستخدم عمل سكرول لأسفل
   window.updateScrollTopBtn = function() {
     if (!topBtn) return;
-    topBtn.style.display = window.scrollY > 300 ? 'flex' : 'none';
+    var vis = window.scrollY > 300 ? 'flex' : 'none';
+    if (topBtn.style.display !== vis) topBtn.style.display = vis;
   };
   window.updateScrollTopBtn();
   window.addEventListener('load', function() { window.updateScrollTopBtn(); window.updateTogglePlayBtnVisibility(); });
   document.addEventListener('DOMContentLoaded', function() { window.updateTogglePlayBtnVisibility(); });
 
+  // مرّة واحدة لكل frame بدل كل حدث سكرول
+  var _scrollRaf = 0;
   window.addEventListener('scroll', function() {
-    window.updateScrollTopBtn();
-    window.updateTogglePlayBtnVisibility();
+    if (_scrollRaf) return;
+    _scrollRaf = requestAnimationFrame(function() {
+      _scrollRaf = 0;
+      window.updateScrollTopBtn();
+      window.updateTogglePlayBtnVisibility();
+    });
   }, {
     passive: true
   });
@@ -46123,11 +46152,7 @@ if ('serviceWorker' in navigator && location.hostname === 'magziko.github.io') {
   window.toggleMiniAyahBar = function(cb){ setOn(!!(cb && cb.checked)); update(); };
   syncCheckbox();
   setInterval(update, 500);
-  // استجابة فورية أثناء الاسكرول (بدل انتظار الـ500ms)
-  var _rafPending = false;
-  function _onScrollish(){ if (_rafPending) return; _rafPending = true; requestAnimationFrame(function(){ _rafPending = false; update(); }); }
-  window.addEventListener('scroll', _onScrollish, { passive: true });
-  window.addEventListener('resize', _onScrollish, { passive: true });
+  // (شلنا مستمعي scroll/resize: الدالة update() مش بتعتمد على مكان السكرول، والمؤقت كل 500ms كفاية)
 })();
 </script>
 
@@ -47688,19 +47713,19 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 
 <script>
-/* كل البيانات موجودة مع الصفحة → نرسم أزرار القراء والشيوخ فورًا (زي ما كان قبل التقسيم) */
+/* أزرار القراء والشيوخ بتتحمّل عند الطلب فقط (فتح فلترهم / البحث / كل الإذاعات / المفضلة).
+   لو المفضلة فيها محطة منهم نرسمهم بعد ما الصفحة تفتح عشان قلوب المفضلة تفضل شغّالة. */
 (function () {
-  function paint() {
-    try { if (window.__lazyStationRender && window.__lazyStationRender.reciters) window.__lazyStationRender.reciters(); } catch (e) {}
-    try { if (window.__lazyStationRender && window.__lazyStationRender.scholars) window.__lazyStationRender.scholars(); } catch (e) {}
-    window.__stationsRendered = { reciters: true, scholars: true };
-    try { if (window.__resetSurahMap) window.__resetSurahMap(); } catch (e) {}
-    try { if (window.__resetArEnMap) window.__resetArEnMap(); } catch (e) {}
-    try { if (typeof updateButtonIndices === 'function') updateButtonIndices(); } catch (e) {}
-    window.__stationsPaintedAt = Math.round(performance.now());
+  function names(arr){ var o = {}; try { (arr || []).forEach(function (s) { if (s && s.station) o[s.station] = 1; }); } catch (e) {} return o; }
+  function boot() {
+    var favs = []; try { favs = JSON.parse(localStorage.getItem('favorites') || '[]') || []; } catch (e) {}
+    if (!favs.length) return;
+    var r = names(window.recitersStations), sc = names(window.scholarsStations), needR = false, needS = false;
+    favs.forEach(function (n) { if (r[n]) needR = true; if (sc[n]) needS = true; });
+    var list = []; if (needR) list.push('reciters'); if (needS) list.push('scholars');
+    if (list.length) (window.requestIdleCallback || function (f) { setTimeout(f, 800); })(function () { window.__loadStations(list); });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paint);
-  else paint();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 </script>
 
