@@ -346,7 +346,7 @@
   <link rel="preload" href="stations.js" as="script">
   <script src="hls-support.js"></script>
   <link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="style.css?v=42">
+<link rel="stylesheet" href="style.css?v=43">
 
   <!-- PWA -->
   <link rel="manifest" href="manifest.json">
@@ -5260,6 +5260,8 @@ setTimeout(autoScaleVerseFont, 100);
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&isOpen()){closePicker();trig.focus();}});
     var bar=document.createElement('div');bar.className='st-toolbar';
     bar.innerHTML='<div class="st-row"><input type="search" class="st-search" autocomplete="off"><button type="button" class="st-rand"></button></div><div class="st-chips" role="tablist"></div>';
+    var credLink=document.createElement('a');credLink.className='st-credits';credLink.href='credits.html';
+    credLink.target='_blank';credLink.rel='noopener';credLink.textContent=T('credits');bar.appendChild(credLink);
     var content=document.createElement('div');content.className='st-content';
     box.appendChild(bar);box.appendChild(content);
     var search=bar.querySelector('.st-search'),rand=bar.querySelector('.st-rand'),chipsEl=bar.querySelector('.st-chips');
@@ -5272,7 +5274,7 @@ setTimeout(autoScaleVerseFont, 100);
     var TX={all:['الكل','All'],color:['ألوان','Colors'],photo:['صور','Photos'],video:['فيديو','Video'],fav:['⭐ المفضلة','⭐ Favorites'],
       search:['ابحث عن ثيم…','Search themes…'],rand:['🎲 عشوائي','🎲 Random'],cur:['✓ الحالي','✓ Current'],
       none:['لا توجد نتائج','No results'],nofav:['اضغط ☆ على أي ثيم لإضافته للمفضلة','Tap ☆ on a theme to add it to favorites'],
-      star:['إضافة للمفضلة','Toggle favorite']};
+      star:['إضافة للمفضلة','Toggle favorite'],credits:['حقوق الصور','Image credits']};
     function isEn(){var o=sel.querySelector('option[value="default"]');return !!(o&&o.getAttribute('data-ar')&&o.textContent.trim()!==o.getAttribute('data-ar').trim());}
     var TXL={"fr":{"all":"Tout","color":"Couleurs","photo":"Photos","video":"Vidéo","fav":"⭐ Favoris","search":"Rechercher un thème…","rand":"🎲 Aléatoire","cur":"✓ Actuel","none":"Aucun résultat","nofav":"Touchez ☆ sur un thème pour l'ajouter aux favoris","star":"Basculer le favori"},"es":{"all":"Todo","color":"Colores","photo":"Fotos","video":"Vídeo","fav":"⭐ Favoritos","search":"Buscar tema…","rand":"🎲 Aleatorio","cur":"✓ Actual","none":"Sin resultados","nofav":"Toca ☆ en un tema para añadirlo a favoritos","star":"Alternar favorito"},"sv":{"all":"Alla","color":"Färger","photo":"Foton","video":"Video","fav":"⭐ Favoriter","search":"Sök tema…","rand":"🎲 Slumpa","cur":"✓ Aktuellt","none":"Inga resultat","nofav":"Tryck på ☆ på ett tema för att lägga till i favoriter","star":"Växla favorit"},"nl":{"all":"Alles","color":"Kleuren","photo":"Foto's","video":"Video","fav":"⭐ Favorieten","search":"Thema zoeken…","rand":"🎲 Willekeurig","cur":"✓ Huidig","none":"Geen resultaten","nofav":"Tik op ☆ bij een thema om het aan favorieten toe te voegen","star":"Favoriet aan/uit"},"ga":{"all":"Gach rud","color":"Dathanna","photo":"Grianghraif","video":"Físeán","fav":"⭐ Ceanáin","search":"Cuardaigh téama…","rand":"🎲 Randamach","cur":"✓ Reatha","none":"Gan torthaí","nofav":"Tapáil ☆ ar théama chun é a chur le ceanáin","star":"Scoránaigh ceanán"},"de":{"all":"Alle","color":"Farben","photo":"Fotos","video":"Video","fav":"⭐ Favoriten","search":"Thema suchen…","rand":"🎲 Zufällig","cur":"✓ Aktuell","none":"Keine Ergebnisse","nofav":"Tippe bei einem Thema auf ☆, um es zu den Favoriten hinzuzufügen","star":"Favorit umschalten"},"ru":{"all":"Все","color":"Цвета","photo":"Фото","video":"Видео","fav":"⭐ Избранное","search":"Поиск темы…","rand":"🎲 Случайно","cur":"✓ Текущая","none":"Нет результатов","nofav":"Нажмите ☆ у темы, чтобы добавить её в избранное","star":"Добавить в избранное / убрать"},"tr":{"all":"Tümü","color":"Renkler","photo":"Fotoğraflar","video":"Video","fav":"⭐ Favoriler","search":"Tema ara…","rand":"🎲 Rastgele","cur":"✓ Geçerli","none":"Sonuç yok","nofav":"Bir temayı favorilere eklemek için ☆ simgesine dokunun","star":"Favoriyi aç/kapat"},"pt":{"all":"Tudo","color":"Cores","photo":"Fotos","video":"Vídeo","fav":"⭐ Favoritos","search":"Buscar tema…","rand":"🎲 Aleatório","cur":"✓ Atual","none":"Sem resultados","nofav":"Toque em ☆ em um tema para adicioná-lo aos favoritos","star":"Alternar favorito"},"zh":{"all":"全部","color":"颜色","photo":"照片","video":"视频","fav":"⭐ 收藏","search":"搜索主题…","rand":"🎲 随机","cur":"✓ 当前","none":"没有结果","nofav":"点按主题上的 ☆ 将其加入收藏","star":"切换收藏"},"ur":{"all":"سب","color":"رنگ","photo":"تصاویر","video":"ویڈیو","fav":"⭐ پسندیدہ","search":"تھیم تلاش کریں…","rand":"🎲 بے ترتیب","cur":"✓ موجودہ","none":"کوئی نتیجہ نہیں","nofav":"کسی تھیم پر ☆ دبائیں تاکہ پسندیدہ میں شامل ہو","star":"پسندیدہ بدلیں"}};
     function T(k){if(!isEn())return TX[k][0];var L=window._settingsUiLang?window._settingsUiLang():'en';return (TXL[L]&&TXL[L][k])||TX[k][1];}
