@@ -23558,7 +23558,7 @@ body.theme-misty-lake-sunrise {
   --theme-g1: #BC752F; --theme-g1-rgb: 188,117,47;
   --theme-g2: #302112; --theme-g2-rgb: 48,33,18;
   --theme-bg: #ECE6DF;
-  background-image: linear-gradient(rgba(255,255,255,0.35), rgba(255,255,255,0.35)), url('https://cdn.jsdelivr.net/gh/magziko/Radio-media@28ad59c/nature/nat-108.webp') !important;
+  background-image: linear-gradient(rgba(255,255,255,0.35), rgba(255,255,255,0.35)), url('https://cdn.jsdelivr.net/gh/magziko/Radio-media@163000c/nature/nat-108.webp') !important;
   background-size: cover !important;
   background-position: center center !important;
   background-attachment: fixed !important;
