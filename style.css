@@ -21713,3 +21713,6 @@ body.dark-mode #settings-panel[data-active-tab="look"] #settingsQuickGrid > :is(
   border-radius:12px; border:1px solid rgba(127,127,127,0.25);
   background:var(--theme-bg,#fff); box-shadow:0 12px 28px rgba(0,0,0,0.20);
 }
+
+/* إبطال تثبيت الخانات القديم (grid-area) عشان ترتيب A2 يشتغل */
+#settings-panel[data-active-tab="look"] #settingsQuickGrid > *{ grid-area:auto; }
