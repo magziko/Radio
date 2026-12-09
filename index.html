@@ -437,7 +437,7 @@
   <link rel="preload" href="stations.js" as="script">
   <script src="hls-support.js"></script>
   <link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="style.css?v=60">
+<link rel="stylesheet" href="style.css?v=61">
 
   <!-- PWA -->
   <link rel="manifest" href="manifest.json">
@@ -31759,6 +31759,8 @@ function _needsAudioGraph() {
 // حالة دعم CORS لكل عنصر: 'pending' أثناء الفحص، 'ok' مدعوم، 'unsupported' غير مدعوم (لا نحاول مجددًا لنفس العنصر)
 window._corsState = (typeof WeakMap !== 'undefined') ? new WeakMap() : null;
 window._boostUnsupportedNotified = false;
+// الرسالة بتظهر بس لما المستخدم يحاول التضخيم/المعادل بنفسه في الجلسة دي
+window._boostUserIntent = false;
 
 function _buildChain(audioEl) {
   var ctx = window._boostCtx;
@@ -31841,9 +31843,13 @@ function _probeAndBuildChain(audioEl, onDone) {
         audioEl.src = src;
         if (wasPlaying) audioEl.play().catch(function() {});
       } catch (e2) {}
-      if (!window._boostUnsupportedNotified && typeof showToast === 'function') {
+      if (!window._boostUnsupportedNotified && window._boostUserIntent) {
         window._boostUnsupportedNotified = true;
-        showToast(_tAE('⚠️ هذه المحطة لا تدعم تضخيم الصوت/المعادل (قيد من المتصفح)', '⚠️ This station does not support volume boost/equalizer (browser limitation)'));
+        window._boostUserIntent = false;
+        // بدل الرسالة العائمة اللي كانت بتغطي زر الفيديو: سطر صغير جوه شريط المشغّل
+        if (typeof window.__boostNote === 'function') {
+          window.__boostNote('تضخيم الصوت غير مدعوم لهذه المحطة', 'Boost/equalizer unsupported for this station');
+        }
       }
     }
     onDone(ok);
@@ -31967,6 +31973,7 @@ window.addEventListener('pageshow', _resumeBackgroundAudio);
 
 window.setAudioBoost = function(level) {
   var lvl = Math.min(5, Math.max(1, parseFloat(level) || 1));
+  if (lvl > 1.001) window._boostUserIntent = true;   // محاولة تضخيم صريحة
   window._audioBoostLevel = lvl;
   try { localStorage.setItem('audioBoostLevel', lvl); } catch (e) {}
   _applyToAllAudios();
@@ -31978,6 +31985,7 @@ window.setAudioBoost = function(level) {
 };
 
 window.setNormalize = function(on) {
+  if (on) window._boostUserIntent = true;
   window._normalizeOn = !!on;
   try { localStorage.setItem('audioNormalize', on ? '1' : '0'); } catch (e) {}
   _applyToAllAudios();
@@ -31998,6 +32006,7 @@ window.setPlaybackRate = function(rate) {
 };
 
 window.setEqBand = function(band, value) {
+  window._boostUserIntent = true;   // المستخدم حرّك إيكولايزر بنفسه
   var v = _clampDb(value);
   if (band === 'bass' || band === 'mid' || band === 'treble') {
     window._eqBands[band] = v;
@@ -32021,6 +32030,7 @@ function _syncEqUI() {
 
 window.applyEqPreset = function(name) {
   var p = window._eqPresets[name] || window._eqPresets.flat;
+  if (p.bass !== 0 || p.mid !== 0 || p.treble !== 0) window._boostUserIntent = true;
   window._eqBands = { bass: p.bass, mid: p.mid, treble: p.treble };
   try { localStorage.setItem('audioEqBands', JSON.stringify(window._eqBands)); } catch (e) {}
   _applyToAllAudios();
@@ -49757,6 +49767,21 @@ var SITE_LANGS = {
     }, delay));
   };
   window.__stShowFail = showFail;
+  var boostEl=null, boostTimer=null;
+  window.__boostNote = function(ar, en){
+    var host=document.getElementById('customStatusRow') || document.getElementById('customStatus');
+    if(!host) return;
+    if(!boostEl){
+      boostEl=document.createElement('span'); boostEl.id='st-boost-note'; boostEl.style.display='none';
+      host.appendChild(boostEl);
+    }
+    var isAr=(typeof isArabic!=='undefined')?isArabic:true;
+    boostEl.textContent=isAr?ar:(en||ar);
+    boostEl.style.display='inline';
+    clearTimeout(boostTimer);
+    boostTimer=setTimeout(function(){ if(boostEl) boostEl.style.display='none'; }, 8000);
+    log('boost note (inline in bar): '+boostEl.textContent);
+  };
 
   // ── مزامنة حالة الكارت مع أحداث الصوت ──
   window.__syncCardState = function(btn, forceOff, forceOn){

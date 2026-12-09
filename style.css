@@ -24593,3 +24593,7 @@ body.dark-mode .ta-pill { background: rgba(255,255,255,0.08); }
   font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #st-debug .std-body{max-height:132px;overflow-y:auto;padding:4px 8px;-webkit-overflow-scrolling:touch}
 #st-debug .std-body div{white-space:pre;overflow:hidden;text-overflow:ellipsis}
+
+/* سطر صغير جوه شريط المشغّل بدل الرسالة العائمة */
+#st-boost-note{display:none;margin-inline-start:8px;color:#8a6d1f;
+  font:600 11.5px/1.2 Cairo,system-ui,sans-serif;white-space:nowrap}
