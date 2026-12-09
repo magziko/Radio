@@ -22269,50 +22269,8 @@ body.theme-uhud-mountain-city {
   background-repeat: no-repeat !important;
 }
 
-body.theme-kaaba-door-gold {
-  --theme-c1: #BC912F; --theme-c1-rgb: 188,145,47;
-  --theme-c2: #67511E; --theme-c2-rgb: 103,81,30;
-  --theme-c3: #8E7029; --theme-c3-rgb: 142,112,41;
-  --theme-c4: #2F2713; --theme-c4-rgb: 47,39,19;
-  --theme-g1: #BC912F; --theme-g1-rgb: 188,145,47;
-  --theme-g2: #2F2713; --theme-g2-rgb: 47,39,19;
-  --theme-bg: #EAE7E1;
-  background-image: linear-gradient(rgba(255,255,255,0.35), rgba(255,255,255,0.35)), url('https://cdn.jsdelivr.net/gh/magziko/Radio-media@9ac6037/islamic/isl-59.jpg') !important;
-  background-size: cover !important;
-  background-position: center center !important;
-  background-attachment: fixed !important;
-  background-repeat: no-repeat !important;
-}
 
-body.theme-kaaba-gold-belt {
-  --theme-c1: #BC8D2F; --theme-c1-rgb: 188,141,47;
-  --theme-c2: #674E1E; --theme-c2-rgb: 103,78,30;
-  --theme-c3: #8E6D29; --theme-c3-rgb: 142,109,41;
-  --theme-c4: #2F2613; --theme-c4-rgb: 47,38,19;
-  --theme-g1: #BC8D2F; --theme-g1-rgb: 188,141,47;
-  --theme-g2: #2F2613; --theme-g2-rgb: 47,38,19;
-  --theme-bg: #EAE7E1;
-  background-image: linear-gradient(rgba(255,255,255,0.35), rgba(255,255,255,0.35)), url('https://cdn.jsdelivr.net/gh/magziko/Radio-media@9ac6037/islamic/isl-60.jpg') !important;
-  background-size: cover !important;
-  background-position: center center !important;
-  background-attachment: fixed !important;
-  background-repeat: no-repeat !important;
-}
 
-body.theme-kaaba-corner-mizab {
-  --theme-c1: #BC962F; --theme-c1-rgb: 188,150,47;
-  --theme-c2: #67531E; --theme-c2-rgb: 103,83,30;
-  --theme-c3: #8E7329; --theme-c3-rgb: 142,115,41;
-  --theme-c4: #2F2813; --theme-c4-rgb: 47,40,19;
-  --theme-g1: #BC962F; --theme-g1-rgb: 188,150,47;
-  --theme-g2: #2F2813; --theme-g2-rgb: 47,40,19;
-  --theme-bg: #EAE7E1;
-  background-image: linear-gradient(rgba(255,255,255,0.35), rgba(255,255,255,0.35)), url('https://cdn.jsdelivr.net/gh/magziko/Radio-media@9ac6037/islamic/isl-61.jpg') !important;
-  background-size: cover !important;
-  background-position: center center !important;
-  background-attachment: fixed !important;
-  background-repeat: no-repeat !important;
-}
 
 body.theme-kaaba-full-overhead {
   --theme-c1: #BC912F; --theme-c1-rgb: 188,145,47;
