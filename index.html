@@ -437,7 +437,7 @@
   <link rel="preload" href="stations.js" as="script">
   <script src="hls-support.js"></script>
   <link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="style.css?v=62">
+<link rel="stylesheet" href="style.css?v=63">
 
   <!-- PWA -->
   <link rel="manifest" href="manifest.json">
@@ -26580,6 +26580,13 @@ function setDhikrTipDuration(n) {
     ur: { msg: 'پچھلی بار کے اذکار ابھی مکمل نہیں ہوئے', btn: 'جاری رکھیں', rtl: true }
   };
 
+  var ADHKAR_CANCEL_I18N = { ar: 'إلغاء', en: 'Cancel', fr: 'Annuler', es: 'Cancelar', de: 'Abbrechen',
+    tr: 'İptal', id: 'Batal', ms: 'Batal', ru: 'Отмена', bn: 'বাতিল', fa: 'لغو', hi: 'रद्द करें', ur: 'منسوخ' };
+  function _adhkarCancelLabel() {
+    var l = _adhkarResumeLang();
+    return ADHKAR_CANCEL_I18N[l] || ADHKAR_CANCEL_I18N.en;
+  }
+
   function _adhkarResumeLang() {
     if (typeof welcomeDisplayLang !== 'undefined' && welcomeDisplayLang && ADHKAR_RESUME_I18N[welcomeDisplayLang]) {
       return welcomeDisplayLang;
@@ -26601,35 +26608,61 @@ function setDhikrTipDuration(n) {
     el.id = 'adhkarResumeToast';
     el.setAttribute('dir', ar ? 'rtl' : 'ltr');
     el.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);' +
-      'display:flex;align-items:center;gap:10px;' +
+      'display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;row-gap:9px;' +
       'background:' + (isDark ? '#132018' : '#1e1e1e') + ';color:#fff;padding:11px 14px 11px 18px;border-radius:24px;' +
       'font-family:Cairo,Arial,sans-serif;font-size:13.5px;font-weight:700;z-index:99999;' +
       'box-shadow:0 6px 18px rgba(0,0,0,0.35);max-width:92%;text-align:' + (ar ? 'right' : 'left') + ';' +
       'opacity:0;transition:opacity 0.25s ease;';
     el.innerHTML =
-      '<span>🔖 ' + t.msg + '</span>' +
+      '<span style="flex:1 1 100%;text-align:center;line-height:1.55;">🔖 ' + t.msg + '</span>' +
       '<button type="button" id="adhkarResumeToastBtn" style="background:var(--theme-g1,#2ecc71);color:#fff;border:none;border-radius:16px;padding:6px 12px;font-family:Cairo,Arial,sans-serif;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;">' +
         t.btn +
+      '</button>' +
+      '<button type="button" id="adhkarResumeToastCancel" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:16px;padding:6px 12px;font-family:Cairo,Arial,sans-serif;font-size:13px;font-weight:700;cursor:pointer;">' +
+        _adhkarCancelLabel() +
       '</button>' +
       '<span id="adhkarResumeToastClose" style="opacity:.6;font-size:15px;padding:2px 4px;line-height:1;cursor:pointer;">✕</span>';
     document.body.appendChild(el);
     requestAnimationFrame(function() { el.style.opacity = '1'; });
 
-    function _dismiss() {
+    function _dismiss(mode) {
+      // mode:
+      //   'session' = المستخدم قفلها للجلسة الحالية بس (X أو متابعة) — ترجع مع refresh أو فتح جديد
+      //   'today'   = المستخدم لغى المتابعة لليوم كله — متترجعش تاني غير بكرة (local date)
+      //   ''        = إخفاء تلقائي بدون أي تسجيل
+      try {
+        if (mode === 'session') _adhkarDismissedSession = true;
+        else if (mode === 'today') localStorage.setItem(ADHKAR_CANCEL_KEY, _localDayKey());
+      } catch (e) {}
       el.style.opacity = '0';
       setTimeout(function() { el.remove(); }, 250);
     }
 
     document.getElementById('adhkarResumeToastBtn').addEventListener('click', function() {
-      _dismiss();
+      _dismiss('session');
       _applyRestore(data);
     });
-    document.getElementById('adhkarResumeToastClose').addEventListener('click', _dismiss);
+    var _cancelBtn = document.getElementById('adhkarResumeToastCancel');
+    if (_cancelBtn) _cancelBtn.addEventListener('click', function() { _dismiss('today'); });
+    document.getElementById('adhkarResumeToastClose').addEventListener('click', function() { _dismiss('session'); });
 
-    // اختفاء تلقائي لو المستخدم متفاعلش خالص، عشان ميفضلش عالق فوق الشاشة
+    // اختفاء تلقائي لو المستخدم متفاعلش خالص (من غير ما يتسجل إغلاق)
     setTimeout(function() {
-      if (document.getElementById('adhkarResumeToast')) _dismiss();
+      if (document.getElementById('adhkarResumeToast')) _dismiss('');
     }, 7000);
+  }
+
+  /* حالتين إغلاق مختلفين، زي ما المستخدم حددهم:
+     - _adhkarDismissedSession: قفل للجلسة الحالية بس (X / متابعة) — متغيّر في
+       الذاكرة، بيرجع تاني مع أي refresh أو فتح جديد، ومش بيتحفظ في التخزين.
+     - ADHKAR_CANCEL_KEY: إلغاء المتابعة لليوم كله — بيتحفظ بتاريخ اليوم
+       المحلي (local date، مش UTC) فبيتصفّر لوحده بكرة. */
+  var _adhkarDismissedSession = false;
+  var ADHKAR_CANCEL_KEY = 'adhkarResumeCancelledDate';
+  function _localDayKey(d) {
+    d = d || new Date();
+    var m = d.getMonth() + 1, day = d.getDate();
+    return d.getFullYear() + '-' + (m < 10 ? '0' + m : m) + '-' + (day < 10 ? '0' + day : day);
   }
 
   function _restorePosition() {
@@ -26651,6 +26684,14 @@ function setDhikrTipDuration(n) {
       try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
       return;
     }
+
+    // قفلها بـX (أو ضغط متابعة) في نفس الجلسة؟ بلاش تظهر تاني لحد refresh/فتح جديد
+    if (_adhkarDismissedSession) return;
+
+    // لغى المتابعة النهاردة؟ متترجعش غير بكرة (المقارنة بتاريخ اليوم المحلي)
+    try {
+      if (localStorage.getItem(ADHKAR_CANCEL_KEY) === _localDayKey()) return;
+    } catch (e) {}
 
     _showAdhkarResumeToast(data);
   }
