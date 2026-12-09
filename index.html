@@ -5535,16 +5535,12 @@ setTimeout(autoScaleVerseFont, 100);
         <option value="off" data-ar="متوقف (الفيديو دائمًا)" data-en="Off (video always)">متوقف (الفيديو دائمًا)</option>
       </select>
     </div>
-    <div id="settings-glassblur-item" data-stab="general" class="welcome-toggle-btn" style="gap:7px;"
+    <div id="settings-glassblur-item" data-stab="look" class="welcome-toggle-btn" style="gap:7px;"
          title="تمويه خلفية الأزرار في الثيم الزجاجي. إيقافه يجعل السكرول أخف وأنعم / Blur behind buttons in the glass theme. Turning it off makes scrolling lighter and smoother">
       <label for="glassBlurToggle" class="wtb-text" data-ar="تمويه الأزرار الزجاجي" data-en="Glass blur on buttons">تمويه الأزرار الزجاجي</label>
       <input type="checkbox" id="glassBlurToggle" class="wtb-switch" onchange="toggleGlassBlurSetting()">
     </div>
     <script>(function(){var _cb=document.getElementById('glassBlurToggle');if(_cb){_cb.checked=(localStorage.getItem('glassBlurButtons')!=='false');}})();</script>
-    <style id="datasaver-css">
-      /* في تبويب «المظهر»: «تمويه الأزرار الزجاجي» يظهر وبعده «توفير البيانات» مباشرة (ولسه ظاهر في تبويب «عام» زي ما هو) */
-      #settings-panel[data-active-tab="look"] #settings-glassblur-item { display: flex !important; }
-    </style>
     <div id="settings-stopradiomedia-item" data-stab="general" class="welcome-toggle-btn" style="gap:7px;"
          title="عند الضغط على زر يفتح فيديو يوتيوب أو بث في نافذة، يتوقف أي راديو شغّال تلقائيًا / Opening a YouTube video or a stream window stops any playing radio">
       <label for="stopRadioOnMediaToggle" class="wtb-text"  data-en="⏹️ Stop radio for YouTube" data-ar="⏹️ إيقاف الراديو عند يوتيوب">⏹️ إيقاف الراديو عند يوتيوب</label><span class="lbl-tip-btn" role="button" tabindex="0" aria-expanded="false" aria-label="info">i</span>
