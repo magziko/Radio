@@ -23159,3 +23159,93 @@ body.theme-layered-golden-clouds {
   background-attachment: fixed !important;
   background-repeat: no-repeat !important;
 }
+
+body.theme-raindrops-orange-sky {
+  --theme-c1: #BC6A2F; --theme-c1-rgb: 188,106,47;
+  --theme-c2: #6A3C1B; --theme-c2-rgb: 106,60,27;
+  --theme-c3: #8E5329; --theme-c3-rgb: 142,83,41;
+  --theme-c4: #301F12; --theme-c4-rgb: 48,31,18;
+  --theme-g1: #BC6A2F; --theme-g1-rgb: 188,106,47;
+  --theme-g2: #301F12; --theme-g2-rgb: 48,31,18;
+  --theme-bg: #ECE4DF;
+  background-image: linear-gradient(rgba(255,255,255,0.35), rgba(255,255,255,0.35)), url('https://cdn.jsdelivr.net/gh/magziko/Radio-media@fcc833a/nature/nat-82.webp') !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+}
+
+body.theme-sunset-behind-wet-glass {
+  --theme-c1: #BC5E2F; --theme-c1-rgb: 188,94,47;
+  --theme-c2: #6A351B; --theme-c2-rgb: 106,53,27;
+  --theme-c3: #8E4B29; --theme-c3-rgb: 142,75,41;
+  --theme-c4: #301C12; --theme-c4-rgb: 48,28,18;
+  --theme-g1: #BC5E2F; --theme-g1-rgb: 188,94,47;
+  --theme-g2: #301C12; --theme-g2-rgb: 48,28,18;
+  --theme-bg: #ECE3DF;
+  background-image: linear-gradient(rgba(255,255,255,0.35), rgba(255,255,255,0.35)), url('https://cdn.jsdelivr.net/gh/magziko/Radio-media@fcc833a/nature/nat-83.webp') !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+}
+
+body.theme-water-lines-golden {
+  --theme-c1: #BC812F; --theme-c1-rgb: 188,129,47;
+  --theme-c2: #6A491B; --theme-c2-rgb: 106,73,27;
+  --theme-c3: #8E6429; --theme-c3-rgb: 142,100,41;
+  --theme-c4: #302412; --theme-c4-rgb: 48,36,18;
+  --theme-g1: #BC812F; --theme-g1-rgb: 188,129,47;
+  --theme-g2: #302412; --theme-g2-rgb: 48,36,18;
+  --theme-bg: #ECE7DF;
+  background-image: linear-gradient(rgba(255,255,255,0.35), rgba(255,255,255,0.35)), url('https://cdn.jsdelivr.net/gh/magziko/Radio-media@fcc833a/nature/nat-84.webp') !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+}
+
+body.theme-amber-center-light {
+  --theme-c1: #BC752F; --theme-c1-rgb: 188,117,47;
+  --theme-c2: #6A421B; --theme-c2-rgb: 106,66,27;
+  --theme-c3: #8E5C29; --theme-c3-rgb: 142,92,41;
+  --theme-c4: #302112; --theme-c4-rgb: 48,33,18;
+  --theme-g1: #BC752F; --theme-g1-rgb: 188,117,47;
+  --theme-g2: #302112; --theme-g2-rgb: 48,33,18;
+  --theme-bg: #ECE6DF;
+  background-image: linear-gradient(rgba(255,255,255,0.35), rgba(255,255,255,0.35)), url('https://cdn.jsdelivr.net/gh/magziko/Radio-media@fcc833a/nature/nat-85.webp') !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+}
+
+body.theme-golden-bokeh-drops {
+  --theme-c1: #BC8D2F; --theme-c1-rgb: 188,141,47;
+  --theme-c2: #6A501B; --theme-c2-rgb: 106,80,27;
+  --theme-c3: #8E6D29; --theme-c3-rgb: 142,109,41;
+  --theme-c4: #302612; --theme-c4-rgb: 48,38,18;
+  --theme-g1: #BC8D2F; --theme-g1-rgb: 188,141,47;
+  --theme-g2: #302612; --theme-g2-rgb: 48,38,18;
+  --theme-bg: #ECE8DF;
+  background-image: linear-gradient(rgba(255,255,255,0.35), rgba(255,255,255,0.35)), url('https://cdn.jsdelivr.net/gh/magziko/Radio-media@fcc833a/nature/nat-86.webp') !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+}
+
+body.theme-golden-bokeh-black {
+  --theme-c1: #BC982F; --theme-c1-rgb: 188,152,47;
+  --theme-c2: #6A561B; --theme-c2-rgb: 106,86,27;
+  --theme-c3: #8E7529; --theme-c3-rgb: 142,117,41;
+  --theme-c4: #302912; --theme-c4-rgb: 48,41,18;
+  --theme-g1: #BC982F; --theme-g1-rgb: 188,152,47;
+  --theme-g2: #302912; --theme-g2-rgb: 48,41,18;
+  --theme-bg: #ECE9DF;
+  background-image: linear-gradient(rgba(255,255,255,0.35), rgba(255,255,255,0.35)), url('https://cdn.jsdelivr.net/gh/magziko/Radio-media@fcc833a/nature/nat-87.webp') !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+}
