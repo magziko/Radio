@@ -22118,3 +22118,48 @@ body.theme-qubba-wide-front {
   background-attachment: fixed !important;
   background-repeat: no-repeat !important;
 }
+
+body.theme-nabawi-minarets-sunset {
+  --theme-c1: #BC8D2F; --theme-c1-rgb: 188,141,47;
+  --theme-c2: #674E1E; --theme-c2-rgb: 103,78,30;
+  --theme-c3: #8E6D29; --theme-c3-rgb: 142,109,41;
+  --theme-c4: #2F2613; --theme-c4-rgb: 47,38,19;
+  --theme-g1: #BC8D2F; --theme-g1-rgb: 188,141,47;
+  --theme-g2: #2F2613; --theme-g2-rgb: 47,38,19;
+  --theme-bg: #EAE7E1;
+  background-image: linear-gradient(rgba(255,255,255,0.35), rgba(255,255,255,0.35)), url('https://cdn.jsdelivr.net/gh/magziko/Radio-media@794a568/islamic/isl-49.jpg') !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+}
+
+body.theme-nabawi-courtyards {
+  --theme-c1: #BC7F2F; --theme-c1-rgb: 188,127,47;
+  --theme-c2: #67471E; --theme-c2-rgb: 103,71,30;
+  --theme-c3: #8E6329; --theme-c3-rgb: 142,99,41;
+  --theme-c4: #2F2313; --theme-c4-rgb: 47,35,19;
+  --theme-g1: #BC7F2F; --theme-g1-rgb: 188,127,47;
+  --theme-g2: #2F2313; --theme-g2-rgb: 47,35,19;
+  --theme-bg: #EAE6E1;
+  background-image: linear-gradient(rgba(255,255,255,0.35), rgba(255,255,255,0.35)), url('https://cdn.jsdelivr.net/gh/magziko/Radio-media@794a568/islamic/isl-50.jpg') !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+}
+
+body.theme-nabawi-umbrellas-under {
+  --theme-c1: #BC832F; --theme-c1-rgb: 188,131,47;
+  --theme-c2: #674A1E; --theme-c2-rgb: 103,74,30;
+  --theme-c3: #8E6629; --theme-c3-rgb: 142,102,41;
+  --theme-c4: #2F2413; --theme-c4-rgb: 47,36,19;
+  --theme-g1: #BC832F; --theme-g1-rgb: 188,131,47;
+  --theme-g2: #2F2413; --theme-g2-rgb: 47,36,19;
+  --theme-bg: #EAE6E1;
+  background-image: linear-gradient(rgba(255,255,255,0.35), rgba(255,255,255,0.35)), url('https://cdn.jsdelivr.net/gh/magziko/Radio-media@794a568/islamic/isl-51.jpg') !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+}
