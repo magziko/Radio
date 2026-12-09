@@ -22103,3 +22103,18 @@ body.theme-qubba-ornaments {
   background-attachment: fixed !important;
   background-repeat: no-repeat !important;
 }
+
+body.theme-qubba-wide-front {
+  --theme-c1: #BC8F2F; --theme-c1-rgb: 188,143,47;
+  --theme-c2: #67501E; --theme-c2-rgb: 103,80,30;
+  --theme-c3: #8E6E29; --theme-c3-rgb: 142,110,41;
+  --theme-c4: #2F2613; --theme-c4-rgb: 47,38,19;
+  --theme-g1: #BC8F2F; --theme-g1-rgb: 188,143,47;
+  --theme-g2: #2F2613; --theme-g2-rgb: 47,38,19;
+  --theme-bg: #EAE7E1;
+  background-image: linear-gradient(rgba(255,255,255,0.35), rgba(255,255,255,0.35)), url('https://cdn.jsdelivr.net/gh/magziko/Radio-media@9ad720f/islamic/isl-48.jpg') !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+}
