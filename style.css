@@ -21650,17 +21650,17 @@ body.dark-mode #settings-panel[data-active-tab="look"] #settingsQuickGrid :is(
   #settings-theme-item, #themeAutoRotateGroup, #settings-fontsize-item, #settings-fontfamily-item,
   #themeDimGroup, #videoSaverGroup) > select,
 #settings-panel[data-active-tab="look"] #settingsQuickGrid #siteThemeTrigger{
-  flex:0 0 126px; width:126px; max-width:126px; height:38px; box-sizing:border-box;
+  flex:0 0 146px; width:146px; max-width:146px; height:38px; box-sizing:border-box;
   border-radius:999px; border:1px solid rgba(127,127,127,0.30);
   background:rgba(127,127,127,0.10); color:inherit; font-size:12px; font-weight:600;
   padding:0 12px; margin:0; cursor:pointer;
 }
 #settings-panel[data-active-tab="look"] #settingsQuickGrid :is(#settings-fontsize-item,#themeDimGroup) > div{ display:contents; }
 #settings-panel[data-active-tab="look"] #settingsQuickGrid :is(#fontSizeSlider,#themeDimSlider){
-  flex:0 0 72px; width:72px; min-width:0; height:20px; accent-color:var(--theme-c1);
+  flex:0 0 58px; width:58px; min-width:0; height:20px; accent-color:var(--theme-c1);
 }
 #settings-panel[data-active-tab="look"] #settingsQuickGrid :is(#fontSizeValueLabel,#themeDimValue){
-  flex:0 0 44px; min-width:44px; text-align:center; font-size:11px; font-weight:700;
+  flex:0 0 40px; min-width:40px; text-align:center; font-size:11px; font-weight:700;
   padding:3px 0; border-radius:999px; box-sizing:border-box;
   background:rgba(127,127,127,0.14); border:1px solid rgba(127,127,127,0.22);
 }
