@@ -21777,7 +21777,7 @@ body.dark-mode #settings-panel[data-active-tab="look"] #settingsQuickGrid :is(
 /* A2 — موبايل: أول بلوك كارتين جنب بعض (ليبل فوق + كنترول تحت) زي الموك-أب */
 @media (max-width:760px){
   #settings-panel[data-active-tab="look"] #settingsQuickGrid{ grid-template-columns:1fr 1fr !important; }
-  #settings-panel[data-active-tab="look"] #settingsQuickGrid :is(.color-setting-item,.st-bhead,#themeAutoRotateGroup,#videoSaverGroup){ grid-column:1 / -1; }
+  #settings-panel[data-active-tab="look"] #settingsQuickGrid :is(.color-setting-item,.st-bhead,#themeAutoRotateGroup,#videoSaverGroup,#settings-glassblur-item,#settings-autodark-item){ grid-column:1 / -1; }
   #settings-panel[data-active-tab="look"] #settingsQuickGrid :is(#settings-theme-item,#themeAutoRotateGroup){ grid-column:auto; }
   #settings-panel[data-active-tab="look"] #settingsQuickGrid :is(#settings-theme-item,#themeAutoRotateGroup){
     display:grid !important; grid-template-columns:auto 1fr; grid-template-rows:auto auto;
