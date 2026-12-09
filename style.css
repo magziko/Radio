@@ -22559,3 +22559,33 @@ body.theme-rain-on-window {
   background-attachment: fixed !important;
   background-repeat: no-repeat !important;
 }
+
+body.theme-agiba-beach {
+  --theme-c1: #2F8DBC; --theme-c1-rgb: 47,141,188;
+  --theme-c2: #1E4E67; --theme-c2-rgb: 30,78,103;
+  --theme-c3: #296D8E; --theme-c3-rgb: 41,109,142;
+  --theme-c4: #13262F; --theme-c4-rgb: 19,38,47;
+  --theme-g1: #2F8DBC; --theme-g1-rgb: 47,141,188;
+  --theme-g2: #13262F; --theme-g2-rgb: 19,38,47;
+  --theme-bg: #E1E7EA;
+  background-image: linear-gradient(rgba(255,255,255,0.35), rgba(255,255,255,0.35)), url('https://cdn.jsdelivr.net/gh/magziko/Radio-media@3c6c4c1/nature/nat-42.webp') !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+}
+
+body.theme-maldives-sandbank {
+  --theme-c1: #2FBCA4; --theme-c1-rgb: 47,188,164;
+  --theme-c2: #1E675B; --theme-c2-rgb: 30,103,91;
+  --theme-c3: #298E7D; --theme-c3-rgb: 41,142,125;
+  --theme-c4: #132F2A; --theme-c4-rgb: 19,47,42;
+  --theme-g1: #2FBCA4; --theme-g1-rgb: 47,188,164;
+  --theme-g2: #132F2A; --theme-g2-rgb: 19,47,42;
+  --theme-bg: #E1EAE8;
+  background-image: linear-gradient(rgba(255,255,255,0.35), rgba(255,255,255,0.35)), url('https://cdn.jsdelivr.net/gh/magziko/Radio-media@3c6c4c1/nature/nat-43.webp') !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+}
