@@ -21866,3 +21866,16 @@ body.theme-video-28 {
   --theme-bg: #F0E3D8;
   background: transparent !important;
 }
+
+/* ===== خلفيات جديدة (ديسمبر 2026) — الدفعة التالتة: فيديوهات 29–31 ===== */
+.theme-video-29 { --theme-c1:#7A6A55; --theme-c1-rgb:122,106,85; --theme-c2:#14100C; --theme-c2-rgb:20,16,12; --theme-c3:#4A3F33; --theme-c3-rgb:74,63,51; --theme-c4:#0A0806; --theme-c4-rgb:10,8,6; --theme-g1:#7A6A55; --theme-g1-rgb:122,106,85; --theme-g2:#0A0806; --theme-g2-rgb:10,8,6; --theme-bg:#E6E0D8; background:transparent !important; }
+.theme-video-30 { --theme-c1:#6E8C4A; --theme-c1-rgb:110,140,74; --theme-c2:#10160C; --theme-c2-rgb:16,22,12; --theme-c3:#40542A; --theme-c3-rgb:64,84,42; --theme-c4:#080C06; --theme-c4-rgb:8,12,6; --theme-g1:#6E8C4A; --theme-g1-rgb:110,140,74; --theme-g2:#080C06; --theme-g2-rgb:8,12,6; --theme-bg:#E2E8D8; background:transparent !important; }
+.theme-video-31 { --theme-c1:#4E7A46; --theme-c1-rgb:78,122,70; --theme-c2:#0C140A; --theme-c2-rgb:12,20,10; --theme-c3:#2E4A2A; --theme-c3-rgb:46,74,42; --theme-c4:#060A05; --theme-c4-rgb:6,10,5; --theme-g1:#4E7A46; --theme-g1-rgb:78,122,70; --theme-g2:#060A05; --theme-g2-rgb:6,10,5; --theme-bg:#DCE6D8; background:transparent !important; }
+
+/* ===== الدفعة الرابعة: فيديوهات 32–37 ===== */
+.theme-video-32 { --theme-c1:#2D9E4F; --theme-c1-rgb:45,158,79; --theme-c2:#030806; --theme-c2-rgb:3,8,6; --theme-c3:#18532A; --theme-c3-rgb:24,83,42; --theme-c4:#030806; --theme-c4-rgb:3,8,6; --theme-g1:#2D9E4F; --theme-g1-rgb:45,158,79; --theme-g2:#030806; --theme-g2-rgb:3,8,6; --theme-bg:#E2F0E6; background:transparent !important; }
+.theme-video-33 { --theme-c1:#9A7731; --theme-c1-rgb:154,119,49; --theme-c2:#161107; --theme-c2-rgb:22,17,7; --theme-c3:#58441C; --theme-c3-rgb:88,68,28; --theme-c4:#161107; --theme-c4-rgb:22,17,7; --theme-g1:#9A7731; --theme-g1-rgb:154,119,49; --theme-g2:#161107; --theme-g2-rgb:22,17,7; --theme-bg:#F0E9DA; background:transparent !important; }
+.theme-video-34 { --theme-c1:#2D659E; --theme-c1-rgb:45,101,158; --theme-c2:#010101; --theme-c2-rgb:1,1,1; --theme-c3:#17334F; --theme-c3-rgb:23,51,79; --theme-c4:#000001; --theme-c4-rgb:0,0,1; --theme-g1:#2D659E; --theme-g1-rgb:45,101,158; --theme-g2:#000001; --theme-g2-rgb:0,0,1; --theme-bg:#E0E9F2; background:transparent !important; }
+.theme-video-35 { --theme-c1:#669E2D; --theme-c1-rgb:102,158,45; --theme-c2:#010200; --theme-c2-rgb:1,2,0; --theme-c3:#335016; --theme-c3-rgb:51,80,22; --theme-c4:#010200; --theme-c4-rgb:1,2,0; --theme-g1:#669E2D; --theme-g1-rgb:102,158,45; --theme-g2:#010200; --theme-g2-rgb:1,2,0; --theme-bg:#E8F1DF; background:transparent !important; }
+.theme-video-36 { --theme-c1:#A8AFB0; --theme-c1-rgb:168,175,176; --theme-c2:#050A07; --theme-c2-rgb:5,10,7; --theme-c3:#565C5B; --theme-c3-rgb:86,92,91; --theme-c4:#050A07; --theme-c4-rgb:5,10,7; --theme-g1:#A8AFB0; --theme-g1-rgb:168,175,176; --theme-g2:#050A07; --theme-g2-rgb:5,10,7; --theme-bg:#EAECEC; background:transparent !important; }
+.theme-video-37 { --theme-c1:#2D839E; --theme-c1-rgb:45,131,158; --theme-c2:#273635; --theme-c2-rgb:39,54,53; --theme-c3:#2A5C69; --theme-c3-rgb:42,92,105; --theme-c4:#021217; --theme-c4-rgb:2,18,23; --theme-g1:#2D839E; --theme-g1-rgb:45,131,158; --theme-g2:#021217; --theme-g2-rgb:2,18,23; --theme-bg:#DFEBF0; background:transparent !important; }
