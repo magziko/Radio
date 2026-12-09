@@ -24584,3 +24584,12 @@ body.dark-mode .ta-pill { background: rgba(255,255,255,0.08); }
   font:700 11px/1 Cairo,system-ui,sans-serif;padding:3px 8px;border-radius:999px;cursor:pointer;
   white-space:nowrap}
 #st-fail-inline .stf-retry:hover{background:rgba(224,83,63,.10)}
+
+/* شريط تشخيص يظهر بس مع ?debug=1 — آخر 12 حدث من [ST] */
+#st-debug{position:fixed;top:0;left:0;right:0;z-index:2147483000;display:block;
+  background:rgba(12,14,18,.94);color:#e8f0e8;font:11.5px/1.45 ui-monospace,Menlo,Consolas,monospace;
+  direction:ltr;text-align:left;border-bottom:1px solid rgba(255,255,255,.18);box-shadow:0 4px 14px rgba(0,0,0,.35)}
+#st-debug .std-head{padding:4px 8px;background:rgba(255,255,255,.08);color:#ffd479;
+  font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#st-debug .std-body{max-height:132px;overflow-y:auto;padding:4px 8px;-webkit-overflow-scrolling:touch}
+#st-debug .std-body div{white-space:pre;overflow:hidden;text-overflow:ellipsis}

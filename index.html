@@ -437,7 +437,7 @@
   <link rel="preload" href="stations.js" as="script">
   <script src="hls-support.js"></script>
   <link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="style.css?v=57">
+<link rel="stylesheet" href="style.css?v=58">
 
   <!-- PWA -->
   <link rel="manifest" href="manifest.json">
@@ -49662,8 +49662,35 @@ var SITE_LANGS = {
 /* ===== إعادة محاولة تشغيل المحطة بنفس مسار دوسة المستخدم + حالة صغيرة جوه شريط المشغّل ===== */
 (function(){
   window.__ST_LOG = window.__ST_LOG || [];
-  function log(m){ try{ window.__ST_LOG.push(new Date().toISOString().slice(11,19) + ' ' + m); console.log('[ST] ' + m); }catch(e){} }
+  var DEBUG = /(^|[?&])debug=1(&|$)/.test(location.search);
+  var dbgEl=null, dbgHead=null, dbgBody=null, clicks=0;
+  function dbgInit(){
+    if(!DEBUG || dbgEl) return;
+    dbgEl=document.createElement('div'); dbgEl.id='st-debug';
+    dbgHead=document.createElement('div'); dbgHead.className='std-head';
+    dbgBody=document.createElement('div'); dbgBody.className='std-body';
+    dbgEl.appendChild(dbgHead); dbgEl.appendChild(dbgBody);
+    document.body.appendChild(dbgEl);
+    document.addEventListener('click', function(e){
+      clicks++;
+      var t=e.target&&e.target.closest?e.target.closest('.button[data-url],.button[data-urls],.button[data-station],#customControlButtons button'):null;
+      var nm=t?(t.getAttribute('data-ar')||t.getAttribute('data-station')||t.id||'زر'):(e.target&&e.target.id||e.target.tagName);
+      log('CLICK #'+clicks+' → '+nm);
+    }, true);
+    setInterval(dbgRefresh, 800);
+  }
+  function dbgRefresh(){
+    if(!dbgEl) return;
+    var el=document.getElementById('currentAudio')||document.getElementById('customAudioPlayer');
+    var src=el&&el.src?el.src.replace(/^https?:\/\//,'').slice(0,34):'—';
+    dbgHead.textContent='element: '+(el?el.id:'—')+' | src: '+src+' | clicks: '+clicks;
+    var last=(window.__ST_LOG||[]).slice(-12);
+    dbgBody.innerHTML=last.map(function(l){ return '<div>'+String(l).replace(/</g,'&lt;')+'</div>'; }).join('');
+    dbgBody.scrollTop=dbgBody.scrollHeight;
+  }
+  function log(m){ try{ window.__ST_LOG.push(new Date().toISOString().slice(11,19) + ' ' + m); if(window.__ST_LOG.length>200) window.__ST_LOG.shift(); console.log('[ST] ' + m); if(dbgEl) dbgRefresh(); }catch(e){} }
   window.__stDbg = window.__stDbg || log;
+  if(DEBUG){ if(document.readyState!=='loading') dbgInit(); else document.addEventListener('DOMContentLoaded',dbgInit); }
   var failEl=null, activeEl=null, tries=0, timers=[];
   function clearTimers(){ for(var i=0;i<timers.length;i++) clearTimeout(timers[i]); timers=[]; }
 
