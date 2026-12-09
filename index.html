@@ -244,6 +244,26 @@
   try { window.__WALL_THEME_CLASSES = SITE_THEME_CLASSES; } catch (e) {}
   var PHOTO_SHOWCASE_THEMES = [, 'lake-reflection', 'misty-forest-trail', 'pine-and-fog', 'mossy-waterfall', 'green-waterfall', 'dune-and-stars', 'flower-meadow', 'golden-flowers', 'crescent-and-clouds', 'crescent-on-black', 'mountain-sunset', 'red-sun-peak', 'clouds-blue-sky', 'snowy-peaks-sunset', 'snow-peaks', 'wheat-field', 'wheat-sunset', 'sunrise-sea', 'golden-sea-sunset', 'sunrise-over-mountains', 'wheat-orange-sky', 'sun-on-wheat', 'pink-dune-sunset', 'burning-clouds', 'golden-mountains', 'sunset-lake-reflection', 'sunset-between-peaks', 'sun-in-warm-mist', 'shadows-on-orange', 'sun-on-dark-sea', 'sunrise-calm-water', 'golden-light-column', 'warm-mist-trees', 'misty-mountain-sunrise', 'sun-among-clouds', 'layered-golden-clouds', 'raindrops-orange-sky', 'sunset-behind-wet-glass', 'water-lines-golden', 'amber-center-light', 'golden-bokeh-drops', 'golden-bokeh-black', 'wet-sand-sunset', 'sun-between-headlands', 'still-orange-water', 'light-column-on-sand', 'warm-golden-steam', 'cool-steam', 'rain-lines-sun', 'open-sea-sunrise', 'peach-sunrise-birds', 'golden-still-water', 'reflected-mountain', 'warm-orange-dunes', 'golden-dune-lines', 'sun-between-trunks', 'bare-trees-fog', 'milkyway-lake', 'milkyway-hills', 'copper-clouds-water', 'dark-cloud-golden-sky', 'sea-of-clouds-above', 'misty-lake-sunrise', 'palm-oasis-dunes', 'peach-dawn-sky', 'moon-over-mountains', 'waterfall-in-forest', 'wheat-golden-sunset', 'desert-night-stars', 'car-glass-rain', 'foggy-peaks-sunrise', 'aerial-waves', 'water-on-rocks', 'snow-covered-peaks', 'autumn-woods', 'calm-lake-reflection', 'river-in-valley', 'sea-of-clouds-wide', 'dunes-at-sunset', 'turquoise-cave-water', 'lavender-fields', 'mountain-layers-sunrise', 'bamboo-forest', 'glacial-river', 'rice-terraces', 'desert-moonlight', 'wildflower-meadow', 'foggy-morning-valley', 'island-in-lake', 'milkyway-reflection-lake', 'sunset-sea-rocks', 'tea-terraces', 'green-valley', 'winter-forest', 'volcano-sunset', 'golden-clouds-dramatic', 'desert-waterfall', 'sand-dunes', 'ocean-from-above', 'morning-fog-meadow', 'autumn-river', 'blue-glacier', 'big-waterfall', 'clouds-from-above', 'palm-oasis', 'tropical-waterfall', 'blue-lake-mountains', 'lavender-field', 'aurora-iceland', 'foggy-pine-forest', 'white-sand-turquoise', 'snowy-peaks-sunrise', 'green-valley-hills', 'foggy-forest-grey', 'pale-spruce-fog', 'conifer-from-above', 'foggy-dirt-path'];
   try { window.__WALL_SHOWCASE = PHOTO_SHOWCASE_THEMES; } catch (e) {}
+  /* نوع التبديل التلقائي: الكل (افتراضي) / ألوان / صور / فيديو.
+     متعرّف هنا مبكرًا عشان كود قائمة المظهر وكود العرض التعريفي يقدر يقرأه في أي وقت. */
+  window.__THEME_AUTO_TYPES = ['all', 'color', 'photo', 'video'];
+  window.__themeAutoType = function () {
+    var v = 'all';
+    try { v = localStorage.getItem('themeAutoType') || 'all'; } catch (e) {}
+    return window.__THEME_AUTO_TYPES.indexOf(v) === -1 ? 'all' : v;
+  };
+  window.__themeAutoTypeNoVideo = function () {
+    var t = window.__themeAutoType();
+    return t === 'photo' || t === 'color';
+  };
+  window.__themeAutoTypePool = function (type) {
+    var all = [];
+    try { all = Object.keys(SITE_THEMES || {}); } catch (e) { all = []; }
+    if (type === 'color') return all.filter(function (k) { return PHOTO_SHOWCASE_THEMES.indexOf(k) === -1 && !(SITE_THEMES[k] && SITE_THEMES[k].video); });
+    if (type === 'photo') return all.filter(function (k) { return PHOTO_SHOWCASE_THEMES.indexOf(k) !== -1; });
+    if (type === 'video') return all.filter(function (k) { return !!(SITE_THEMES[k] && SITE_THEMES[k].video); });
+    return all;
+  };
 
   /* التقاط حدث تثبيت التطبيق (PWA) مبكرًا وبشكل مستقل عن إشعار التثبيت،
      عشان زر "تثبيت التطبيق" في الإعدادات يشتغل حتى لو العميل قفل الإشعار
@@ -386,7 +406,7 @@
   <link rel="preload" href="stations.js" as="script">
   <script src="hls-support.js"></script>
   <link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="style.css?v=50">
+<link rel="stylesheet" href="style.css?v=51">
 
   <!-- PWA -->
   <link rel="manifest" href="manifest.json">
@@ -5366,6 +5386,10 @@ setTimeout(autoScaleVerseFont, 100);
     function loadThumb(th){
       if(th.getAttribute('data-done'))return;th.setAttribute('data-done','1');
       var img=th.getAttribute('data-img'),vid=th.getAttribute('data-vid');
+      if(vid && (typeof window.__themeAutoTypeNoVideo === 'function') && window.__themeAutoTypeNoVideo()){
+        var _pos=th.getAttribute('data-poster');
+        if(_pos){img=_pos;vid='';}
+      }
       if(img){
         var im=new Image();
         im.onload=function(){th.style.backgroundImage='url("'+img.replace(/"/g,'%22')+'")';th.classList.add('st-loaded');};
@@ -5410,8 +5434,10 @@ setTimeout(autoScaleVerseFont, 100);
       th.innerHTML='<b></b><i></i><i></i><em></em>';th.lastChild.textContent=it.e;
       var img=it.iurl||(it.type==='photo'?cssBg(it.v):'');
       var _vtB = (typeof __videoThemesBlocked === 'function') && __videoThemesBlocked();
-      if(it.vurl && _vtB && it.purl){th.setAttribute('data-img',it.purl);th.classList.add('st-media');}
-      else if(it.vurl){th.setAttribute('data-vid',it.vurl);th.classList.add('st-media','st-video');}
+      var _noVid = (typeof window.__themeAutoTypeNoVideo === 'function') && window.__themeAutoTypeNoVideo();
+      if(it.vurl && it.purl)th.setAttribute('data-poster',it.purl);
+      if(it.vurl && (_vtB || _noVid) && it.purl){th.setAttribute('data-img',it.purl);th.classList.add('st-media');}
+      else if(it.vurl && !(_vtB || _noVid)){th.setAttribute('data-vid',it.vurl);th.classList.add('st-media','st-video');}
       else if(img){th.setAttribute('data-img',img);th.classList.add('st-media');}
       var nm=document.createElement('span');nm.className='ws-opt-name';nm.textContent=it.n;
       var st=document.createElement('span');st.className='st-fav';st.setAttribute('role','button');
@@ -5641,6 +5667,15 @@ setTimeout(autoScaleVerseFont, 100);
         <option value="1800000" data-ar="⏱️ كل 30 دقيقة" data-en="⏱️ Every 30 minutes">⏱️ كل 30 دقيقة</option>
         <option value="3600000" data-ar="⏱️ كل ساعة" data-en="⏱️ Every hour">⏱️ كل ساعة</option>
         <option value="10800000" data-ar="⏱️ كل 3 ساعات" data-en="⏱️ Every 3 hours">⏱️ كل 3 ساعات</option>
+      </select>
+    </div>
+<div class="color-setting-item" id="themeAutoTypeGroup" data-stab="look" title="نوع المظهر اللي بيتغيّر تلقائيًا (الكل / ألوان / صور / فيديو) / Which theme type the auto-switch cycles"><span class="st-ic"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9a4 4 0 0 1 0 8H8"/><path d="M6.5 4.5 4 7l2.5 2.5"/><path d="M17.5 12.5 20 15l-2.5 2.5"/><path d="M4 17h9"/></svg></span>
+      <label for="themeAutoType" data-ar="نوع التبديل التلقائي" data-en="Auto-Switch Type" class="wtb-text">نوع التبديل التلقائي</label>
+      <select id="themeAutoType" class="responsive-select" onchange="changeThemeAutoType()">
+        <option value="all" data-ar="🔀 الكل" data-en="🔀 All">🔀 الكل</option>
+        <option value="color" data-ar="🎨 ألوان" data-en="🎨 Colors">🎨 ألوان</option>
+        <option value="photo" data-ar="🖼️ صور" data-en="🖼️ Photos">🖼️ صور</option>
+        <option value="video" data-ar="🎬 فيديو" data-en="🎬 Video">🎬 فيديو</option>
       </select>
     </div>
 <div class="st-bhead" data-bh="fx" data-stab="look" data-ar="المؤثرات والبيانات" data-en="Effects &amp; Data">المؤثرات والبيانات</div>
@@ -21902,6 +21937,12 @@ function applyInitialLanguage() {
       var en = opt.getAttribute('data-en');
       if (en) opt.textContent = en;
     });
+    var themeAutoTypeLblInit = document.querySelector('#themeAutoTypeGroup label.wtb-text');
+    if (themeAutoTypeLblInit) themeAutoTypeLblInit.textContent = themeAutoTypeLblInit.getAttribute('data-en');
+    document.querySelectorAll('#themeAutoType option').forEach(function(opt) {
+      var en = opt.getAttribute('data-en');
+      if (en) opt.textContent = en;
+    });
 
     var themeSel = document.getElementById('siteTheme');
     if (themeSel) Array.from(themeSel.options).forEach(function(o) {
@@ -26963,7 +27004,7 @@ window.openSisterAppInstall = openSisterAppInstall;
 
 // ===== أدوات الإعدادات: بحث • نسخ احتياطي • تصفير =====
 var _SETTINGS_EXCLUDE = /key|token|secret|cache|timing|geo|pwa|rating|history|stats|lastcheck|reminderlast|version|^_|settingsactivetab/i;
-var _SETTINGS_RESET = /^(siteTheme|theme|siteLang|welcomeDisplayLang|introClipEnabled|disableStartupToasts|autoDarkModeEnabled|userFontScale|userFontFamily|userFontBold|fullRandomUrlEnabled|welcomeAutoFallback|disableWelcomeScreen|audioEqBands|audioNormalize|audioBoostLevel|playbackSpeed|offlineLoopSeconds|radioVolume|randomSeekEnabled|holdSeekEnabled|recLoopEnabled|recLoopMaxSec|recLoopSrc|buttonsFlagHidden|welcomeAutoSwitchDuration|themeAutoRotateInterval|radioAutoplayEnabled|radioButtonColor|bgColor|prayerMadhab|prayerCalcMethod|adhkarAutoAdvance|adhkarVibrateOnAdvance|adhkarPerDhikrPace|adhkarPaceLock|adhkarTipDuration|alarmPauseOnAdhan|stopRadioOnMedia|adhanEnabled|adhanVolume|adhanSoundChoice|adhanRandomMode|adhanPreReminderMinutes)$|^tasbihReadPaceFactor/;
+var _SETTINGS_RESET = /^(siteTheme|theme|siteLang|welcomeDisplayLang|introClipEnabled|disableStartupToasts|autoDarkModeEnabled|userFontScale|userFontFamily|userFontBold|fullRandomUrlEnabled|welcomeAutoFallback|disableWelcomeScreen|audioEqBands|audioNormalize|audioBoostLevel|playbackSpeed|offlineLoopSeconds|radioVolume|randomSeekEnabled|holdSeekEnabled|recLoopEnabled|recLoopMaxSec|recLoopSrc|buttonsFlagHidden|welcomeAutoSwitchDuration|themeAutoRotateInterval|themeAutoType|radioAutoplayEnabled|radioButtonColor|bgColor|prayerMadhab|prayerCalcMethod|adhkarAutoAdvance|adhkarVibrateOnAdvance|adhkarPerDhikrPace|adhkarPaceLock|adhkarTipDuration|alarmPauseOnAdhan|stopRadioOnMedia|adhanEnabled|adhanVolume|adhanSoundChoice|adhanRandomMode|adhanPreReminderMinutes)$|^tasbihReadPaceFactor/;
 
 function _settingsKeys() {
   var out = [];
@@ -27615,6 +27656,12 @@ function toggleLanguage() {
   var themeAutoRotateLblTL = document.querySelector('#themeAutoRotateGroup label.wtb-text');
   if (themeAutoRotateLblTL) themeAutoRotateLblTL.textContent = isArabic ? themeAutoRotateLblTL.getAttribute('data-ar') : themeAutoRotateLblTL.getAttribute('data-en');
   document.querySelectorAll('#themeAutoRotateInterval option').forEach(function(opt) {
+    var optTxt = isArabic ? opt.getAttribute('data-ar') : opt.getAttribute('data-en');
+    if (optTxt) opt.textContent = optTxt;
+  });
+  var themeAutoTypeLblTL = document.querySelector('#themeAutoTypeGroup label.wtb-text');
+  if (themeAutoTypeLblTL) themeAutoTypeLblTL.textContent = isArabic ? themeAutoTypeLblTL.getAttribute('data-ar') : themeAutoTypeLblTL.getAttribute('data-en');
+  document.querySelectorAll('#themeAutoType option').forEach(function(opt) {
     var optTxt = isArabic ? opt.getAttribute('data-ar') : opt.getAttribute('data-en');
     if (optTxt) opt.textContent = optTxt;
   });
@@ -28270,6 +28317,15 @@ function applyWelcomeOverlayLang(lang) {
     if (themeAutoRotateTxt) themeAutoRotateLbl.textContent = themeAutoRotateTxt;
   }
   document.querySelectorAll('#themeAutoRotateInterval option').forEach(function(opt) {
+    var optTxt = opt.getAttribute('data-' + lang) || opt.getAttribute('data-en');
+    if (optTxt) opt.textContent = optTxt;
+  });
+  var themeAutoTypeLbl = document.querySelector('#themeAutoTypeGroup label.wtb-text');
+  if (themeAutoTypeLbl) {
+    var themeAutoTypeTxt = themeAutoTypeLbl.getAttribute('data-' + lang) || themeAutoTypeLbl.getAttribute('data-en');
+    if (themeAutoTypeTxt) themeAutoTypeLbl.textContent = themeAutoTypeTxt;
+  }
+  document.querySelectorAll('#themeAutoType option').forEach(function(opt) {
     var optTxt = opt.getAttribute('data-' + lang) || opt.getAttribute('data-en');
     if (optTxt) opt.textContent = optTxt;
   });
@@ -29109,6 +29165,16 @@ function cancelThemeShowcase() {
 // يظهر ثيم صورة عشوائي لمدة دقيقة، ثم ثيم فيديو عشوائي لمدة نصف دقيقة، ثم يعود الموقع
 // للثيم الافتراضي أو الذي اختاره المستخدم سابقًا (إن وجد).
 function runThemeShowcase(fallbackTheme) {
+  // النوع المختار بيحدد العرض التعريفي: «صور» و«ألوان» بيتخطوا مرحلة الفيديو تمامًا (صفر طلبات mp4)
+  var _autoType = (typeof window.__themeAutoType === 'function') ? window.__themeAutoType() : 'all';
+  if (_autoType !== 'all') {
+    var _pool = (typeof window.__themeAutoTypePool === 'function') ? window.__themeAutoTypePool(_autoType) : [];
+    if (!_pool.length) { applySiteTheme(fallbackTheme, false); return; }
+    applySiteTheme(_pool[Math.floor(Math.random() * _pool.length)], false);
+    var _tBack = setTimeout(function () { applySiteTheme(fallbackTheme, false); }, 60000);
+    themeShowcaseTimers.push(_tBack);
+    return;
+  }
   if (!PHOTO_SHOWCASE_THEMES.length) { applySiteTheme(fallbackTheme, false); return; }
 
   var randomPhoto = PHOTO_SHOWCASE_THEMES[Math.floor(Math.random() * PHOTO_SHOWCASE_THEMES.length)];
@@ -29131,9 +29197,43 @@ function runThemeShowcase(fallbackTheme) {
   themeShowcaseTimers.push(t1);
 }
 
+function changeThemeAutoType() {
+  var sel = document.getElementById('themeAutoType');
+  if (!sel) return;
+  var v = sel.value;
+  if (window.__THEME_AUTO_TYPES.indexOf(v) === -1) v = 'all';
+  try { localStorage.setItem('themeAutoType', v); } catch (e) {}
+  // العداد شغّال؟ نعيد تشغيله فورًا عشان الدورة الجديدة تبدأ بالنوع الجديد
+  var ms = parseInt(localStorage.getItem('themeAutoRotateInterval') || '0', 10);
+  if (themeAutoRotateTimer && ms > 0) setupThemeAutoRotate(ms);
+  // «صور»/«ألوان»: شيل أي فيديو متحمّل في كروت القائمة وحوّله للبوستر الثابت
+  try {
+    if (v === 'photo' || v === 'color') {
+      var ths = document.querySelectorAll('#siteThemePicker .st-thumb');
+      for (var i = 0; i < ths.length; i++) {
+        var th = ths[i];
+        var vd = th.querySelector('video');
+        if (vd) {
+          try { vd.pause(); } catch (e) {}
+          try { vd.removeAttribute('src'); vd.load(); } catch (e) {}
+          if (vd.parentNode) vd.parentNode.removeChild(vd);
+        }
+        var pos = th.getAttribute('data-poster');
+        if (pos) {
+          th.removeAttribute('data-vid');
+          th.setAttribute('data-img', pos);
+          th.style.backgroundImage = 'url("' + pos.replace(/"/g, '%22') + '")';
+          th.classList.add('st-loaded');
+        }
+      }
+    }
+  } catch (e) {}
+}
+
 function rotateSiteThemeRandom() {
-  var keys = Object.keys(SITE_THEMES);
-  if (!keys.length) return;
+  var _type = (typeof window.__themeAutoType === 'function') ? window.__themeAutoType() : 'all';
+  var keys = (typeof window.__themeAutoTypePool === 'function') ? window.__themeAutoTypePool(_type) : Object.keys(SITE_THEMES);
+  if (!keys || !keys.length) return;
   var current = localStorage.getItem('siteTheme') || 'default';
   var next = current;
   var attempts = 0;
@@ -40091,6 +40191,8 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   var savedThemeAutoRotate = localStorage.getItem('themeAutoRotateInterval');
+  var themeAutoTypeSel = document.getElementById('themeAutoType');
+  if (themeAutoTypeSel) themeAutoTypeSel.value = (typeof window.__themeAutoType === 'function') ? window.__themeAutoType() : 'all';
 
   // من لم يختر ثيمًا بنفسه ولم يفعّل التنقل التلقائي بين الثيمات، نعرّفه بالثيمات الجديدة
   // (صور وفيديوهات) عبر عرض تعريفي قصير عند فتح الموقع، ثم نعود لثيمه الافتراضي.
