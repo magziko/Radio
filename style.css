@@ -24507,3 +24507,53 @@ body.pnb-vol-on #pnb-flag {
   animation: none !important;
   opacity: 0.45 !important;
 }
+
+/* ═══════════════════════════════════════════════════════
+   شرائح مجموعة المحتوى تحت «نوع التبديل التلقائي»
+   سطر واحد بيتسحب أفقيًا على الموبايل بدل ما يتلف على سطرين
+   ═══════════════════════════════════════════════════════ */
+#themeAutoContentGroup {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#themeAutoContentPills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding: 2px 0 4px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+#themeAutoContentPills::-webkit-scrollbar { display: none; }
+.ta-pill {
+  flex: 0 0 auto;
+  border: 1.5px solid rgba(var(--theme-c1-rgb),0.35);
+  background: rgba(255,255,255,0.55);
+  color: inherit;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.12s;
+}
+.ta-pill:hover { border-color: var(--theme-g1); transform: translateY(-1px); }
+.ta-pill.is-on {
+  background: var(--theme-g1);
+  border-color: var(--theme-g1);
+  color: #fff;
+  font-weight: 700;
+}
+.ta-pill.is-on::before { content: '✓ '; }
+.ta-pill[disabled] {
+  opacity: 0.35;
+  cursor: not-allowed;
+  text-decoration: line-through;
+  transform: none;
+}
+body.dark-mode .ta-pill { background: rgba(255,255,255,0.08); }
