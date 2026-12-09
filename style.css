@@ -21619,7 +21619,7 @@ body.theme-video-27 {
   #settings-theme-item, #themeAutoRotateGroup, #settings-autodark-item, #settings-fontsize-item,
   #settings-fontfamily-item, #settings-fontbold-item, #themeDimGroup, #settings-glassblur-item,
   #videoSaverGroup, #settings-lang-item, #settings-shortcuts-item){
-  display:flex !important; flex-direction:row; align-items:center; justify-content:flex-start !important; gap:10px;
+  display:flex !important; flex-direction:row; flex-wrap:nowrap !important; align-items:center; justify-content:flex-start !important; gap:10px;
   height:52px !important; min-height:52px; max-height:52px; box-sizing:border-box; width:auto; min-width:0;
   padding:0 12px; margin:0; overflow:hidden;
   border-radius:12px; box-shadow:none;
