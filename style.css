@@ -21748,6 +21748,10 @@ body.dark-mode #settings-panel[data-active-tab="look"] #settingsQuickGrid :is(
 
 /* A2 — موبايل: القوائم المنسدلة تاخد المساحة الفاضية عشان نص الخيار ما يتقصّش */
 @media (max-width:760px){
+  #settings-panel[data-active-tab="look"] #settingsQuickGrid #settings-theme-item > label{ flex:0 0 auto !important; }
+  #settings-panel[data-active-tab="look"] #settingsQuickGrid #settings-theme-item > #siteThemeTrigger{
+    flex:1 1 auto !important; width:auto !important; max-width:none !important; min-width:0 !important;
+  }
   #settings-panel[data-active-tab="look"] #settingsQuickGrid :is(#videoSaverGroup,#themeAutoRotateGroup,#settings-fontsize-item,#settings-fontfamily-item) > select{
     flex:1 1 auto !important; width:auto !important; max-width:none !important; min-width:0 !important;
   }
