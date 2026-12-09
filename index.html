@@ -5115,7 +5115,7 @@ setTimeout(autoScaleVerseFont, 100);
     var trigDot=trig.querySelector('.st-trig-dot'),trigName=trig.querySelector('.st-trig-name');
     function syncTrigger(){
       var it=byValue(curTheme());
-      trigName.textContent=it?(it.e?it.e+' ':'')+it.n:(sel.options[0]?sel.options[0].textContent:'');
+      var _nm=it?((it.e?it.e+' ':'')+it.n):(sel.options[0]?sel.options[0].textContent:'');trigName.textContent=String(_nm).replace(' متحرك','').replace(' Motion','');
       trigDot.style.background=it?'linear-gradient(135deg,'+it.c+','+mix(it.c,0.35)+')':'transparent';
       trigDot.style.display=it?'':'none';
     }
