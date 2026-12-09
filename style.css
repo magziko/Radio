@@ -22163,3 +22163,108 @@ body.theme-nabawi-umbrellas-under {
   background-attachment: fixed !important;
   background-repeat: no-repeat !important;
 }
+
+body.theme-quba-domes-far {
+  --theme-c1: #BC882F; --theme-c1-rgb: 188,136,47;
+  --theme-c2: #674C1E; --theme-c2-rgb: 103,76,30;
+  --theme-c3: #8E6929; --theme-c3-rgb: 142,105,41;
+  --theme-c4: #2F2513; --theme-c4-rgb: 47,37,19;
+  --theme-g1: #BC882F; --theme-g1-rgb: 188,136,47;
+  --theme-g2: #2F2513; --theme-g2-rgb: 47,37,19;
+  --theme-bg: #EAE7E1;
+  background-image: linear-gradient(rgba(255,255,255,0.35), rgba(255,255,255,0.35)), url('https://cdn.jsdelivr.net/gh/magziko/Radio-media@400a344/islamic/isl-52.jpg') !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+}
+
+body.theme-quba-minaret-sky {
+  --theme-c1: #BC8D2F; --theme-c1-rgb: 188,141,47;
+  --theme-c2: #674E1E; --theme-c2-rgb: 103,78,30;
+  --theme-c3: #8E6D29; --theme-c3-rgb: 142,109,41;
+  --theme-c4: #2F2613; --theme-c4-rgb: 47,38,19;
+  --theme-g1: #BC8D2F; --theme-g1-rgb: 188,141,47;
+  --theme-g2: #2F2613; --theme-g2-rgb: 47,38,19;
+  --theme-bg: #EAE7E1;
+  background-image: linear-gradient(rgba(255,255,255,0.35), rgba(255,255,255,0.35)), url('https://cdn.jsdelivr.net/gh/magziko/Radio-media@400a344/islamic/isl-53.jpg') !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+}
+
+body.theme-quba-minaret-palms {
+  --theme-c1: #BC7F2F; --theme-c1-rgb: 188,127,47;
+  --theme-c2: #67471E; --theme-c2-rgb: 103,71,30;
+  --theme-c3: #8E6329; --theme-c3-rgb: 142,99,41;
+  --theme-c4: #2F2313; --theme-c4-rgb: 47,35,19;
+  --theme-g1: #BC7F2F; --theme-g1-rgb: 188,127,47;
+  --theme-g2: #2F2313; --theme-g2-rgb: 47,35,19;
+  --theme-bg: #EAE6E1;
+  background-image: linear-gradient(rgba(255,255,255,0.35), rgba(255,255,255,0.35)), url('https://cdn.jsdelivr.net/gh/magziko/Radio-media@400a344/islamic/isl-54.jpg') !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+}
+
+body.theme-quba-minaret-wall {
+  --theme-c1: #BC832F; --theme-c1-rgb: 188,131,47;
+  --theme-c2: #674A1E; --theme-c2-rgb: 103,74,30;
+  --theme-c3: #8E6629; --theme-c3-rgb: 142,102,41;
+  --theme-c4: #2F2413; --theme-c4-rgb: 47,36,19;
+  --theme-g1: #BC832F; --theme-g1-rgb: 188,131,47;
+  --theme-g2: #2F2413; --theme-g2-rgb: 47,36,19;
+  --theme-bg: #EAE6E1;
+  background-image: linear-gradient(rgba(255,255,255,0.35), rgba(255,255,255,0.35)), url('https://cdn.jsdelivr.net/gh/magziko/Radio-media@400a344/islamic/isl-55.jpg') !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+}
+
+body.theme-quba-minarets-turquoise {
+  --theme-c1: #BC912F; --theme-c1-rgb: 188,145,47;
+  --theme-c2: #67511E; --theme-c2-rgb: 103,81,30;
+  --theme-c3: #8E7029; --theme-c3-rgb: 142,112,41;
+  --theme-c4: #2F2713; --theme-c4-rgb: 47,39,19;
+  --theme-g1: #BC912F; --theme-g1-rgb: 188,145,47;
+  --theme-g2: #2F2713; --theme-g2-rgb: 47,39,19;
+  --theme-bg: #EAE7E1;
+  background-image: linear-gradient(rgba(255,255,255,0.35), rgba(255,255,255,0.35)), url('https://cdn.jsdelivr.net/gh/magziko/Radio-media@400a344/islamic/isl-56.jpg') !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+}
+
+body.theme-uhud-mosque-mountain {
+  --theme-c1: #BC7C2F; --theme-c1-rgb: 188,124,47;
+  --theme-c2: #67461E; --theme-c2-rgb: 103,70,30;
+  --theme-c3: #8E6129; --theme-c3-rgb: 142,97,41;
+  --theme-c4: #2F2313; --theme-c4-rgb: 47,35,19;
+  --theme-g1: #BC7C2F; --theme-g1-rgb: 188,124,47;
+  --theme-g2: #2F2313; --theme-g2-rgb: 47,35,19;
+  --theme-bg: #EAE6E1;
+  background-image: linear-gradient(rgba(255,255,255,0.35), rgba(255,255,255,0.35)), url('https://cdn.jsdelivr.net/gh/magziko/Radio-media@400a344/islamic/isl-57.jpg') !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+}
+
+body.theme-uhud-mountain-city {
+  --theme-c1: #BC862F; --theme-c1-rgb: 188,134,47;
+  --theme-c2: #674B1E; --theme-c2-rgb: 103,75,30;
+  --theme-c3: #8E6829; --theme-c3-rgb: 142,104,41;
+  --theme-c4: #2F2413; --theme-c4-rgb: 47,36,19;
+  --theme-g1: #BC862F; --theme-g1-rgb: 188,134,47;
+  --theme-g2: #2F2413; --theme-g2-rgb: 47,36,19;
+  --theme-bg: #EAE6E1;
+  background-image: linear-gradient(rgba(255,255,255,0.35), rgba(255,255,255,0.35)), url('https://cdn.jsdelivr.net/gh/magziko/Radio-media@400a344/islamic/isl-58.jpg') !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+}
