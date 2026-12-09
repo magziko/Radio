@@ -2,7 +2,7 @@
    Service Worker — إذاعة القرآن الكريم
    ============================================ */
 
-const CACHE_STATIC = 'quran-radio-static-v12';
+const CACHE_STATIC = 'quran-radio-static-v13';
 const CACHE_AUDIO  = 'quran-radio-audio-v2';
 const CACHE_ALARM  = 'quran-radio-alarm-v5';
 // كاش منفصل لصور الثيمات من ريبو الميديا (jsdelivr).

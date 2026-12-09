@@ -30461,9 +30461,9 @@ var scholarsStations = [
     "station": "الشيخ نبيل العوضي",
     "ar": "الشيخ نبيل العوضي",
     "en": "Sheikh Nabil Al-Awadi Radio",
-    "url": "https://stream.zeno.fm/mkus1h48bm8uv",
+    "url": "https://stream.zeno.fm/vn5zfymzbfhvv",
     "urls": [
-      "https://stream.zeno.fm/mkus1h48bm8uv",
+      "https://stream.zeno.fm/vn5zfymzbfhvv",
       "https://archive.org/download/prophets_stories_Nabel-ElAwadde/%D9%82%D8%B5%D8%A9%20%D8%A2%D8%AF%D9%85%20%D8%B9%D9%84%D9%8A%D9%87%20%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85.mp3",
       "https://archive.org/download/prophets_stories_Nabel-ElAwadde/%D9%82%D8%B5%D8%A9%20%D8%A3%D9%8A%D9%88%D8%A8%20%D8%B9%D9%84%D9%8A%D9%87%20%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85.mp3",
       "https://archive.org/download/prophets_stories_Nabel-ElAwadde/%D9%82%D8%B5%D8%A9%20%D8%A5%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85%20%D8%B9%D9%84%D9%8A%D9%87%20%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85.mp3",
