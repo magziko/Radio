@@ -437,7 +437,7 @@
   <link rel="preload" href="stations.js" as="script">
   <script src="hls-support.js"></script>
   <link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="style.css?v=54">
+<link rel="stylesheet" href="style.css?v=55">
 
   <!-- PWA -->
   <link rel="manifest" href="manifest.json">
@@ -29626,9 +29626,8 @@ function getContrastYIQ(hexcolor) {
       window.stopAllOtherAudios('isolated');
     }
 
-    window.isolatedAudio.play().catch(function() {
-      setPlayingUI(false);
-    });
+    if (typeof window.__stationPlay === 'function') window.__stationPlay(window.isolatedAudio);
+    else window.isolatedAudio.play().catch(function() { setPlayingUI(false); });
     // ===== تسجيل في سجل الاستماع =====
     if (typeof _saveToListenHistory === 'function') _saveToListenHistory(station.stationName || station.stationUrl, station.stationUrl, window.isolatedAudio);
     return true;
@@ -29651,10 +29650,8 @@ function getContrastYIQ(hexcolor) {
         if (typeof window.stopAllOtherAudios === 'function') {
           window.stopAllOtherAudios('isolated');
         }
-        window.isolatedAudio.play().catch(function() {
-
-          startNewStation();
-        });
+        if (typeof window.__stationPlay === 'function') window.__stationPlay(window.isolatedAudio);
+        else window.isolatedAudio.play().catch(function() { startNewStation(); });
       } else {
 
         startNewStation();
@@ -29700,9 +29697,8 @@ function getContrastYIQ(hexcolor) {
 
     window.isolatedAudio = new Audio(url);
     attachAudioEvents(window.isolatedAudio);
-    window.isolatedAudio.play().catch(function() {
-      setPlayingUI(false);
-    });
+    if (typeof window.__stationPlay === 'function') window.__stationPlay(window.isolatedAudio);
+    else window.isolatedAudio.play().catch(function() { setPlayingUI(false); });
   };
 
   window.stopIsolatedAudio = function() {
@@ -29761,9 +29757,8 @@ function getContrastYIQ(hexcolor) {
     window.isolatedAudio = new Audio(st.url);
     attachAudioEvents(window.isolatedAudio);
     if (typeof window.stopAllOtherAudios === 'function') window.stopAllOtherAudios('isolated');
-    window.isolatedAudio.play().catch(function() {
-      setPlayingUI(false);
-    });
+    if (typeof window.__stationPlay === 'function') window.__stationPlay(window.isolatedAudio);
+    else window.isolatedAudio.play().catch(function() { setPlayingUI(false); });
   }
 
   window.isolatedNext = function() {
@@ -49320,6 +49315,7 @@ var SITE_LANGS = {
     if (typeof _isPlaceholderStatusText === 'function') return !_isPlaceholderStatusText(txt);
     return !/اختر محطة|Choose a station/i.test(txt);
   }
+  window.__pnbDotState = setDot;
   var DOT_STYLE = {
     playing: { bg: '#4caf50', anim: 'pdot 1.6s infinite', op: '1' },
     loading: { bg: '#ffb74d', anim: 'none', op: '1' },
@@ -49531,6 +49527,100 @@ var SITE_LANGS = {
     apply();
   }
   init();
+})();
+
+/* ═══════════════════════════════════════════════════════
+   مسار تشغيل المحطة: src → load() → استنى canplay/loadedmetadata (بمهل) → play()
+   مع catch لأي rejection، ومحاولة تانية واحدة لو مافيش playing خلال 4 ثواني،
+   وبعد كده رسالة «المحطة مش بترد» + زر «جرّب تاني» واللمبة حمرا.
+   ═══════════════════════════════════════════════════════ */
+(function () {
+  var MAX_ATTEMPTS = 2;
+  var READY_TIMEOUT = 4000;
+  var PLAYING_TIMEOUT = 4000;
+  var _cur = null, _attempt = 0, _timers = [];
+
+  function clearTimers() { while (_timers.length) clearTimeout(_timers.pop()); }
+  function later(fn, ms) { var id = setTimeout(fn, ms); _timers.push(id); return id; }
+
+  function errBox() {
+    var box = document.getElementById('pnb-station-error');
+    if (box) return box;
+    var bar = document.getElementById('player-nav-bar');
+    if (!bar) return null;
+    box = document.createElement('span');
+    box.id = 'pnb-station-error';
+    box.innerHTML = '<span class="pse-txt"></span><button type="button" class="pse-retry"></button>';
+    box.style.display = 'none';
+    bar.appendChild(box);
+    box.querySelector('.pse-retry').addEventListener('click', function (e) {
+      e.stopPropagation();
+      hideError();
+      if (_cur) window.__stationPlay(_cur, true);
+    });
+    return box;
+  }
+  function showError(reason) {
+    var box = errBox();
+    if (!box) return;
+    box.querySelector('.pse-txt').textContent = (typeof _tAE === 'function') ? _tAE('المحطة مش بترد', 'Station is not responding') : 'المحطة مش بترد';
+    box.querySelector('.pse-retry').textContent = (typeof _tAE === 'function') ? _tAE('جرّب تاني', 'Try again') : 'جرّب تاني';
+    box.title = reason || '';
+    box.style.display = 'inline-flex';
+    if (typeof window.__pnbDotState === 'function') window.__pnbDotState('failed');
+  }
+  function hideError() {
+    var box = document.getElementById('pnb-station-error');
+    if (box) box.style.display = 'none';
+  }
+
+  window.__stationPlay = function (audio, isRetry) {
+    if (!audio) return;
+    if (!isRetry) { _cur = audio; _attempt = 0; }
+    hideError();
+    clearTimers();
+    _attempt++;
+    var attempt = _attempt;
+    var settled = false;
+
+    function done() {
+      if (settled) return;
+      settled = true;
+      clearTimers();
+      hideError();
+    }
+    function fail(why) {
+      if (settled) return;
+      settled = true;
+      clearTimers();
+      if (attempt < MAX_ATTEMPTS) {
+        try { audio.load(); } catch (e) {}
+        later(function () { window.__stationPlay(audio, true); }, 0);
+      } else {
+        showError(why);
+      }
+    }
+    function tryPlay() {
+      var p;
+      try { p = audio.play(); } catch (e) { return fail('play-threw:' + (e && e.name)); }
+      if (p && p.catch) p.catch(function (err) { fail('play-rejected:' + (err && err.name)); });
+    }
+
+    audio.addEventListener('playing', done, { once: true });
+
+    if (audio.readyState >= 3) {
+      tryPlay();
+    } else {
+      var ready = false;
+      function onReady() { if (ready) return; ready = true; tryPlay(); }
+      audio.addEventListener('canplay', onReady, { once: true });
+      audio.addEventListener('loadedmetadata', onReady, { once: true });
+      later(function () { if (!ready) { ready = true; tryPlay(); } }, READY_TIMEOUT);
+      try { audio.load(); } catch (e) {}
+    }
+
+    later(function () { fail('no-playing-in-' + PLAYING_TIMEOUT + 'ms'); }, PLAYING_TIMEOUT + 200);
+  };
 })();
 </script>
 </body>

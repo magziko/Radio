@@ -24557,3 +24557,35 @@ body.pnb-vol-on #pnb-flag {
   transform: none;
 }
 body.dark-mode .ta-pill { background: rgba(255,255,255,0.08); }
+
+/* ═══ رسالة «المحطة مش بترد» + زر «جرّب تاني» جوه شريط المشغّل ═══ */
+#pnb-station-error {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  margin-inline-start: 8px;
+  font-size: 11px;
+  flex: 0 0 auto;
+}
+#pnb-station-error .pse-txt { color: #ff8a80; font-weight: 600; }
+#pnb-station-error .pse-retry {
+  border: 1px solid rgba(255,138,128,0.75);
+  background: rgba(255,138,128,0.12);
+  color: inherit;
+  border-radius: 999px;
+  padding: 3px 9px;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+#pnb-station-error .pse-retry:hover { background: rgba(255,138,128,0.25); }
+
+/* على الشاشات الضيقة: الشرائح تنزل سطرين كاملين (wrap) بدل السحب الأفقي اللي بيقص الأخيرة */
+@media (max-width: 600px) {
+  #themeAutoContentPills {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    row-gap: 6px;
+  }
+}
