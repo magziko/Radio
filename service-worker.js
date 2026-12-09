@@ -5,6 +5,10 @@
 const CACHE_STATIC = 'quran-radio-static-v11';
 const CACHE_AUDIO  = 'quran-radio-audio-v2';
 const CACHE_ALARM  = 'quran-radio-alarm-v5';
+// كاش منفصل لصور الثيمات من ريبو الميديا (jsdelivr).
+// منفصل عن CACHE_STATIC عن قصد: لما نرفع نسخة جديدة من كود الموقع (v12, v13...)
+// الكاش ده مايتلمسش، فالصور تفضل محفوظة عند المستخدم ومش بيتحمّلها من جديد.
+const CACHE_MEDIA  = 'quran-radio-media-v1';
 const MAX_AUDIO_FILES = 50;
 const MAX_STORAGE_RATIO = 0.7; // لو استخدام التخزين تعدّى 70% من حصّة الموقع نبدأ نحذف أقدم الصوتيات
 
@@ -151,7 +155,7 @@ self.addEventListener('activate', event => {
     caches.keys().then(keys =>
       Promise.all(
         keys
-          .filter(k => k.startsWith('quran-radio-') && k !== CACHE_STATIC && k !== CACHE_AUDIO && k !== CACHE_ALARM)
+          .filter(k => k.startsWith('quran-radio-') && k !== CACHE_STATIC && k !== CACHE_AUDIO && k !== CACHE_ALARM && k !== CACHE_MEDIA)
           .map(k => caches.delete(k))
       )
     )
@@ -162,6 +166,50 @@ self.addEventListener('activate', event => {
   // في تحميل الخطوط/الصور الأساسية الأول من غير مزاحمة على الشبكة
   setTimeout(precacheAlarmAudio, 10000);
 });
+
+/* ══════════════════════════════════════
+   صور الثيمات من ريبو الميديا (jsdelivr)
+   ══════════════════════════════════════ */
+// اللي بيتكاش: صور فقط (jpg/png/webp/gif/avif/svg) من ريبو magziko/Radio-media.
+// اللي مابيتكاشش أبداً: أي فيديو ثيم (mp4/webm...) أو أي صوت — دول مابيعدّوش من هنا أصلاً.
+const MEDIA_CDN_HOSTS = ['cdn.jsdelivr.net', 'fastly.jsdelivr.net', 'gcore.jsdelivr.net'];
+const MEDIA_REPO_PREFIX = '/gh/magziko/Radio-media';
+const MEDIA_IMG_RE = /\.(jpe?g|png|webp|gif|avif|svg)$/i;
+const MEDIA_AV_RE = /\.(mp4|webm|m4v|mov|mp3|m4a|aac|ogg|oga|wav|flac)$/i;
+
+function _isMediaImage(url) {
+  try {
+    const u = new URL(url);
+    if (MEDIA_CDN_HOSTS.indexOf(u.hostname) === -1) return false;
+    if (u.pathname.indexOf(MEDIA_REPO_PREFIX) !== 0) return false;
+    if (MEDIA_AV_RE.test(u.pathname)) return false;   // فيديو/صوت: ممنوع يتكاش
+    return MEDIA_IMG_RE.test(u.pathname);
+  } catch (e) { return false; }
+}
+
+// صور: كاش عند أول تحميل (runtime) — مش precache، عشان الزائر اللي مش بيفتح
+// ثيمات مايتحمّلش ميجابايتات على الفاضي. بعد أول مرة: من الكاش على طول.
+async function handleMediaImage(request) {
+  const url = request.url;
+  const cache = await caches.open(CACHE_MEDIA);
+  const cached = await cache.match(url, { ignoreVary: true });
+  if (cached) return cached;
+  try {
+    // jsdelivr بيبعت Access-Control-Allow-Origin: * فبنجيبها cors عشان تبقى استجابة
+    // عادية (status 200) قابلة للتخزين والمقارنة، مش opaque
+    let res = await fetch(url, { mode: 'cors', credentials: 'omit' });
+    if (!res || (!res.ok && res.type !== 'opaque')) {
+      // fallback: بعض عقد CDN ممكن ترفض cors — بنجيبها no-cors (opaque) ونخزّنها زي ما هي
+      res = await fetch(url, { mode: 'no-cors' });
+    }
+    if (res && (res.ok || res.type === 'opaque')) {
+      try { await cache.put(url, res.clone()); } catch (e) {}
+    }
+    return res;
+  } catch (e) {
+    return cached || Response.error();
+  }
+}
 
 /* ══════════════════════════════════════
    الطلبات
@@ -205,6 +253,12 @@ self.addEventListener('fetch', event => {
     url.includes('translate.google') || url.includes('cse.google') ||
     url.includes('youtube')
   ) { return; }
+
+  // صور الثيمات من ريبو الميديا: كاش منفصل (radio-media) بيتخزّن عند أول تحميل
+  if (_isMediaImage(url)) {
+    event.respondWith(handleMediaImage(event.request));
+    return;
+  }
 
   // أي طلب خارج موقعنا (محطات البث المباشر وغيرها): مباشرة من الشبكة بدون تدخل الـ SW.
   // السبب: لو الـ SW مرّر البث عن طريقه، وقت انقطاع الإنترنت الرد بيتقطع للمشغّل بخطأ فوري
