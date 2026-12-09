@@ -5481,14 +5481,6 @@ setTimeout(autoScaleVerseFont, 100);
         <span id="themeDimValue" style="min-width:42px;text-align:center;font-weight:700;">0%</span>
       </div>
     </div>
-    <div class="color-setting-item" id="videoSaverGroup" data-stab="look" title="توفير البيانات: صورة ثابتة بدل فيديو الثيم / Data Saver: a still image instead of the video theme">
-      <label for="videoSaverSelect" data-ar="📶 توفير البيانات" data-en="📶 Data Saver">📶 توفير البيانات</label>
-      <select id="videoSaverSelect" class="responsive-select" onchange="setVideoSaverMode(this.value)">
-        <option value="auto" data-ar="تلقائي (حسب الجهاز والشبكة)" data-en="Auto (device &amp; network)">تلقائي (حسب الجهاز والشبكة)</option>
-        <option value="on" data-ar="مفعّل دائمًا (صورة بدل الفيديو)" data-en="Always on (image instead of video)">مفعّل دائمًا (صورة بدل الفيديو)</option>
-        <option value="off" data-ar="متوقف (الفيديو دائمًا)" data-en="Off (video always)">متوقف (الفيديو دائمًا)</option>
-      </select>
-    </div>
   </div>
 
 
@@ -5541,6 +5533,18 @@ setTimeout(autoScaleVerseFont, 100);
       <input type="checkbox" id="glassBlurToggle" class="wtb-switch" onchange="toggleGlassBlurSetting()">
     </div>
     <script>(function(){var _cb=document.getElementById('glassBlurToggle');if(_cb){_cb.checked=(localStorage.getItem('glassBlurButtons')!=='false');}})();</script>
+    <style id="datasaver-css">
+      /* في تبويب «المظهر»: «تمويه الأزرار الزجاجي» يظهر وبعده «توفير البيانات» مباشرة (ولسه ظاهر في تبويب «عام» زي ما هو) */
+      #settings-panel[data-active-tab="look"] #settings-glassblur-item { display: flex !important; }
+    </style>
+    <div class="color-setting-item" id="videoSaverGroup" data-stab="look" title="توفير البيانات: صورة ثابتة بدل فيديو الثيم / Data Saver: a still image instead of the video theme">
+      <label for="videoSaverSelect" data-ar="📶 توفير البيانات" data-en="📶 Data Saver">📶 توفير البيانات</label>
+      <select id="videoSaverSelect" class="responsive-select" onchange="setVideoSaverMode(this.value)">
+        <option value="auto" data-ar="تلقائي (حسب الجهاز والشبكة)" data-en="Auto (device &amp; network)">تلقائي (حسب الجهاز والشبكة)</option>
+        <option value="on" data-ar="مفعّل دائمًا (صورة بدل الفيديو)" data-en="Always on (image instead of video)">مفعّل دائمًا (صورة بدل الفيديو)</option>
+        <option value="off" data-ar="متوقف (الفيديو دائمًا)" data-en="Off (video always)">متوقف (الفيديو دائمًا)</option>
+      </select>
+    </div>
     <div id="settings-stopradiomedia-item" data-stab="general" class="welcome-toggle-btn" style="gap:7px;"
          title="عند الضغط على زر يفتح فيديو يوتيوب أو بث في نافذة، يتوقف أي راديو شغّال تلقائيًا / Opening a YouTube video or a stream window stops any playing radio">
       <label for="stopRadioOnMediaToggle" class="wtb-text"  data-en="⏹️ Stop radio for YouTube" data-ar="⏹️ إيقاف الراديو عند يوتيوب">⏹️ إيقاف الراديو عند يوتيوب</label><span class="lbl-tip-btn" role="button" tabindex="0" aria-expanded="false" aria-label="info">i</span>
