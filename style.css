@@ -23951,7 +23951,7 @@ body.theme-island-in-lake {
   --theme-g1: #2FBCB0; --theme-g1-rgb: 47,188,176;
   --theme-g2: #12302E; --theme-g2-rgb: 18,48,46;
   --theme-bg: #DFECEB;
-  background-image: linear-gradient(rgba(255,255,255,0.35), rgba(255,255,255,0.35)), url('https://cdn.jsdelivr.net/gh/magziko/Radio-media@a1d60cb/nature/nat-134.webp') !important;
+  background-image: linear-gradient(rgba(255,255,255,0.35), rgba(255,255,255,0.35)), url('https://cdn.jsdelivr.net/gh/magziko/Radio-media@39f1291/nature/nat-134.webp') !important;
   background-size: cover !important;
   background-position: center center !important;
   background-attachment: fixed !important;
