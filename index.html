@@ -413,7 +413,7 @@
   <link rel="preload" href="stations.js" as="script">
   <script src="hls-support.js"></script>
   <link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="style.css?v=52">
+<link rel="stylesheet" href="style.css?v=53">
 
   <!-- PWA -->
   <link rel="manifest" href="manifest.json">
@@ -49163,6 +49163,267 @@ var SITE_LANGS = {
   };
   // القايمة بتتبني جوه منيو ⋮ بس (مفيش أي نسخة في الشاشة الترحيبية)
   function mountPicker() {}
+})();
+</script>
+
+<script>
+/* ═══════════════════════════════════════════════════════
+   زر مستوى الصوت في شريط المشغّل + لمبة حالة التشغيل
+   زر الصوت: يظهر مكان علم فلسطين وقت التشغيل فقط، والعلم يرجع لما يتوقف
+             (مفيش أي مؤقت تبديل — كله من أحداث عنصر الصوت)
+   السلايدر: تحت الزر، وبيتقلب لفوق لو خرج بره الشاشة
+   iOS: مابيظهرش خالص — كشف بالقدرة على ضبط وقراءة audio.volume مش user agent
+   اللمبة: أخضر وميض = بيشتغل فعلًا، برتقالي = مختارة/بيحمّل، أحمر = فشل، رمادي = مفيش محطة
+   ═══════════════════════════════════════════════════════ */
+(function () {
+  var volSupported = (function () {
+    try {
+      var probe = document.createElement('audio');
+      probe.volume = 0.5;
+      var ok = (probe.volume === 0.5);
+      probe.volume = 1;
+      return ok;
+    } catch (e) { return false; }
+  })();
+  window.__pnbVolumeSupported = volSupported;
+
+  var _wrap = null, _btn = null, _pop = null, _range = null, _ic = null;
+  var _lastAudio = null;
+  var _dotState = 'off';
+  var _loadTimer = null;
+  var LOAD_TIMEOUT = 12000;
+
+  var ICONS = {
+    muted: '<path d="M4 9v6h3l4 3.5V5.5L7 9H4z"/><path d="M15 9.6l4 4.8M19 9.6l-4 4.8"/>',
+    low:   '<path d="M4 9v6h3l4 3.5V5.5L7 9H4z"/><path d="M14.5 9.2a4 4 0 0 1 0 5.6"/>',
+    high:  '<path d="M4 9v6h3l4 3.5V5.5L7 9H4z"/><path d="M14.5 9.2a4 4 0 0 1 0 5.6"/><path d="M17.2 6.9a7.4 7.4 0 0 1 0 10.2"/>'
+  };
+
+  function iconFor(v) {
+    if (!(v > 0.001)) return ICONS.muted;
+    return v < 0.5 ? ICONS.low : ICONS.high;
+  }
+  function savedVolume() {
+    var v = parseFloat(localStorage.getItem('radioVolume'));
+    if (isNaN(v) || v < 0 || v > 1) v = 1;
+    return v;
+  }
+  function currentVolume() {
+    if (_lastAudio && typeof _lastAudio.volume === 'number' && !isNaN(_lastAudio.volume)) return _lastAudio.volume;
+    return savedVolume();
+  }
+  function t(ar, en) {
+    return (typeof _tAE === 'function') ? _tAE(ar, en) : ar;
+  }
+
+  /* ---------- زر الصوت ---------- */
+  function paint() {
+    if (!_ic) return;
+    _ic.innerHTML = iconFor(currentVolume());
+    var label = t('مستوى الصوت', 'Volume');
+    _btn.title = label;
+    _btn.setAttribute('aria-label', label);
+    if (_range && document.activeElement !== _range) _range.value = Math.round(currentVolume() * 100);
+  }
+  function isPlaying() {
+    return !!(_lastAudio && !_lastAudio.paused && !_lastAudio.ended && _lastAudio.readyState >= 2);
+  }
+  function closePop() {
+    if (_pop) { _pop.classList.remove('open'); _pop.classList.remove('flip-up'); }
+  }
+  function refreshButton() {
+    if (!volSupported || !_wrap) return;
+    var on = isPlaying();
+    document.body.classList.toggle('pnb-vol-on', on);
+    if (!on) closePop();
+    paint();
+  }
+  function openPop() {
+    if (!_pop) return;
+    _range.value = Math.round(currentVolume() * 100);
+    _pop.classList.add('open');
+    _pop.classList.remove('flip-up');
+    /* السلايدر تحت الزر، وبيتقلب لفوق بس لو خرج بره الشاشة من تحت */
+    var r = _pop.getBoundingClientRect();
+    if (r.bottom > (window.innerHeight - 8) || r.top < 8) _pop.classList.add('flip-up');
+  }
+
+  /* ---------- لمبة الحالة ---------- */
+  function dotEl() { return document.getElementById('pnb-dot'); }
+  function stationSelected() {
+    try {
+      if (window.currentStation && (window.currentStation.stationUrl || window.currentStation.url || window.currentStation.stationName)) return true;
+    } catch (e) {}
+    var a = _lastAudio || document.getElementById('currentAudio');
+    if (a && a.getAttribute('src')) return true;
+    var nm = document.getElementById('pnb-name');
+    var txt = nm ? (nm.textContent || '').trim() : '';
+    if (!txt) return false;
+    if (typeof _isPlaceholderStatusText === 'function') return !_isPlaceholderStatusText(txt);
+    return !/اختر محطة|Choose a station/i.test(txt);
+  }
+  var DOT_STYLE = {
+    playing: { bg: '#4caf50', anim: 'pdot 1.6s infinite', op: '1' },
+    loading: { bg: '#ffb74d', anim: 'none', op: '1' },
+    idle:    { bg: '#ffb74d', anim: 'none', op: '0.9' },
+    failed:  { bg: '#ef5350', anim: 'none', op: '1' },
+    off:     { bg: '#9e9e9e', anim: 'none', op: '0.45' }
+  };
+  function setDot(state) {
+    var d = dotEl();
+    if (!d) return;
+    _dotState = state;
+    d.classList.remove('pnb-dot-playing', 'pnb-dot-loading', 'pnb-dot-idle', 'pnb-dot-failed', 'pnb-dot-off');
+    if (state !== 'off') d.classList.add('pnb-dot-' + state);
+    var st = DOT_STYLE[state] || DOT_STYLE.off;
+    /* ستايل مباشر عشان محدش يلخبطه، والـdisplay بـimportant عشان يغلب كود الشريط */
+    d.style.setProperty('background', st.bg, 'important');
+    d.style.setProperty('animation', st.anim, 'important');
+    d.style.setProperty('opacity', st.op, 'important');
+    d.style.setProperty('transform', 'none', 'important');
+    d.style.setProperty('display', state === 'off' ? 'none' : 'inline-block', 'important');
+  }
+  function startLoadWatch() {
+    if (_loadTimer) clearTimeout(_loadTimer);
+    _loadTimer = setTimeout(function () {
+      /* بيحمّل بقاله 12 ثانية من غير ما يوصل للتشغيل ولا أي تقدم = فشل */
+      if (_dotState === 'loading') {
+        var a = _lastAudio;
+        if (!a || a.readyState < 3) setDot('failed');
+      }
+    }, LOAD_TIMEOUT);
+  }
+  function stopLoadWatch() {
+    if (_loadTimer) { clearTimeout(_loadTimer); _loadTimer = null; }
+  }
+
+  function onAudioState(kind) {
+    var a = _lastAudio;
+    if (kind === 'play' || kind === 'playing') {
+      if (kind === 'playing' && a && !a.paused) { stopLoadWatch(); setDot('playing'); }
+      else setDot('loading');
+    } else if (kind === 'loadstart' || kind === 'waiting' || kind === 'stalled') {
+      setDot('loading');
+      startLoadWatch();
+    } else if (kind === 'canplay' || kind === 'progress') {
+      if (a && !a.paused && a.readyState >= 3) { stopLoadWatch(); setDot('playing'); }
+    } else if (kind === 'error') {
+      stopLoadWatch();
+      setDot('failed');
+    } else if (kind === 'pause' || kind === 'ended' || kind === 'emptied') {
+      stopLoadWatch();
+      if (!stationSelected()) setDot('off');
+      else if (a && a.error) setDot('failed');
+      else setDot('idle');
+    }
+    refreshButton();
+  }
+
+  function mount() {
+    var flag = document.getElementById('pnb-flag');
+    if (!flag || !flag.parentNode) { setTimeout(mount, 400); return; }
+    if (document.getElementById('pnb-volw')) { _wrap = document.getElementById('pnb-volw'); return; }
+
+    _wrap = document.createElement('span');
+    _wrap.id = 'pnb-volw';
+
+    _btn = document.createElement('button');
+    _btn.type = 'button';
+    _btn.id = 'pnb-volbtn';
+
+    _ic = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    _ic.setAttribute('viewBox', '0 0 24 24');
+    _ic.setAttribute('fill', 'none');
+    _ic.setAttribute('stroke', 'currentColor');
+    _ic.setAttribute('stroke-width', '1.8');
+    _ic.setAttribute('stroke-linecap', 'round');
+    _ic.setAttribute('stroke-linejoin', 'round');
+    _btn.appendChild(_ic);
+
+    _pop = document.createElement('div');
+    _pop.id = 'pnb-volpop';
+    _range = document.createElement('input');
+    _range.type = 'range';
+    _range.id = 'pnb-volrng';
+    _range.min = '0';
+    _range.max = '100';
+    _range.step = '1';
+    _range.setAttribute('aria-label', t('مستوى الصوت', 'Volume'));
+    _pop.appendChild(_range);
+
+    _wrap.appendChild(_btn);
+    _wrap.appendChild(_pop);
+    flag.parentNode.insertBefore(_wrap, flag.nextSibling);
+
+    _btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (_pop.classList.contains('open')) { closePop(); return; }
+      openPop();
+    });
+    _range.addEventListener('input', function () {
+      var v = Math.min(1, Math.max(0, parseFloat(this.value) / 100));
+      if (typeof window.syncAllVolume === 'function') window.syncAllVolume(v);
+      else if (_lastAudio) _lastAudio.volume = v;
+      if (_lastAudio && !isNaN(_lastAudio.volume)) _lastAudio.volume = v;
+      try { if (v > 0) localStorage.setItem('radioVolume', String(v)); } catch (err) {}
+      paint();
+    });
+    _pop.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+    _pop.addEventListener('click', function (e) { e.stopPropagation(); });
+    document.addEventListener('pointerdown', function (e) {
+      if (_pop && _pop.classList.contains('open') && !_wrap.contains(e.target)) closePop();
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePop(); });
+    window.addEventListener('resize', function () { if (_pop && _pop.classList.contains('open')) openPop(); });
+
+    paint();
+    refreshButton();
+    initDot();
+  }
+
+  /* اللمبة بتتبني مع شريط المشغّل بعدنا، فبنراقب ظهورها وبعدين نحدد حالتها */
+  function initDot() {
+    if (dotEl()) {
+      setDot(stationSelected() ? 'idle' : 'off');
+      return;
+    }
+    if (typeof MutationObserver !== 'undefined') {
+      var mo = new MutationObserver(function () {
+        if (dotEl()) {
+          mo.disconnect();
+          setDot(stationSelected() ? 'idle' : 'off');
+        }
+      });
+      mo.observe(document.body, { childList: true, subtree: true });
+    }
+  }
+
+  /* أحداث الميديا مابتفقّعش، لكن بتمر بمرحلة الـcapture على المستند */
+  /* عناصر صوت المحطات بس (مش صوت الترحيب ولا الأذان) */
+  function isStationAudio(el) {
+    if (!el || el.tagName !== 'AUDIO') return false;
+    if (el.id === 'currentAudio' || el.id === 'audioStreamPlayer') return true;
+    if (window.isolatedAudio && el === window.isolatedAudio) return true;
+    return false;
+  }
+  function mediaHandler(kind) {
+    return function (e) {
+      var el = e.target;
+      if (!isStationAudio(el)) return;
+      if (kind === 'play' || kind === 'loadstart' || kind === 'playing') _lastAudio = el;
+      if (kind !== 'play' && kind !== 'loadstart' && el !== _lastAudio) return;
+      setTimeout(function () { onAudioState(kind); }, 0);
+    };
+  }
+  ['play', 'playing', 'pause', 'ended', 'waiting', 'stalled', 'loadstart', 'error', 'canplay', 'emptied'].forEach(function (k) {
+    document.addEventListener(k, mediaHandler(k), true);
+  });
+  document.addEventListener('progress', mediaHandler('progress'), true);
+
+  mount();
+  window.addEventListener('load', function () { setTimeout(initDot, 0); });
+  setTimeout(initDot, 1500);
 })();
 </script>
 </body>

@@ -24378,3 +24378,132 @@ body.theme-foggy-dirt-path {
   background-repeat: no-repeat !important;
 }
 
+
+/* ═══════════════════════════════════════════════════════
+   زر مستوى الصوت في شريط المشغّل (#pnb-volbtn) + سلايدره (#pnb-volpop)
+   - يظهر مكان علم فلسطين وقت التشغيل فقط، والعلم يرجع لما يتوقف
+   - السلايدر تحت الزر، وبيتقلب لفوق لو خرج بره الشاشة
+   ═══════════════════════════════════════════════════════ */
+#pnb-volw {
+  position: relative;
+  flex: 0 0 auto;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  /* بيتبع مقاس أزرار الشريط اللي بيتحسب على الموبايل (--pnb-s) */
+  width: var(--pnb-s, 30px);
+  height: var(--pnb-s, 30px);
+}
+body.pnb-vol-on #pnb-volw { display: inline-flex; }
+body.pnb-vol-on #pnb-flag {
+  display: none !important;
+  animation: none !important;
+}
+#pnb-volbtn {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 1.5px solid rgba(100,181,246,0.35);
+  background: rgba(255,255,255,0.05);
+  color: #90caf9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.18s, transform 0.13s, border-color 0.18s, color 0.18s;
+}
+#pnb-volbtn:hover {
+  background: rgba(var(--theme-c1-rgb),0.25);
+  border-color: #64b5f6;
+  color: #fff;
+  transform: scale(1.12);
+}
+#pnb-volbtn:active { transform: scale(0.9); }
+#pnb-volbtn svg { width: 15px; height: 15px; }
+#pnb-volpop {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(18,24,38,0.96);
+  border: 1px solid rgba(100,181,246,0.35);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: none;
+  z-index: 100000;
+  box-shadow: 0 10px 26px rgba(0,0,0,0.45);
+}
+#pnb-volpop.open { display: block; }
+#pnb-volpop.flip-up {
+  top: auto;
+  bottom: calc(100% + 10px);
+}
+#pnb-volrng {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 124px;
+  height: 4px;
+  border-radius: 3px;
+  background: rgba(255,255,255,0.28);
+  outline: none;
+  direction: ltr;
+  cursor: pointer;
+  margin: 0;
+  padding: 0;
+}
+#pnb-volrng::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #64b5f6;
+  border: 2px solid #fff;
+  cursor: pointer;
+}
+#pnb-volrng::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #64b5f6;
+  border: 2px solid #fff;
+  cursor: pointer;
+}
+@media (max-width: 420px) {
+  #pnb-volbtn svg { width: 14px; height: 14px; }
+  #pnb-volrng { width: 108px; }
+}
+
+/* ═══════════════════════════════════════════════════════
+   لمبة حالة التشغيل (#pnb-dot): أخضر وميض = بيشتغل فعلًا،
+   برتقالي ثابت = محطة مختارة/بيحمّل، أحمر ثابت = فشل، رمادي = مفيش محطة
+   ═══════════════════════════════════════════════════════ */
+.live-dot-player.pnb-dot-playing {
+  background: #4caf50 !important;
+  animation: pdot 1.6s infinite !important;
+  opacity: 1 !important;
+}
+.live-dot-player.pnb-dot-loading {
+  background: #ffb74d !important;
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+.live-dot-player.pnb-dot-idle {
+  background: #ffb74d !important;
+  animation: none !important;
+  opacity: 0.9 !important;
+  transform: none !important;
+}
+.live-dot-player.pnb-dot-failed {
+  background: #ef5350 !important;
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+.live-dot-player.pnb-dot-off {
+  background: #9e9e9e !important;
+  animation: none !important;
+  opacity: 0.45 !important;
+}
