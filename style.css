@@ -21755,3 +21755,45 @@ body.dark-mode #settings-panel[data-active-tab="look"] #settingsQuickGrid :is(
     flex:0 0 auto !important;
   }
 }
+
+/* A2 — «خط عريض» رجع جوّه كارت «حجم الخط» */
+#settings-panel[data-active-tab="look"] #settingsQuickGrid #settings-fontsize-item{
+  flex-wrap:wrap !important; height:auto !important; min-height:52px; max-height:none !important;
+  padding:6px 12px !important; row-gap:0;
+}
+#settings-panel[data-active-tab="look"] #settingsQuickGrid #settings-fontsize-item > #settings-fontbold-item{
+  flex:1 0 100% !important; order:9; display:flex !important; align-items:center; gap:10px;
+  height:auto !important; min-height:0 !important; max-height:none !important;
+  padding:7px 0 3px !important; margin:5px 0 0 !important;
+  border:0 !important; border-top:1px solid rgba(127,127,127,0.18) !important;
+  background:transparent !important; box-shadow:none !important; overflow:visible !important;
+  grid-column:auto !important;
+}
+#settings-panel[data-active-tab="look"] #settingsQuickGrid #settings-fontbold-item > label{
+  flex:1 1 auto !important; min-width:0; white-space:nowrap !important; overflow:hidden; text-overflow:ellipsis;
+  font-size:12px !important; font-weight:600; text-align:right;
+}
+
+/* A2 — موبايل: أول بلوك كارتين جنب بعض (ليبل فوق + كنترول تحت) زي الموك-أب */
+@media (max-width:760px){
+  #settings-panel[data-active-tab="look"] #settingsQuickGrid{ grid-template-columns:1fr 1fr !important; }
+  #settings-panel[data-active-tab="look"] #settingsQuickGrid > :not(#settings-theme-item):not(#themeAutoRotateGroup){ grid-column:1 / -1; }
+  #settings-panel[data-active-tab="look"] #settingsQuickGrid :is(#settings-theme-item,#themeAutoRotateGroup){
+    display:grid !important; grid-template-columns:auto 1fr; grid-template-rows:auto auto;
+    align-items:center; gap:5px 6px; height:auto !important; min-height:60px !important; max-height:none !important;
+    padding:8px 10px !important;
+  }
+  #settings-panel[data-active-tab="look"] #settingsQuickGrid :is(#settings-theme-item,#themeAutoRotateGroup) > .st-ic{
+    grid-column:1; grid-row:1; justify-self:start; flex:none;
+  }
+  #settings-panel[data-active-tab="look"] #settingsQuickGrid :is(#settings-theme-item,#themeAutoRotateGroup) > label{
+    grid-column:2; grid-row:1; font-size:10.5px !important; opacity:.8; text-align:right;
+    white-space:nowrap !important; overflow:hidden; text-overflow:ellipsis;
+  }
+  #settings-panel[data-active-tab="look"] #settingsQuickGrid :is(#settings-theme-item,#themeAutoRotateGroup) > select,
+  #settings-panel[data-active-tab="look"] #settingsQuickGrid #settings-theme-item > #siteThemeTrigger{
+    grid-column:1 / -1 !important; grid-row:2 !important; width:100% !important; max-width:none !important;
+    height:32px !important; font-size:11.5px !important; padding:0 10px !important;
+  }
+  #settings-panel[data-active-tab="look"] #settingsQuickGrid #settings-theme-item > #siteThemePicker{ grid-area:auto !important; }
+}
