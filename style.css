@@ -21798,3 +21798,71 @@ body.dark-mode #settings-panel[data-active-tab="look"] #settingsQuickGrid :is(
   }
   #settings-panel[data-active-tab="look"] #settingsQuickGrid #settings-theme-item > #siteThemePicker{ grid-area:auto !important; }
 }
+
+/* ===== خلفيات جديدة (ديسمبر 2026) — الدفعة التانية: أربع صور + فيديو 28 ===== */
+body.theme-dark-water-ripples {
+  --theme-c1: #7A8794; --theme-c1-rgb: 122,135,148;
+  --theme-c2: #39434D; --theme-c2-rgb: 57,67,77;
+  --theme-c3: #5A6672; --theme-c3-rgb: 90,102,114;
+  --theme-c4: #171C21; --theme-c4-rgb: 23,28,33;
+  --theme-g1: #7A8794; --theme-g1-rgb: 122,135,148;
+  --theme-g2: #171C21; --theme-g2-rgb: 23,28,33;
+  --theme-bg: #E6E9EC;
+  background-image: linear-gradient(rgba(255,255,255,0.21), rgba(255,255,255,0.21)), url('https://cdn.jsdelivr.net/gh/magziko/Radio-media@6d094b2/background/DarkWaterRipples.jpg') !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+}
+body.theme-incense-smoke {
+  --theme-c1: #5B7FA8; --theme-c1-rgb: 91,127,168;
+  --theme-c2: #2B3D52; --theme-c2-rgb: 43,61,82;
+  --theme-c3: #44607E; --theme-c3-rgb: 68,96,126;
+  --theme-c4: #121A24; --theme-c4-rgb: 18,26,36;
+  --theme-g1: #5B7FA8; --theme-g1-rgb: 91,127,168;
+  --theme-g2: #121A24; --theme-g2-rgb: 18,26,36;
+  --theme-bg: #E4EAF1;
+  background-image: linear-gradient(rgba(255,255,255,0.21), rgba(255,255,255,0.21)), url('https://cdn.jsdelivr.net/gh/magziko/Radio-media@6d094b2/background/IncenseSmoke.jpg') !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+}
+body.theme-wet-pebbles {
+  --theme-c1: #6E7C86; --theme-c1-rgb: 110,124,134;
+  --theme-c2: #333B42; --theme-c2-rgb: 51,59,66;
+  --theme-c3: #505C66; --theme-c3-rgb: 80,92,102;
+  --theme-c4: #14181C; --theme-c4-rgb: 20,24,28;
+  --theme-g1: #6E7C86; --theme-g1-rgb: 110,124,134;
+  --theme-g2: #14181C; --theme-g2-rgb: 20,24,28;
+  --theme-bg: #E8EBED;
+  background-image: linear-gradient(rgba(255,255,255,0.21), rgba(255,255,255,0.21)), url('https://cdn.jsdelivr.net/gh/magziko/Radio-media@6d094b2/background/WetPebbles.jpg') !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+}
+body.theme-night-clouds {
+  --theme-c1: #4E6E8C; --theme-c1-rgb: 78,110,140;
+  --theme-c2: #24374A; --theme-c2-rgb: 36,55,74;
+  --theme-c3: #3A5673; --theme-c3-rgb: 58,86,115;
+  --theme-c4: #0F1822; --theme-c4-rgb: 15,24,34;
+  --theme-g1: #4E6E8C; --theme-g1-rgb: 78,110,140;
+  --theme-g2: #0F1822; --theme-g2-rgb: 15,24,34;
+  --theme-bg: #E3E9EF;
+  background-image: linear-gradient(rgba(255,255,255,0.21), rgba(255,255,255,0.21)), url('https://cdn.jsdelivr.net/gh/magziko/Radio-media@6d094b2/background/NightClouds.jpg') !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+}
+body.theme-video-28 {
+  --theme-c1: #B5713A; --theme-c1-rgb: 181,113,58;
+  --theme-c2: #5A2F12; --theme-c2-rgb: 90,47,18;
+  --theme-c3: #8A5327; --theme-c3-rgb: 138,83,39;
+  --theme-c4: #1E0F05; --theme-c4-rgb: 30,15,5;
+  --theme-g1: #B5713A; --theme-g1-rgb: 181,113,58;
+  --theme-g2: #1E0F05; --theme-g2-rgb: 30,15,5;
+  --theme-bg: #F0E3D8;
+  background: transparent !important;
+}
