@@ -194,18 +194,22 @@ async function handleMediaImage(request) {
   const cache = await caches.open(CACHE_MEDIA);
   const cached = await cache.match(url, { ignoreVary: true });
   if (cached) return cached;
+  // مفتاح الكاش بـ mode:'no-cors' — الطلبات دي أصلاً بتيجي من <img>/background-image
+  // في وضع no-cors، والتخزين بمفتاح no-cors هو اللي بيقبل الاستجابتين:
+  // cors (لو jsdelivr بعت Access-Control-Allow-Origin) أو opaque (لو مبعتهاش).
+  const key = new Request(url, { mode: 'no-cors' });
   try {
-    // jsdelivr بيبعت Access-Control-Allow-Origin: * فبنجيبها cors عشان تبقى استجابة
-    // عادية (status 200) قابلة للتخزين والمقارنة، مش opaque
-    let res = await fetch(url, { mode: 'cors', credentials: 'omit' });
+    // الأفضل: cors — استجابة عادية (status 200) وبتتحسب في الحصة بحجمها الحقيقي،
+    // مش opaque اللي Chrome بيحسبها ~7 ميجا لكل صورة
+    let res = null;
+    try { res = await fetch(url, { mode: 'cors', credentials: 'omit' }); } catch (e1) { res = null; }
     if (!res || (!res.ok && res.type !== 'opaque')) {
-      // fallback: بعض عقد CDN ممكن ترفض cors — بنجيبها no-cors (opaque) ونخزّنها زي ما هي
-      res = await fetch(url, { mode: 'no-cors' });
+      try { res = await fetch(key); } catch (e2) { res = res || null; }
     }
     if (res && (res.ok || res.type === 'opaque')) {
-      try { await cache.put(url, res.clone()); } catch (e) {}
+      try { await cache.put(key, res.clone()); } catch (e3) {}
     }
-    return res;
+    return res || cached || Response.error();
   } catch (e) {
     return cached || Response.error();
   }
