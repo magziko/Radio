@@ -437,7 +437,7 @@
   <link rel="preload" href="stations.js" as="script">
   <script src="hls-support.js"></script>
   <link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="style.css?v=56">
+<link rel="stylesheet" href="style.css?v=57">
 
   <!-- PWA -->
   <link rel="manifest" href="manifest.json">
@@ -24588,7 +24588,12 @@ function togglePlayPause() {
     window._userStoppedManually = false; // المستخدم يريد التشغيل
     window._mainPlayAllowed = true; // اسمح بالتشغيل صراحةً حتى لا يوقفه الحارس فورًا
     if (window.stopAllOtherAudios) window.stopAllOtherAudios('main');
-    audioPlayer.play().catch(function(err) { console.warn('audioPlayer play failed:', err && err.message); });
+    (function(){
+      var _p=audioPlayer.play();
+      if(window.__stDbg) window.__stDbg('play() called | rs='+audioPlayer.readyState+' ns='+audioPlayer.networkState);
+      if(_p && _p.then) _p.then(function(){ if(window.__stDbg) window.__stDbg('play() promise RESOLVED'); })
+                         .catch(function(err){ if(window.__stDbg) window.__stDbg('play() promise REJECTED: '+(err&&err.name)+' — '+(err&&err.message)); });
+    })();
     if (icon) icon.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
   } else {
     window._userStoppedManually = true; // إيقاف يدوي — منع الـ retry
@@ -49654,114 +49659,87 @@ var SITE_LANGS = {
 </script>
 
 <script>
-/* ===== مؤشر تحميل المحطة + رسالة الفشل (مربوطين بعنصر الصوت الرئيسي customAudioPlayer) ===== */
+/* ===== إعادة محاولة تشغيل المحطة بنفس مسار دوسة المستخدم + حالة صغيرة جوه شريط المشغّل ===== */
 (function(){
   window.__ST_LOG = window.__ST_LOG || [];
   function log(m){ try{ window.__ST_LOG.push(new Date().toISOString().slice(11,19) + ' ' + m); console.log('[ST] ' + m); }catch(e){} }
   window.__stDbg = window.__stDbg || log;
-  var spinEl=null, failEl=null, wd=null, activeEl=null;
+  var failEl=null, activeEl=null, tries=0, timers=[];
+  function clearTimers(){ for(var i=0;i<timers.length;i++) clearTimeout(timers[i]); timers=[]; }
 
-  function playBtn(){
-    return document.querySelector('#customControlButtons button[onclick*="togglePlayPause"]') ||
-           document.querySelector('#customControlButtons .play-btn') ||
-           document.getElementById('mainPlayBtn');
-  }
-  function ensureUI(){
-    if(!spinEl){
-      spinEl=document.createElement('div'); spinEl.id='st-spinner'; spinEl.style.display='none';
-      spinEl.innerHTML='<span class="st-ring"></span>';
-      document.body.appendChild(spinEl);
-    }
-    if(!failEl){
-      failEl=document.createElement('div'); failEl.id='st-fail'; failEl.style.display='none';
-      failEl.innerHTML='<span class="stf-txt"></span><button type="button" class="stf-retry"></button>';
-      failEl.querySelector('.stf-retry').addEventListener('click', function(){
-        log('retry clicked');
-        hideFail();
-        if (window._lastStation && typeof window.playStation === 'function') window.playStation(window._lastStation);
-      });
-      document.body.appendChild(failEl);
-    }
+  function ensureFail(){
+    if(failEl) return;
+    var host=document.getElementById('customStatusRow') || document.getElementById('customStatus');
+    failEl=document.createElement('span'); failEl.id='st-fail-inline'; failEl.style.display='none';
+    failEl.innerHTML='<span class="stf-txt"></span><button type="button" class="stf-retry"></button>';
+    failEl.querySelector('.stf-retry').addEventListener('click', function(ev){
+      if(ev && ev.stopPropagation) ev.stopPropagation();
+      log('manual retry clicked');
+      hideFail(); tries=0; retryNow();
+    });
+    if(host) host.appendChild(failEl); else document.body.appendChild(failEl);
   }
   function hideFail(){ if(failEl) failEl.style.display='none'; }
-  function hideSpin(){ if(spinEl){ spinEl.style.display='none'; spinEl.classList.remove('on'); } }
-  function showSpin(){
-    ensureUI();
-    var b=playBtn();
-    spinEl.style.display='block';
-    spinEl.classList.add('on');
-    if(b){
-      var r=b.getBoundingClientRect();
-      spinEl.style.left=(r.left+r.width/2)+'px';
-      spinEl.style.top=(r.top+r.height/2)+'px';
-      spinEl.style.width=(r.width+12)+'px';
-      spinEl.style.height=(r.height+12)+'px';
-    } else {
-      spinEl.style.left='50%'; spinEl.style.top='calc(100% - 92px)';
-      spinEl.style.width='52px'; spinEl.style.height='52px';
-    }
-  }
   function showFail(){
-    ensureUI();
+    if(activeEl && !activeEl.paused) return;
+    ensureFail();
     failEl.querySelector('.stf-txt').textContent='المحطة مش بترد';
     failEl.querySelector('.stf-retry').textContent='جرّب تاني';
     failEl.style.display='inline-flex';
-    hideSpin();
     if (window.__pnbDotState) window.__pnbDotState('failed');
+  }
+  function findStationBtn(){
+    var st=window._lastStation||{}; var u=st.url||st.stationUrl||'', n=st.name||st.stationName||'';
+    var btns=document.querySelectorAll('.button[data-url],.button[data-urls],.button[data-station]');
+    for(var i=0;i<btns.length;i++){
+      var b=btns[i], du=b.getAttribute('data-urls')||'';
+      if((u && b.getAttribute('data-url')===u) || (u && du && du.indexOf(u)!==-1) || (n && b.getAttribute('data-ar')===n)) return b;
+    }
+    return null;
+  }
+  function retryNow(){
+    var btn=findStationBtn();
+    log('retry path: ' + (btn ? 'toggleRadio(button) — نفس دوسة المستخدم' : 'playStation(window._lastStation) fallback'));
+    try{
+      if(btn && typeof toggleRadio==='function'){ toggleRadio(btn); }
+      else if(window._lastStation && typeof playStation==='function'){ playStation(window._lastStation); }
+    }catch(e){ log('retry throw: '+e.message); }
   }
   window.__stBegin=function(el, station){
     activeEl = el || activeEl;
     if(station && station.url) window._lastStation = station;
-    hideFail(); showSpin();
-    clearTimeout(wd);
-    wd=setTimeout(function(){
-      if(!activeEl) return;
-      if(!activeEl.paused && activeEl.readyState>=3){ log('watchdog: still ok (readyState '+activeEl.readyState+')'); hideSpin(); return; }
-      log('watchdog 8s → paused='+activeEl.paused+' readyState='+activeEl.readyState+' err='+(activeEl.error&&activeEl.error.code)+' net='+(activeEl.networkState));
-      showFail();
-    },8000);
+    hideFail(); tries=0; clearTimers();
   };
-  window.__stEnd=function(){ clearTimeout(wd); hideSpin(); hideFail(); window.__stTry=0; };
-  // إعادة محاولة واحدة (بحد أقصى محاولتين) لما الـerror/stalled ييجي في المشغّل الأساسي
+  window.__stEnd=function(){ hideFail(); tries=0; clearTimers(); };
   window.__stArmRetry=function(el){
-    window.__stTry=(window.__stTry||0)+1;
-    log('armRetry #'+window.__stTry);
-    clearTimeout(wd);
-    wd=setTimeout(function(){
-      if(!el) return;
-      if(!el.paused && el.readyState>=3){ log('retry check: now playing'); hideSpin(); window.__stTry=0; return; }
-      if(window.__stTry<2 && window._lastStation){
-        log('auto-retry: calling playStation again');
-        hideFail(); showSpin();
-        try{ window.playStation(window._lastStation); }catch(e){ log('retry throw: '+e.message); }
-      } else {
-        log('giving up after '+window.__stTry+' attempts → showing message');
-        showFail();
-      }
-    },4000);
+    activeEl = el || activeEl;
+    if(tries>=2){ log('3 محاولات فشلت → حالة صغيرة في الشريط'); showFail(); return; }
+    var delay = (tries===0) ? 2000 : 5000;
+    tries++;
+    log('auto-retry #'+(tries+1)+' scheduled in '+delay+'ms');
+    timers.push(setTimeout(function(){
+      if(activeEl && !activeEl.paused){ log('auto-retry skipped: audio playing'); return; }
+      log('auto-retry firing now');
+      retryNow();
+      window.__stArmRetry(activeEl);
+    }, delay));
   };
+  window.__stShowFail = showFail;
 
   function hookEl(el, tag){
     if(!el) return;
-    el.addEventListener('playing', function(){ log(tag+' event: playing'); if(el===activeEl) window.__stEnd(); });
-    el.addEventListener('waiting', function(){ log(tag+' event: waiting'); if(el===activeEl) showSpin(); });
-    el.addEventListener('stalled', function(){ log(tag+' event: stalled'); });
-    el.addEventListener('error', function(){ log(tag+' event: error code='+(el.error&&el.error.code)); });
-    el.addEventListener('loadedmetadata', function(){ log(tag+' event: loadedmetadata'); });
+    ['loadstart','loadedmetadata','canplay','play','playing','waiting','stalled','pause','emptied','error','abort'].forEach(function(ev){
+      el.addEventListener(ev, function(){
+        log(tag+' event: '+ev+' | rs='+el.readyState+' ns='+el.networkState+(ev==='error'&&el.error?' code='+el.error.code:''));
+        if(ev==='playing' && el===activeEl) window.__stEnd();
+      });
+    });
   }
   function hook(){
-    var el=document.getElementById('customAudioPlayer');
-    hookEl(el,'customAudioPlayer');
+    hookEl(document.getElementById('customAudioPlayer'),'customAudioPlayer');
     try{ if(typeof mainAudio!=='undefined' && mainAudio) hookEl(mainAudio,'mainAudio'); }catch(e){}
-    if(!el){ log('customAudioPlayer not found'); return; }
-    el.addEventListener('playing', function(){ log('audio event: playing'); window.__stEnd(); });
-    el.addEventListener('waiting', function(){ log('audio event: waiting'); showSpin(); });
-    el.addEventListener('stalled', function(){ log('audio event: stalled'); });
-    el.addEventListener('error', function(){ log('audio event: error code='+(el.error&&el.error.code)); });
-    el.addEventListener('loadedmetadata', function(){ log('audio event: loadedmetadata'); });
   }
   if(document.readyState!=='loading') hook(); else document.addEventListener('DOMContentLoaded',hook);
-  window.addEventListener('resize', function(){ if(spinEl && spinEl.classList.contains('on')) showSpin(); });
 })();
 </script>
 </body>
