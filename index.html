@@ -437,7 +437,7 @@
   <link rel="preload" href="stations.js" as="script">
   <script src="hls-support.js"></script>
   <link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="style.css?v=59">
+<link rel="stylesheet" href="style.css?v=60">
 
   <!-- PWA -->
   <link rel="manifest" href="manifest.json">
@@ -30766,9 +30766,9 @@ function toggleRadio(button, event = null) {
     window._lastAutoNext = autoRepeat;
   }
 
-  button.classList.add('playing');
-  var eq = button.querySelector('.equalizer');
-  if (eq) eq.style.display = 'inline';
+  // الحالة المرئية على الكارت مربوطة بأحداث الصوت الحقيقية (playing/pause/error) مش بلحظة الضغط
+  window._pendingCard = button;
+  window.__syncCardState(button);
 
   if (typeof buttons !== 'undefined' && buttons.length) {
     var btnIndex = parseInt(button.getAttribute('data-index'), 10);
@@ -49758,6 +49758,33 @@ var SITE_LANGS = {
   };
   window.__stShowFail = showFail;
 
+  // ── مزامنة حالة الكارت مع أحداث الصوت ──
+  window.__syncCardState = function(btn, forceOff, forceOn){
+    var el=document.getElementById('currentAudio');
+    var playing = forceOn ? true : (!forceOff && el && !el.paused && !el.ended && !el.error);
+    var cards=document.querySelectorAll('.button.playing');
+    for(var i=0;i<cards.length;i++){
+      if(cards[i]!==btn || !playing){
+        cards[i].classList.remove('playing');
+        cards[i].style.color='';
+        var e0=cards[i].querySelector('.equalizer'); if(e0) e0.style.display='none';
+      }
+    }
+    if(playing && btn){
+      btn.classList.add('playing');
+      var eq=btn.querySelector('.equalizer'); if(eq) eq.style.display='inline';
+      log('card state: playing → '+(btn.getAttribute('data-ar')||btn.getAttribute('data-station')||''));
+    } else if(btn){
+      log('card state: idle (no audio yet) → '+(btn.getAttribute('data-ar')||''));
+    }
+  };
+  function bindCardSync(){
+    var el=document.getElementById('currentAudio');
+    if(!el) return;
+    ['playing','pause','error','emptied','ended'].forEach(function(ev){
+      el.addEventListener(ev, function(){ window.__syncCardState(window._pendingCard, ev!=='playing', ev==='playing'); });
+    });
+  }
   function hookEl(el, tag){
     if(!el) return;
     ['loadstart','loadedmetadata','canplay','play','playing','waiting','stalled','pause','emptied','error','abort'].forEach(function(ev){
@@ -49771,7 +49798,8 @@ var SITE_LANGS = {
     hookEl(document.getElementById('customAudioPlayer'),'customAudioPlayer');
     try{ if(typeof mainAudio!=='undefined' && mainAudio) hookEl(mainAudio,'mainAudio'); }catch(e){}
   }
-  if(document.readyState!=='loading') hook(); else document.addEventListener('DOMContentLoaded',hook);
+  function boot(){ hook(); bindCardSync(); }
+  if(document.readyState!=='loading') boot(); else document.addEventListener('DOMContentLoaded',boot);
 })();
 </script>
 </body>
