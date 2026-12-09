@@ -21542,3 +21542,59 @@ html[class*="wstyle-"] body.dark-mode #welcomeScreen { overflow: clip !important
   pointer-events: none;
 }
 body.media-theme-glass .buttons-container .srch-other-tabs-heading{ color: #eaf0ff; }
+
+
+/* ===== خلفيات جديدة (ديسمبر 2026): صورة «مطر على الزجاج» + فيديوهات 24–27 ===== */body.theme-rain-glass {
+  --theme-c1: #5C7C93; --theme-c1-rgb: 92,124,147;
+  --theme-c2: #2A3B4A; --theme-c2-rgb: 42,59,74;
+  --theme-c3: #43596B; --theme-c3-rgb: 67,89,107;
+  --theme-c4: #14202B; --theme-c4-rgb: 20,32,43;
+  --theme-g1: #5C7C93; --theme-g1-rgb: 92,124,147;
+  --theme-g2: #14202B; --theme-g2-rgb: 20,32,43;
+  --theme-bg: #DDE6EC;
+  background-image: linear-gradient(rgba(255,255,255,0.35), rgba(255,255,255,0.35)), url('https://cdn.jsdelivr.net/gh/magziko/Radio-media@968741d/background/RainGlass.jpg') !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+}
+body.theme-video-24 {
+  --theme-c1: #2E8B8B; --theme-c1-rgb: 46,139,139;
+  --theme-c2: #10312F; --theme-c2-rgb: 16,49,47;
+  --theme-c3: #216564; --theme-c3-rgb: 33,101,100;
+  --theme-c4: #081C1B; --theme-c4-rgb: 8,28,27;
+  --theme-g1: #2E8B8B; --theme-g1-rgb: 46,139,139;
+  --theme-g2: #081C1B; --theme-g2-rgb: 8,28,27;
+  --theme-bg: #D6ECEA;
+  background: transparent !important;
+}
+body.theme-video-25 {
+  --theme-c1: #C08A3E; --theme-c1-rgb: 192,138,62;
+  --theme-c2: #3A2A12; --theme-c2-rgb: 58,42,18;
+  --theme-c3: #8C6329; --theme-c3-rgb: 140,99,41;
+  --theme-c4: #221809; --theme-c4-rgb: 34,24,9;
+  --theme-g1: #C08A3E; --theme-g1-rgb: 192,138,62;
+  --theme-g2: #221809; --theme-g2-rgb: 34,24,9;
+  --theme-bg: #F2E4CC;
+  background: transparent !important;
+}
+body.theme-video-26 {
+  --theme-c1: #6B5CA8; --theme-c1-rgb: 107,92,168;
+  --theme-c2: #241F3D; --theme-c2-rgb: 36,31,61;
+  --theme-c3: #4E427D; --theme-c3-rgb: 78,66,125;
+  --theme-c4: #141026; --theme-c4-rgb: 20,16,38;
+  --theme-g1: #6B5CA8; --theme-g1-rgb: 107,92,168;
+  --theme-g2: #141026; --theme-g2-rgb: 20,16,38;
+  --theme-bg: #E2DEF2;
+  background: transparent !important;
+}
+body.theme-video-27 {
+  --theme-c1: #3E8C5A; --theme-c1-rgb: 62,140,90;
+  --theme-c2: #14301F; --theme-c2-rgb: 20,48,31;
+  --theme-c3: #2C6541; --theme-c3-rgb: 44,101,65;
+  --theme-c4: #0A1C12; --theme-c4-rgb: 10,28,18;
+  --theme-g1: #3E8C5A; --theme-g1-rgb: 62,140,90;
+  --theme-g2: #0A1C12; --theme-g2-rgb: 10,28,18;
+  --theme-bg: #D8EADF;
+  background: transparent !important;
+}
