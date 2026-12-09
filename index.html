@@ -264,6 +264,13 @@
     if (type === 'video') return all.filter(function (k) { return !!(SITE_THEMES[k] && SITE_THEMES[k].video); });
     return all;
   };
+  /* ترتيب التبديل: عشوائي (افتراضي) / بالترتيب */
+  window.__THEME_AUTO_ORDERS = ['random', 'sequential'];
+  window.__themeAutoOrder = function () {
+    var v = 'random';
+    try { v = localStorage.getItem('themeAutoOrder') || 'random'; } catch (e) {}
+    return window.__THEME_AUTO_ORDERS.indexOf(v) === -1 ? 'random' : v;
+  };
 
   /* التقاط حدث تثبيت التطبيق (PWA) مبكرًا وبشكل مستقل عن إشعار التثبيت،
      عشان زر "تثبيت التطبيق" في الإعدادات يشتغل حتى لو العميل قفل الإشعار
@@ -406,7 +413,7 @@
   <link rel="preload" href="stations.js" as="script">
   <script src="hls-support.js"></script>
   <link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="style.css?v=51">
+<link rel="stylesheet" href="style.css?v=52">
 
   <!-- PWA -->
   <link rel="manifest" href="manifest.json">
@@ -5676,6 +5683,13 @@ setTimeout(autoScaleVerseFont, 100);
         <option value="color" data-ar="🎨 ألوان" data-en="🎨 Colors">🎨 ألوان</option>
         <option value="photo" data-ar="🖼️ صور" data-en="🖼️ Photos">🖼️ صور</option>
         <option value="video" data-ar="🎬 فيديو" data-en="🎬 Video">🎬 فيديو</option>
+      </select>
+    </div>
+    <div class="color-setting-item" id="themeAutoOrderGroup" data-stab="look" title="ترتيب التبديل التلقائي: عشوائي أو بالترتيب على ثيمات النوع المختار / Auto-switch order: random or in list order"><span class="st-ic"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10"/><path d="M4 12h13"/><path d="M4 17h10"/><path d="M17.5 5.5 20 7l-2.5 1.5"/><path d="M17.5 15.5 20 17l-2.5 1.5"/></svg></span>
+      <label for="themeAutoOrder" data-ar="ترتيب التبديل" data-en="Switch Order" class="wtb-text">ترتيب التبديل</label>
+      <select id="themeAutoOrder" class="responsive-select" onchange="changeThemeAutoOrder()">
+        <option value="random" data-ar="🔀 عشوائي" data-en="🔀 Random">🔀 عشوائي</option>
+        <option value="sequential" data-ar="➡️ بالترتيب" data-en="➡️ In Order">➡️ بالترتيب</option>
       </select>
     </div>
 <div class="st-bhead" data-bh="fx" data-stab="look" data-ar="المؤثرات والبيانات" data-en="Effects &amp; Data">المؤثرات والبيانات</div>
@@ -21943,6 +21957,12 @@ function applyInitialLanguage() {
       var en = opt.getAttribute('data-en');
       if (en) opt.textContent = en;
     });
+    var themeAutoOrderLblInit = document.querySelector('#themeAutoOrderGroup label.wtb-text');
+    if (themeAutoOrderLblInit) themeAutoOrderLblInit.textContent = themeAutoOrderLblInit.getAttribute('data-en');
+    document.querySelectorAll('#themeAutoOrder option').forEach(function(opt) {
+      var en = opt.getAttribute('data-en');
+      if (en) opt.textContent = en;
+    });
 
     var themeSel = document.getElementById('siteTheme');
     if (themeSel) Array.from(themeSel.options).forEach(function(o) {
@@ -27004,7 +27024,7 @@ window.openSisterAppInstall = openSisterAppInstall;
 
 // ===== أدوات الإعدادات: بحث • نسخ احتياطي • تصفير =====
 var _SETTINGS_EXCLUDE = /key|token|secret|cache|timing|geo|pwa|rating|history|stats|lastcheck|reminderlast|version|^_|settingsactivetab/i;
-var _SETTINGS_RESET = /^(siteTheme|theme|siteLang|welcomeDisplayLang|introClipEnabled|disableStartupToasts|autoDarkModeEnabled|userFontScale|userFontFamily|userFontBold|fullRandomUrlEnabled|welcomeAutoFallback|disableWelcomeScreen|audioEqBands|audioNormalize|audioBoostLevel|playbackSpeed|offlineLoopSeconds|radioVolume|randomSeekEnabled|holdSeekEnabled|recLoopEnabled|recLoopMaxSec|recLoopSrc|buttonsFlagHidden|welcomeAutoSwitchDuration|themeAutoRotateInterval|themeAutoType|radioAutoplayEnabled|radioButtonColor|bgColor|prayerMadhab|prayerCalcMethod|adhkarAutoAdvance|adhkarVibrateOnAdvance|adhkarPerDhikrPace|adhkarPaceLock|adhkarTipDuration|alarmPauseOnAdhan|stopRadioOnMedia|adhanEnabled|adhanVolume|adhanSoundChoice|adhanRandomMode|adhanPreReminderMinutes)$|^tasbihReadPaceFactor/;
+var _SETTINGS_RESET = /^(siteTheme|theme|siteLang|welcomeDisplayLang|introClipEnabled|disableStartupToasts|autoDarkModeEnabled|userFontScale|userFontFamily|userFontBold|fullRandomUrlEnabled|welcomeAutoFallback|disableWelcomeScreen|audioEqBands|audioNormalize|audioBoostLevel|playbackSpeed|offlineLoopSeconds|radioVolume|randomSeekEnabled|holdSeekEnabled|recLoopEnabled|recLoopMaxSec|recLoopSrc|buttonsFlagHidden|welcomeAutoSwitchDuration|themeAutoRotateInterval|themeAutoType|themeAutoOrder|radioAutoplayEnabled|radioButtonColor|bgColor|prayerMadhab|prayerCalcMethod|adhkarAutoAdvance|adhkarVibrateOnAdvance|adhkarPerDhikrPace|adhkarPaceLock|adhkarTipDuration|alarmPauseOnAdhan|stopRadioOnMedia|adhanEnabled|adhanVolume|adhanSoundChoice|adhanRandomMode|adhanPreReminderMinutes)$|^tasbihReadPaceFactor/;
 
 function _settingsKeys() {
   var out = [];
@@ -27662,6 +27682,12 @@ function toggleLanguage() {
   var themeAutoTypeLblTL = document.querySelector('#themeAutoTypeGroup label.wtb-text');
   if (themeAutoTypeLblTL) themeAutoTypeLblTL.textContent = isArabic ? themeAutoTypeLblTL.getAttribute('data-ar') : themeAutoTypeLblTL.getAttribute('data-en');
   document.querySelectorAll('#themeAutoType option').forEach(function(opt) {
+    var optTxt = isArabic ? opt.getAttribute('data-ar') : opt.getAttribute('data-en');
+    if (optTxt) opt.textContent = optTxt;
+  });
+  var themeAutoOrderLblTL = document.querySelector('#themeAutoOrderGroup label.wtb-text');
+  if (themeAutoOrderLblTL) themeAutoOrderLblTL.textContent = isArabic ? themeAutoOrderLblTL.getAttribute('data-ar') : themeAutoOrderLblTL.getAttribute('data-en');
+  document.querySelectorAll('#themeAutoOrder option').forEach(function(opt) {
     var optTxt = isArabic ? opt.getAttribute('data-ar') : opt.getAttribute('data-en');
     if (optTxt) opt.textContent = optTxt;
   });
@@ -28326,6 +28352,15 @@ function applyWelcomeOverlayLang(lang) {
     if (themeAutoTypeTxt) themeAutoTypeLbl.textContent = themeAutoTypeTxt;
   }
   document.querySelectorAll('#themeAutoType option').forEach(function(opt) {
+    var optTxt = opt.getAttribute('data-' + lang) || opt.getAttribute('data-en');
+    if (optTxt) opt.textContent = optTxt;
+  });
+  var themeAutoOrderLbl = document.querySelector('#themeAutoOrderGroup label.wtb-text');
+  if (themeAutoOrderLbl) {
+    var themeAutoOrderTxt = themeAutoOrderLbl.getAttribute('data-' + lang) || themeAutoOrderLbl.getAttribute('data-en');
+    if (themeAutoOrderTxt) themeAutoOrderLbl.textContent = themeAutoOrderTxt;
+  }
+  document.querySelectorAll('#themeAutoOrder option').forEach(function(opt) {
     var optTxt = opt.getAttribute('data-' + lang) || opt.getAttribute('data-en');
     if (optTxt) opt.textContent = optTxt;
   });
@@ -29197,12 +29232,25 @@ function runThemeShowcase(fallbackTheme) {
   themeShowcaseTimers.push(t1);
 }
 
+var _themeSeqIdx = null;
+function changeThemeAutoOrder() {
+  var sel = document.getElementById('themeAutoOrder');
+  if (!sel) return;
+  var v = sel.value;
+  if (window.__THEME_AUTO_ORDERS.indexOf(v) === -1) v = 'random';
+  try { localStorage.setItem('themeAutoOrder', v); } catch (e) {}
+  _themeSeqIdx = null;
+  var ms = parseInt(localStorage.getItem('themeAutoRotateInterval') || '0', 10);
+  if (themeAutoRotateTimer && ms > 0) setupThemeAutoRotate(ms);
+}
+
 function changeThemeAutoType() {
   var sel = document.getElementById('themeAutoType');
   if (!sel) return;
   var v = sel.value;
   if (window.__THEME_AUTO_TYPES.indexOf(v) === -1) v = 'all';
   try { localStorage.setItem('themeAutoType', v); } catch (e) {}
+  _themeSeqIdx = null;
   // العداد شغّال؟ نعيد تشغيله فورًا عشان الدورة الجديدة تبدأ بالنوع الجديد
   var ms = parseInt(localStorage.getItem('themeAutoRotateInterval') || '0', 10);
   if (themeAutoRotateTimer && ms > 0) setupThemeAutoRotate(ms);
@@ -29235,6 +29283,21 @@ function rotateSiteThemeRandom() {
   var keys = (typeof window.__themeAutoTypePool === 'function') ? window.__themeAutoTypePool(_type) : Object.keys(SITE_THEMES);
   if (!keys || !keys.length) return;
   var current = localStorage.getItem('siteTheme') || 'default';
+  var _order = (typeof window.__themeAutoOrder === 'function') ? window.__themeAutoOrder() : 'random';
+  if (_order === 'sequential') {
+    if (_themeSeqIdx === null || _themeSeqIdx === undefined || _themeSeqIdx >= keys.length) {
+      var _at = keys.indexOf(current);
+      _themeSeqIdx = (_at === -1) ? 0 : ((_at + 1) % keys.length);
+    }
+    var _seqNext = keys[_themeSeqIdx % keys.length];
+    if (_seqNext === current && keys.length > 1) {
+      _themeSeqIdx = (_themeSeqIdx + 1) % keys.length;
+      _seqNext = keys[_themeSeqIdx % keys.length];
+    }
+    _themeSeqIdx = (_themeSeqIdx + 1) % keys.length;
+    applySiteTheme(_seqNext);
+    return;
+  }
   var next = current;
   var attempts = 0;
   while (next === current && attempts < 10) {
@@ -40193,6 +40256,8 @@ document.addEventListener('DOMContentLoaded', function() {
   var savedThemeAutoRotate = localStorage.getItem('themeAutoRotateInterval');
   var themeAutoTypeSel = document.getElementById('themeAutoType');
   if (themeAutoTypeSel) themeAutoTypeSel.value = (typeof window.__themeAutoType === 'function') ? window.__themeAutoType() : 'all';
+  var themeAutoOrderSel = document.getElementById('themeAutoOrder');
+  if (themeAutoOrderSel) themeAutoOrderSel.value = (typeof window.__themeAutoOrder === 'function') ? window.__themeAutoOrder() : 'random';
 
   // من لم يختر ثيمًا بنفسه ولم يفعّل التنقل التلقائي بين الثيمات، نعرّفه بالثيمات الجديدة
   // (صور وفيديوهات) عبر عرض تعريفي قصير عند فتح الموقع، ثم نعود لثيمه الافتراضي.
