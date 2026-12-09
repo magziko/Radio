@@ -296,6 +296,24 @@ self.addEventListener('fetch', event => {
     return;
   }
 
+  // ── الصفحة نفسها (index.html / التنقل): شبكة فقط، ممنوع أي نسخة مخزّنة ──
+  // السبب: الصفحة بتحمل رقم نسخة الكود؛ لو اتخدمت من الكاش بيبقى المستخدم على كود قديم.
+  {
+    const u = new URL(url);
+    const isDoc = event.request.mode === 'navigate' ||
+                  u.pathname === '/Radio/' || u.pathname === '/Radio/index.html';
+    if (isDoc) {
+      event.respondWith(
+        fetch(event.request, { cache: 'no-store' }).catch(() =>
+          new Response('<!doctype html><meta charset="utf-8"><title>offline</title>' +
+            '<body style="font:16px system-ui;padding:24px;text-align:center">لا يوجد اتصال — افتح الصفحة من جديد لما النت يرجع.<br>No connection — reload when you are back online.</body>',
+            { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } })
+        )
+      );
+      return;
+    }
+  }
+
   // باقي الطلبات (وأهمها index.html): Network First
   // نستخدم cache:'no-store' في طلب الشبكة عشان نضمن إن المتصفح/GitHub Pages
   // مايرجعش نسخة قديمة من كاش HTTP، ودايماً نجيب آخر تحديث فعلي

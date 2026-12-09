@@ -437,7 +437,7 @@
   <link rel="preload" href="stations.js" as="script">
   <script src="hls-support.js"></script>
   <link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="style.css?v=61">
+<link rel="stylesheet" href="style.css?v=62">
 
   <!-- PWA -->
   <link rel="manifest" href="manifest.json">
@@ -49698,7 +49698,9 @@ var SITE_LANGS = {
     if(!dbgEl) return;
     var el=document.getElementById('currentAudio')||document.getElementById('customAudioPlayer');
     var src=el&&el.src?el.src.replace(/^https?:\/\//,'').slice(0,34):'—';
-    dbgHead.textContent='element: '+(el?el.id:'—')+' | src: '+src+' | clicks: '+clicks;
+    var _lv=(document.querySelector('link[href*="style.css"]')||{}).href||'';
+    var _ver=(_lv.match(/v=(\d+)/)||[])[1]||'?';
+    dbgHead.textContent='build v'+_ver+' | element: '+(el?el.id:'—')+' | src: '+src+' | clicks: '+clicks;
     var last=(window.__ST_LOG||[]).slice(-12);
     dbgBody.innerHTML=last.map(function(l){ return '<div>'+String(l).replace(/</g,'&lt;')+'</div>'; }).join('');
     dbgBody.scrollTop=dbgBody.scrollHeight;
