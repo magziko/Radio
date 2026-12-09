@@ -5481,7 +5481,16 @@ setTimeout(autoScaleVerseFont, 100);
         <span id="themeDimValue" style="min-width:42px;text-align:center;font-weight:700;">0%</span>
       </div>
     </div>
+    <div class="color-setting-item" id="videoSaverGroup" data-stab="look" title="توفير البيانات: صورة ثابتة بدل فيديو الثيم / Data Saver: a still image instead of the video theme">
+      <label for="videoSaverSelect" data-ar="📶 توفير البيانات" data-en="📶 Data Saver">📶 توفير البيانات</label>
+      <select id="videoSaverSelect" class="responsive-select" onchange="setVideoSaverMode(this.value)">
+        <option value="auto" data-ar="تلقائي (حسب الجهاز والشبكة)" data-en="Auto (device &amp; network)">تلقائي (حسب الجهاز والشبكة)</option>
+        <option value="on" data-ar="مفعّل دائمًا (صورة بدل الفيديو)" data-en="Always on (image instead of video)">مفعّل دائمًا (صورة بدل الفيديو)</option>
+        <option value="off" data-ar="متوقف (الفيديو دائمًا)" data-en="Off (video always)">متوقف (الفيديو دائمًا)</option>
+      </select>
+    </div>
   </div>
+
 
   
   <div id="welcomeExtraControlsRow" style="display:flex; justify-content:center; align-items:center; gap:10px; margin: 8px 0 4px; flex-wrap:wrap;">
@@ -28606,9 +28615,43 @@ function setThemeDim(v) {
    مكان الفيديو — مفيش تحميل mp4، مفيش decode مستمر، مفيش compositing متحرك.
    الثيمات نفسها بتفضل ظاهرة في القايمة وبتتختار عادي، والفرق إن الخلفية صورة.
    الكشف بيتحسب مرة واحدة وبيتخزن في window.__vtBlockedCache (للاختبار: امحيها). */
+/* وضع «توفير البيانات»: auto | on | off — محفوظ عند المستخدم ويفضل بعد الإغلاق. */
+function getVideoSaverMode() {
+  try {
+    var m = localStorage.getItem('videoSaverMode');
+    return (m === 'on' || m === 'off') ? m : 'auto';
+  } catch (e) { return 'auto'; }
+}
+function setVideoSaverMode(m) {
+  m = (m === 'on' || m === 'off') ? m : 'auto';
+  try { localStorage.setItem('videoSaverMode', m); } catch (e) {}
+  // نمسح نتيجة الكشف المخزّنة ونعيد تطبيق الثيم الحالي بالوضع الجديد
+  try { delete window.__vtBlockedCache; } catch (e) { window.__vtBlockedCache = undefined; }
+  window.__vtBlockedWhy = '';
+  try { applySiteTheme(localStorage.getItem('siteTheme') || 'default', false); } catch (e) {}
+  var sel = document.getElementById('videoSaverSelect');
+  if (sel && sel.value !== m) sel.value = m;
+}
+try {
+  (function () {
+    var _s = document.getElementById('videoSaverSelect');
+    if (_s) _s.value = getVideoSaverMode();
+  })();
+} catch (e) {}
+
 function __videoThemesBlocked() {
   if (typeof window.__vtBlockedCache !== 'undefined') return window.__vtBlockedCache;
   var blocked = false, why = '';
+  // اختيار المستخدم من الإعدادات بيسبق الكشف التلقائي:
+  // 'off' = الفيديو شغال دايماً حتى لو الجهاز قديم، 'on' = صورة دايماً على أي جهاز.
+  var _mode = 'auto';
+  try { var _m = localStorage.getItem('videoSaverMode'); if (_m === 'on' || _m === 'off') _mode = _m; } catch (e) {}
+  if (_mode !== 'auto') {
+    blocked = (_mode === 'on');
+    why = (_mode === 'on') ? 'user-on' : 'user-off';
+    window.__vtBlockedCache = blocked; window.__vtBlockedWhy = why;
+    return blocked;
+  }
   try {
     if (document.documentElement.classList.contains('low-power-device')) { blocked = true; why = 'low-power-device'; }
     var dm = navigator.deviceMemory;
