@@ -21782,3 +21782,9 @@ body.dark-mode #settings-panel[data-active-tab="look"] #settingsQuickGrid :is(
 @media (max-width:760px){
   #settings-panel[data-active-tab="look"] #settingsQuickGrid{ grid-template-columns:1fr !important; }
 }
+
+/* التهليل: البطاقة دي بس بتعرض ٣ أسطر كاملة (فاصلين سطر في بياناتها) */
+button.has-tasbih[data-station="لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ"] .station-text {
+  -webkit-line-clamp: 3;
+  max-height: none;
+}
