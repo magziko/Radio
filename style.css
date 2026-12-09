@@ -21718,3 +21718,13 @@ body.dark-mode #settings-panel[data-active-tab="look"] #settingsQuickGrid :is(
 
 /* إبطال تثبيت الخانات القديم (grid-area) عشان ترتيب A2 يشتغل */
 #settings-panel[data-active-tab="look"] #settingsQuickGrid *{ grid-area:auto; }
+
+/* A2 — الأعمدة الثابتة لأدوات التحكم (slider + القيمة) */
+#settings-panel[data-active-tab="look"] #settingsQuickGrid .color-setting-item > div:has(> input[type="range"]),
+#settings-panel[data-active-tab="look"] #settingsQuickGrid > div:has(> input[type="range"]) {
+  flex:0 0 112px !important; width:112px !important; max-width:112px !important; min-width:0 !important;
+}
+#settings-panel[data-active-tab="look"] #settingsQuickGrid .color-setting-item > div:has(> input[type="range"]) input[type="range"]{
+  flex:1 1 auto !important; width:auto !important; min-width:0 !important;
+}
+#settings-panel[data-active-tab="look"] #settingsQuickGrid .st-trigger{ font-size:11.5px !important; }
