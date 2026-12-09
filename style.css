@@ -21728,3 +21728,20 @@ body.dark-mode #settings-panel[data-active-tab="look"] #settingsQuickGrid :is(
   flex:1 1 auto !important; width:auto !important; min-width:0 !important;
 }
 #settings-panel[data-active-tab="look"] #settingsQuickGrid .st-trigger{ font-size:11.5px !important; }
+
+/* A2 — صف الوضع الداكن التلقائي: المفتاح ظاهر جوّه الصف دائمًا */
+#settings-panel[data-active-tab="look"] #settingsQuickGrid #settings-autodark-item > label{
+  flex:1 1 0 !important; min-width:0 !important; max-width:100% !important;
+}
+#settings-panel[data-active-tab="look"] #settingsQuickGrid #settings-autodark-item > .lbl-tip-btn{ display:none !important; }
+#settings-panel[data-active-tab="look"] #settingsQuickGrid #settings-autodark-item > input.wtb-switch{
+  flex:0 0 38px !important; width:38px !important; height:22px !important; min-width:38px !important;
+  margin:0 !important; opacity:1 !important; visibility:visible !important; position:relative !important;
+  border-radius:999px !important; box-shadow:none !important;
+}
+#settings-panel[data-active-tab="look"] #settingsQuickGrid #settings-autodark-item > input.wtb-switch:not(:checked){
+  background:rgba(127,127,127,0.38) !important;
+}
+#settings-panel[data-active-tab="look"] #settingsQuickGrid #settings-autodark-item > input.wtb-switch:checked{
+  background:var(--theme-c1,#6B8CAE) !important;
+}
