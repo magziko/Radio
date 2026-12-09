@@ -4908,8 +4908,8 @@ setTimeout(autoScaleVerseFont, 100);
   </div>
 
   <div class="color-settings-row">
-    <div class="color-setting-item" id="settings-theme-item" data-stab="look">
-      <label data-ar="🎨 المظهر" data-en="🎨 Theme">🎨 المظهر</label>
+    <div class="color-setting-item" id="settings-theme-item" data-stab="look"><span class="st-ic"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none"/></svg></span>
+      <label data-ar="المظهر" data-en="Theme">المظهر</label>
       <select id="siteTheme" class="responsive-select" onchange="changeSiteTheme()">
     <option data-ar="اختر مظهرًا" data-en="Choose a theme" value="">اختر مظهرًا</option>
     <optgroup label="الأساسي والأعلام والوضع الليلي" data-ar="الأساسي والأعلام والوضع الليلي" data-en="Basic, Flags & Dark Mode">
@@ -5419,21 +5419,22 @@ setTimeout(autoScaleVerseFont, 100);
 })();
 </script>
     </div>
-    <div class="color-setting-item" id="settings-fontsize-item" data-stab="look" style="min-width:150px;">
-      <label for="fontSizeSlider" data-ar="🔠 حجم الخط" data-en="🔠 Font Size">🔠 حجم الخط</label>
+<div class="st-bhead" data-bh="font" data-stab="look" data-ar="الخط" data-en="Font">الخط</div>
+    <div class="color-setting-item" id="settings-fontsize-item" data-stab="look" style="min-width:150px;"><span class="st-ic"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18l5-12 5 12M5 13.5h6"/><path d="M14.5 18l3-7.5 3 7.5M15.8 15.4h3.4"/></svg></span>
+      <label for="fontSizeSlider" data-ar="حجم الخط" data-en="Font Size">حجم الخط</label>
       <div style="display:flex; align-items:center; gap:8px;">
         <input type="range" id="fontSizeSlider" min="80" max="150" step="5" value="100"
                oninput="changeFontSize(this.value)" style="flex:1; accent-color: var(--theme-c1); cursor:pointer;">
         <span id="fontSizeValueLabel" class="fontsize-value-label" style="font-size:12px; font-weight:700; min-width:40px; text-align:center;">100%</span>
       </div>
-      <div id="settings-fontbold-item" style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:6px; padding-top:6px; border-top:1px solid rgba(var(--theme-c1-rgb),0.2);">
-        <label for="fontBoldToggle" data-ar="🔤 خط عريض" data-en="🔤 Bold Font">🔤 خط عريض</label>
-        <div id="fontBoldToggle" class="mini-toggle-switch" role="switch" aria-checked="false" tabindex="0" onclick="toggleFontBold()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleFontBold();}"></div>
-      </div>
     </div>
-    <div class="color-setting-item" id="settings-fontfamily-item" data-stab="look" style="min-width:150px;">
+    <div id="settings-fontbold-item"<span class="st-ic"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5h5.5a3.5 3.5 0 0 1 0 7H7zM7 12h6a3.5 3.5 0 0 1 0 7H7z"/></svg></span> style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:6px; padding-top:6px; border-top:1px solid rgba(var(--theme-c1-rgb),0.2);">
+            <label for="fontBoldToggle" data-ar="خط عريض" data-en="Bold Font">خط عريض</label>
+            <div id="fontBoldToggle" class="mini-toggle-switch" role="switch" aria-checked="false" tabindex="0" onclick="toggleFontBold()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleFontBold();}"></div>
+          </div>
+    <div class="color-setting-item" id="settings-fontfamily-item" data-stab="look" style="min-width:150px;"><span class="st-ic"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5V5.5h11v2M9.5 5.5v13M7 18.5h5"/></svg></span>
       <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-        <label for="fontFamilySelect" data-ar="🖋️ نوع الخط" data-en="🖋️ Font Type">🖋️ نوع الخط</label>
+        <label for="fontFamilySelect" data-ar="نوع الخط" data-en="Font Type">نوع الخط</label>
         <select id="fontFamilySelect" onchange="changeFontFamily(this.value)" style="flex:1 1 auto; min-width:0; max-width:60%; margin-top:0;">
           <option value="" style="font-family:'Cairo', Arial, sans-serif;" data-ar="الخط الافتراضي (Cairo)" data-en="Default (Cairo)">الخط الافتراضي (Cairo)</option>
           <option value="'Tajawal', Arial, sans-serif" style="font-family:'Tajawal', Arial, sans-serif;" data-ar="Tajawal" data-en="Tajawal">Tajawal</option>
@@ -5450,20 +5451,21 @@ setTimeout(autoScaleVerseFont, 100);
       </div>
       <div id="fontFamilyPreview" dir="rtl" style="margin-top:6px; padding-top:6px; border-top:1px solid rgba(var(--theme-c1-rgb),0.2); font-size:14px; text-align:center; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" data-ar="بسم الله الرحمن الرحيم" data-en="In the name of Allah">بسم الله الرحمن الرحيم</div>
     </div>
-    <div class="color-setting-item" id="settings-lang-item" data-stab="look">
+<div class="st-bhead" data-bh="add" data-stab="look" data-ar="إضافات" data-en="Extras">إضافات</div>
+    <div class="color-setting-item" id="settings-lang-item" data-stab="look"><span class="st-ic"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7.5"/><path d="M4.5 12h15"/><path d="M12 4.5c4 4.5 4 10.5 0 15-4-4.5-4-10.5 0-15z"/></svg></span><span class="st-name" data-ar="اللغة" data-en="Language">اللغة</span>
       <button id="settingsLangToggle" onclick="toggleWelcomeLangMenu(event)">
         <span id="settingsLangIcon">🌐</span>
         <span id="settingsLangText">EN</span>
       </button>
     </div>
-    <div class="color-setting-item" id="settings-shortcuts-item" data-stab="look">
+    <div class="color-setting-item" id="settings-shortcuts-item" data-stab="look"><span class="st-ic"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7.5" width="18" height="10" rx="2.2"/><path d="M6.8 11h.1M10.2 11h.1M13.6 11h.1M17 11h.1M8 14.4h8"/></svg></span><span class="st-name" data-ar="الاختصارات" data-en="Shortcuts">الاختصارات</span>
       <button id="settingsShortcutsBtn" onclick="toggleShortcutsModal()" title="الإرشادات واختصارات لوحة المفاتيح / Help &amp; Keyboard Shortcuts">
         <span id="settingsShortcutsIcon" style="font-weight:700;font-size:16px;">?</span>
         <span id="settingsShortcutsText" data-ar="الاختصارات" data-en="Shortcuts">الاختصارات</span>
       </button>
     </div>
-    <div class="color-setting-item" id="themeAutoRotateGroup" data-stab="look" title="تغيير المظهر تلقائيًا كل فترة" data-title-en="Automatically change the theme at regular intervals">
-      <label for="themeAutoRotateInterval" data-ar="🔄 تغيير المظهر تلقائيًا" data-en="🔄 Auto-Change Theme" class="wtb-text">🔄 تغيير المظهر تلقائيًا</label>
+    <div class="color-setting-item" id="themeAutoRotateGroup" data-stab="look" title="تغيير المظهر تلقائيًا كل فترة" data-title-en="Automatically change the theme at regular intervals"><span class="st-ic"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4.5V9h-4.5"/></svg></span>
+      <label for="themeAutoRotateInterval" data-ar="تغيير المظهر تلقائيًا" data-en="Auto-Change Theme" class="wtb-text">تغيير المظهر تلقائيًا</label>
       <select id="themeAutoRotateInterval" class="responsive-select" onchange="changeThemeAutoRotate()">
         <option value="0" data-ar="⛔ إيقاف" data-en="⛔ Off">⛔ إيقاف</option>
         <option value="60000" data-ar="⏱️ كل دقيقة" data-en="⏱️ Every minute">⏱️ كل دقيقة</option>
@@ -5474,8 +5476,9 @@ setTimeout(autoScaleVerseFont, 100);
         <option value="10800000" data-ar="⏱️ كل 3 ساعات" data-en="⏱️ Every 3 hours">⏱️ كل 3 ساعات</option>
       </select>
     </div>
-    <div class="color-setting-item" id="themeDimGroup" data-stab="look" title="تعتيم خلفيات الصور والفيديو لتوضيح النصوص / Darken photo & video backgrounds">
-      <label for="themeDimSlider" data-ar="🌗 درجة التعتيم" data-en="🌗 Dim Level">🌗 درجة التعتيم</label>
+<div class="st-bhead" data-bh="fx" data-stab="look" data-ar="المؤثرات والبيانات" data-en="Effects &amp; Data">المؤثرات والبيانات</div>
+    <div class="color-setting-item" id="themeDimGroup" data-stab="look" title="تعتيم خلفيات الصور والفيديو لتوضيح النصوص / Darken photo & video backgrounds"><span class="st-ic"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7.5"/><path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor" stroke="none"/></svg></span>
+      <label for="themeDimSlider" data-ar="درجة التعتيم" data-en="Dim Level">درجة التعتيم</label>
       <div style="display:flex;align-items:center;gap:10px;width:100%;">
         <input type="range" id="themeDimSlider" min="0" max="85" step="5" value="0" style="flex:1;min-width:0;cursor:pointer;" oninput="setThemeDim(this.value)">
         <span id="themeDimValue" style="min-width:42px;text-align:center;font-weight:700;">0%</span>
@@ -5527,15 +5530,15 @@ setTimeout(autoScaleVerseFont, 100);
       <input type="checkbox" id="floatPlayBtnToggle" class="wtb-switch" onchange="toggleFloatPlayBtnSetting()">
     </div>
     <script>(function(){var _cb=document.getElementById('floatPlayBtnToggle');if(_cb){_cb.checked=(localStorage.getItem('showTogglePlayBtn')==='true');}})();</script>
-    <div class="color-setting-item" id="videoSaverGroup" data-stab="look" title="توفير البيانات: صورة ثابتة بدل فيديو الثيم / Data Saver: a still image instead of the video theme">
-      <label for="videoSaverSelect" data-ar="📶 توفير البيانات" data-en="📶 Data Saver">📶 توفير البيانات</label>
+    <div class="color-setting-item" id="videoSaverGroup" data-stab="look" title="توفير البيانات: صورة ثابتة بدل فيديو الثيم / Data Saver: a still image instead of the video theme"><span class="st-ic"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.5a13 13 0 0 1 17 0"/><path d="M6.8 12.8a8.5 8.5 0 0 1 10.4 0"/><path d="M10 16a4 4 0 0 1 4 0"/><circle cx="12" cy="19" r="1.1" fill="currentColor" stroke="none"/></svg></span>
+      <label for="videoSaverSelect" data-ar="توفير البيانات" data-en="Data Saver">توفير البيانات</label>
       <select id="videoSaverSelect" class="responsive-select" onchange="setVideoSaverMode(this.value)">
         <option value="auto" data-ar="تلقائي (حسب الجهاز والشبكة)" data-en="Auto (device &amp; network)">تلقائي (حسب الجهاز والشبكة)</option>
         <option value="on" data-ar="مفعّل دائمًا (صورة بدل الفيديو)" data-en="Always on (image instead of video)">مفعّل دائمًا (صورة بدل الفيديو)</option>
         <option value="off" data-ar="متوقف (الفيديو دائمًا)" data-en="Off (video always)">متوقف (الفيديو دائمًا)</option>
       </select>
     </div>
-    <div id="settings-glassblur-item" data-stab="look" class="welcome-toggle-btn" style="gap:7px;"
+    <div id="settings-glassblur-item" data-stab="look" class="welcome-toggle-btn" style="gap:7px;"<span class="st-ic"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7" stroke-dasharray="2.5 3.5"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/></svg></span>
          title="تمويه خلفية الأزرار في الثيم الزجاجي. إيقافه يجعل السكرول أخف وأنعم / Blur behind buttons in the glass theme. Turning it off makes scrolling lighter and smoother">
       <label for="glassBlurToggle" class="wtb-text" data-ar="تمويه الأزرار الزجاجي" data-en="Glass blur on buttons">تمويه الأزرار الزجاجي</label>
       <input type="checkbox" id="glassBlurToggle" class="wtb-switch" onchange="toggleGlassBlurSetting()">
@@ -5558,8 +5561,8 @@ setTimeout(autoScaleVerseFont, 100);
       <input type="checkbox" id="alarmPauseAdhanToggle" class="wtb-switch" onchange="try{localStorage.setItem('alarmPauseOnAdhan', this.checked ? 'true' : 'false');}catch(e){}">
     </div>
     <script>(function(){var _cb=document.getElementById('alarmPauseAdhanToggle');if(_cb){try{_cb.checked=(localStorage.getItem('alarmPauseOnAdhan')!=='false');}catch(e){_cb.checked=true;}}})();</script>
-    <div id="settings-autodark-item" data-stab="look" class="welcome-toggle-btn" style="gap:7px;">
-      <label for="autoDarkModeToggle" class="wtb-text wtb-click" data-en="🌙 Auto dark mode" data-ar="🌙 الوضع الداكن التلقائي">🌙 الوضع الداكن التلقائي</label><span class="lbl-tip-btn" role="button" tabindex="0" aria-expanded="false" aria-label="info">i</span>
+    <div id="settings-autodark-item" data-stab="look" class="welcome-toggle-btn" style="gap:7px;"><span class="st-ic"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.2 8.2 0 1 1 10.5 4a6.4 6.4 0 0 0 9.5 10.5z"/></svg></span>
+      <label for="autoDarkModeToggle" class="wtb-text wtb-click" data-en="Auto dark mode" data-ar="الوضع الداكن التلقائي">الوضع الداكن التلقائي</label><span class="lbl-tip-btn" role="button" tabindex="0" aria-expanded="false" aria-label="info">i</span>
       <input type="checkbox" id="autoDarkModeToggle" class="wtb-switch" onchange="toggleAutoDarkModeSetting()">
     </div>
     <script>(function(){var _cb=document.getElementById('autoDarkModeToggle');if(_cb){_cb.checked=(localStorage.getItem('autoDarkModeEnabled')==='true');}})();</script>
@@ -5608,7 +5611,7 @@ setTimeout(autoScaleVerseFont, 100);
     <script>(function(){var _cb=document.getElementById('welcomeFallbackToggle');if(_cb){_cb.checked=(localStorage.getItem('welcomeAutoFallback')!=='false');}})();</script>
     <div class="gset-head" id="gset-h-wcolor" role="heading" aria-level="3"><span class="stab-i18n" data-ar="ألوان الشاشة الترحيبية وخلفيتها" data-en="Welcome Colors &amp; Background">ألوان الشاشة الترحيبية وخلفيتها</span></div>
     <div id="settings-wscolormode-item" data-stab="welcome" class="color-setting-item">
-      <label for="wsColorMode" id="wsColorModeLabel" data-ar="🎨 ألوان الشاشة الترحيبية" data-en="🎨 Welcome screen colors">🎨 ألوان الشاشة الترحيبية</label>
+      <label for="wsColorMode" id="wsColorModeLabel" data-ar="🎨 ألوان الشاشة الترحيبية" data-en="🎨 Welcome screen colors">ألوان الشاشة الترحيبية</label>
       <select id="wsColorMode" class="responsive-select">
         <option value="independent" data-ar="مستقلة (الافتراضي)" data-en="Independent (default)">مستقلة (الافتراضي)</option>
         <option value="tint" data-ar="الترحيبية تتبع ثيم الموقع" data-en="Welcome follows site theme">الترحيبية تتبع ثيم الموقع</option>
@@ -6710,7 +6713,7 @@ setTimeout(autoScaleVerseFont, 100);
       </div>
       <div style="display:flex;align-items:center;gap:6px;">
         <label data-ar="🌙 المساء" data-en="🌙 Evening"
-          style="font-size:13px;color:var(--theme-c3);white-space:nowrap;">🌙 المساء</label>
+          style="font-size:13px;color:var(--theme-c3);white-space:nowrap;">المساء</label>
         <input type="time" id="notif-evening-time" value="18:00"
           style="padding:4px 8px;border-radius:8px;border:1.5px solid rgba(var(--theme-c1-rgb),0.35);font-size:13px;font-family:'Cairo',Arial,sans-serif;background:#fff;color:var(--theme-c4);">
       </div>
