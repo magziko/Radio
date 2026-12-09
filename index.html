@@ -5220,8 +5220,9 @@ setTimeout(autoScaleVerseFont, 100);
       var col=(/color:\s*(#[0-9a-f]{6})/i.exec(style.replace(/background-color:[^;]*;?/i,''))||[])[1]||'#fff';
       var live=window.SITE_THEMES&&window.SITE_THEMES[o.value];
       var vurl=(live&&live.video)||MEDIA_VID[o.value]||'',iurl=MEDIA_IMG[o.value]||'';
+      var purl=(live&&live.poster)||'';
       var isPhoto=!!iurl||!!(window.PHOTO_SHOWCASE_THEMES&&window.PHOTO_SHOWCASE_THEMES.indexOf(o.value)!==-1);
-      items.push({v:o.value,g:g,e:p.e,n:p.n,c:hexOf(o),col:col,vurl:vurl,iurl:iurl,
+      items.push({v:o.value,g:g,e:p.e,n:p.n,c:hexOf(o),col:col,vurl:vurl,iurl:iurl,purl:purl,
         type:vurl?'video':(isPhoto?'photo':'color'),
         s:((o.getAttribute('data-ar')||'')+' '+(o.getAttribute('data-en')||'')+' '+o.value+' '+o.textContent).toLowerCase()});
     }
@@ -5243,7 +5244,9 @@ setTimeout(autoScaleVerseFont, 100);
       th.style.backgroundImage='linear-gradient(135deg,'+it.c+','+mix(it.c,0.35)+')';th.style.color=it.col;
       th.innerHTML='<b></b><i></i><i></i><em></em>';th.lastChild.textContent=it.e;
       var img=it.iurl||(it.type==='photo'?cssBg(it.v):'');
-      if(it.vurl){th.setAttribute('data-vid',it.vurl);th.classList.add('st-media','st-video');}
+      var _vtB = (typeof __videoThemesBlocked === 'function') && __videoThemesBlocked();
+      if(it.vurl && _vtB && it.purl){th.setAttribute('data-img',it.purl);th.classList.add('st-media');}
+      else if(it.vurl){th.setAttribute('data-vid',it.vurl);th.classList.add('st-media','st-video');}
       else if(img){th.setAttribute('data-img',img);th.classList.add('st-media');}
       var nm=document.createElement('span');nm.className='ws-opt-name';nm.textContent=it.n;
       var st=document.createElement('span');st.className='st-fav';st.setAttribute('role','button');
@@ -28523,29 +28526,29 @@ var SITE_THEMES = {
   'coastal-blue-view': { btn: '#5C9AC4', cls: 'theme-coastal-blue-view' },
   'sunset-ocean-clouds': { btn: '#C97A6B', cls: 'theme-sunset-ocean-clouds' },
   'milky-way-night': { btn: '#6B5C9A', cls: 'theme-milky-way-night' },
-  'video-1': { btn: '#C9A227', cls: 'theme-video-1', video: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@main/vid/1.mp4' },
-  'video-2': { btn: '#2E8CA8', cls: 'theme-video-2', video: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@main/vid/2.mp4' },
-  'video-3': { btn: '#3E8C4A', cls: 'theme-video-3', video: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@main/vid/3.mp4' },
-  'video-4': { btn: '#7B5CA8', cls: 'theme-video-4', video: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@main/vid/4.mp4' },
-  'video-5': { btn: '#C4573E', cls: 'theme-video-5', video: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@main/vid/5.mp4' },
-  'video-6': { btn: '#3E7AC4', cls: 'theme-video-6', video: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@main/vid/6.mp4' },
-  'video-7': { btn: '#C48A2E', cls: 'theme-video-7', video: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@main/vid/7.mp4' },
-  'video-8': { btn: '#2EA894', cls: 'theme-video-8', video: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@main/vid/8.mp4' },
-  'video-9': { btn: '#A83E6B', cls: 'theme-video-9', video: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@main/vid/9.mp4' },
-  'video-10': { btn: '#5C6B7B', cls: 'theme-video-10', video: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@main/vid/10.mp4' },
-  'video-11': { btn: '#D4A02E', cls: 'theme-video-11', video: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@main/vid/11.mp4' },
-  'video-12': { btn: '#2E6BA8', cls: 'theme-video-12', video: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@main/vid/12.mp4' },
-  'video-13': { btn: '#4A9E5C', cls: 'theme-video-13', video: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@main/vid/13.mp4' },
-  'video-14': { btn: '#B03E5C', cls: 'theme-video-14', video: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@main/vid/14.mp4' },
-  'video-15': { btn: '#6B8C3E', cls: 'theme-video-15', video: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@main/vid/15.mp4' },
-  'video-16': { btn: '#8C5CA8', cls: 'theme-video-16', video: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@main/vid/16.mp4' },
-  'video-17': { btn: '#3EA8D4', cls: 'theme-video-17', video: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@main/i%20v/1.mp4' },
-  'video-18': { btn: '#C46B2E', cls: 'theme-video-18', video: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@main/i%20v/2.mp4' },
-  'video-19': { btn: '#5C9E4A', cls: 'theme-video-19', video: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@main/i%20v/3.mp4' },
-  'video-20': { btn: '#9E3E7B', cls: 'theme-video-20', video: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@main/i%20v/4.mp4' },
-  'video-21': { btn: '#8C7B3E', cls: 'theme-video-21', video: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@main/i%20v/5.mp4' },
-  'video-22': { btn: '#4A6B9E', cls: 'theme-video-22', video: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@main/i%20v/6.mp4' },
-  'video-23': { btn: '#B0542E', cls: 'theme-video-23', video: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@main/i%20v/7.mp4' },
+  'video-1': { btn: '#C9A227', cls: 'theme-video-1', video: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@main/vid/1.mp4', poster: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@e4653b4/poster/1.jpg' },
+  'video-2': { btn: '#2E8CA8', cls: 'theme-video-2', video: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@main/vid/2.mp4', poster: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@e4653b4/poster/2.jpg' },
+  'video-3': { btn: '#3E8C4A', cls: 'theme-video-3', video: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@main/vid/3.mp4', poster: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@e4653b4/poster/3.jpg' },
+  'video-4': { btn: '#7B5CA8', cls: 'theme-video-4', video: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@main/vid/4.mp4', poster: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@e4653b4/poster/4.jpg' },
+  'video-5': { btn: '#C4573E', cls: 'theme-video-5', video: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@main/vid/5.mp4', poster: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@e4653b4/poster/5.jpg' },
+  'video-6': { btn: '#3E7AC4', cls: 'theme-video-6', video: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@main/vid/6.mp4', poster: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@e4653b4/poster/6.jpg' },
+  'video-7': { btn: '#C48A2E', cls: 'theme-video-7', video: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@main/vid/7.mp4', poster: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@e4653b4/poster/7.jpg' },
+  'video-8': { btn: '#2EA894', cls: 'theme-video-8', video: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@main/vid/8.mp4', poster: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@e4653b4/poster/8.jpg' },
+  'video-9': { btn: '#A83E6B', cls: 'theme-video-9', video: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@main/vid/9.mp4', poster: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@e4653b4/poster/9.jpg' },
+  'video-10': { btn: '#5C6B7B', cls: 'theme-video-10', video: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@main/vid/10.mp4', poster: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@e4653b4/poster/10.jpg' },
+  'video-11': { btn: '#D4A02E', cls: 'theme-video-11', video: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@main/vid/11.mp4', poster: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@e4653b4/poster/11.jpg' },
+  'video-12': { btn: '#2E6BA8', cls: 'theme-video-12', video: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@main/vid/12.mp4', poster: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@e4653b4/poster/12.jpg' },
+  'video-13': { btn: '#4A9E5C', cls: 'theme-video-13', video: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@main/vid/13.mp4', poster: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@e4653b4/poster/13.jpg' },
+  'video-14': { btn: '#B03E5C', cls: 'theme-video-14', video: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@main/vid/14.mp4', poster: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@e4653b4/poster/14.jpg' },
+  'video-15': { btn: '#6B8C3E', cls: 'theme-video-15', video: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@main/vid/15.mp4', poster: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@e4653b4/poster/15.jpg' },
+  'video-16': { btn: '#8C5CA8', cls: 'theme-video-16', video: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@main/vid/16.mp4', poster: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@e4653b4/poster/16.jpg' },
+  'video-17': { btn: '#3EA8D4', cls: 'theme-video-17', video: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@main/i%20v/1.mp4', poster: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@e4653b4/poster/17.jpg' },
+  'video-18': { btn: '#C46B2E', cls: 'theme-video-18', video: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@main/i%20v/2.mp4', poster: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@e4653b4/poster/18.jpg' },
+  'video-19': { btn: '#5C9E4A', cls: 'theme-video-19', video: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@main/i%20v/3.mp4', poster: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@e4653b4/poster/19.jpg' },
+  'video-20': { btn: '#9E3E7B', cls: 'theme-video-20', video: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@main/i%20v/4.mp4', poster: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@e4653b4/poster/20.jpg' },
+  'video-21': { btn: '#8C7B3E', cls: 'theme-video-21', video: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@main/i%20v/5.mp4', poster: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@e4653b4/poster/21.jpg' },
+  'video-22': { btn: '#4A6B9E', cls: 'theme-video-22', video: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@main/i%20v/6.mp4', poster: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@e4653b4/poster/22.jpg' },
+  'video-23': { btn: '#B0542E', cls: 'theme-video-23', video: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@main/i%20v/7.mp4', poster: 'https://cdn.jsdelivr.net/gh/magziko/Radio-media@e4653b4/poster/23.jpg' },
 };
 var SITE_THEME_CLASSES = ['theme-sky', 'theme-emerald', 'theme-amber', 'theme-slate', 'theme-lavender', 'theme-teal', 'theme-rose', 'theme-terracotta', 'theme-ruby', 'theme-indigo', 'theme-olive', 'theme-coral', 'theme-turquoise', 'theme-burgundy', 'theme-mustard', 'theme-charcoal', 'theme-palestine', 'theme-egypt', 'theme-saudi', 'theme-sunset-desert', 'theme-deep-ocean', 'theme-ottoman-gold', 'theme-ramadan-nights', 'theme-copper-bronze', 'theme-deep-forest', 'theme-rose-gold', 'theme-mint', 'theme-navy', 'theme-plum', 'theme-sunny', 'theme-silver', 'theme-vivid-orange', 'theme-royal-emerald', 'theme-soft-pink', 'theme-glacier-cyan', 'theme-coffee-brown', 'theme-warm-sand', 'theme-aubergine', 'theme-jade', 'theme-crimson', 'theme-deep-cerulean', 'theme-autumn-maple', 'theme-onyx-black', 'theme-citrus-lime', 'theme-classic-beige', 'theme-cobalt', 'theme-soft-gold', 'theme-moss', 'theme-snow-white', 'theme-aurora', 'theme-ocean-sunset', 'theme-berry-bliss', 'theme-golden-dusk', 'theme-northern-pine', 'theme-makkah-dawn', 'theme-madinah-night', 'theme-peach-blush', 'theme-neon-cyber', 'theme-frost-peak', 'theme-sapphire-dusk', 'theme-rosewood-ember', 'theme-emerald-horizon', 'theme-midnight-violet', 'theme-coral-reef', 'theme-volcanic-ash', 'theme-lagoon-breeze', 'theme-cherry-blossom', 'theme-desert-mirage', 'theme-cosmic-nebula', 'theme-twilight-mint', 'theme-tropical-beach', 'theme-clear-shore', 'theme-beach-sunset', 'theme-tropical-island', 'theme-coral-reef-world', 'theme-heart-of-nature', 'theme-forest-waterfall', 'theme-rocky-shore', 'theme-sunny-meadow', 'theme-kyoto-night', 'theme-golden-sunset-field', 'theme-masjid-al-haram', 'theme-nabawi-dusk', 'theme-dome-of-rock', 'theme-kaaba', 'theme-nabawi-day', 'theme-al-quds', 'theme-nabawi-courtyard', 'theme-golden-quds', 'theme-islamic-mosaic', 'theme-prophetic-calligraphy', 'theme-nabawi-umbrellas', 'theme-night-quran', 'theme-emerald-cover', 'theme-green-dome', 'theme-mosque-arches', 'theme-blue-dome-ceiling', 'theme-verses-of-light', 'theme-madinah-nights', 'theme-minaret-sunset', 'theme-mosque-tranquility', 'theme-dome-and-roses', 'theme-dome-ornament', 'theme-cairo-minarets', 'theme-golden-mosque-hall', 'theme-istanbul-sunset', 'theme-quran-light', 'theme-islamic-photo-1', 'theme-islamic-photo-2', 'theme-islamic-photo-3', 'theme-misty-lake-dawn', 'theme-amber-lake-sunset', 'theme-sea-of-clouds', 'theme-misty-mountain-lake', 'theme-layered-mountains', 'theme-golden-ridge-sunrise', 'theme-dusty-mountain-dusk', 'theme-amber-mountain-lake', 'theme-lavender-lake-sunset', 'theme-palm-beach-sunset', 'theme-wildflower-highlands', 'theme-coastal-palm-sunset', 'theme-crashing-waves', 'theme-northern-lights', 'theme-poppy-field-sunset', 'theme-blossom-garden', 'theme-canyon-waterfall', 'theme-meadow-sunset-clouds', 'theme-clouds-and-sky', 'theme-limestone-lagoon', 'theme-rocky-cove-mist', 'theme-lone-tree-twilight', 'theme-sunlit-forest-path', 'theme-autumn-forest', 'theme-sunrays-forest', 'theme-forest-light-trail', 'theme-moonlit-sky', 'theme-coastal-blue-view', 'theme-sunset-ocean-clouds', 'theme-milky-way-night', 'theme-video-1', 'theme-video-2', 'theme-video-3', 'theme-video-4', 'theme-video-5', 'theme-video-6', 'theme-video-7', 'theme-video-8', 'theme-video-9', 'theme-video-10', 'theme-video-11', 'theme-video-12', 'theme-video-13', 'theme-video-14', 'theme-video-15', 'theme-video-16', 'theme-video-17', 'theme-video-18', 'theme-video-19', 'theme-video-20', 'theme-video-21', 'theme-video-22', 'theme-video-23', 'theme-adhkar-morning', 'theme-adhkar-evening'];
 
@@ -28598,6 +28601,64 @@ function setThemeDim(v) {
   if (lbl) lbl.textContent = n + '%';
 })();
 
+/* ── ثيمات الفيديو: كشف الجهاز القديم/الضعيف ───────────────────────────────
+   الهدف الأساسي سرعة اللمس والسكرول: على الجهاز الضعيف بنعرض صورة ثابتة (poster)
+   مكان الفيديو — مفيش تحميل mp4، مفيش decode مستمر، مفيش compositing متحرك.
+   الثيمات نفسها بتفضل ظاهرة في القايمة وبتتختار عادي، والفرق إن الخلفية صورة.
+   الكشف بيتحسب مرة واحدة وبيتخزن في window.__vtBlockedCache (للاختبار: امحيها). */
+function __videoThemesBlocked() {
+  if (typeof window.__vtBlockedCache !== 'undefined') return window.__vtBlockedCache;
+  var blocked = false, why = '';
+  try {
+    if (document.documentElement.classList.contains('low-power-device')) { blocked = true; why = 'low-power-device'; }
+    var dm = navigator.deviceMemory;
+    if (!blocked && typeof dm === 'number' && dm <= 2) { blocked = true; why = 'deviceMemory<=2'; }
+    var hc = navigator.hardwareConcurrency;
+    if (!blocked && typeof hc === 'number' && hc <= 2) { blocked = true; why = 'cores<=2'; }
+    if (!blocked) {
+      try {
+        var _tv = document.createElement('video');
+        var _can = _tv.canPlayType ? _tv.canPlayType('video/mp4; codecs="avc1.42E01E"') : '';
+        if (!_can) { blocked = true; why = 'no-h264'; }
+      } catch (e2) {}
+    }
+    if (!blocked && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { blocked = true; why = 'reduced-motion'; }
+    if (!blocked) {
+      var c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      if (c && (c.saveData || /^(slow-2g|2g|3g)$/.test(c.effectiveType || ''))) { blocked = true; why = 'slow-net'; }
+    }
+  } catch (e) {}
+  window.__vtBlockedCache = blocked;
+  window.__vtBlockedWhy = why;
+  return blocked;
+}
+window.__videoThemesBlocked = __videoThemesBlocked;
+
+/* الصورة الثابتة بترسم على نفس طبقة الفيديو (#bgThemeVideoOverlay) بنفس الـ z-index،
+   فهي طبقة ثابتة بتترسم مرة واحدة — أرخص من background-attachment: fixed على الموبايل. */
+function __applyThemePoster(preset) {
+  var poster = preset && preset.poster;
+  var ov = document.getElementById('bgThemeVideoOverlay');
+  if (!poster || !ov) return;
+  ov.style.backgroundImage = "linear-gradient(rgba(255,255,255,0.35), rgba(255,255,255,0.35)), url('" + poster + "')";
+  ov.style.backgroundSize = 'cover';
+  ov.style.backgroundPosition = 'center center';
+  ov.style.backgroundRepeat = 'no-repeat';
+  ov.style.display = 'block';
+  document.body.classList.add('theme-poster-fallback');
+}
+function __clearThemePoster() {
+  if (!document.body.classList.contains('theme-poster-fallback')) return;
+  document.body.classList.remove('theme-poster-fallback');
+  var ov = document.getElementById('bgThemeVideoOverlay');
+  if (ov) {
+    ov.style.backgroundImage = '';
+    ov.style.backgroundSize = '';
+    ov.style.backgroundPosition = '';
+    ov.style.backgroundRepeat = '';
+  }
+}
+
 function applySiteTheme(theme, save) {
   if (save === undefined) save = true;
   if (!theme) return;
@@ -28609,6 +28670,7 @@ function applySiteTheme(theme, save) {
   var _scrollYBeforeTheme = window.scrollY;
 
   document.body.classList.remove.apply(document.body.classList, SITE_THEME_CLASSES);
+  try { __clearThemePoster(); } catch (e) {}
 
   var activePreset = null;
   var isMediaTheme = false;
@@ -28637,14 +28699,24 @@ function applySiteTheme(theme, save) {
     var bgVideoOverlay = document.getElementById('bgThemeVideoOverlay');
     if (bgVideo && bgVideoOverlay) {
       if (activePreset && activePreset.video) {
-        if (bgVideo.getAttribute('data-current-src') !== activePreset.video) {
-          bgVideo.setAttribute('data-current-src', activePreset.video);
-          bgVideo.src = activePreset.video;
+        if (__videoThemesBlocked()) {
+          /* جهاز قديم/ضعيف: صورة ثابتة مكان الفيديو — مفيش طلب mp4 خالص */
+          try { bgVideo.pause(); } catch (e) {}
+          bgVideo.removeAttribute('src');
+          bgVideo.removeAttribute('data-current-src');
+          bgVideo.style.display = 'none';
+          bgVideoOverlay.style.display = 'none';
+          __applyThemePoster(activePreset);
+        } else {
+          if (bgVideo.getAttribute('data-current-src') !== activePreset.video) {
+            bgVideo.setAttribute('data-current-src', activePreset.video);
+            bgVideo.src = activePreset.video;
+          }
+          bgVideo.style.display = 'block';
+          bgVideoOverlay.style.display = 'block';
+          var playPromise = bgVideo.play();
+          if (playPromise && playPromise.catch) playPromise.catch(function(){});
         }
-        bgVideo.style.display = 'block';
-        bgVideoOverlay.style.display = 'block';
-        var playPromise = bgVideo.play();
-        if (playPromise && playPromise.catch) playPromise.catch(function(){});
       } else {
         bgVideo.style.display = 'none';
         bgVideoOverlay.style.display = 'none';
