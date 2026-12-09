@@ -28812,10 +28812,47 @@ function applySiteTheme(theme, save) {
   });
 }
 
+var _vtToastShown = false;
+function showVtBlockedToast(msg){
+  var el=document.createElement('div');
+  el.id='vtBlockedToast';
+  el.textContent=msg;
+  el.setAttribute('role','status');
+  el.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:99999;max-width:min(92vw,520px);padding:12px 16px;border-radius:14px;background:rgba(20,24,28,0.94);color:#fff;font-size:13px;line-height:1.5;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,0.35);cursor:pointer;opacity:0;transition:opacity .18s ease';
+  document.body.appendChild(el);
+  requestAnimationFrame(function(){ el.style.opacity='1'; });
+  var hide=function(){ el.style.opacity='0'; setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); },220); };
+  var t=setTimeout(hide,4000);
+  el.addEventListener('click',function(){ clearTimeout(t); hide(); });
+}
+function maybeVideoBlockedToast(theme){
+  if(_vtToastShown) return;
+  var t = (typeof SITE_THEMES!=='undefined') ? SITE_THEMES[theme] : null;
+  if(!t || !t.video) return;
+  var blocked=false;
+  try { blocked = (typeof __videoThemesBlocked==='function') && __videoThemesBlocked(); } catch(e){ blocked=false; }
+  if(!blocked) return;
+  var why = window.__vtBlockedWhy || '';
+  var ar = (typeof isArabic!=='undefined') ? !!isArabic : ((document.documentElement.lang||'ar').toLowerCase().indexOf('ar')===0);
+  var msg;
+  if(why==='user-on'){
+    msg = ar ? 'تم إيقاف الفيديو من إعداداتك، فتم عرض صورة بدلًا منه.'
+             : 'Video is turned off in your settings, so an image is shown instead.';
+  } else if(why==='slow-net'){
+    msg = ar ? 'الإنترنت بطيء حاليًا، فتم عرض صورة بدلًا من الفيديو. يمكنك تشغيل الفيديو من إعدادات توفير البيانات.'
+             : 'Your connection is slow, so an image is shown instead of the video. You can turn video on in Data Saver settings.';
+  } else {
+    msg = ar ? 'جهازك غير مناسب لتشغيل الفيديو، فتم عرض صورة بدلًا منه.'
+             : "Your device can't play the video smoothly, so an image is shown instead.";
+  }
+  _vtToastShown = true;
+  showVtBlockedToast(msg);
+}
 function changeSiteTheme() {
   cancelThemeShowcase();
   var theme = document.getElementById('siteTheme').value;
   applySiteTheme(theme);
+  try { maybeVideoBlockedToast(theme); } catch (e) {}
 }
 
 var themeAutoRotateTimer = null;
