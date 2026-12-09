@@ -22313,3 +22313,126 @@ body.theme-kaaba-corner-mizab {
   background-attachment: fixed !important;
   background-repeat: no-repeat !important;
 }
+
+body.theme-kaaba-full-overhead {
+  --theme-c1: #BC912F; --theme-c1-rgb: 188,145,47;
+  --theme-c2: #67511E; --theme-c2-rgb: 103,81,30;
+  --theme-c3: #8E7029; --theme-c3-rgb: 142,112,41;
+  --theme-c4: #2F2713; --theme-c4-rgb: 47,39,19;
+  --theme-g1: #BC912F; --theme-g1-rgb: 188,145,47;
+  --theme-g2: #2F2713; --theme-g2-rgb: 47,39,19;
+  --theme-bg: #EAE7E1;
+  background-image: linear-gradient(rgba(255,255,255,0.35), rgba(255,255,255,0.35)), url('https://cdn.jsdelivr.net/gh/magziko/Radio-media@0540c55/islamic/isl-59.jpg') !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+}
+
+body.theme-kaaba-full-arcade {
+  --theme-c1: #BC882F; --theme-c1-rgb: 188,136,47;
+  --theme-c2: #674C1E; --theme-c2-rgb: 103,76,30;
+  --theme-c3: #8E6929; --theme-c3-rgb: 142,105,41;
+  --theme-c4: #2F2513; --theme-c4-rgb: 47,37,19;
+  --theme-g1: #BC882F; --theme-g1-rgb: 188,136,47;
+  --theme-g2: #2F2513; --theme-g2-rgb: 47,37,19;
+  --theme-bg: #EAE7E1;
+  background-image: linear-gradient(rgba(255,255,255,0.35), rgba(255,255,255,0.35)), url('https://cdn.jsdelivr.net/gh/magziko/Radio-media@0540c55/islamic/isl-60.jpg') !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+}
+
+body.theme-jabal-rahma-wide {
+  --theme-c1: #BC752F; --theme-c1-rgb: 188,117,47;
+  --theme-c2: #67421E; --theme-c2-rgb: 103,66,30;
+  --theme-c3: #8E5C29; --theme-c3-rgb: 142,92,41;
+  --theme-c4: #2F2113; --theme-c4-rgb: 47,33,19;
+  --theme-g1: #BC752F; --theme-g1-rgb: 188,117,47;
+  --theme-g2: #2F2113; --theme-g2-rgb: 47,33,19;
+  --theme-bg: #EAE6E1;
+  background-image: linear-gradient(rgba(255,255,255,0.35), rgba(255,255,255,0.35)), url('https://cdn.jsdelivr.net/gh/magziko/Radio-media@0540c55/islamic/isl-61.jpg') !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+}
+
+body.theme-nabawi-courtyard-facade {
+  --theme-c1: #BC832F; --theme-c1-rgb: 188,131,47;
+  --theme-c2: #674A1E; --theme-c2-rgb: 103,74,30;
+  --theme-c3: #8E6629; --theme-c3-rgb: 142,102,41;
+  --theme-c4: #2F2413; --theme-c4-rgb: 47,36,19;
+  --theme-g1: #BC832F; --theme-g1-rgb: 188,131,47;
+  --theme-g2: #2F2413; --theme-g2-rgb: 47,36,19;
+  --theme-bg: #EAE6E1;
+  background-image: linear-gradient(rgba(255,255,255,0.35), rgba(255,255,255,0.35)), url('https://cdn.jsdelivr.net/gh/magziko/Radio-media@0540c55/islamic/isl-62.jpg') !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+}
+
+body.theme-nabawi-sunset {
+  --theme-c1: #BC7A2F; --theme-c1-rgb: 188,122,47;
+  --theme-c2: #67451E; --theme-c2-rgb: 103,69,30;
+  --theme-c3: #8E5F29; --theme-c3-rgb: 142,95,41;
+  --theme-c4: #2F2213; --theme-c4-rgb: 47,34,19;
+  --theme-g1: #BC7A2F; --theme-g1-rgb: 188,122,47;
+  --theme-g2: #2F2213; --theme-g2-rgb: 47,34,19;
+  --theme-bg: #EAE6E1;
+  background-image: linear-gradient(rgba(255,255,255,0.35), rgba(255,255,255,0.35)), url('https://cdn.jsdelivr.net/gh/magziko/Radio-media@0540c55/islamic/isl-63.jpg') !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+}
+
+body.theme-jabal-rahma-stairs {
+  --theme-c1: #BC712F; --theme-c1-rgb: 188,113,47;
+  --theme-c2: #67401E; --theme-c2-rgb: 103,64,30;
+  --theme-c3: #8E5829; --theme-c3-rgb: 142,88,41;
+  --theme-c4: #2F2013; --theme-c4-rgb: 47,32,19;
+  --theme-g1: #BC712F; --theme-g1-rgb: 188,113,47;
+  --theme-g2: #2F2013; --theme-g2-rgb: 47,32,19;
+  --theme-bg: #EAE5E1;
+  background-image: linear-gradient(rgba(255,255,255,0.35), rgba(255,255,255,0.35)), url('https://cdn.jsdelivr.net/gh/magziko/Radio-media@0540c55/islamic/isl-64.jpg') !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+}
+
+body.theme-namirah-sunset {
+  --theme-c1: #BC962F; --theme-c1-rgb: 188,150,47;
+  --theme-c2: #67531E; --theme-c2-rgb: 103,83,30;
+  --theme-c3: #8E7329; --theme-c3-rgb: 142,115,41;
+  --theme-c4: #2F2813; --theme-c4-rgb: 47,40,19;
+  --theme-g1: #BC962F; --theme-g1-rgb: 188,150,47;
+  --theme-g2: #2F2813; --theme-g2-rgb: 47,40,19;
+  --theme-bg: #EAE7E1;
+  background-image: linear-gradient(rgba(255,255,255,0.35), rgba(255,255,255,0.35)), url('https://cdn.jsdelivr.net/gh/magziko/Radio-media@0540c55/islamic/isl-65.jpg') !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+}
+
+body.theme-nabawi-interior {
+  --theme-c1: #BC7F2F; --theme-c1-rgb: 188,127,47;
+  --theme-c2: #67471E; --theme-c2-rgb: 103,71,30;
+  --theme-c3: #8E6329; --theme-c3-rgb: 142,99,41;
+  --theme-c4: #2F2313; --theme-c4-rgb: 47,35,19;
+  --theme-g1: #BC7F2F; --theme-g1-rgb: 188,127,47;
+  --theme-g2: #2F2313; --theme-g2-rgb: 47,35,19;
+  --theme-bg: #EAE6E1;
+  background-image: linear-gradient(rgba(255,255,255,0.35), rgba(255,255,255,0.35)), url('https://cdn.jsdelivr.net/gh/magziko/Radio-media@0540c55/islamic/isl-66.jpg') !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+}
+
+#siteThemePicker .ws-opt-credit { display:block; font-size:8.5px; line-height:1.25; font-weight:600; opacity:.55; padding:0 2px; word-break:break-word; }
+body.dark-mode #siteThemePicker .ws-opt-credit { opacity:.68; }
