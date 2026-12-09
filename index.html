@@ -437,7 +437,7 @@
   <link rel="preload" href="stations.js" as="script">
   <script src="hls-support.js"></script>
   <link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="style.css?v=58">
+<link rel="stylesheet" href="style.css?v=59">
 
   <!-- PWA -->
   <link rel="manifest" href="manifest.json">
@@ -30348,6 +30348,8 @@ function _nextMultiUrlIndex(idx, len) {
 }
 
 function toggleRadio(button, event = null) {
+  window._mainPlayAllowed = true;   // الضغطة دي ضغطة مستخدم صريحة: اسمح بالتشغيل
+  window._stUserPlayAt = Date.now();
 
   var isPlaying = button.classList.contains('playing');
   var allButtons = document.querySelectorAll('.button');
@@ -31566,7 +31568,10 @@ if (currentAudioEl) {
       welcomeScreenEl.style.display !== 'none' &&
       welcomeScreenEl.style.display !== '';
 
-    if (welcomeOpen && !window._mainPlayAllowed) {
+    // استثناء: ضغطة مستخدم صريحة على محطة خلال آخر 3 ثواني — متوقفش تشغيلها
+    var _userJustClicked = window._stUserPlayAt && (Date.now() - window._stUserPlayAt) < 3000;
+    if (welcomeOpen && !window._mainPlayAllowed && !_userJustClicked) {
+      if (window.__stDbg) window.__stDbg('GUARD paused currentAudio (welcomeOpen && !_mainPlayAllowed)');
       currentAudioEl.pause();
       return;
     }
