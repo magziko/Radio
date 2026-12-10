@@ -7782,7 +7782,7 @@ var scholarsStations = [
     "station": "الشيخ وجدي غنيم",
     "ar": "الشيخ وجدي غنيم",
     "en": "Radio Sheikh Wagdi Ghoneim",
-    arch: "scholars/radio-sheikh-wagdi-ghoneim", urlCount: 308,
+    arch: "scholars/radio-sheikh-wagdi-ghoneim", urlCount: 12,
     "scholars_sub": "hidden,duat"
   },
 {
