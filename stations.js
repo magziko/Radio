@@ -7904,7 +7904,7 @@ var scholarsStations = [
     "ar": "الشيخ سمير مصطفى",
     "en": "Sheikh Samir Mostafa",
     arch: "scholars/sheikh-samir-mostafa", urlCount: 561,
-    "scholars_sub": "hidden,hadith"
+    "scholars_sub": "hidden,duat"
   },
 {
     "category": "scholars",
