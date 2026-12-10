@@ -25032,3 +25032,9 @@ body.dark-mode #settings-panel #startup-notif-toggle-btn{background:rgba(255,255
 /* ── (index.html: بلوك 14 من 14 — كان في سطر 48959, id="pnbFlagJumpStyle") ── */
 /* العلم الصغير في شريط المشغّل: لما يودّيك للعلم الكبير، بيلمّع عليه لحظة عشان تعرف إنه هو */
 #isolatedRadioWrapper.flag-glow{ box-shadow:0 0 0 4px #ce1126, 0 0 34px rgba(206,17,38,.6); }
+
+/* التبديل بين العلم وزر التحكم بالصوت على الموبايل بس (≤767px) — من 768px وطالع العلم يفضل ظاهر */
+@media (min-width: 768px){
+  body.pnb-vol-on #pnb-flag{ display: inline-block !important; animation: none !important; }
+  body.pnb-vol-on #player-vol-wrap{ display: none !important; }
+}
