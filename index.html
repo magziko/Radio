@@ -12784,9 +12784,53 @@ const moreTranslations = [{
     };
   };
 
+  /* عدد التكرار «(×N)» اللي في آخر نص الذكر: بنفصله وقت العرض بس (البيانات زي ما هي)
+     وبيتعرض في pill ذهبي في سطر لوحده تحت الذكر */
+  function spSplitDhikrCount(text) {
+    var m = /[\s]*[\(\[]?\s*[×xX]\s*([0-9٠-٩]+)\s*[\)\]]?\s*$/.exec(text || '');
+    if (!m) return { body: text || '', count: '' };
+    var body = text.slice(0, m.index).replace(/\s+$/, '');
+    if (!body) return { body: text, count: '' };
+    return { body: body, count: m[1] };
+  }
+
+  /* ستايل الـ pill بيتضاف مرة واحدة بس (مش بنلمس style.css عشان مانحتاجش نغيّر رقم ?v) */
+  function spEnsureXPillStyle() {
+    if (document.getElementById('sp-x-pill-style')) return;
+    var st = document.createElement('style');
+    st.id = 'sp-x-pill-style';
+    st.textContent = [
+      '#sp-athkar-display .sp-x-pill{display:block;width:max-content;margin:8px auto 0;padding:2px 14px;',
+      'border-radius:999px;border:1.5px solid rgba(176,132,32,.8)!important;',
+      'background:rgba(212,175,55,.16)!important;color:#8A6210!important;font-weight:700;',
+      'font-size:.95em;line-height:1.7;direction:ltr;unicode-bidi:isolate;}',
+      'body.dark-mode #sp-athkar-display .sp-x-pill,',
+      'body.media-theme-glass #sp-athkar-display .sp-x-pill{',
+      'border-color:rgba(231,194,117,.9)!important;background:rgba(231,194,117,.18)!important;',
+      'color:#F2D493!important;text-shadow:0 1px 2px rgba(0,0,0,.55);}'
+    ].join('');
+    (document.head || document.documentElement).appendChild(st);
+  }
+
+  function spRenderDhikrDisplay(text) {
+    var disp = document.getElementById('sp-athkar-display');
+    if (!disp) return;
+    var parts = spSplitDhikrCount(text);
+    disp.textContent = parts.body;
+    if (!parts.count) return;
+    spEnsureXPillStyle();
+    var pill = document.createElement('span');
+    pill.className = 'sp-x-pill';
+    pill.setAttribute('data-count', parts.count);
+    pill.textContent = '×' + parts.count;
+    disp.appendChild(pill);
+  }
+  window.spSplitDhikrCount = spSplitDhikrCount;
+  window.spRenderDhikrDisplay = spRenderDhikrDisplay;
+
   function spUpdateDhikrDisplay() {
     var disp = document.getElementById('sp-athkar-display');
-    if (disp) disp.textContent = spGetDhikr();
+    if (disp) spRenderDhikrDisplay(spGetDhikr());
     var se = document.getElementById('sp-athkar-src');
     if (se) { var t = spGetSrc(); se.textContent = t; se.style.display = t ? '' : 'none'; }
   }
@@ -22174,7 +22218,8 @@ function applyInitialLanguage() {
         var spDisp = document.getElementById('sp-athkar-display');
         if (spDisp) {
           var selOpt = spSel.options[spSel.selectedIndex];
-          spDisp.textContent = selOpt.getAttribute('data-en') || selOpt.textContent;
+          var _spTxt2 = selOpt.getAttribute('data-en') || selOpt.textContent;
+          if (window.spRenderDhikrDisplay) window.spRenderDhikrDisplay(_spTxt2); else spDisp.textContent = _spTxt2;
         }
       }
 
@@ -28017,8 +28062,9 @@ function toggleLanguage() {
     var spDisp = document.getElementById('sp-athkar-display');
     if (spDisp && spAthkarSel) {
       var selOpt = spAthkarSel.options[spAthkarSel.selectedIndex];
-      spDisp.textContent = ar ? (selOpt.getAttribute('data-ar') || selOpt.textContent) :
+      var _spTxt = ar ? (selOpt.getAttribute('data-ar') || selOpt.textContent) :
         (selOpt.getAttribute('data-en') || selOpt.textContent);
+      if (window.spRenderDhikrDisplay) window.spRenderDhikrDisplay(_spTxt); else spDisp.textContent = _spTxt;
     }
 
     if (typeof spDrawCanvas === 'function') spDrawCanvas();
