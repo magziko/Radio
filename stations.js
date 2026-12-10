@@ -7612,6 +7612,15 @@ var scholarsStations = [
     arch: "scholars/radio-sheikh-ibn-uthaymeen", urlCount: 787,
     "scholars_sub": "fiqh,tafsir"
   },
+  {
+    "category": "scholars",
+    "station": "الشيخ محمد متولى الشعراوى",
+    "ar": "الشيخ محمد متولى الشعراوى",
+    "stationText": "الشيخ محمد متولى الشعراوى <span style='font-size:0.68em;opacity:.8'>رحمه الله</span>",
+    "en": "Sheikh Muhammad Metwally Al-Sha'rawi Radio",
+    arch: "scholars/sheikh-muhammad-metwally-al-sha-rawi-radio", urlCount: 1239,
+    "scholars_sub": "hidden,tafsir"
+  },
 {
     "category": "scholars",
     "station": "الشيخ عبد الحميد كشك",
@@ -7704,15 +7713,7 @@ var scholarsStations = [
     arch: "scholars/radio-sheikh-mustafa-al-adawi", urlCount: 340,
     "scholars_sub": "tafsir,hadith"
   },
-{
-    "category": "scholars",
-    "station": "الشيخ محمد متولى الشعراوى",
-    "ar": "الشيخ محمد متولى الشعراوى",
-    "stationText": "الشيخ محمد متولى الشعراوى <span style='font-size:0.68em;opacity:.8'>رحمه الله</span>",
-    "en": "Sheikh Muhammad Metwally Al-Sha'rawi Radio",
-    arch: "scholars/sheikh-muhammad-metwally-al-sha-rawi-radio", urlCount: 1239,
-    "scholars_sub": "hidden,tafsir"
-  },
+
   {
     "category": "scholars",
     "station": "الشيخ عبد الرحمن الصاوي",
