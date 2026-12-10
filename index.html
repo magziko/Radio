@@ -9307,6 +9307,11 @@ window.__lazyStationRender = window.__lazyStationRender || {};
     "الشيخ جمال حامد جازية": 1961
   };
   // ترتيب ثابت داخل سنة الميلاد الواحدة، بقرار صاحب الموقع: جازية يجي جنب النقيب في نفس المكان.
+  // تثبيت موضع كارت بعد كارت معيّن بالاسم، بغض النظر عن سنة الميلاد أو عدد الروابط.
+  // بطلب صاحب الموقع (١٠ ديسمبر ٢٠٢٦): الشعراوي بعد ابن عثيمين في فلتر المفسرين.
+  var SCHOLAR_AFTER = {
+    "الشيخ محمد متولى الشعراوى": "الشيخ ابن عثيمين"
+  };
   var SCHOLAR_PIN = {
     "الشيخ جمال حامد جازية": 1,
     "الشيخ أحمد النقيب": 2,
@@ -9341,6 +9346,20 @@ window.__lazyStationRender = window.__lazyStationRender || {};
         var d = _material(b.s) - _material(a.s);
         if (d) return d;
         return a.i - b.i;
+      });
+      // تعديل موضع: أي كارت ليه SCHOLAR_AFTER بيتشال ويتحط فورًا بعد الكارت المطلوب
+      Object.keys(SCHOLAR_AFTER).forEach(function(moverName) {
+        var anchorName = SCHOLAR_AFTER[moverName];
+        var mi = -1;
+        for (var x = 0; x < _order.length; x++) { if (_order[x].s.station === moverName) { mi = x; break; } }
+        if (mi < 0) return;
+        var anchorAt = -1;
+        for (var y = 0; y < _order.length; y++) { if (_order[y].s.station === anchorName) { anchorAt = y; break; } }
+        if (anchorAt < 0 || mi === anchorAt + 1) return;
+        var moved = _order.splice(mi, 1)[0];
+        var anchorAt2 = -1;
+        for (var z = 0; z < _order.length; z++) { if (_order[z].s.station === anchorName) { anchorAt2 = z; break; } }
+        if (anchorAt2 >= 0) _order.splice(anchorAt2 + 1, 0, moved);
       });
       for (var k = 0; k < _order.length; k++) scholarsStations[k] = _order[k].s;
     }
