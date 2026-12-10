@@ -1,0 +1,1 @@
+(function(){var _cb=document.getElementById("randomSeekToggle");if(_cb){_cb.checked=localStorage.getItem("randomSeekEnabled")!=="false"}})();

@@ -1,0 +1,1 @@
+(function(){var _cb=document.getElementById("fullRandomUrlToggle");if(_cb){_cb.checked=localStorage.getItem("fullRandomUrlEnabled")==="true"}})();

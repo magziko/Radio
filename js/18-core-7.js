@@ -1,0 +1,1 @@
+(function(){var _cb=document.getElementById("glassBlurToggle");if(_cb){_cb.checked=localStorage.getItem("glassBlurButtons")!=="false"}})();

@@ -1,0 +1,1 @@
+(function(){var _cb=document.getElementById("alarmPauseAdhanToggle");if(_cb){try{_cb.checked=localStorage.getItem("alarmPauseOnAdhan")!=="false"}catch(e){_cb.checked=true}}})();

@@ -1,0 +1,1 @@
+var _cseLoaded=false;window._loadCseSearchOnce=function(){if(_cseLoaded)return;_cseLoaded=true;var s=document.createElement("script");s.src="https://cse.google.com/cse.js?cx=e3e1833506ae646ca"+(isArabic?"":"&hl=en");document.body.appendChild(s)};

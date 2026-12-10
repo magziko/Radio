@@ -1,0 +1,1 @@
+(function(){var _cb=document.getElementById("buttonsFlagToggle");if(_cb){_cb.checked=localStorage.getItem("buttonsFlagHidden")!=="true"}})();
