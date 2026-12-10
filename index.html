@@ -37277,9 +37277,18 @@ function _buildDhikrShareCard(dhikrText, progress, meta) {
     var metaH = metaLines.length * META_LH;
     if (metaH) maxTextHeight = Math.min(maxTextHeight, H - 600 - 2 * META_GAP - 2 * metaH - (progress ? 232 : 0));
 
+    /* عدد التكرار «(×N)» اللي مكتوب في آخر نص الذكر: بنفصله وقت الرسم بس (البيانات
+       نفسها ما بتتغيّرش)، وبنرسمه في pill ذهبي في سطر لوحده تحت الذكر */
+    var _cntMatch = /[\s]*[\(\[]?\s*[×xX]\s*([0-9٠-٩]+)\s*[\)\]]?\s*$/.exec(dhikrText);
+    var dhikrCount = _cntMatch ? _cntMatch[1] : '';
+    var dhikrBody = dhikrCount ? dhikrText.slice(0, _cntMatch.index).replace(/\s+$/, '') : dhikrText;
+    if (!dhikrBody) { dhikrBody = dhikrText; dhikrCount = ''; }
+    var PILL_H = 92, PILL_GAP = 46;
+    if (dhikrCount) maxTextHeight -= (PILL_H + PILL_GAP);
+
     function _measureDhikrAt(size) {
       ctx.font = '700 ' + size + 'px Amiri, "Traditional Arabic", serif';
-      var ls = _wrapDhikrText(ctx, dhikrText, maxWidth);
+      var ls = _wrapDhikrText(ctx, dhikrBody, maxWidth);
       var lh = size * 1.62;
       return { lines: ls, lineHeight: lh, totalHeight: ls.length * lh };
     }
@@ -37311,6 +37320,40 @@ function _buildDhikrShareCard(dhikrText, progress, meta) {
     });
     ctx.shadowBlur = 0;
 
+    /* آخر نقطة في نص الذكر بعد ما شيلنا العدد — الشارة والمصدر بيتحركوا لتحتها */
+    var textBottom = startY + (lines.length - 1) * lineHeight + fontSize * 0.5;
+
+    /* pill العدد: خلفية ذهبية شفافة وإطار ذهبي، في سطر لوحده تحت الذكر */
+    if (dhikrCount) {
+      var pillLabel = '×' + dhikrCount;
+      ctx.save();
+      ctx.font = '700 44px Cairo, sans-serif';
+      var pillTextW = ctx.measureText(pillLabel).width;
+      var pillPadX = 54;
+      var pillW = pillTextW + pillPadX * 2;
+      var pillX = W / 2 - pillW / 2;
+      var pillY = textBottom + PILL_GAP;
+      var pillR = PILL_H / 2;
+      ctx.beginPath();
+      ctx.moveTo(pillX + pillR, pillY);
+      ctx.arcTo(pillX + pillW, pillY, pillX + pillW, pillY + PILL_H, pillR);
+      ctx.arcTo(pillX + pillW, pillY + PILL_H, pillX, pillY + PILL_H, pillR);
+      ctx.arcTo(pillX, pillY + PILL_H, pillX, pillY, pillR);
+      ctx.arcTo(pillX, pillY, pillX + pillW, pillY, pillR);
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(231,194,117,0.14)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(231,194,117,0.85)';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      ctx.fillStyle = gold;
+      ctx.textAlign = 'center';
+      ctx.direction = 'rtl';
+      ctx.fillText(pillLabel, W / 2, pillY + PILL_H / 2 + 15);
+      ctx.restore();
+      textBottom = pillY + PILL_H;
+    }
+
     // شارة التقدّم (لو اتبعتت مع الكارت — بتظهر بس لعدّاد التسبيح العائم اللي بيبعتها،
     // مش لأذكار الصباح/المساء اللي مالهاش هدف عدّ زي كده)
     if (progress && progress.hasGoal && progress.target > 0) {
@@ -37326,8 +37369,7 @@ function _buildDhikrShareCard(dhikrText, progress, meta) {
       var textW = ctx.measureText(badgeText).width;
       var badgeW = textW + badgePaddingX * 2;
       var badgeH = 76;
-      var lastLineBottom = startY + (lines.length - 1) * lineHeight + fontSize * 0.5;
-      var badgeY = Math.min(lastLineBottom + 40, H * 0.8);
+      var badgeY = Math.min(textBottom + 40, H * 0.8);
       var badgeX = W / 2 - badgeW / 2;
       var r = badgeH / 2;
 
@@ -37353,7 +37395,7 @@ function _buildDhikrShareCard(dhikrText, progress, meta) {
 
     // المصدر والدرجة تحت الذكر (وتحت شارة التقدّم لو موجودة)
     if (metaLines.length) {
-      var metaTop = startY + (lines.length - 1) * lineHeight + fontSize * 0.5;
+      var metaTop = textBottom;
       if (progress && progress.hasGoal && progress.target > 0) metaTop = badgeY + badgeH;
       ctx.save();
       ctx.shadowColor = 'rgba(0,0,0,0.45)';
