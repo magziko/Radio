@@ -7928,7 +7928,7 @@ var scholarsStations = [
     "ar": "الشيخ أمجد سمير",
     "en": "Sheikh Amjad Sameer",
     arch: "scholars/sheikh-amjad-sameer", urlCount: 603,
-    "scholars_sub": "hidden,tafsir,fiqh"
+    "scholars_sub": "hidden,duat"
   },
 {
     "category": "scholars",
