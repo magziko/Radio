@@ -11344,7 +11344,7 @@ body.media-theme-glass .sp-dd-empty { color: #ffffff; text-shadow: 0 0 2px rgba(
     }
 }
 @property --tb-prog { syntax: '<percentage>'; inherits: true; initial-value: 0%; }
-.button.has-tasbih .tasbih-box { transition: --tb-prog .25s ease; }
+/* --tb-prog is driven per-frame by _tbRunProg (js/42); no CSS transition */
 
 /* خط التارجت المتحرك أثناء مهلة قراءة الذكر (أذكار الصباح/المساء بتارجت ١):
    بيتغلّب على شكل "مكتمل" الكامل عشان الخط يزيد تدريجيًا من ٠٪ لـ ١٠٠٪ */
