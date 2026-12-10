@@ -29244,7 +29244,7 @@ var scholarsStations = [
       "https://archive.org/download/kalrashed/youhbhmwayouhbona.mp3",
       "https://archive.org/download/kalrashed/zawegooashabab.mp3"
     ],
-    "scholars_sub": "duat"
+    "scholars_sub": "hidden,duat"
   },
 {
     "category": "scholars",
@@ -30029,7 +30029,7 @@ var scholarsStations = [
       'https://archive.org/download/khotab_minbriah-sh_samir-mostafa/15_Smir_Mostafa_khotab_3ashr.mu%28%D8%A7%D9%84%D8%B9%D8%B4%D8%B1%20%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%B1%D9%83%D8%A9%29.mp3',
       'https://archive.org/download/20231226_20231226_1901/065%20%20%D9%85%D9%8F%D8%AD%D8%A7%D9%83%D9%85%D9%8E%D9%80%D9%80%D8%A9%D9%8F%20%D8%A7%D9%84%D8%A3%D9%85%D9%8A%D8%B1%D9%90%20%D8%A7%D9%84%D8%B2%D8%A7%D9%87%D9%80%D9%80%D8%AF%21.mp3',
  ],
-    "scholars_sub": "hadith"
+    "scholars_sub": "hidden,hadith"
   },
 {
     "category": "scholars",
@@ -31076,7 +31076,7 @@ var scholarsStations = [
       'https://archive.org/download/001-part-0-4e-0aa-4e-6/SC26-003%20-%20%D9%A3-%20%D8%AA%D8%B9%D8%B8%D9%8A%D9%85%20%D8%A7%D9%84%D8%A3%D9%85%D8%B1%20%D9%88%D8%A7%D9%84%D9%86%D9%87%D9%8A%20-%20%D8%AD%D8%B5%D8%A9%20%D8%AF%D9%8A%D9%86%20-%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D8%A3%D9%85%D8%AC%D8%AF%20%D8%B3%D9%85%D9%8A%D8%B1.mp3',
       'https://archive.org/download/001-part-0-4e-0aa-4e-6/SC26-004%20-%20%D9%A4-%20%D8%A7%D9%84%D9%88%D9%82%D8%AA%20-%20%D8%AD%D8%B5%D8%A9%20%D8%AF%D9%8A%D9%86%20-%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D8%A3%D9%85%D8%AC%D8%AF%20%D8%B3%D9%85%D9%8A%D8%B1.mp3',
  ],
-    "scholars_sub": "tafsir,fiqh"
+    "scholars_sub": "hidden,tafsir,fiqh"
   },
 {
     "category": "scholars",
