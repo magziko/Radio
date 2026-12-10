@@ -25123,3 +25123,32 @@ body.sp-tools-open { overflow: hidden; }
   #sp-tools-sheet.sp-open { transform: none; opacity: 1; pointer-events: auto; }
   .sp-tools-sheet-title { font-size: 15px; }
 }
+
+/* ===== المسبحة على سطح المكتب (≥768px): تصميم العمودين — نص وعداد جنب بعض ===== */
+@media (min-width: 768px) {
+  #salah-pip-section {
+    max-width: 900px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 240px;
+    grid-template-areas:
+      "head head"
+      "search counter"
+      "pick counter"
+      "dhikr counter"
+      "chips info"
+      "main main";
+    gap: 8px 20px;
+    align-items: start;
+  }
+  #salah-pip-section .sp-collapse-head { grid-area: head; }
+  #sp-search-row { grid-area: search; }
+  #salah-pip-section > .sp-athkar-search-row:not(#sp-search-row) { grid-area: pick; }
+  #sp-dhikr-card { grid-area: dhikr; margin: 0; }
+  #sp-target-row { grid-area: chips; }
+  #sp-target-chips { grid-area: chips; }
+  #salah-pip-btn { grid-area: counter; width: 190px; height: 190px; margin: 6px auto 0; align-self: center; }
+  #salah-pip-btn #salah-pip-num { font-size: 44px; }
+  #salah-pip-btn #salah-pip-hint { font-size: 11.5px; }
+  #salah-pip-info { grid-area: info; margin: 0; align-self: center; }
+  #salah-pip-section .sp-main-controls { grid-area: main; }
+}
