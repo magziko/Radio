@@ -1054,6 +1054,7 @@ audio {
     
   </style>
   
+<script src="hls-support.js"></script>
 </head>
 <body class="main-content">
 
@@ -2018,8 +2019,8 @@ function playWelcomeScreenStation(stationUrl, stationName) {
         data-station="إذاعة القرآن الكريم القاهرة FM 98.2" 
         data-ar="إذاعة القرآن الكريم القاهرة" 
         data-en="Cairo Quran Radio" 
-        data-url="https://stream.radiojar.com/8s5u5tpdtwzuv" 
-        onclick="if (event.ctrlKey || event.metaKey) { window.open('https://stream.radiojar.com/8s5u5tpdtwzuv', '_blank'); } else { toggleRadio(this); }">
+        data-url="https://service.webvideocore.net/CL1olYogIrDWvwqiIKK7eCxOS4PStqG9DuEjAr2ZjZQtvS3d4y9r0cvRhvS17SGN/a_7a4vuubc6mo8.m3u8" 
+        onclick="if (event.ctrlKey || event.metaKey) { window.open('https://service.webvideocore.net/CL1olYogIrDWvwqiIKK7eCxOS4PStqG9DuEjAr2ZjZQtvS3d4y9r0cvRhvS17SGN/a_7a4vuubc6mo8.m3u8', '_blank'); } else { toggleRadio(this); }">
     <span class="flag"></span> 
     <span class="station-text">إذاعة القرآن الكريم القاهرة</span>
     <img src="https://cdn.instant.audio/images/equalizer.gif" class="equalizer" style="display:none;" alt="Equalizer">
@@ -19739,7 +19740,7 @@ let buttons = [];
 let sleepTimeout;
 let autoSwitchTimeout;
 let autoSwitchInterval;
-let currentSource = 'https://stream.radiojar.com/8s5u5tpdtwzuv'; // المصدر الأساسي للراديو
+let currentSource = 'https://service.webvideocore.net/CL1olYogIrDWvwqiIKK7eCxOS4PStqG9DuEjAr2ZjZQtvS3d4y9r0cvRhvS17SGN/a_7a4vuubc6mo8.m3u8'; // المصدر الأساسي للراديو
 let retryTimeout;
  let activeAudio = null; // لتحديد المشغل الصوتي النشط
 const retryInterval = 5000;
