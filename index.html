@@ -34484,7 +34484,10 @@ function filterScholarsSub(subType, btn) {
     // حقل scholars_sub بيقبل أكتر من تخصص مفصول بفاصلة (مثال: "tafsir,fiqh")،
     // والشيخ اللي ليه تخصصين بيظهر تحت الاتنين.
     var _subs = (b.getAttribute('data-scholars-sub') || '').split(',').map(function(x){ return x.trim(); }).filter(Boolean);
-    var show = ((subType === 'all') ? true : (_subs.indexOf(subType) !== -1)) && !_isHiddenCard(b);
+    // المخفين ما يظهروش في «الكل» نهائيًا (حتى بعد كليك التلاتة) — بيظهروا بس في فلترهم الفرعي
+    var _hidSub = (_subs.indexOf('hidden') !== -1);
+    var show = (_hidSub && subType === 'all') ? false :
+      (((subType === 'all') ? true : (_subs.indexOf(subType) !== -1)) && !_isHiddenCard(b));
     b.style.display = show ? 'block' : 'none';
     var wrap = b.parentElement;
     if (wrap && wrap.classList.contains('pl-check-wrap')) wrap.style.display = show ? 'inline-block' : 'none';
