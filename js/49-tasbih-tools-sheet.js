@@ -45,6 +45,45 @@
   var _sheetEl = document.getElementById('sp-tools-sheet');
   if (_sheetEl && _sheetEl.parentNode !== document.body) document.body.appendChild(_sheetEl);
 
+
+  /* نصوص الواجهة الجديدة: تتبع لغة الموقع، والاحتياطي إنجليزي (مش عربي) زي ما محمد طلب */
+  function spLang() {
+    try { if (typeof welcomeDisplayLang !== 'undefined' && welcomeDisplayLang) return welcomeDisplayLang; } catch (e) {}
+    try { var v = localStorage.getItem('welcomeDisplayLang'); if (v) return v; } catch (e) {}
+    return 'ar';
+  }
+  function spT(ar, en) {
+    var lang = spLang();
+    if (lang === 'ar') return ar;
+    if (lang === 'en') return en;
+    try {
+      var D = window.UI_I18N && window.UI_I18N[lang];
+      if (D) {
+        if (D[ar] !== undefined) return D[ar];
+        if (D[en] !== undefined) return D[en];
+      }
+    } catch (e) {}
+    return en;
+  }
+  function spApplyI18n() {
+    var t = document.querySelector('.sp-tools-sheet-title');
+    if (t) t.textContent = spT('أدوات المسبحة', 'Tasbih tools');
+    var c = document.querySelector('.sp-tools-sheet-close');
+    if (c) { c.setAttribute('aria-label', spT('إغلاق', 'Close')); c.title = spT('إغلاق', 'Close'); }
+    var g = document.getElementById('sp-tools-btn');
+    if (g) { g.setAttribute('aria-label', spT('أدوات المسبحة', 'Tasbih tools')); g.title = spT('أدوات المسبحة', 'Tasbih tools'); }
+    var a = document.getElementById('sp-aa-btn');
+    if (a) { a.setAttribute('aria-label', spT('حجم الخط', 'Text size')); a.title = spT('حجم الخط', 'Text size'); }
+  }
+  window.spApplyTasbihI18n = spApplyI18n;
+  spApplyI18n();
+  document.addEventListener('DOMContentLoaded', spApplyI18n);
+  window.addEventListener('load', spApplyI18n);
+  ['langchange', 'langChanged'].forEach(function (ev) { document.addEventListener(ev, spApplyI18n); window.addEventListener(ev, spApplyI18n); });
+  var _li = 0;
+  _li = setInterval(spApplyI18n, 400);
+  setTimeout(function () { clearInterval(_li); }, 6000);
+
   var head = document.getElementById('sp-collapse-head');
   if (head) {
     head.addEventListener('click', function () {
