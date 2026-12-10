@@ -84,7 +84,8 @@ const STATIC_ASSETS = [
   '/Radio/manifest.json',
   '/Radio/icon-192.png',
   '/Radio/icon-512.png',
-  '/Radio/equran-embed.js'   // محمّل المصحف (equran): يتخزن مع الأصول الأساسية ليفتح زر المصحف أوفلاين
+  '/Radio/equran-embed.js',  // محمّل المصحف (equran): يتخزن مع الأصول الأساسية ليفتح زر المصحف أوفلاين
+  '/Radio/archive-loader.js' // محمّل روابط الأرشيف (archives/) — لازم يكون متخزن عشان فتح الكروت يشتغل أوفلاين
 ];
 
 const PRAYER_NAMES_AR = { Fajr:'الفجر', Dhuhr:'الظهر', Asr:'العصر', Maghrib:'المغرب', Isha:'العشاء' };
@@ -290,6 +291,27 @@ self.addEventListener('fetch', event => {
           });
           if (cached) { refresh.catch(() => {}); return cached; }
           return refresh;
+        })
+      )
+    );
+    return;
+  }
+
+  // ملفات روابط الأرشيف (archives/): كل كارت كبير روابطه في ملف لوحده، بيتجاب أول مرة يتفتح الكارت.
+  // من الكاش فورًا لو موجود (سرعة + أوفلاين)، وتحديث هادي في الخلفية من غير إشارة «يوجد تحديث»
+  // (دي بيانات محتوى، مش كود الموقع).
+  if (new URL(url).pathname.indexOf('/Radio/archives/') === 0) {
+    event.respondWith(
+      caches.open(CACHE_STATIC).then(cache =>
+        cache.match(event.request).then(cached => {
+          const refresh = fetch(event.request, { cache: 'no-cache' }).then(res => {
+            if (res && res.status === 200 && res.type === 'basic') {
+              cache.put(event.request, res.clone()).catch(() => {});
+            }
+            return res;
+          });
+          if (cached) { refresh.catch(() => {}); return cached; }
+          return refresh.catch(() => new Response('', { status: 504, statusText: 'offline' }));
         })
       )
     );

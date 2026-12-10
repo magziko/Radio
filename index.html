@@ -3151,6 +3151,7 @@ customAudioPlayer.addEventListener('ended', function() {
   updateWelcomePlayPauseButton(false);
 });
 </script>
+<script src="archive-loader.js"></script>
 <script src="stations.js"></script>
 <script>
 /* ===== تحميل ملفات المحطات الكبيرة عند الحاجة (الشيوخ / القراء) =====
@@ -8854,6 +8855,19 @@ function renderStationButtons(arr, container, opts) {
       } else {
         btn.setAttribute('title', 'Click ⏭️ / Shift+Click ⏮️ / Ctrl+Click 🔗 الرابط الحالي / Ctrl+Shift+Click 🔗 كل الروابط');
       }
+    } else if (s.arch) {
+      /* كارت كبير: روابطه في ملف لوحده جوه archives/ وبتتحمّل أول استخدام (archive-loader.js) */
+      btn.setAttribute('data-arch', s.arch);
+      btn.setAttribute('data-url-count', String(s.urlCount || 0));
+      btn.setAttribute('data-current-index', '0');
+      btn.setAttribute('data-random', 'true');
+      btn.setAttribute('onclick', 'if ((event.ctrlKey || event.metaKey) && event.shiftKey) { openAllUrls(this, event); } else if (event.ctrlKey || event.metaKey) { openRandomUrl(this, event); } else { toggleRadio(this, event); }');
+      if (s.title) {
+        btn.setAttribute('title', s.title);
+      } else {
+        btn.setAttribute('title', 'Click ⏭️ / Shift+Click ⏮️ / Ctrl+Click 🔗 الرابط الحالي / Ctrl+Shift+Click 🔗 كل الروابط');
+      }
+      if (window.Archives && window.Archives.register) window.Archives.register(s.arch, s);
     } else if (s.url) {
       btn.setAttribute('data-url', s.url);
       if (s.title) btn.setAttribute('title', s.title);
@@ -9110,6 +9124,17 @@ window.__lazyStationRender = window.__lazyStationRender || {};
         if (s.random) btn.setAttribute('data-random', 'true');
         btn.setAttribute('title', 'Click ⏭️ / Shift+Click ⏮️ / Ctrl+Click 🔗 الرابط الحالي / Ctrl+Shift+Click 🔗 كل الروابط');
         btn.setAttribute('onclick', 'if ((event.ctrlKey || event.metaKey) && event.shiftKey) { openAllUrls(this, event); } else if (event.ctrlKey || event.metaKey) { openRandomUrl(this, event); } else { toggleRadio(this, event); }');
+      } else if (s.arch) {
+        /* كارت كبير: روابطه في archives/ وبتتحمّل أول استخدام (archive-loader.js) */
+        btn.setAttribute('data-arch', s.arch);
+        btn.setAttribute('data-url-count', String(s.urlCount || 0));
+        btn.setAttribute('data-current-index', '0');
+        if (s.random) btn.setAttribute('data-random', 'true');
+        if (s.archSurah) btn.setAttribute('data-arch-surah', '1');
+        if (s.archMask) btn.setAttribute('data-arch-mask', s.archMask);
+        btn.setAttribute('title', 'Click ⏭️ / Shift+Click ⏮️ / Ctrl+Click 🔗 الرابط الحالي / Ctrl+Shift+Click 🔗 كل الروابط');
+        btn.setAttribute('onclick', 'if ((event.ctrlKey || event.metaKey) && event.shiftKey) { openAllUrls(this, event); } else if (event.ctrlKey || event.metaKey) { openRandomUrl(this, event); } else { toggleRadio(this, event); }');
+        if (window.Archives && window.Archives.register) window.Archives.register(s.arch, s);
       } else if (s.url) {
         btn.setAttribute('data-url', s.url);
         btn.setAttribute('onclick',
@@ -9296,7 +9321,7 @@ window.__lazyStationRender = window.__lazyStationRender || {};
   window.__lazyStationRender.scholars = function() {
   try {
     if (scholarsStations && scholarsStations.length) {
-      var _material = function(s) { return (s.urls && s.urls.length) || (s.url ? 1 : 0); };
+      var _material = function(s) { return (s.urls && s.urls.length) || s.urlCount || (s.url ? 1 : 0); };
       var _born = function(s) { var y = SCHOLAR_BORN[s.station]; return (typeof y === 'number' && y > 0) ? y : 0; };
       var _pin = function(s) { var p = SCHOLAR_PIN[s.station]; return (typeof p === 'number') ? p : 0; };
       var _order = scholarsStations.map(function(s, i) { return { s: s, i: i }; });
@@ -30119,6 +30144,10 @@ function lcClose() {
 }
 function openAllUrls(btn, evt) {
   if (evt) { evt.preventDefault(); evt.stopPropagation(); }
+  if (btn.hasAttribute('data-arch') && !btn.hasAttribute('data-urls') && window.Archives) {
+    window.Archives.ensure(btn, function () { openAllUrls(btn, evt); });
+    return;
+  }
   var arr = [];
   try { arr = JSON.parse(btn.getAttribute('data-urls') || '[]'); } catch (e) {}
   if (!arr || !arr.length) {
@@ -30334,6 +30363,10 @@ function openAllUrlsInTabsLegacy(btn, evt) {
 }
 
 function openRandomUrl(btn, evt) {
+  if (btn.hasAttribute('data-arch') && !btn.hasAttribute('data-urls') && window.Archives) {
+    window.Archives.ensure(btn, function () { openRandomUrl(btn, evt); });
+    return;
+  }
   var urlsAttr = btn.getAttribute('data-urls');
   if (urlsAttr) {
     try {
@@ -30391,6 +30424,12 @@ function toggleRadio(button, event = null) {
   var isPlaying = button.classList.contains('playing');
   var allButtons = document.querySelectorAll('.button');
   var evt = event || window.event || null;
+
+  // كارت كبير روابطه لسه ما اتحمّلتش: نجيب ملف روابطه مرة واحدة وبعدها نكمّل نفس الضغطة
+  if (!isPlaying && button.hasAttribute && button.hasAttribute('data-arch') && !button.hasAttribute('data-urls') && window.Archives) {
+    window.Archives.ensure(button, function () { if (button.hasAttribute('data-urls')) toggleRadio(button, evt); });
+    return;
+  }
 
   if (evt && (evt.ctrlKey || evt.metaKey) && evt.shiftKey && button.getAttribute('data-urls')) {
     openAllUrls(button, evt);
@@ -30466,6 +30505,10 @@ function toggleRadio(button, event = null) {
     }
 
     window.setRepeatMode = function(btn, enable) {
+      if (enable && btn && btn.hasAttribute('data-arch') && !btn.hasAttribute('data-urls') && window.Archives) {
+        window.Archives.ensure(btn, function () { window.setRepeatMode(btn, true); });
+        return;
+      }
       window._repeatModeButton = enable ? btn : null;
       window._repeatModeActive = !!enable;
 
@@ -30503,7 +30546,7 @@ function toggleRadio(button, event = null) {
       }
     };
 
-    document.querySelectorAll('.button[data-urls]').forEach(function(btn) {
+    document.querySelectorAll('.button[data-urls],.button[data-arch]').forEach(function(btn) {
       if (btn._repeatLongPressBound) return;   // كان بيتكرر الربط مع كل ضغطة → إشعارات ومعالجات مضاعفة
       btn._repeatLongPressBound = true;
       var timer = null;
@@ -41576,7 +41619,7 @@ document.addEventListener('DOMContentLoaded', function() {
     function injectCheckboxes(selector) {
       document.querySelectorAll(selector).forEach(function(btn) {
 
-        if (!btn.hasAttribute('data-urls') && !btn.hasAttribute('data-url')) return;
+        if (!btn.hasAttribute('data-urls') && !btn.hasAttribute('data-url') && !btn.hasAttribute('data-arch')) return;
         if (btn.querySelector('.upl-cb')) return;
 
         var wrapper = document.createElement('span');
@@ -41697,6 +41740,10 @@ document.addEventListener('DOMContentLoaded', function() {
         return;
       }
       var btn = _plList[i];
+      if (btn && btn.hasAttribute('data-arch') && !btn.hasAttribute('data-urls') && window.Archives) {
+        window.Archives.ensure(btn, function () { playAtIndex(i); });
+        return;
+      }
       _plIndex = i;
 
       var nowEl = document.getElementById('upl-now');
@@ -41823,7 +41870,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
       var selector = cat ?
         'button.button[data-category="' + cat + '"]' :
-        'button.button[data-urls], button.button[data-url]';
+        'button.button[data-urls], button.button[data-url], button.button[data-arch]';
       injectCheckboxes(selector);
 
       document.querySelectorAll('.upl-cb-wrapper').forEach(function(w) {
@@ -47873,6 +47920,10 @@ if ('serviceWorker' in navigator && location.hostname === 'magziko.github.io') {
   }
 
   function open(btn) {
+    if (btn.hasAttribute('data-arch') && !btn.hasAttribute('data-urls') && window.Archives) {
+      window.Archives.ensure(btn, function () { open(btn); });
+      return;
+    }
     var info = surahMap(btn);
     if (!info) return;
     build();
@@ -47941,14 +47992,14 @@ if ('serviceWorker' in navigator && location.hostname === 'magziko.github.io') {
 
   // ───────── أيقونة 🔁 الموجودة أصلًا هي اللي بتفتح الشاشة ─────────
   function eligibleBtn(el) {
-    var btn = el && el.closest ? el.closest('[data-urls]') : null;
+    var btn = el && el.closest ? el.closest('[data-urls],[data-arch]') : null;
     if (!btn || btn.getAttribute('data-reciter-type') !== 'mp3') return null;
-    return surahMap(btn) ? btn : null;
+    return (btn.getAttribute('data-arch-surah') === '1' || surahMap(btn)) ? btn : null;
   }
 
   // لقرّاء قوائم السور بس: الأيقونة تبقى 🔢 + مؤشر "إصبع" + نص التلميح يضيف سطر عن اختيار السورة
   function markTriggers() {
-    var icons = document.querySelectorAll('[data-reciter-type="mp3"][data-urls] .multi-icon');
+    var icons = document.querySelectorAll('[data-reciter-type="mp3"][data-urls] .multi-icon, [data-reciter-type="mp3"][data-arch] .multi-icon');
     for (var i = 0; i < icons.length; i++) {
       var ic = icons[i];
       if (ic.classList.contains('surah-pick-on')) continue;
@@ -48040,7 +48091,11 @@ if ('serviceWorker' in navigator && location.hostname === 'magziko.github.io') {
   // نفس منطق اختيار السورة: رقم السورة من رقم الملف في آخر الرابط (مع كاش لكل زر)
   var cache = (typeof WeakMap === 'function') ? new WeakMap() : null;
   function surahMapFor(btn) {
-    if (cache && cache.has(btn)) return cache.get(btn);
+    if (cache && cache.has(btn)) {
+      var _c = cache.get(btn);
+      /* خريطة الماسك مؤقتة: بنستخدمها لحد ما توصل الروابط الحقيقية */
+      if (_c && (_c.map || !btn.hasAttribute('data-urls'))) return _c;
+    }
     var info = null;
     var raw = btn.getAttribute('data-urls');
     if (raw) {
@@ -48063,15 +48118,25 @@ if ('serviceWorker' in navigator && location.hostname === 'magziko.github.io') {
         }
       } catch (e) {}
     }
+    if (!info && btn.getAttribute('data-arch-mask')) {
+      var _mk = btn.getAttribute('data-arch-mask'), _cnt = 0;
+      for (var _z = 0; _z < _mk.length; _z++) if (_mk.charAt(_z) === '1') _cnt++;
+      info = { mask: _mk, count: _cnt, len: parseInt(btn.getAttribute('data-url-count') || '0', 10) || _mk.length };
+    }
     if (cache) cache.set(btn, info);
     return info;
+  }
+  function hasSurah(info, n) {
+    if (!info) return false;
+    if (info.map) return info.map[n] !== undefined;
+    return !!(info.mask && info.mask.charAt(n - 1) === '1');
   }
   function reciterName(btn) {
     return (isAr() ? btn.getAttribute('data-ar') : btn.getAttribute('data-en')) ||
            btn.getAttribute('data-ar') || btn.getAttribute('data-station') || '';
   }
   function allReciterBtns() {
-    return Array.prototype.slice.call(document.querySelectorAll('button[data-category="reciters"][data-reciter-type="mp3"][data-urls]'));
+    return Array.prototype.slice.call(document.querySelectorAll('button[data-category="reciters"][data-reciter-type="mp3"][data-urls],button[data-category="reciters"][data-reciter-type="mp3"][data-arch]'));
   }
 
   var overlay, card, titleEl, input, grid, note;
@@ -48112,13 +48177,13 @@ if ('serviceWorker' in navigator && location.hostname === 'magziko.github.io') {
       var btn = btns[parseInt(chip.getAttribute('data-r'), 10)];
       if (!btn) return;
       var info = surahMapFor(btn);
-      if (!info || info.map[curN] === undefined) return;
+      if (!hasSurah(info, curN)) return;
       play(btn, info);
     });
   }
 
   function playingNow(btn, info) {
-    if (!btn.classList.contains('playing') || !info) return false;
+    if (!btn.classList.contains('playing') || !info || !info.map) return false;
     try {
       var _src = String(window._currentPlayingUrl || '');
       if (_src) {
@@ -48147,7 +48212,7 @@ if ('serviceWorker' in navigator && location.hostname === 'magziko.github.io') {
       var name = reciterName(btns[i]);
       if (q && norm(name).indexOf(q) === -1 && norm(btns[i].getAttribute('data-ar')).indexOf(q) === -1 && norm(btns[i].getAttribute('data-en')).indexOf(q) === -1) continue;
       var info = surahMapFor(btns[i]);
-      var ok = !!(info && info.map[curN] !== undefined);
+      var ok = hasSurah(info, curN);
       if (ok) avail++;
       rows.push({ i: i, name: name, ok: ok, now: ok && playingNow(btns[i], info) });
     }
@@ -48212,6 +48277,14 @@ if ('serviceWorker' in navigator && location.hostname === 'magziko.github.io') {
   }, 700);
 
   function play(btn, info) {
+    if (btn.hasAttribute('data-arch') && !btn.hasAttribute('data-urls') && window.Archives) {
+      window.Archives.ensure(btn, function () {
+        if (cache) cache.delete(btn);
+        var _inf = surahMapFor(btn);
+        if (_inf && _inf.map && _inf.map[curN] !== undefined) play(btn, _inf);
+      });
+      return;
+    }
     close();
     btn.classList.remove('playing');
     btn.setAttribute('data-random-played', 'true');
