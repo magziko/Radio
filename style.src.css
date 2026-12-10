@@ -25035,6 +25035,6 @@ body.dark-mode #settings-panel #startup-notif-toggle-btn{background:rgba(255,255
 
 /* التبديل بين العلم وزر التحكم بالصوت على الموبايل بس (≤767px) — من 768px وطالع العلم يفضل ظاهر */
 @media (min-width: 768px){
-  body.pnb-vol-on #pnb-flag{ display: inline-block !important; animation: none !important; }
+  body.pnb-vol-on #pnb-flag{ display: inline-block !important; opacity: 1 !important; animation: none !important; }
   body.pnb-vol-on #player-vol-wrap{ display: none !important; }
 }
