@@ -28933,7 +28933,7 @@ var scholarsStations = [
       "https://archive.org/download/prophets_stories_Nabel-ElAwadde/%D9%82%D8%B5%D8%A9%20%D9%8A%D9%88%D8%B4%D8%B9%20%D8%A8%D9%86%20%D9%86%D9%88%D9%86%20%D8%B9%D9%84%D9%8A%D9%87%20%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85.mp3",
       "https://archive.org/download/prophets_stories_Nabel-ElAwadde/%D9%82%D8%B5%D8%A9%20%D9%8A%D9%88%D9%86%D8%B3%20%D8%B9%D9%84%D9%8A%D9%87%20%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85.mp3"
     ],
-    "scholars_sub": "duat"
+    "scholars_sub": "hidden,duat"
   },
 {
     "category": "scholars",
