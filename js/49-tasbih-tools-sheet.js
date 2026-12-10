@@ -102,8 +102,72 @@
   window.addEventListener('load', spApplyI18n);
   ['langchange', 'langChanged'].forEach(function (ev) { document.addEventListener(ev, spApplyI18n); window.addEventListener(ev, spApplyI18n); });
   var _li = 0;
-  _li = setInterval(spApplyI18n, 400);
+  _li = setInterval(function () { spApplyI18n(); spPlaceGear(); }, 400);
   setTimeout(function () { clearInterval(_li); }, 6000);
+
+  /* مكان زر ⚙️: جنب سهم الطي بفاصل ثابت — بنقيس السهم نفسه لأن مكانه
+     بيتغيّر مع اتجاه الصفحة (RTL/LTR)، مش بنقيسه من حد الكارت.
+     بنعيد القياس مع أي تغيير في اتجاه/لغة/مقاس عشان القيمة ما تبقاش قديمة. */
+  var _gearLast = '';
+  function spPlaceGear() {
+    var sec = document.getElementById('salah-pip-section');
+    var head = document.getElementById('sp-collapse-head');
+    var gear = toolsBtn();
+    if (!sec || !head || !gear) return;
+    var arw = sec.querySelector('.sp-collapse-arrow');
+    if (!arw) return;
+    var sr = sec.getBoundingClientRect(), hr = head.getBoundingClientRect(), a = arw.getBoundingClientRect();
+    if (!sr.width || !hr.width || !a.width) return;
+    var size = gear.offsetWidth || 32, gap = 9;
+    var rtl = getComputedStyle(sec).direction === 'rtl';
+    var left = rtl ? (a.right - sr.left + gap) : (a.left - sr.left - gap - size);
+    var top = hr.top - sr.top + (hr.height - size) / 2;
+    var sig = Math.round(left) + '|' + Math.round(top);
+    if (sig === _gearLast) return;
+    _gearLast = sig;
+    sec.style.setProperty('--sp-gear-left', Math.round(left) + 'px');
+    sec.style.setProperty('--sp-gear-top', Math.round(top) + 'px');
+  }
+  window.spPlaceGear = spPlaceGear;
+  spPlaceGear();
+  document.addEventListener('DOMContentLoaded', spPlaceGear);
+  window.addEventListener('load', spPlaceGear);
+  window.addEventListener('resize', spPlaceGear);
+  window.addEventListener('orientationchange', spPlaceGear);
+  [0, 150, 500, 1500, 3500].forEach(function (t) { setTimeout(spPlaceGear, t); });
+  if (typeof ResizeObserver !== 'undefined') {
+    try {
+      var _ro = new ResizeObserver(spPlaceGear);
+      var _sec = document.getElementById('salah-pip-section');
+      if (_sec) _ro.observe(_sec);
+      var _hd = document.getElementById('sp-collapse-head');
+      if (_hd) _ro.observe(_hd);
+    } catch (e) {}
+  }
+  if (typeof MutationObserver !== 'undefined') {
+    try {
+      var _mo = new MutationObserver(spPlaceGear);
+      _mo.observe(document.documentElement, { attributes: true, attributeFilter: ['dir', 'lang', 'class'] });
+      if (document.body) _mo.observe(document.body, { attributes: true, attributeFilter: ['dir', 'lang', 'class'] });
+    } catch (e) {}
+  }
+  /* نفس طريقة باقي الملفات: نلفّ دوال تغيير اللغة ونعيد القياس بعدها */
+  var _gInt = setInterval(function () {
+    if (typeof window.toggleLanguage !== 'function') return;
+    clearInterval(_gInt);
+    ['toggleLanguage', 'selectWelcomeLang'].forEach(function (fn) {
+      var orig = window[fn];
+      if (typeof orig !== 'function' || orig._gearHooked) return;
+      window[fn] = function () {
+        var r = orig.apply(this, arguments);
+        setTimeout(spPlaceGear, 60);
+        setTimeout(spPlaceGear, 400);
+        return r;
+      };
+      window[fn]._gearHooked = true;
+    });
+  }, 300);
+  setTimeout(function () { clearInterval(_gInt); }, 15000);
 
   var head = document.getElementById('sp-collapse-head');
   if (head) {

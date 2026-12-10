@@ -25043,7 +25043,7 @@ body.dark-mode #settings-panel #startup-notif-toggle-btn{background:rgba(255,255
 /* زر أدوات المسبحة في رأس الكارت */
 #salah-pip-section { position: relative; }
 #sp-tools-btn {
-  position: absolute; inset-inline-start: 8px; top: 8px;
+  position: absolute; left: var(--sp-gear-left, 33px); top: var(--sp-gear-top, 8px);
   width: 32px; height: 32px; padding: 0; border-radius: 10px;
   border: 1px solid rgba(var(--theme-g1-rgb), 0.35);
   background: rgba(255, 255, 255, 0.55);
@@ -25109,7 +25109,7 @@ body.sp-tools-open { overflow: hidden; }
 /* ===== تابلت وكمبيوتر: نفس المنطق بعرض معقول ===== */
 @media (min-width: 768px) {
   #salah-pip-section { max-width: 640px; }
-  #sp-tools-btn { inset-inline-start: 10px; top: 10px; width: 34px; height: 34px; }
+  #sp-tools-btn { width: 34px; height: 34px; }
   #sp-dhikr-card { padding: 8px 12px 6px; }
   #sp-dhikr-card #sp-aa-btn { min-width: 34px; height: 28px; font-size: 12.5px; }
   #sp-tools-sheet {
