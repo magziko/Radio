@@ -16,6 +16,7 @@
     var b = toolsBtn();
     if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
     document.body.classList.toggle('sp-tools-open', open);
+    if (open && window.spApplyTasbihI18n) window.spApplyTasbihI18n();
   };
 
   window.spToggleFsRow = function () {
@@ -74,7 +75,27 @@
     if (g) { g.setAttribute('aria-label', spT('أدوات المسبحة', 'Tasbih tools')); g.title = spT('أدوات المسبحة', 'Tasbih tools'); }
     var a = document.getElementById('sp-aa-btn');
     if (a) { a.setAttribute('aria-label', spT('حجم الخط', 'Text size')); a.title = spT('حجم الخط', 'Text size'); }
+    var al = document.querySelector('.sp-alarm-label');
+    if (al) { var v1 = spT('🔔 تذكير كل:', '🔔 Remind every:'); if (al.textContent !== v1) al.textContent = v1; }
+    var pn = document.getElementById('sp-pip-note');
+    if (pn) { var v2 = spT('افتح PiP ثم اضغط ⏭ للتسبيح من أي تاب', 'Open PiP then press ⏭ to count from any tab'); if (pn.textContent !== v2) pn.textContent = v2; }
+    spFixStatus();
   }
+  function spFixStatus() {
+    var st = document.getElementById('sp-alarm-status');
+    if (!st) return;
+    var t = st.textContent || '';
+    if (!t) return;
+    var pfx = '⏰ Alarm on — next in: ';
+    var want = spT('⏰ المنبه فعّال — الذكر القادم بعد:', pfx.slice(0, -1));
+    if (want === pfx) return;
+    if (t.indexOf(pfx) === 0) st.textContent = want + t.slice(pfx.length);
+  }
+  (function watchStatus() {
+    var st = document.getElementById('sp-alarm-status');
+    if (!st || typeof MutationObserver === 'undefined') return;
+    try { new MutationObserver(spFixStatus).observe(st, { childList: true, characterData: true, subtree: true }); } catch (e) {}
+  })();
   window.spApplyTasbihI18n = spApplyI18n;
   spApplyI18n();
   document.addEventListener('DOMContentLoaded', spApplyI18n);
