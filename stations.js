@@ -3870,9 +3870,9 @@ const tafsirStations = [
   },
   {
     "category": "tafsir",
-    "station": "قناة محمد متولي الشعراوي",
-    "ar": "تفسير الشيخ محمد متولى الشعراوى",
-    "en": "Sheikh Muhammad Metwally Al-Sha'rawi Channel",
+    "station": "تفسير الشعراوي",
+    "ar": "تفسير الشعراوي",
+    "en": "Tafsir Al-Sha'rawi",
     "url": "https://islamicbulletin.site:8066/stream"
   }
 ];
