@@ -19045,7 +19045,7 @@ var scholarsStations = [
     "ar": "قناة الشيخ محمد راتب النابلسي",
     "en": "Sheikh Muhammad Ratib Al-Nabulsi Channel",
     "url": "https://islamicbulletin.site:8060/stream",
-    "scholars_sub": "duat"
+    "scholars_sub": "hidden,duat"
   },
 {
     "category": "scholars",
@@ -23547,7 +23547,7 @@ var scholarsStations = [
       "https://archive.org/download/SahihAlBokhary-AlDadoo/8.mp3",
       "https://archive.org/download/SahihAlBokhary-AlDadoo/9.mp3"
     ],
-    "scholars_sub": "fiqh"
+    "scholars_sub": "hidden,fiqh"
   },
 {
     "category": "scholars",
