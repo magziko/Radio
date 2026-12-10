@@ -12,3 +12,22 @@ if(m.type==="attributes"){if(t.id==="welcomeScreen")doWs=true;else if(t.tagName=
 else{if(t.id==="welcomeScreen"||t===B||t===document.documentElement)doWs=true;for(var j=0;j<m.addedNodes.length;j++){var n=m.addedNodes[j];if(n.nodeType===1){if(n.id==="welcomeScreen")doWs=true;sweep(n)}}if(t.classList&&t.classList.contains("pl-check-wrap"))sw(t)}}
 if(doWs)ws()}).observe(document.body,{attributes:true,attributeFilter:["style","class"],childList:true,subtree:true})}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init()})();
+
+/* زر فتح الشاشة الترحيبية: شمس نهارًا وقمر ليلًا حسب الوقت الحقيقي عند المستخدم،
+   مستقل عن تصميم الشاشة الترحيبية (قبل كده كان مربوط بـ html.wstyle-azkarday[data-azkar="evening"]) */
+(function(){
+var R=document.documentElement;
+function mins(v){var p=String(v||"").split(" ")[0].split(":");var h=parseInt(p[0],10),m=parseInt(p[1],10);return isFinite(h)&&isFinite(m)?h*60+m:null}
+function isNight(){
+  var d=new Date(),n=d.getHours()*60+d.getMinutes();
+  var fajr=270,maghrib=1080; /* افتراضي 4:30 و18:00 لو مفيش مواقيت محفوظة */
+  try{var c=JSON.parse(localStorage.getItem("pwTimingsCacheV2")||"{}");
+    if(c&&c.timings){var f=mins(c.timings.Fajr),g=mins(c.timings.Maghrib);if(f!=null)fajr=f;if(g!=null)maghrib=g}}catch(e){}
+  return n<fajr||n>=maghrib;
+}
+function apply(){var v=isNight()?"night":"day";if(R.getAttribute("data-wrb-time")!==v)R.setAttribute("data-wrb-time",v)}
+apply();setInterval(apply,60000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden)apply()});
+window.addEventListener("focus",apply);
+window.addEventListener("storage",function(e){if(!e||e.key==="pwTimingsCacheV2")apply()});
+})();

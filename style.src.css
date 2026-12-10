@@ -20666,20 +20666,27 @@ html.wstyle-duha body:has(#welcomeScreen[style*="display: none"]):not(.dark-mode
 /* ── زر عائم لإعادة فتح الشاشة الترحيبية (أيقونة تتبع التصميم: شمس نهارًا / قمر ليلًا) ── */
 #welcomeReopenBtn {
     position: fixed; left: 14px; bottom: 14px; z-index: 9000;
-    width: 46px; height: 46px; border-radius: 50%; padding: 0; cursor: pointer;
-    border: 1px solid rgba(255,255,255,.65);
-    background: linear-gradient(160deg, rgba(255,255,255,.92), rgba(226,242,252,.88));
-    box-shadow: 0 4px 14px rgba(30,60,90,.25);
+    width: 38px; height: 38px; border-radius: 50%; padding: 0; cursor: pointer;
+    border: 1px solid rgba(255,255,255,.75);
+    background: linear-gradient(160deg, rgba(255,255,255,.66), rgba(226,242,252,.56));
+    box-shadow: 0 2px 8px rgba(30,60,90,.22);
     display: flex; align-items: center; justify-content: center;
-    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-    transition: transform .2s ease, box-shadow .2s ease;
+    backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
+    transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
 }
-#welcomeReopenBtn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(30,60,90,.32); }
-#welcomeReopenBtn svg { width: 26px; height: 26px; }
+/* مساحة لمس 50px من غير ما الحجم الظاهر يكبر */
+#welcomeReopenBtn::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; }
+#welcomeReopenBtn:hover {
+    transform: translateY(-2px); box-shadow: 0 4px 12px rgba(30,60,90,.26);
+    background: linear-gradient(160deg, rgba(255,255,255,.82), rgba(226,242,252,.74));
+}
+#welcomeReopenBtn svg { width: 22px; height: 22px; filter: drop-shadow(0 1px 1.5px rgba(20,40,60,.45)); }
 #welcomeReopenBtn .wrb-moon { display: none; }
 body.dark-mode #welcomeReopenBtn .wrb-sun,
+html[data-wrb-time="night"] #welcomeReopenBtn .wrb-sun,
 html.wstyle-azkarday[data-azkar="evening"] #welcomeReopenBtn .wrb-sun { display: none; }
 body.dark-mode #welcomeReopenBtn .wrb-moon,
+html[data-wrb-time="night"] #welcomeReopenBtn .wrb-moon,
 html.wstyle-azkarday[data-azkar="evening"] #welcomeReopenBtn .wrb-moon { display: block; }
 /* يختفي والشاشة الترحيبية مفتوحة */
 body:has(#welcomeScreen:not([style*="display: none"])) #welcomeReopenBtn { display: none; }
