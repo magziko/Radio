@@ -1,0 +1,2346 @@
+{
+ "version": 1,
+ "note": "archive file ids per card; keep an id stable when a card is renamed",
+ "cards": {
+  "الشيخ ابن باز": {
+   "id": "scholars/radio-sheikh-ibn-baz",
+   "count": 2371
+  },
+  "الشيخ محمد متولى الشعراوى": {
+   "id": "scholars/sheikh-muhammad-metwally-al-sha-rawi-radio",
+   "count": 1239
+  },
+  "الشيخ الألباني": {
+   "id": "scholars/radio-sheikh-al-albani",
+   "count": 694
+  },
+  "الشيخ أحمد ديدات": {
+   "id": "scholars/radio-sheikh-ahmed-deedat",
+   "count": 731
+  },
+  "الشيخ ابن عثيمين": {
+   "id": "scholars/radio-sheikh-ibn-uthaymeen",
+   "count": 787
+  },
+  "الشيخ الحويني (MP3)": {
+   "id": "scholars/al-huwaini-radio-mp3",
+   "count": 577
+  },
+  "الشيخ صالح الفوزان": {
+   "id": "scholars/radio-sheikh-saleh-al-fawzan",
+   "count": 146
+  },
+  "الشيخ محمد صالح المنجد": {
+   "id": "scholars/radio-sheikh-mohamed-saleh-al-munajjid",
+   "count": 901
+  },
+  "الشيخ عبد الكريم الخضير": {
+   "id": "scholars/radio-sheikh-abdul-karim-al-khudair",
+   "count": 2303
+  },
+  "الشيخ مصطفى حسين": {
+   "id": "scholars/radio-sheikh-mostafa-hussein",
+   "count": 835
+  },
+  "الشيخ مصطفى العدوي": {
+   "id": "scholars/radio-sheikh-mustafa-al-adawi",
+   "count": 340
+  },
+  "الشيخ عبد الرحمن الصاوي": {
+   "id": "scholars/radio-sheikh-abdelrahman-al-sawi",
+   "count": 30
+  },
+  "الشيخ محمد الحسن الددو": {
+   "id": "scholars/radio-sheikh-mohamed-al-hassan-al-dado",
+   "count": 32
+  },
+  "الشيخ عثمان الخميس": {
+   "id": "scholars/radio-sheikh-othman-al-khamees",
+   "count": 528
+  },
+  "الشيخ محمود المصري": {
+   "id": "scholars/radio-sheikh-mahmoud-al-masry",
+   "count": 639
+  },
+  "الشيخ جمال حامد جازية": {
+   "id": "scholars/sheikh-gamal-hamed-gaziya",
+   "count": 280
+  },
+  "الشيخ أحمد سبيع": {
+   "id": "scholars/radio-sheikh-ahmed-sabie",
+   "count": 19
+  },
+  "الشيخ محمود داود": {
+   "id": "scholars/radio-sheikh-mahmoud-dawood",
+   "count": 24
+  },
+  "الشيخ عبد الله رشدي": {
+   "id": "scholars/radio-sheikh-abdullah-rushdy",
+   "count": 60
+  },
+  "الشيخ وجدي غنيم": {
+   "id": "scholars/radio-sheikh-wagdi-ghoneim",
+   "count": 308
+  },
+  "الشيخ محمد عبد الملك الزغبي": {
+   "id": "scholars/radio-sheikh-abdelmalek-al-zoghbi",
+   "count": 316
+  },
+  "الشيخ محمد حسان": {
+   "id": "scholars/radio-sheikh-mohamed-hassan",
+   "count": 428
+  },
+  "الشيخ أحمد النقيب": {
+   "id": "scholars/radio-sheikh-ahmed-al-naqib",
+   "count": 45
+  },
+  "الشيخ حسن الحسيني": {
+   "id": "scholars/sheikh-hasan-al-husaini",
+   "count": 44
+  },
+  "الشيخ محمد سعد الشرقاوي": {
+   "id": "scholars/sheikh-mohamed-saad-el-sharkawy",
+   "count": 44
+  },
+  "الشيخ أحمد فريد": {
+   "id": "scholars/sheikh-ahmed-fareed",
+   "count": 25
+  },
+  "الشيخ محمد المختار الشنقيطي": {
+   "id": "scholars/sheikh-mohamed-al-mokhtar-al-shanqiti",
+   "count": 289
+  },
+  "الشيخ ذاكر نايك": {
+   "id": "scholars/radio-dr-zakir-naik",
+   "count": 1034
+  },
+  "الشيخ محمد حسين يعقوب": {
+   "id": "scholars/radio-sheikh-mohamed-hussein-yaqoub",
+   "count": 497
+  },
+  "الشيخ مسعد أنور": {
+   "id": "scholars/radio-sheikh-mosaad-anwar",
+   "count": 271
+  },
+  "الشيخ محمد العريفي": {
+   "id": "scholars/radio-sheikh-mohamed-al-arefe",
+   "count": 342
+  },
+  "الشيخ نبيل العوضي": {
+   "id": "scholars/sheikh-nabil-al-awadi-radio",
+   "count": 20
+  },
+  "الشيخ خالد الراشد": {
+   "id": "scholars/radio-sheikh-khaled-al-rashid",
+   "count": 302
+  },
+  "الشيخ بدر المشاري": {
+   "id": "scholars/radio-sheikh-badr-al-mishari",
+   "count": 206
+  },
+  "الشيخ سمير مصطفى": {
+   "id": "scholars/sheikh-samir-mostafa",
+   "count": 561
+  },
+  "الشيخ حازم شومان": {
+   "id": "scholars/radio-sheikh-hazem-shouman",
+   "count": 273
+  },
+  "الشيخ محمد الغليظ": {
+   "id": "scholars/radio-sheikh-mohamed-al-ghaleez",
+   "count": 144
+  },
+  "الشيخ أمجد سمير": {
+   "id": "scholars/sheikh-amjad-sameer",
+   "count": 603
+  },
+  "الشيخ عبد الله بن صالح الفوزان": {
+   "id": "scholars/sheikh-abdullah-bin-saleh-al-fawzan",
+   "count": 383
+  },
+  "الشيخ سعيد عبد العظيم": {
+   "id": "scholars/sheikh-saeed-abdel-azim",
+   "count": 370
+  },
+  "الشيخ عبد العظيم بدوي": {
+   "id": "scholars/sheikh-abdel-azim-badawi",
+   "count": 906
+  },
+  "الشيخ وحيد عبد السلام بالي": {
+   "id": "scholars/sheikh-waheed-abdel-salam-bally",
+   "count": 339
+  },
+  "الشيخ أحمد جلال": {
+   "id": "scholars/sheikh-ahmed-galal",
+   "count": 230
+  },
+  "الشيخ مشاري الخراز": {
+   "id": "scholars/sheikh-mishari-al-kharraz",
+   "count": 60
+  },
+  "الشيخ سعد العتيق": {
+   "id": "scholars/sheikh-saad-al-otaibi",
+   "count": 48
+  },
+  "الشيخ عادل لطفي": {
+   "id": "scholars/sheikh-adel-lotfy",
+   "count": 32
+  },
+  "الشيخ خالد المصلح": {
+   "id": "scholars/sheikh-khaled-al-mosleh",
+   "count": 51
+  },
+  "الشيخ سليمان العلوان": {
+   "id": "scholars/sheikh-sulaiman-al-alwan",
+   "count": 33
+  },
+  "الشيخ عبد الله السعد": {
+   "id": "scholars/sheikh-abdullah-al-saad",
+   "count": 34
+  },
+  "الشيخ خالد بن عثمان السبت": {
+   "id": "scholars/sheikh-khaled-bin-othman-al-sabt",
+   "count": 70
+  },
+  "الشيخ طارق عوض الله": {
+   "id": "scholars/sheikh-tarek-awad-allah",
+   "count": 31
+  },
+  "الشيخ سفر الحوالي": {
+   "id": "scholars/sheikh-safar-al-hawali",
+   "count": 498
+  },
+  "الشيخ عادل السيد": {
+   "id": "scholars/sheikh-adel-el-sayed",
+   "count": 788
+  },
+  "الشيخ إياد قنيبي": {
+   "id": "scholars/sheikh-iyad-al-qunaibi",
+   "count": 250
+  },
+  "الشيخ هيثم طلعت": {
+   "id": "scholars/sheikh-haitham-talat",
+   "count": 11
+  },
+  "الشيخ يوسف استس": {
+   "id": "scholars/sheikh-yusuf-estes",
+   "count": 939
+  },
+  "الشيخ عمرو شريف": {
+   "id": "scholars/sheikh-amr-sharif",
+   "count": 63
+  },
+  "الشيخ رشيد أبو حذيفة": {
+   "id": "scholars/rachid-eljay",
+   "count": 149
+  },
+  "الشيخ أبو حمزة فوجيل": {
+   "id": "scholars/sheikh-abu-hamza-pierre-vogel",
+   "count": 22
+  },
+  "الشيخ بلال فيلبس": {
+   "id": "scholars/sheikh-bilal-philips",
+   "count": 1738
+  },
+  "الشيخ ياسر قاضي": {
+   "id": "scholars/sheikh-yasir-qadhi",
+   "count": 1841
+  },
+  "reciters:الشيخ محمود خليل الحصري mp3": {
+   "id": "reciters/sheikh-mahmoud-khalil-al-hussary-mp3",
+   "count": 118
+  },
+  "reciters:الشيخ محمد صديق المنشاوي mp3": {
+   "id": "reciters/sheikh-muhammad-siddiq-al-minshawi-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ محمد صديق المنشاوي (حفلات)": {
+   "id": "reciters/sheikh-muhammad-siddiq-al-minshawi-live-performances",
+   "count": 462
+  },
+  "reciters:الشيخ عبد الباسط عبد الصمد mp3": {
+   "id": "reciters/sheikh-abdul-basit-abdul-samad-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ عبد الباسط عبد الصمد (حفلات)": {
+   "id": "reciters/sheikh-abdul-basit-abdul-samad-live-performances",
+   "count": 547
+  },
+  "reciters:الشيخ محمود علي البنا mp3": {
+   "id": "reciters/sheikh-mahmoud-ali-al-banna-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ محمود علي البنا (حفلات)": {
+   "id": "reciters/sheikh-mahmoud-ali-al-banna-live-performances",
+   "count": 35
+  },
+  "reciters:الشيخ مصطفى إسماعيل mp3": {
+   "id": "reciters/sheikh-mustafa-ismail-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ مصطفى إسماعيل (حفلات)": {
+   "id": "reciters/sheikh-mustafa-ismail-live-performances",
+   "count": 50
+  },
+  "reciters:الشيخ محمد رفعت (MP3)": {
+   "id": "reciters/sheikh-muhammad-rifaat-mp3",
+   "count": 305
+  },
+  "reciters:الشيخ محمد الطبلاوي mp3": {
+   "id": "reciters/sheikh-mohammad-al-tablaway-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ محمد الطبلاوي (حفلات)": {
+   "id": "reciters/sheikh-mohammad-al-tablaway-live-performances",
+   "count": 860
+  },
+  "reciters:الشيخ أحمد نعينع mp3": {
+   "id": "reciters/sheikh-ahmad-nauina-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ محمد حسان (MP3)": {
+   "id": "reciters/sheikh-mohamed-hassan-mp3",
+   "count": 228
+  },
+  "reciters:الشيخ محمد جبريل mp3": {
+   "id": "reciters/sheikh-mohammed-jibreel-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ محمد عبادة mp3": {
+   "id": "reciters/sheikh-muhammad-abadh-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ شحات محمد أنور mp3": {
+   "id": "reciters/sheikh-shahat-muhammad-anwar-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ أحمد خليل شاهين mp3": {
+   "id": "reciters/sheikh-ahmad-khalil-shaheen-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ الزين محمد أحمد mp3": {
+   "id": "reciters/sheikh-al-zain-muhammad-ahmad-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ زكي داغستاني mp3": {
+   "id": "reciters/sheikh-zaki-daghistani-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ أحمد عيسى المعصراوي mp3": {
+   "id": "reciters/sheikh-ahmad-issa-al-maasarawi-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ علي جابر mp3": {
+   "id": "reciters/sheikh-ali-jaber-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ علي عبدالله جابر - تراويح الحرم mp3": {
+   "id": "reciters/sheikh-ali-abdullah-jaber-haram-taraweeh-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ محمد أيوب mp3": {
+   "id": "reciters/sheikh-mohammed-ayyub-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ محمود الرفاعي mp3": {
+   "id": "reciters/sheikh-mahmood-al-rifai-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ الشريم والسديس mp3": {
+   "id": "reciters/sheikh-al-shuraim-and-al-sudais-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ سعود الشريم mp3": {
+   "id": "reciters/sheikh-saud-al-shuraim-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ ماهر المعيقلي mp3": {
+   "id": "reciters/sheikh-maher-al-meaqli-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ سعد الغامدي mp3": {
+   "id": "reciters/sheikh-saad-al-ghamdi-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ عبدالمحسن القاسم mp3": {
+   "id": "reciters/sheikh-abdulmohsen-al-qasim-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ صلاح البدير mp3": {
+   "id": "reciters/sheikh-salah-albudair-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ علي الحذيفي mp3": {
+   "id": "reciters/sheikh-ali-alhuthaifi-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ ياسر الدوسري mp3": {
+   "id": "reciters/sheikh-yasser-al-dosari-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ عبدالله البعيجان mp3": {
+   "id": "reciters/sheikh-abdullah-al-buaijan-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ عبدالباري الثبيتي mp3": {
+   "id": "reciters/sheikh-abdulbari-al-thubaiti-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ عبدالله عواد الجهني mp3": {
+   "id": "reciters/sheikh-abdullah-awad-al-juhani-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ بندر بليله mp3": {
+   "id": "reciters/sheikh-bandar-balilah-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ عبدالله خياط mp3": {
+   "id": "reciters/sheikh-abdullah-khayyat-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ إبراهيم الأخضر mp3": {
+   "id": "reciters/sheikh-ibrahim-al-akhdar-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ محمد المحيسني mp3": {
+   "id": "reciters/sheikh-mohammed-al-mohaisany-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ عبدالله المطرود mp3": {
+   "id": "reciters/sheikh-abdullah-al-matrood-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ صلاح الهاشم mp3": {
+   "id": "reciters/sheikh-salah-al-hashem-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ عبدالله كامل mp3": {
+   "id": "reciters/sheikh-abdullah-kamel-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ ناصر الماجد mp3": {
+   "id": "reciters/sheikh-nasser-al-majed-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ حسن صالح mp3": {
+   "id": "reciters/sheikh-hassan-saleh-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ ناصر القطامي mp3": {
+   "id": "reciters/sheikh-nasser-al-qatami-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ ناصر القطامي - المصحف المرتل من تراويح رمضان 1438 mp3": {
+   "id": "reciters/sheikh-nasser-al-qatami-taraweeh-mushaf-ramadan-1438-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ ناصر القطامي - المصحف المرتل من تراويح رمضان 1439 mp3": {
+   "id": "reciters/sheikh-nasser-al-qatami-taraweeh-mushaf-ramadan-1439-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ إدريس أبكر mp3": {
+   "id": "reciters/sheikh-idrees-abkar-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ أحمد بن علي العجمي mp3": {
+   "id": "reciters/sheikh-ahmad-al-ajmy-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ أبو بكر الشاطري mp3": {
+   "id": "reciters/sheikh-shaik-abu-bakr-al-shatri-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ محمد اللحيدان mp3": {
+   "id": "reciters/sheikh-mohammed-al-lohaidan-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ أكرم العلاقمي mp3": {
+   "id": "reciters/sheikh-akram-al-alaqmi-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ أنس العمادي mp3": {
+   "id": "reciters/sheikh-anas-al-emadi-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ توفيق الصايغ mp3": {
+   "id": "reciters/sheikh-tawfeeq-al-sayegh-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ جمال شاكر عبدالله mp3": {
+   "id": "reciters/sheikh-jamal-shaker-abdullah-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ جمعان العصيمي mp3": {
+   "id": "reciters/sheikh-jumaan-al-usaimi-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ معيض الحارثي mp3": {
+   "id": "reciters/sheikh-moeedh-al-harthi-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ رامي الدعيس mp3": {
+   "id": "reciters/sheikh-rami-al-duais-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ خالد المهنا mp3": {
+   "id": "reciters/sheikh-khaled-al-muhanna-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ أحمد ديبان mp3": {
+   "id": "reciters/sheikh-ahmad-deeban-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ أحمد الحواشي mp3": {
+   "id": "reciters/sheikh-ahmad-al-hawashi-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ أحمد السويلم mp3": {
+   "id": "reciters/sheikh-ahmad-al-suwailem-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ هاني الرفاعي mp3": {
+   "id": "reciters/sheikh-hani-arrifai-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ نبيل الرفاعي mp3": {
+   "id": "reciters/sheikh-nabil-al-rifay-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ عادل ريان mp3": {
+   "id": "reciters/sheikh-adel-ryyan-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ خالد الجليل mp3": {
+   "id": "reciters/sheikh-khalid-al-jileel-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ خالد القحطاني mp3": {
+   "id": "reciters/sheikh-khaled-al-qahtani-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ فارس عباد mp3": {
+   "id": "reciters/sheikh-fares-abbad-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ أحمد النفيس mp3": {
+   "id": "reciters/sheikh-ahmad-al-nufais-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ صلاح بو خاطر mp3": {
+   "id": "reciters/sheikh-slaah-bukhatir-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ خليفة الطنيجي mp3": {
+   "id": "reciters/sheikh-khalifa-altunaiji-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ وديع اليمني mp3": {
+   "id": "reciters/sheikh-wadeea-al-yamani-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ عبدالرحمن العوسي mp3": {
+   "id": "reciters/sheikh-abdulrahman-aloosi-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ عبدالرحمن الماجد mp3": {
+   "id": "reciters/sheikh-abdulrahman-al-majed-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ عبدالله الخلف mp3": {
+   "id": "reciters/sheikh-abdullah-al-khalaf-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ عبدالعزيز الزهراني mp3": {
+   "id": "reciters/sheikh-abdulaziz-az-zahrani-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ عبدالولي الأركاني mp3": {
+   "id": "reciters/sheikh-abdulwali-al-arkani-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ ماجد الزامل mp3": {
+   "id": "reciters/sheikh-majed-al-zamil-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ بدر التركي mp3": {
+   "id": "reciters/sheikh-badr-al-turki-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ رعد الكردي (MP3)": {
+   "id": "reciters/sheikh-raad-al-kurdi-mp3",
+   "count": 212
+  },
+  "reciters:الشيخ عبد الملك الراجح (MP3)": {
+   "id": "reciters/sheikh-abdulmalik-al-rajeh-mp3",
+   "count": 228
+  },
+  "reciters:الشيخ هيثم الدخين (MP3)": {
+   "id": "reciters/sheikh-haitham-al-dukhain-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ عادل مسلم (MP3)": {
+   "id": "reciters/sheikh-adel-muslim-mp3",
+   "count": 133
+  },
+  "reciters:الشيخ غسان الشوربجي (MP3)": {
+   "id": "reciters/sheikh-ghassan-al-shurbaji-mp3",
+   "count": 118
+  },
+  "reciters:الشيخ أحمد عامر mp3": {
+   "id": "reciters/sheikh-ahmed-amer-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ أحمد الطرابلسي mp3": {
+   "id": "reciters/sheikh-ahmed-al-trabulsi-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ عبدالرحمن الشحات mp3": {
+   "id": "reciters/sheikh-abdulrahman-alshahhat-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ ياسر القرشي mp3": {
+   "id": "reciters/sheikh-yasser-al-qurashi-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ حاتم فريد الواعر mp3": {
+   "id": "reciters/sheikh-hatem-fareed-alwaer-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ عبدالله الموسى mp3": {
+   "id": "reciters/sheikh-abdullah-al-mousa-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ ناصر العصفور mp3": {
+   "id": "reciters/sheikh-nasser-al-asfour-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ إبراهيم الدوسري mp3": {
+   "id": "reciters/sheikh-ibrahim-al-dosari-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ محمد عبدالكريم mp3": {
+   "id": "reciters/sheikh-muhammad-abdulkareem-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ عبدالرشيد صوفي mp3": {
+   "id": "reciters/sheikh-abdulrasheed-sufi-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ مفتاح السلطني mp3": {
+   "id": "reciters/sheikh-muftah-al-saltani-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ جزاع الصويلح mp3": {
+   "id": "reciters/sheikh-jazaa-al-suwailh-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ أسامة أبو زيد mp3": {
+   "id": "reciters/sheikh-osama-abu-zaid-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ طارق دعوب (قالون عن نافع) mp3": {
+   "id": "reciters/sheikh-tareq-daawob-qalun-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ الدوكالي محمد العالم (قالون عن نافع) mp3": {
+   "id": "reciters/sheikh-al-dokali-mohamed-alim-qalun-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ وليد النائحي (قالون عن نافع) mp3": {
+   "id": "reciters/sheikh-waleed-al-naehi-qalun-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ إبراهيم كشيدان (قالون عن نافع) mp3": {
+   "id": "reciters/sheikh-ibrahim-kshidan-qalun-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ العيون الكوشي (ورش عن نافع) mp3": {
+   "id": "reciters/sheikh-laayoun-al-kouchi-warsh-mp3",
+   "count": 114
+  },
+  "reciters:القارئ ياسين (ورش عن نافع) mp3": {
+   "id": "reciters/qari-yassin-al-jazairi-warsh-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ عمر القزابري (ورش عن نافع) mp3": {
+   "id": "reciters/sheikh-omar-al-kazabri-warsh-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ عبدالعزيز سحيم (ورش عن نافع) mp3": {
+   "id": "reciters/sheikh-abdelaziz-suhaim-warsh-mp3",
+   "count": 16
+  },
+  "reciters:الشيخ الفاتح محمد الزبير (الدوري عن أبي عمرو) mp3": {
+   "id": "reciters/sheikh-al-fateh-muhammad-al-zubair-al-duri-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ محمد عبدالحكيم العبدالله (الدوري عن الكسائي) mp3": {
+   "id": "reciters/sheikh-muhammad-abdulhakim-al-abdullah-al-duri-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ محمود الشيمي (الدوري عن الكسائي) mp3": {
+   "id": "reciters/sheikh-mahmoud-al-sheimy-al-duri-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ ياسر المزروعي (يعقوب الحضرمي) mp3": {
+   "id": "reciters/sheikh-yasser-al-mazrouei-yaqub-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ مجدي البلتاجي (ابن ذكوان عن ابن عامر) mp3": {
+   "id": "reciters/sheikh-magdy-al-baltaji-ibn-dhakwan-mp3",
+   "count": 114
+  },
+  "reciters:الشيخ إسلام صبحى mp3": {
+   "id": "reciters/sheikh-islam-sobhi-mp3",
+   "count": 206
+  },
+  "reciters:الشيخ أحمد طالب حميد mp3": {
+   "id": "reciters/sheikh-ahmed-talib-hameed-mp3",
+   "count": 185
+  },
+  "reciters:الشيخ هيثم الجدعاني mp3": {
+   "id": "reciters/sheikh-haitham-al-jadani-mp3",
+   "count": 101
+  },
+  "reciters:الشيخ هزاع البلوشي mp3": {
+   "id": "reciters/sheikh-hazza-al-balushi-mp3",
+   "count": 91
+  },
+  "reciters:الشيخ فهد الكندري mp3": {
+   "id": "reciters/sheikh-fahad-al-kandari-mp3",
+   "count": 77
+  },
+  "reciters:الشيخ يونس اسويلص (MP3)": {
+   "id": "reciters/sheikh-younes-sweiliss-mp3",
+   "count": 72
+  },
+  "reciters:الشيخ أحمد السعيد مندور (MP3)": {
+   "id": "reciters/sheikh-ahmed-al-saeed-mandour-mp3",
+   "count": 56
+  },
+  "reciters:الشيخ عمر بن ضياء الدين (MP3)": {
+   "id": "reciters/sheikh-omar-bin-diyaa-eldeen-mp3",
+   "count": 54
+  },
+  "reciters:الشيخ سيد سعيد (MP3)": {
+   "id": "reciters/sheikh-sayed-saeed-mp3",
+   "count": 49
+  },
+  "reciters:الشيخ أبو العنين شعيشع (MP3)": {
+   "id": "reciters/sheikh-abu-al-anin-shuaisha-mp3",
+   "count": 47
+  },
+  "reciters:الشيخ محمد أحمد حسن (MP3)": {
+   "id": "reciters/sheikh-mohamed-ahmed-hassan-mp3",
+   "count": 31
+  },
+  "reciters:عبد الرحمن مسعد (MP3)": {
+   "id": "reciters/abdul-rahman-masad-mp3",
+   "count": 32
+  },
+  "reciters:الشيخ شريف مصطفى (MP3)": {
+   "id": "reciters/sheikh-sharif-mustafa-mp3",
+   "count": 23
+  },
+  "reciters:الشيخ طه الفشني (MP3)": {
+   "id": "reciters/sheikh-taha-al-fashni-mp3",
+   "count": 15
+  },
+  "reciters:الشيخ محمد حامد جازية (MP3)": {
+   "id": "reciters/sheikh-mohamed-hamed-gazya-mp3",
+   "count": 19
+  },
+  "reciters:القارئ على محمد عبد الجواد ذكرالله (MP3)": {
+   "id": "reciters/reciter-mohamed-abdel-gawad-zekrallah-mp3",
+   "count": 5
+  },
+  "surah:سورة الفاتحة": {
+   "id": "surah/surah-al-fatihah",
+   "count": 35
+  },
+  "surah:سورة البقرة": {
+   "id": "surah/surah-al-baqarah",
+   "count": 36
+  },
+  "surah:سورة آل عمران": {
+   "id": "surah/surah-al-imran",
+   "count": 34
+  },
+  "surah:سورة النساء": {
+   "id": "surah/surah-an-nisa",
+   "count": 31
+  },
+  "surah:سورة المائدة": {
+   "id": "surah/surah-al-ma-idah",
+   "count": 23
+  },
+  "surah:سورة الأنعام": {
+   "id": "surah/surah-al-an-am",
+   "count": 29
+  },
+  "surah:سورة الأعراف": {
+   "id": "surah/surah-al-a-raf",
+   "count": 30
+  },
+  "surah:سورة الأنفال": {
+   "id": "surah/surah-al-anfal",
+   "count": 35
+  },
+  "surah:سورة التوبة": {
+   "id": "surah/surah-at-tawbah",
+   "count": 36
+  },
+  "surah:سورة يونس": {
+   "id": "surah/surah-yunus",
+   "count": 34
+  },
+  "surah:سورة هود": {
+   "id": "surah/surah-hud",
+   "count": 33
+  },
+  "surah:سورة يوسف": {
+   "id": "surah/surah-yusuf",
+   "count": 36
+  },
+  "surah:سورة الرعد": {
+   "id": "surah/surah-ar-ra-d",
+   "count": 36
+  },
+  "surah:سورة إبراهيم": {
+   "id": "surah/surah-ibrahim",
+   "count": 34
+  },
+  "surah:سورة الحجر": {
+   "id": "surah/surah-al-hijr",
+   "count": 33
+  },
+  "surah:سورة النحل": {
+   "id": "surah/surah-an-nahl",
+   "count": 35
+  },
+  "surah:سورة الإسراء": {
+   "id": "surah/surah-al-isra",
+   "count": 37
+  },
+  "surah:إذاعة سورة الكهف": {
+   "id": "surah/surah-al-kahf-radio",
+   "count": 33
+  },
+  "surah:سورة مريم": {
+   "id": "surah/surah-maryam",
+   "count": 35
+  },
+  "surah:سورة طه": {
+   "id": "surah/surah-taha",
+   "count": 36
+  },
+  "surah:سورة الأنبياء": {
+   "id": "surah/surah-al-anbiya",
+   "count": 37
+  },
+  "surah:سورة الحج": {
+   "id": "surah/surah-al-hajj",
+   "count": 37
+  },
+  "surah:سورة المؤمنون": {
+   "id": "surah/surah-al-mu-minun",
+   "count": 36
+  },
+  "surah:سورة النور": {
+   "id": "surah/surah-an-nur",
+   "count": 37
+  },
+  "surah:سورة الفرقان": {
+   "id": "surah/surah-al-furqan",
+   "count": 37
+  },
+  "surah:سورة الشعراء": {
+   "id": "surah/surah-ash-shu-ara",
+   "count": 37
+  },
+  "surah:سورة النمل": {
+   "id": "surah/surah-an-naml",
+   "count": 16
+  },
+  "surah:سورة القصص": {
+   "id": "surah/surah-al-qasas",
+   "count": 16
+  },
+  "surah:سورة العنكبوت": {
+   "id": "surah/surah-al-ankabut",
+   "count": 17
+  },
+  "surah:سورة الروم": {
+   "id": "surah/surah-ar-rum",
+   "count": 20
+  },
+  "surah:سورة لقمان": {
+   "id": "surah/surah-luqman",
+   "count": 20
+  },
+  "surah:سورة السجدة": {
+   "id": "surah/surah-as-sajdah",
+   "count": 20
+  },
+  "surah:سورة الأحزاب": {
+   "id": "surah/surah-al-ahzab",
+   "count": 20
+  },
+  "surah:سورة سبأ": {
+   "id": "surah/surah-saba",
+   "count": 20
+  },
+  "surah:سورة فاطر": {
+   "id": "surah/surah-fatir",
+   "count": 20
+  },
+  "surah:سورة يس": {
+   "id": "surah/surah-ya-sin",
+   "count": 20
+  },
+  "surah:سورة الصافات": {
+   "id": "surah/surah-as-saffat",
+   "count": 20
+  },
+  "surah:سورة ص": {
+   "id": "surah/surah-sad",
+   "count": 20
+  },
+  "surah:سورة الزمر": {
+   "id": "surah/surah-az-zumar",
+   "count": 20
+  },
+  "surah:سورة غافر": {
+   "id": "surah/surah-ghafir",
+   "count": 20
+  },
+  "surah:سورة فصلت": {
+   "id": "surah/surah-fussilat",
+   "count": 20
+  },
+  "surah:سورة الشورى": {
+   "id": "surah/surah-ash-shura",
+   "count": 21
+  },
+  "surah:سورة الزخرف": {
+   "id": "surah/surah-az-zukhruf",
+   "count": 20
+  },
+  "surah:سورة الدخان": {
+   "id": "surah/surah-ad-dukhan",
+   "count": 20
+  },
+  "surah:سورة الجاثية": {
+   "id": "surah/surah-al-jathiyah",
+   "count": 20
+  },
+  "surah:سورة الأحقاف": {
+   "id": "surah/surah-al-ahqaf",
+   "count": 20
+  },
+  "surah:سورة محمد": {
+   "id": "surah/surah-muhammad",
+   "count": 36
+  },
+  "surah:سورة الفتح": {
+   "id": "surah/surah-al-fath",
+   "count": 36
+  },
+  "surah:سورة الحجرات": {
+   "id": "surah/surah-al-hujurat",
+   "count": 36
+  },
+  "surah:سورة ق": {
+   "id": "surah/surah-qaf",
+   "count": 36
+  },
+  "surah:سورة الذاريات": {
+   "id": "surah/surah-adh-dhariyat",
+   "count": 35
+  },
+  "surah:سورة الطور": {
+   "id": "surah/surah-at-tur",
+   "count": 35
+  },
+  "surah:سورة النجم": {
+   "id": "surah/surah-an-najm",
+   "count": 35
+  },
+  "surah:سورة القمر": {
+   "id": "surah/surah-al-qamar",
+   "count": 35
+  },
+  "surah:سورة الرحمن": {
+   "id": "surah/surah-ar-rahman",
+   "count": 31
+  },
+  "surah:سورة الواقعة": {
+   "id": "surah/surah-al-waqiah",
+   "count": 33
+  },
+  "surah:سورة الحديد": {
+   "id": "surah/surah-al-hadid",
+   "count": 34
+  },
+  "surah:سورة المجادلة": {
+   "id": "surah/surah-al-mujadila",
+   "count": 21
+  },
+  "surah:سورة الحشر": {
+   "id": "surah/surah-al-hashr",
+   "count": 19
+  },
+  "surah:سورة الممتحنة": {
+   "id": "surah/surah-al-mumtahanah",
+   "count": 21
+  },
+  "surah:سورة الصف": {
+   "id": "surah/surah-as-saff",
+   "count": 21
+  },
+  "surah:سورة الجمعة": {
+   "id": "surah/surah-al-jumuah",
+   "count": 20
+  },
+  "surah:سورة المنافقون": {
+   "id": "surah/surah-al-munafiqun",
+   "count": 21
+  },
+  "surah:سورة التغابن": {
+   "id": "surah/surah-at-taghabun",
+   "count": 19
+  },
+  "surah:سورة الطلاق": {
+   "id": "surah/surah-at-talaq",
+   "count": 19
+  },
+  "surah:سورة التحريم": {
+   "id": "surah/surah-at-tahrim",
+   "count": 19
+  },
+  "surah:إذاعة سورة الملك": {
+   "id": "surah/radio-surah-al-mulk",
+   "count": 22
+  },
+  "surah:سورة القلم": {
+   "id": "surah/surah-al-qalam",
+   "count": 19
+  },
+  "surah:سورة الحاقة": {
+   "id": "surah/surah-al-haqqah",
+   "count": 21
+  },
+  "surah:سورة المعارج": {
+   "id": "surah/surah-al-maarij",
+   "count": 21
+  },
+  "surah:سورة نوح": {
+   "id": "surah/surah-nuh",
+   "count": 21
+  },
+  "surah:سورة الجن": {
+   "id": "surah/surah-al-jinn",
+   "count": 20
+  },
+  "surah:سورة المزمل": {
+   "id": "surah/surah-al-muzzammil",
+   "count": 21
+  },
+  "surah:سورة المدثر": {
+   "id": "surah/surah-al-muddaththir",
+   "count": 20
+  },
+  "surah:سورة القيامة": {
+   "id": "surah/surah-al-qiyamah",
+   "count": 21
+  },
+  "surah:سورة الانسان": {
+   "id": "surah/surah-al-insan",
+   "count": 21
+  },
+  "surah:سورة المرسلات": {
+   "id": "surah/surah-al-mursalat",
+   "count": 21
+  },
+  "surah:سورة النبأ": {
+   "id": "surah/surah-an-naba",
+   "count": 21
+  },
+  "surah:سورة النازعات": {
+   "id": "surah/surah-an-nazi-at",
+   "count": 21
+  },
+  "surah:سورة عبس": {
+   "id": "surah/surah-abasa",
+   "count": 21
+  },
+  "surah:سورة التكوير": {
+   "id": "surah/surah-at-takwir",
+   "count": 21
+  },
+  "surah:سورة الانفطار": {
+   "id": "surah/surah-al-infitar",
+   "count": 21
+  },
+  "surah:سورة المطففين": {
+   "id": "surah/surah-al-mutaffifin",
+   "count": 21
+  },
+  "surah:سورة الانشقاق": {
+   "id": "surah/surah-al-inshiqaq",
+   "count": 21
+  },
+  "surah:سورة البروج": {
+   "id": "surah/surah-al-buruj",
+   "count": 21
+  },
+  "surah:سورة الطارق": {
+   "id": "surah/surah-at-tariq",
+   "count": 21
+  },
+  "surah:سورة الأعلى": {
+   "id": "surah/surah-al-a-la",
+   "count": 21
+  },
+  "surah:سورة الغاشية": {
+   "id": "surah/surah-al-ghashiyah",
+   "count": 21
+  },
+  "surah:سورة الفجر": {
+   "id": "surah/surah-al-fajr",
+   "count": 21
+  },
+  "surah:سورة البلد": {
+   "id": "surah/surah-al-balad",
+   "count": 21
+  },
+  "surah:سورة الشمس": {
+   "id": "surah/surah-ash-shams",
+   "count": 21
+  },
+  "surah:سورة الليل": {
+   "id": "surah/surah-al-lail",
+   "count": 21
+  },
+  "surah:سورة الضحى": {
+   "id": "surah/surah-ad-dhuha",
+   "count": 21
+  },
+  "surah:سورة الشرح": {
+   "id": "surah/surah-ash-sharh",
+   "count": 21
+  },
+  "surah:سورة التين": {
+   "id": "surah/surah-at-tin",
+   "count": 21
+  },
+  "surah:سورة العلق": {
+   "id": "surah/surah-al-alaq",
+   "count": 21
+  },
+  "surah:سورة القدر": {
+   "id": "surah/surah-al-qadr",
+   "count": 21
+  },
+  "surah:سورة البينة": {
+   "id": "surah/surah-al-bayyinah",
+   "count": 21
+  },
+  "surah:سورة الزلزلة": {
+   "id": "surah/surah-az-zalzalah",
+   "count": 21
+  },
+  "surah:سورة العاديات": {
+   "id": "surah/surah-al-adiyat",
+   "count": 21
+  },
+  "surah:سورة القارعة": {
+   "id": "surah/surah-al-qari-ah",
+   "count": 21
+  },
+  "surah:سورة التكاثر": {
+   "id": "surah/surah-al-takathur",
+   "count": 21
+  },
+  "surah:سورة العصر": {
+   "id": "surah/surah-al-asr",
+   "count": 21
+  },
+  "surah:سورة الهمزة": {
+   "id": "surah/surah-al-humzah",
+   "count": 21
+  },
+  "surah:سورة الفيل": {
+   "id": "surah/surah-al-fil",
+   "count": 21
+  },
+  "surah:سورة قريش": {
+   "id": "surah/surah-quraish",
+   "count": 21
+  },
+  "surah:سورة الماعون": {
+   "id": "surah/surah-al-ma-un",
+   "count": 21
+  },
+  "surah:سورة الكوثر": {
+   "id": "surah/surah-al-kawthar",
+   "count": 21
+  },
+  "surah:سورة الكافرون": {
+   "id": "surah/surah-al-kafirun",
+   "count": 21
+  },
+  "surah:سورة النصر": {
+   "id": "surah/surah-an-nasr",
+   "count": 21
+  },
+  "surah:سورة المسد": {
+   "id": "surah/surah-al-masad",
+   "count": 21
+  },
+  "surah:سورة الإخلاص": {
+   "id": "surah/surah-al-ikhlas",
+   "count": 21
+  },
+  "surah:سورة الفلق": {
+   "id": "surah/surah-al-falaq",
+   "count": 21
+  },
+  "surah:سورة الناس": {
+   "id": "surah/surah-an-nas",
+   "count": 21
+  },
+  "adhkar:إذاعة أذكار الصباح (متنوع)": {
+   "id": "adhkar/morning-adhkar-radio-various-reciters",
+   "count": 3
+  },
+  "adhkar:أذكار الصباح والمساء": {
+   "id": "adhkar/morning-and-evening-adhkar",
+   "count": 3
+  },
+  "adhkar:اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ": {
+   "id": "adhkar/i-seek-refuge-in-allah-from-satan-the-accursed-br-br-allah-t",
+   "count": 5
+  },
+  "adhkar:آمَنَ الرَّسُولُ بِمَا أُنْزِلَ إِلَيْهِ مِن رَّبِّهِ وَالْمُؤْمِنُونَ ۚ كُلٌّ آمَنَ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِّن رُّسُلِهِ ۚ وَقَالُوا سَمِعْنَا وَأَطَعْنَا ۖ غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ ۝ لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا ۚ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ ۗ رَبَّنَا لَا تُؤَاخِذْنَا إِن نَّسِينَا أَوْ أَخْطَأْنَا ۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِن قَبْلِنَا ۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ ۖ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا ۚ أَنتَ مَوْلَانَا فَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ": {
+   "id": "adhkar/i-seek-refuge-in-allah-from-satan-the-accursed-br-br-the-mes",
+   "count": 5
+  },
+  "adhkar:قُلْ هُوَ ٱللَّهُ أَحَدٌ ۝ ٱللَّهُ ٱلصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌ": {
+   "id": "adhkar/i-seek-refuge-in-allah-from-satan-the-accursed-br-br-say-he-",
+   "count": 3
+  },
+  "adhkar:قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ ٱلنَّفَّاثَاتِ فِي ٱلْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ": {
+   "id": "adhkar/i-seek-refuge-in-allah-from-satan-the-accursed-br-br-say-i-s",
+   "count": 3
+  },
+  "adhkar:قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ ۝ مَلِكِ ٱلنَّاسِ ۝ إِلَٰهِ ٱلنَّاسِ ۝ مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ ۝ ٱلَّذِي يُوَسْوِسُ فِي صُدُورِ ٱلنَّاسِ ۝ مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ": {
+   "id": "adhkar/i-seek-refuge-in-allah-from-satan-the-accursed-br-br-say-i-s-2",
+   "count": 3
+  },
+  "adhkar:اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ وَأُشْهِدُ حَمَلَةَ عَرْشِكَ وَمَلَائِكَتَكَ وَجَمِيعَ خَلْقِكَ أَنَّكَ أَنْتَ اللَّهُ لَا إِلَٰهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ": {
+   "id": "adhkar/o-allah-i-have-entered-the-morning-bearing-witness-to-you-an",
+   "count": 2
+  },
+  "adhkar:اللهم إني أَمْسَيْتُ أُشْهِدُكَ وَأُشْهِدُ حَمَلَةَ عَرْشِكَ وَمَلَائِكَتَكَ وَجَمِيعَ خَلْقِكَ أَنَّكَ أَنْتَ اللَّهُ لا إِلَهَ إِلا أَنْتَ وَحْدَكَ لا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ": {
+   "id": "adhkar/o-allah-i-have-entered-the-evening-bearing-witness-to-you-an",
+   "count": 4
+  },
+  "adhkar:أَصْـبَحْنا وَأَصْـبَحَ المُـلْكُ لله وَالحَمدُ لله ، لا إلهَ إلاّ اللّهُ وَحدَهُ لا شَريكَ لهُ، لهُ المُـلكُ ولهُ الحَمْـد، وهُوَ على كلّ شَيءٍ قدير ، رَبِّ أسْـأَلُـكَ خَـيرَ ما في هـذا اليوم وَخَـيرَ ما بَعْـدَه ، وَأَعـوذُ بِكَ مِنَ الشَـرِّ ما في هـذا اليوم وَشَرِّ ما بَعْـدَه، رَبِّ أَعـوذُبِكَ مِنَ الْكَسَـلِ وَسـوءِ الْكِـبَر ، رَبِّ أَعـوذُ بِكَ مِنْ عَـذابٍ في النّـارِ وَعَـذابٍ في القَـبْر.": {
+   "id": "adhkar/i-have-entered-the-morning-and-the-dominion-belongs-to-allah",
+   "count": 1
+  },
+  "adhkar:أَمْسَيْـنا وَأَمْسـى المـلكُ لله وَالحَمدُ لله ، لا إلهَ إلاّ اللّهُ وَحدَهُ لا شَريكَ لهُ، لهُ المُـلكُ ولهُ الحَمْـد، وهُوَ على كلّ شَيءٍ قدير ، رَبِّ أسْـأَلُـكَ خَـيرَ ما في هـذهِ اللَّـيْلَةِ وَخَـيرَ ما بَعْـدَهـا ، وَأَعـوذُ بِكَ مِنْ شَـرِّ ما في هـذهِ اللَّـيْلةِ وَشَرِّ ما بَعْدَهـا ، رَبِّ أَعـوذُبِكَ مِنَ الْكَسَـلِ وَسـوءِ الْكِـبَر ، رَبِّ أَعـوذُ بِكَ مِنْ عَـذابٍ في النّـارِ وَعَـذابٍ في القَـبْر.": {
+   "id": "adhkar/we-have-entered-the-evening-and-all-dominion-belongs-to-alla",
+   "count": 1
+  },
+  "adhkar:أَصْبَـحْـنا عَلَى فِطْرَةِ الإسْلاَمِ وَعَلَى كَلِمَةِ الإِخْلاَصِ وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ ﷺ وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ": {
+   "id": "adhkar/we-have-entered-the-morning-upon-the-fitrah-of-islam-upon-th",
+   "count": 1
+  },
+  "adhkar:أَمْسَيْنَا عَلَى فِطْرَةِ الإسْلاَمِ وَعَلَى كَلِمَةِ الإِخْلاَصِ وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ ﷺ وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ": {
+   "id": "adhkar/we-have-entered-the-evening-upon-the-fitrah-of-islam-upon-th",
+   "count": 2
+  },
+  "adhkar:أَصْبَـحْـنا وَأَصْبَـحْ المُـلكُ للهِ رَبِّ العـالَمـين، اللّهُـمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَذَا اليَوْمِ فَتْحَهُ وَنَصْرَهُ وَنُورَهُ وَبَرَكَتَهُ وَهُدَاهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِيهِ وَشَرِّ مَا بَعْدَهُ": {
+   "id": "adhkar/we-have-entered-the-morning-and-the-dominion-belongs-to-alla",
+   "count": 2
+  },
+  "adhkar:أَمْسَيْنا وَأَمْسَى الْمُلْكُ للهِ رَبِّ الْعَالَمَيْنِ، اللّهُـمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَذِهِ اللَّيْلَةِ فَتْحَهَا وَنَصْرَهَا وَنُورَهَا وَبَرَكَتَهَا وَهُدَاهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِيهَا وَشَرِّ مَا بَعْدَهَا": {
+   "id": "adhkar/we-have-entered-the-evening-and-the-dominion-belongs-to-alla",
+   "count": 1
+  },
+  "adhkar:اللّهُـمَّ ما أَصْبَـَحَ بي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لا شَريكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ": {
+   "id": "adhkar/o-allah-whatever-blessing-i-or-anyone-among-your-creation-ha",
+   "count": 5
+  },
+  "adhkar:اللّهُـمَّ ما أَمسى بي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لا شَريكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ": {
+   "id": "adhkar/o-allah-whatever-blessing-i-or-anyone-among-your-creation-ha-2",
+   "count": 1
+  },
+  "adhkar:اللّهُـمَّ بِكَ أَصْـبَحْنا وَبِكَ أَمْسَيْنا وَبِكَ نَحْيا وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ": {
+   "id": "adhkar/o-allah-by-you-we-enter-the-morning-and-by-you-we-enter-the-",
+   "count": 1
+  },
+  "adhkar:اللّهُـمَّ بِكَ أَمْسَـينا وَبِكَ أَصْبَحْنا وَبِكَ نَحْيا وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ": {
+   "id": "adhkar/o-allah-by-you-we-enter-the-evening-and-by-you-we-enter-the-",
+   "count": 1
+  },
+  "adhkar:اللّهـمَّ أَنْتَ رَبِّـي لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ": {
+   "id": "adhkar/o-allah-you-are-my-lord-there-is-no-god-but-you-you-created-",
+   "count": 2
+  },
+  "adhkar:اللّهُـمَّ إِنِّـي أَسْأَلُكَ العَفْوَ وَالعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللّهُـمَّ إِنِّـي أَسْأَلُكَ العَفْوَ وَالعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللّهُـمَّ اسْتُرْ عَوْرَاتِي وَآمِنْ رَوْعَاتِي، اللّهُـمَّ احْفَظْنِي مِن بَيْنِ يَدَيَّ وَمِنْ خَلْفِي وَعَنْ يَمِينِي وَعَنْ شِمَالِي وَمِن فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِن تَحْتِي": {
+   "id": "adhkar/o-allah-i-ask-you-for-pardon-and-well-being-in-this-world-an",
+   "count": 1
+  },
+  "adhkar:اللّهُـمَّ عالِـمَ الغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَاوَاتِ وَالأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءًا أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ": {
+   "id": "adhkar/o-allah-knower-of-the-unseen-and-the-seen-originator-of-the-",
+   "count": 1
+  },
+  "adhkar:يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ": {
+   "id": "adhkar/o-ever-living-o-sustainer-by-your-mercy-i-seek-help-rectify-",
+   "count": 3
+  },
+  "adhkar:رَضِيتُ بِاللَّهِ رَبًّا وَبِالإِسْلَامِ دِينًا وَبِمُحَمَّدٍ ﷺ نَبِيًّا": {
+   "id": "adhkar/i-am-pleased-with-allah-as-my-lord-with-islam-as-my-religion",
+   "count": 4
+  },
+  "adhkar:بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ": {
+   "id": "adhkar/in-the-name-of-allah-with-whose-name-nothing-on-earth-or-in-",
+   "count": 3
+  },
+  "adhkar:سُبْحَانَ اللَّهِ وَبِحَمْدِهِ عَدَدَ خَلْقِهِ وَرِضَا نَفْسِهِ وَزِنَةَ عَرْشِهِ وَمِدَادَ كَلِمَاتِهِ": {
+   "id": "adhkar/glory-is-to-allah-and-praise-be-to-him-as-much-as-the-number",
+   "count": 2
+  },
+  "adhkar:اللّهُـمَّ عافِـني في بَدَنـي، اللّهُـمَّ عافِـني في سَمْعِي، اللّهُـمَّ عافِـني في بَصَرِي، لا إِلَٰهَ إِلَّا أَنْتَ": {
+   "id": "adhkar/o-allah-grant-me-well-being-in-my-body-my-hearing-and-my-sig",
+   "count": 3
+  },
+  "adhkar:اللّهُـمَّ إِنّـي أَعـوذُ بِكَ مِنَ الْكُـفْرِ، وَالْفَقْرِ، وَأَعـوذُ بِكَ مِنْ عَذَابِ القَـبْرِ، لا إلهَ إلاّ أَنْـتَ.": {
+   "id": "adhkar/o-allah-i-seek-refuge-in-you-from-disbelief-poverty-and-the-",
+   "count": 4
+  },
+  "adhkar:اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَأَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ، وَأَعُوذُ بِكَ مِنَ الْجُبْنِ وَالْبُخْلِ، وَأَعُوذُ بِكَ مِنْ غَلَبَةِ الدَّيْنِ وَقَهْرِ الرِّجَالِ": {
+   "id": "adhkar/o-allah-i-seek-refuge-in-you-from-worry-and-grief-from-incap",
+   "count": 3
+  },
+  "adhkar:اللَّهُمَّ إِنَّا نَعُوذُ بِكَ مِنْ أَنْ نُشْرِكَ بِكَ شَيْئًا نَعْلَمُهُ، وَنَسْتَغْفِرُكَ لِمَا لَا نَعْلَمُهُ": {
+   "id": "adhkar/o-allah-we-seek-refuge-in-you-from-associating-anything-with",
+   "count": 2
+  },
+  "adhkar:أَعـوذُ بِكَلِمـاتِ اللّهِ التّـامّـاتِ مِنْ شَرِّ مَا خَلَقَ": {
+   "id": "adhkar/i-seek-refuge-in-the-perfect-words-of-allah-from-the-evil-of",
+   "count": 4
+  },
+  "adhkar:حَسْبِـيَ اللّهُ لا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ": {
+   "id": "adhkar/allah-is-sufficient-for-me-there-is-no-god-but-him-in-him-i-",
+   "count": 3
+  },
+  "adhkar:اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا محمدٍ": {
+   "id": "adhkar/allahumma-salli-wa-sallim-ala-nabiyyina-muhammad",
+   "count": 6
+  },
+  "adhkar:لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ": {
+   "id": "adhkar/there-is-no-god-but-allah-alone-with-no-partner-to-him-belon",
+   "count": 3
+  },
+  "adhkar:أستغفر الله وأتوب إليه...": {
+   "id": "adhkar/astaghfirullaha-wa-atubu-ilayh-100",
+   "count": 4
+  },
+  "adhkar:سبحان الله وبحمده...": {
+   "id": "adhkar/subhanallahi-wa-bihamdihi-100",
+   "count": 2
+  },
+  "adhkar:سُبْحانَ اللهِ الْعَظِيمِ وَبِحَمْدِهِ": {
+   "id": "adhkar/subhanallahil-azeem-wa-bihamdihi",
+   "count": 5
+  },
+  "adhkar:سُبْحانَ اللهِ وَبِحَمْدِهِ سُبْحانَ اللهِ الْعَظِيمِ": {
+   "id": "adhkar/subhanallahi-wa-bihamdihi-subhanallahil-azeem",
+   "count": 2
+  },
+  "adhkar:سُـبْحانَ اللهِ، والحَمْـدُ لله، واللهُ أكْـبَر": {
+   "id": "adhkar/subhanallah-alhamdulillah-allahu-akbar",
+   "count": 2
+  },
+  "adhkar:سُبْحانَ اللهِ، والحَمْدُ لله، ولا إلهَ إلا الله، واللهُ أكبر، ولا حَوْلَ ولا قُوَّةَ إلا بالله": {
+   "id": "adhkar/subhanallah-alhamdulillah-la-ilaha-illallah-allahu-akbar-la-",
+   "count": 1
+  },
+  "adhkar:لا حول ولا قوة إلا بالله": {
+   "id": "adhkar/la-hawla-wa-la-quwwata-illa-billah",
+   "count": 3
+  },
+  "adhkar:لا إله إلا الله": {
+   "id": "adhkar/la-ilaha-illallah",
+   "count": 2
+  },
+  "adhkar:أسْتَغْفِرُ اللهَ العَظِيمَ الَّذِي لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ، وَأَتُوبُ إِلَيْهِ": {
+   "id": "adhkar/i-seek-forgiveness-from-allah-the-most-great-besides-whom-th",
+   "count": 3
+  },
+  "adhkar:يَا رَبِّ لَكَ الْحَمْدُ كَمَا يَنْبَغِي لِجَلَالِ وَجْهِكَ وَعَظِيمِ سُلْطَانِكَ": {
+   "id": "adhkar/o-lord-to-you-belongs-all-praise-as-befits-the-majesty-of-yo",
+   "count": 2
+  },
+  "adhkar:اللهم صل على محمد وعلى آل محمد...": {
+   "id": "adhkar/allahumma-salli-ala-muhammad-wa-ala-aal-muhammad-kama-sallay",
+   "count": 7
+  },
+  "adhkar:اللهم صل وسلم على محمد وآل محمد...": {
+   "id": "adhkar/allahumma-salli-wa-sallim-ala-muhammad-wa-aal-muhammad",
+   "count": 6
+  },
+  "adhkar:اللهم صل على محمد وعلى آل محمد وسلم...": {
+   "id": "adhkar/allahumma-salli-ala-muhammad-wa-ala-aal-muhammad-wa-sallim",
+   "count": 5
+  },
+  "adhkar:اللهم صل على محمد وعلى آله وصحبه أجمعين": {
+   "id": "adhkar/allahumma-salli-ala-muhammad-wa-ala-aalhe-wa-sahbihi-ajma-in",
+   "count": 3
+  },
+  "adhkar:صلّى الله عليه وآله وسلم...": {
+   "id": "adhkar/salla-allahu-alayhi-wa-aalihi-wa-sallam",
+   "count": 4
+  },
+  "adhkar:عليه الصلاة والسلام...": {
+   "id": "adhkar/alayhi-as-salatu-wa-as-salam",
+   "count": 39
+  },
+  "adhkar:إذاعة الصلاة على النبي ﷺ": {
+   "id": "adhkar/salawat-radio",
+   "count": 291
+  },
+  "adhkar:صل على النبي": {
+   "id": "adhkar/salawat-2",
+   "count": 13
+  },
+  "adhkar:منبه الصلاة على النبى": {
+   "id": "adhkar/prayer-upon-the-prophet-reminder",
+   "count": 2
+  },
+  "adhkar:تسابيح وأذكار يومية": {
+   "id": "adhkar/daily-tasbeeh-and-azkar",
+   "count": 1
+  },
+  "adhkar:أدعية نبوية من السنة": {
+   "id": "adhkar/prophetic-supplications-from-the-sunnah",
+   "count": 2
+  },
+  "adhkar:دعاء لأهل غزة ❤️ (فلسطين)": {
+   "id": "adhkar/dua-for-gaza-palestine",
+   "count": 5
+  },
+  "adhkar:دعاء ليلة القدر": {
+   "id": "adhkar/supplication-of-the-night-of-qadr",
+   "count": 13
+  },
+  "adhkar:دعاء يوم عرفة": {
+   "id": "adhkar/supplication-of-the-day-of-arafah",
+   "count": 3
+  },
+  "adhkar:تكبيرات العيد": {
+   "id": "adhkar/takbeerat-of-eid",
+   "count": 4
+  },
+  "sira:أحداث السيرة": {
+   "id": "sira/events-of-the-seerah",
+   "count": 50
+  },
+  "sira:اذاعة الصلاة على النبي ﷺ": {
+   "id": "sira/salat-ala-nabi-broadcast",
+   "count": 7
+  },
+  "sira:قصة آدم عليه السلام - د. علي بشير أحمد": {
+   "id": "sira/story-of-adam-dr-ali-basheer-ahmed",
+   "count": 3
+  },
+  "sira:قصة إبراهيم عليه السلام - د. علي بشير أحمد": {
+   "id": "sira/story-of-ibrahim-dr-ali-basheer-ahmed",
+   "count": 3
+  },
+  "sira:قصة يعقوب ويوسف عليهما السلام - د. علي بشير أحمد": {
+   "id": "sira/story-of-yaqub-and-yusuf-dr-ali-basheer-ahmed",
+   "count": 5
+  },
+  "sira:قصة موسى عليه السلام - د. علي بشير أحمد": {
+   "id": "sira/story-of-musa-dr-ali-basheer-ahmed",
+   "count": 8
+  },
+  "sira:قصة سليمان عليه السلام - د. علي بشير أحمد": {
+   "id": "sira/story-of-sulaiman-dr-ali-basheer-ahmed",
+   "count": 2
+  },
+  "sira:قصة عيسى عليه السلام - د. علي بشير أحمد": {
+   "id": "sira/story-of-isa-dr-ali-basheer-ahmed",
+   "count": 3
+  },
+  "sira:أبو بكر الصديق رضي الله عنه": {
+   "id": "sira/abu-bakr-al-siddiq",
+   "count": 6
+  },
+  "sira:عمر بن الخطاب رضي الله عنه": {
+   "id": "sira/umar-ibn-al-khattab",
+   "count": 8
+  },
+  "sira:عثمان بن عفان رضي الله عنه": {
+   "id": "sira/uthman-ibn-affan",
+   "count": 7
+  },
+  "sira:علي بن أبي طالب رضي الله عنه": {
+   "id": "sira/ali-ibn-abi-talib",
+   "count": 8
+  },
+  "sira:الحسن بن علي رضي الله عنه": {
+   "id": "sira/al-hasan-ibn-ali",
+   "count": 7
+  },
+  "sira:الحسين بن علي رضي الله عنه": {
+   "id": "sira/al-husayn-ibn-ali",
+   "count": 5
+  },
+  "sira:أبو عبيدة بن الجراح رضي الله عنه": {
+   "id": "sira/abu-ubaidah-ibn-al-jarrah",
+   "count": 3
+  },
+  "sira:طلحة بن عبيدالله التيمي رضي الله عنه": {
+   "id": "sira/talhah-ibn-ubaydullah-al-taymi",
+   "count": 4
+  },
+  "sira:الزبير بن العوام رضي الله عنه": {
+   "id": "sira/al-zubayr-ibn-al-awwam",
+   "count": 4
+  },
+  "sira:سعد بن أبي وقاص رضي الله عنه": {
+   "id": "sira/saad-ibn-abi-waqqas",
+   "count": 3
+  },
+  "sira:سعيد بن زيد رضي الله عنه": {
+   "id": "sira/said-ibn-zayd",
+   "count": 3
+  },
+  "sira:عبدالرحمن بن عوف رضي الله عنه": {
+   "id": "sira/abdulrahman-ibn-awf",
+   "count": 3
+  },
+  "sira:حذيفة بن اليمان رضي الله عنه": {
+   "id": "sira/hudhaifah-ibn-al-yaman",
+   "count": 2
+  },
+  "sira:خالد بن الوليد رضي الله عنه": {
+   "id": "sira/khalid-ibn-al-walid",
+   "count": 2
+  },
+  "sira:مصعب بن عمير رضي الله عنه": {
+   "id": "sira/musab-ibn-umair",
+   "count": 2
+  },
+  "sira:عبدالله بن عتيك رضي الله عنه": {
+   "id": "sira/abdullah-ibn-atik",
+   "count": 2
+  },
+  "sira:عبدالله بن جحش رضي الله عنه": {
+   "id": "sira/abdullah-ibn-jahsh",
+   "count": 2
+  },
+  "sira:الصحابي العلاء بن الحضرمي رضي الله عنه — الجزء الأول": {
+   "id": "sira/al-ala-ibn-al-hadrami-part-1-part-1",
+   "count": 2
+  },
+  "sira:الصحابي العلاء بن الحضرمي رضي الله عنه — الجزء الثاني": {
+   "id": "sira/al-ala-ibn-al-hadrami-part-2-part-2",
+   "count": 2
+  },
+  "sira:الصحابي العلاء بن الحضرمي رضي الله عنه — الجزء الثالث": {
+   "id": "sira/al-ala-ibn-al-hadrami-part-3-part-3",
+   "count": 2
+  },
+  "sira:المغيرة بن شعبة رضي الله عنه": {
+   "id": "sira/al-mughirah-ibn-shubah",
+   "count": 2
+  },
+  "sira:معاذ بن عمرو بن الجموح وأخوه معوّذ رضي الله عنهما": {
+   "id": "sira/muadh-ibn-amr-ibn-al-jamuh-and-muawwidh",
+   "count": 2
+  },
+  "sira:المقداد بن عمرو رضي الله عنه": {
+   "id": "sira/al-miqdad-ibn-amr",
+   "count": 2
+  },
+  "sira:عمرو بن أمية الضمري رضي الله عنه": {
+   "id": "sira/amr-ibn-umayyah-al-damri",
+   "count": 2
+  },
+  "sira:عبدالله بن مسعود رضي الله عنه": {
+   "id": "sira/abdullah-ibn-masud",
+   "count": 2
+  },
+  "sira:سلمان الفارسي رضي الله عنه": {
+   "id": "sira/salman-al-farisi",
+   "count": 2
+  },
+  "sira:عدي بن حاتم الطائي رضي الله عنه": {
+   "id": "sira/adi-ibn-hatim-al-tai",
+   "count": 2
+  },
+  "sira:أبو ذر الغفاري رضي الله عنه": {
+   "id": "sira/abu-dharr-al-ghifari",
+   "count": 2
+  },
+  "sira:عبدالله بن أم مكتوم رضي الله عنه": {
+   "id": "sira/abdullah-ibn-umm-maktum",
+   "count": 2
+  },
+  "sira:مجزأة بن ثور السدوسي رضي الله عنه": {
+   "id": "sira/mujza-ah-ibn-thawr-al-sadusi",
+   "count": 2
+  },
+  "sira:سعيد بن عامر الجمحي رضي الله عنه": {
+   "id": "sira/said-ibn-amir-al-jumahi",
+   "count": 2
+  },
+  "sira:أسيد بن الحضير رضي الله عنه": {
+   "id": "sira/usayd-ibn-al-hudayr",
+   "count": 2
+  },
+  "sira:عبدالله بن عباس رضي الله عنه": {
+   "id": "sira/abdullah-ibn-abbas",
+   "count": 2
+  },
+  "sira:النعمان بن مقرن المزني رضي الله عنه": {
+   "id": "sira/al-nu-man-ibn-muqarrin-al-muzani",
+   "count": 2
+  },
+  "sira:صهيب الرومي رضي الله عنه": {
+   "id": "sira/suhayb-al-rumi",
+   "count": 2
+  },
+  "sira:أبو الدرداء رضي الله عنه": {
+   "id": "sira/abu-al-darda",
+   "count": 2
+  },
+  "sira:زيد بن حارثة رضي الله عنه": {
+   "id": "sira/zayd-ibn-harithah",
+   "count": 2
+  },
+  "sira:أسامة بن زيد رضي الله عنه": {
+   "id": "sira/usamah-ibn-zayd",
+   "count": 2
+  },
+  "sira:عمير بن سعد رضي الله عنه — في صغره": {
+   "id": "sira/umayr-ibn-saad-in-his-youth-in-his-youth",
+   "count": 2
+  },
+  "sira:عمير بن سعد رضي الله عنه — في كبرة": {
+   "id": "sira/umayr-ibn-saad-in-his-adulthood-in-his-adulthood",
+   "count": 2
+  },
+  "sira:الطفيل بن عمرو الدوسي رضي الله عنه": {
+   "id": "sira/al-tufayl-ibn-amr-al-dawsi",
+   "count": 2
+  },
+  "sira:جعفر بن أبي طالب رضي الله عنه": {
+   "id": "sira/jafar-ibn-abi-talib",
+   "count": 2
+  },
+  "sira:أبو سفيان بن الحارث رضي الله عنه": {
+   "id": "sira/abu-sufyan-ibn-al-harith",
+   "count": 2
+  },
+  "sira:عقبة بن عامر الجهني رضي الله عنه": {
+   "id": "sira/uqbah-ibn-amir-al-juhani",
+   "count": 2
+  },
+  "sira:بلال بن رباح رضي الله عنه": {
+   "id": "sira/bilal-ibn-rabah",
+   "count": 2
+  },
+  "sira:حبيب بن زيد الأنصاري رضي الله عنه": {
+   "id": "sira/habib-ibn-zayd-al-ansari",
+   "count": 2
+  },
+  "sira:أبو طلحة الأنصاري رضي الله عنه": {
+   "id": "sira/abu-talhah-al-ansari",
+   "count": 2
+  },
+  "sira:وحشي بن حرب رضي الله عنه": {
+   "id": "sira/wahshi-ibn-harb",
+   "count": 2
+  },
+  "sira:عبدالله بن حذافة السهمي رضي الله عنه": {
+   "id": "sira/abdullah-ibn-hudhafah-al-sahmi",
+   "count": 2
+  },
+  "sira:حكيم بن حزام رضي الله عنه": {
+   "id": "sira/hakim-ibn-hizam",
+   "count": 2
+  },
+  "sira:عباد بن بشر رضي الله عنه": {
+   "id": "sira/abbad-ibn-bishr",
+   "count": 2
+  },
+  "sira:زيد بن ثابت الأنصاري رضي الله عنه": {
+   "id": "sira/zayd-ibn-thabit-al-ansari",
+   "count": 2
+  },
+  "sira:ربيعة بن كعب رضي الله عنه": {
+   "id": "sira/rabiah-ibn-kaab",
+   "count": 2
+  },
+  "sira:ذو البجادين رضي الله عنه": {
+   "id": "sira/dhu-al-bijadayn",
+   "count": 2
+  },
+  "sira:أبو العاص بن الربيع رضي الله عنه": {
+   "id": "sira/abu-al-as-ibn-al-rabi",
+   "count": 2
+  },
+  "sira:عاصم بن ثابت رضي الله عنه": {
+   "id": "sira/asim-ibn-thabit",
+   "count": 2
+  },
+  "sira:عتبة بن غزوان رضي الله عنه": {
+   "id": "sira/utbah-ibn-ghazwan",
+   "count": 2
+  },
+  "sira:نعيم بن مسعود رضي الله عنه": {
+   "id": "sira/nuaym-ibn-masud",
+   "count": 2
+  },
+  "sira:خباب بن الأرت رضي الله عنه": {
+   "id": "sira/khabbab-ibn-al-aratt",
+   "count": 2
+  },
+  "sira:الربيع بن زياد الحارثي رضي الله عنه": {
+   "id": "sira/al-rabi-ibn-ziyad-al-harithi",
+   "count": 2
+  },
+  "sira:عمير بن وهب رضي الله عنه": {
+   "id": "sira/umayr-ibn-wahb",
+   "count": 2
+  },
+  "sira:عبدالله بن سلام رضي الله عنه": {
+   "id": "sira/abdullah-ibn-salam",
+   "count": 2
+  },
+  "sira:خالد بن سعيد بن العاص رضي الله عنه": {
+   "id": "sira/khalid-ibn-said-ibn-al-as",
+   "count": 2
+  },
+  "sira:سراقة بن مالك رضي الله عنه": {
+   "id": "sira/suraqah-ibn-malik",
+   "count": 2
+  },
+  "sira:فيروز الديلمي رضي الله عنه": {
+   "id": "sira/fayruz-al-daylami",
+   "count": 2
+  },
+  "sira:ثابت بن قيس الأنصاري رضي الله عنه": {
+   "id": "sira/thabit-ibn-qays-al-ansari",
+   "count": 2
+  },
+  "sira:أبو هريرة الدوسي رضي الله عنه": {
+   "id": "sira/abu-hurayrah-al-dawsi",
+   "count": 2
+  },
+  "sira:سلمة بن قيس الأشجعي رضي الله عنه": {
+   "id": "sira/salamah-ibn-qays-al-ashjai",
+   "count": 2
+  },
+  "sira:معاذ بن جبل رضي الله عنه": {
+   "id": "sira/muadh-ibn-jabal",
+   "count": 2
+  },
+  "sira:البراء بن مالك الأنصاري رضي الله عنه": {
+   "id": "sira/al-bara-ibn-malik-al-ansari",
+   "count": 2
+  },
+  "sira:سهيل بن عمرو رضي الله عنه": {
+   "id": "sira/suhayl-ibn-amr",
+   "count": 2
+  },
+  "sira:جابر بن عبدالله الأنصاري رضي الله عنه": {
+   "id": "sira/jabir-ibn-abdullah-al-ansari",
+   "count": 2
+  },
+  "sira:سالم مولى أبي حذيفة رضي الله عنه": {
+   "id": "sira/salim-mawla-abi-hudhayfah",
+   "count": 2
+  },
+  "sira:عمرو بن العاص رضي الله عنه": {
+   "id": "sira/amr-ibn-al-as",
+   "count": 2
+  },
+  "sira:أبو لبابة رضي الله عنه": {
+   "id": "sira/abu-lubabah",
+   "count": 2
+  },
+  "sira:جرير بن عبدالله البجلي رضي الله عنه": {
+   "id": "sira/jarir-ibn-abdullah-al-bajali",
+   "count": 2
+  },
+  "sira:أبي بن كعب الأنصاري رضي الله عنه": {
+   "id": "sira/ubay-ibn-kaab-al-ansari",
+   "count": 2
+  },
+  "sira:ثمامة بن أثال رضي الله عنه": {
+   "id": "sira/thumamah-ibn-uthal",
+   "count": 2
+  },
+  "sira:ميسرة بن مسروق العبسي رضي الله عنه": {
+   "id": "sira/maysarah-ibn-masruq-al-absi",
+   "count": 2
+  },
+  "sira:حمزة بن عبدالمطلب رضي الله عنه": {
+   "id": "sira/hamzah-ibn-abdul-muttalib",
+   "count": 2
+  },
+  "sira:أبو عقيل الأنيقي رضي الله عنه": {
+   "id": "sira/abu-aqil-al-aniyqi",
+   "count": 2
+  },
+  "sira:سعيد بن العاص رضي الله عنه": {
+   "id": "sira/said-ibn-al-as",
+   "count": 2
+  },
+  "sira:جليبيب رضي الله عنه": {
+   "id": "sira/julaybib",
+   "count": 2
+  },
+  "sira:سعد بن معاذ رضي الله عنه": {
+   "id": "sira/saad-ibn-muadh",
+   "count": 2
+  },
+  "sira:شداد بن أوس الأنصاري رضي الله عنه": {
+   "id": "sira/shaddad-ibn-aws-al-ansari",
+   "count": 2
+  },
+  "sira:عبدالله بن الزبير رضي الله عنه": {
+   "id": "sira/abdullah-ibn-al-zubayr",
+   "count": 2
+  },
+  "sira:القعقاع بن عمرو رضي الله عنه": {
+   "id": "sira/al-qaqa-ibn-amr",
+   "count": 4
+  },
+  "sira:أبو أيوب الأنصاري رضي الله عنه": {
+   "id": "sira/abu-ayyub-al-ansari",
+   "count": 2
+  },
+  "sira:أبو عبيد بن مسعود الثقفي رضي الله عنه": {
+   "id": "sira/abu-ubayd-ibn-masud-al-thaqafi",
+   "count": 2
+  },
+  "sira:سماك بن خرشة رضي الله عنه": {
+   "id": "sira/simak-ibn-kharshah",
+   "count": 2
+  },
+  "sira:المثنى بن حارثة الشيباني رضي الله عنه": {
+   "id": "sira/al-muthanna-ibn-harithah-al-shaybani",
+   "count": 2
+  },
+  "sira:سلمة بن الأكوع رضي الله عنه": {
+   "id": "sira/salamah-ibn-al-akwa",
+   "count": 2
+  },
+  "sira:أبو بصير عتبة بن أسيد رضي الله عنه": {
+   "id": "sira/abu-basir-utbah-ibn-usayd",
+   "count": 2
+  },
+  "sira:زيد بن سعنة رضي الله عنه": {
+   "id": "sira/zayd-ibn-sanah",
+   "count": 2
+  },
+  "sira:عبدالله بن عمر بن الخطاب رضي الله عنه": {
+   "id": "sira/abdullah-ibn-umar-ibn-al-khattab",
+   "count": 2
+  },
+  "sira:عمرو بن الجموح رضي الله عنه": {
+   "id": "sira/amr-ibn-al-jamuh",
+   "count": 2
+  },
+  "sira:طليحة بن خويلد الأسدي رضي الله عنه": {
+   "id": "sira/tulayha-ibn-khuwaylid-al-asadi",
+   "count": 2
+  },
+  "sira:عبادة بن الصامت رضي الله عنه": {
+   "id": "sira/ubadah-ibn-al-samit",
+   "count": 2
+  },
+  "sira:يزيد بن أبي سفيان رضي الله عنه": {
+   "id": "sira/yazid-ibn-abi-sufyan",
+   "count": 2
+  },
+  "sira:العباس بن عبدالمطلب رضي الله عنه": {
+   "id": "sira/al-abbas-ibn-abdul-muttalib",
+   "count": 2
+  },
+  "sira:أنس بن النضر النجاري رضي الله عنه": {
+   "id": "sira/anas-ibn-al-nadr-al-najjari",
+   "count": 2
+  },
+  "sira:رافع بن عمير الطائي رضي الله عنه": {
+   "id": "sira/rafi-ibn-umayr-al-tai",
+   "count": 2
+  },
+  "sira:عثمان بن مظعون رضي الله عنه": {
+   "id": "sira/uthman-ibn-mazun",
+   "count": 2
+  },
+  "sira:كعب بن مالك رضي الله عنه": {
+   "id": "sira/kaab-ibn-malik",
+   "count": 2
+  },
+  "sira:تميم الداري رضي الله عنه": {
+   "id": "sira/tamim-al-dari",
+   "count": 2
+  },
+  "sira:آل ياسر رضي الله عنهم": {
+   "id": "sira/the-family-of-yasir",
+   "count": 2
+  },
+  "sira:يوم الرجيع": {
+   "id": "sira/the-day-of-al-raji",
+   "count": 2
+  },
+  "sira:خديجة بنت خويلد رضي الله عنها": {
+   "id": "sira/khadijah-bint-khuwaylid",
+   "count": 2
+  },
+  "sira:سودة بنت زمعة رضي الله عنها": {
+   "id": "sira/sawdah-bint-zam-ah",
+   "count": 2
+  },
+  "sira:عائشة بنت أبي بكر رضي الله عنها": {
+   "id": "sira/aishah-bint-abi-bakr",
+   "count": 2
+  },
+  "sira:حفصة بنت عمر بن الخطاب رضي الله عنها": {
+   "id": "sira/hafsah-bint-umar",
+   "count": 2
+  },
+  "sira:أم سلمة رضي الله عنها": {
+   "id": "sira/umm-salamah",
+   "count": 2
+  },
+  "sira:زينب بنت جحش رضي الله عنها": {
+   "id": "sira/zaynab-bint-jahsh",
+   "count": 2
+  },
+  "sira:رملة بنت أبي سفيان رضي الله عنها": {
+   "id": "sira/ramlah-bint-abi-sufyan",
+   "count": 2
+  },
+  "sira:جويرية بنت الحارث رضي الله عنها": {
+   "id": "sira/juwayriyyah-bint-al-harith",
+   "count": 2
+  },
+  "sira:صفية بنت حيي بن أخطب رضي الله عنها": {
+   "id": "sira/safiyyah-bint-huyayy",
+   "count": 2
+  },
+  "sira:زينب بنت خزيمة الهلالية رضي الله عنها": {
+   "id": "sira/zaynab-bint-khuzaymah",
+   "count": 2
+  },
+  "sira:ميمونة بنت الحارث الهلالية رضي الله عنها": {
+   "id": "sira/maymunah-bint-al-harith",
+   "count": 2
+  },
+  "sira:فاطمة بنت رسول الله ﷺ": {
+   "id": "sira/fatima-bint-muhammad",
+   "count": 2
+  },
+  "sira:صفية بنت عبد المطلب رضي الله عنها": {
+   "id": "sira/safiyyah-bint-abdul-muttalib",
+   "count": 2
+  },
+  "sira:حليمة السعدية رضي الله عنها": {
+   "id": "sira/halimah-al-sadiyah",
+   "count": 2
+  },
+  "sira:نسيبة المازنية رضي الله عنها": {
+   "id": "sira/nusaybah-al-maziniyyah",
+   "count": 2
+  },
+  "sira:أسماء بنت أبي بكر رضي الله عنها": {
+   "id": "sira/asma-bint-abi-bakr",
+   "count": 2
+  },
+  "sira:الرميساء بنت ملحان رضي الله عنها": {
+   "id": "sira/rumaisa-bint-milhan",
+   "count": 2
+  },
+  "mix:الصلاة": {
+   "id": "mix/prayer",
+   "count": 230
+  },
+  "mix:الزكاة": {
+   "id": "mix/zakat",
+   "count": 80
+  },
+  "mix:دعاء القائد الشهيد يحيى السنوار": {
+   "id": "mix/supplication-leader-martyr-yahya-al-sinwar",
+   "count": 5
+  },
+  "mix:خطابات الشهيد أبو عبيدة": {
+   "id": "mix/speeches-of-the-martyr-abu-ubaida",
+   "count": 12
+  },
+  "mix:المبتهل الشيخ سيد النقشبندي": {
+   "id": "mix/almubathil-sheikh-sayed-al-naqshabandi",
+   "count": 16
+  },
+  "mix:المبتهل الشيخ نصر الدين طوبار": {
+   "id": "mix/almubathil-sheikh-nasr-el-din-tobar",
+   "count": 19
+  },
+  "mix:المبتهل الشيخ محمد عمران": {
+   "id": "mix/almubathil-sheikh-mohamed-omran",
+   "count": 15
+  },
+  "mix:المنشد رامى الرفاعى": {
+   "id": "mix/munshid-rami-al-rifaai",
+   "count": 7
+  },
+  "mix:عبدالعزيز آل تويم": {
+   "id": "mix/abdulaziz-al-tuwaim",
+   "count": 31
+  },
+  "mix:أناشيد متنوعة": {
+   "id": "mix/various-nasheeds",
+   "count": 5
+  },
+  "monshawiiyat:ما تيسر من سورة الفاتحة": {
+   "id": "monshawiiyat/ma-tayassar-from-surat-al-fatiha",
+   "count": 2
+  },
+  "monshawiiyat:ما تيسر من سورة البقرة": {
+   "id": "monshawiiyat/ma-tayassar-from-surat-al-baqara",
+   "count": 4
+  },
+  "monshawiiyat:ما تيسر من سورة آل عمران": {
+   "id": "monshawiiyat/ma-tayassar-from-surat-aal-imran",
+   "count": 4
+  },
+  "monshawiiyat:ما تيسر من سورة النساء": {
+   "id": "monshawiiyat/ma-tayassar-from-surat-an-nisaa",
+   "count": 3
+  },
+  "monshawiiyat:ما تيسر من سورة المائدة": {
+   "id": "monshawiiyat/ma-tayassar-from-surat-al-ma-idah",
+   "count": 5
+  },
+  "monshawiiyat:ما تيسر من سورة الأنعام": {
+   "id": "monshawiiyat/ma-tayassar-from-surat-al-an-am",
+   "count": 2
+  },
+  "monshawiiyat:ما تيسر من سورة الأعراف": {
+   "id": "monshawiiyat/ma-tayassar-from-surat-al-a-raf",
+   "count": 4
+  },
+  "monshawiiyat:ما تيسر من سورة الأنفال": {
+   "id": "monshawiiyat/ma-tayassar-from-surat-al-anfal",
+   "count": 4
+  },
+  "monshawiiyat:ما تيسر من سورة التوبة": {
+   "id": "monshawiiyat/ma-tayassar-from-surat-at-tawbah",
+   "count": 4
+  },
+  "monshawiiyat:ما تيسر من سورة يونس": {
+   "id": "monshawiiyat/ma-tayassar-from-surat-yunus",
+   "count": 4
+  },
+  "monshawiiyat:ما تيسر من سورة هود": {
+   "id": "monshawiiyat/ma-tayassar-from-surat-hud",
+   "count": 4
+  },
+  "monshawiiyat:ما تيسر من سورة يوسف": {
+   "id": "monshawiiyat/ma-tayassar-from-surat-yusuf",
+   "count": 4
+  },
+  "monshawiiyat:ما تيسر من سورة الرعد": {
+   "id": "monshawiiyat/ma-tayassar-from-surat-ar-ra-d",
+   "count": 4
+  },
+  "monshawiiyat:ما تيسر من سورة ابراهيم": {
+   "id": "monshawiiyat/ma-tayassar-from-surat-ibrahim",
+   "count": 3
+  },
+  "monshawiiyat:ما تيسر من سورة الحجر": {
+   "id": "monshawiiyat/ma-tayassar-from-surat-al-hijr",
+   "count": 2
+  },
+  "monshawiiyat:ما تيسر من سورة النحل": {
+   "id": "monshawiiyat/ma-tayassar-from-surat-an-nahl",
+   "count": 3
+  },
+  "monshawiiyat:ما تيسر من سورة الإسراء": {
+   "id": "monshawiiyat/ma-tayassar-from-surat-al-israa",
+   "count": 3
+  },
+  "monshawiiyat:ما تيسر من سورة الكهف": {
+   "id": "monshawiiyat/ma-tayassar-from-surat-al-kahf",
+   "count": 2
+  },
+  "monshawiiyat:ما تيسر من سورة مريم": {
+   "id": "monshawiiyat/ma-tayassar-from-surat-maryam",
+   "count": 3
+  },
+  "monshawiiyat:ما تيسر من سورة طه": {
+   "id": "monshawiiyat/ma-tayassar-from-surat-taha",
+   "count": 2
+  },
+  "monshawiiyat:ما تيسر من سورة الأنبياء": {
+   "id": "monshawiiyat/ma-tayassar-from-surat-al-anbiya",
+   "count": 4
+  },
+  "monshawiiyat:ما تيسر من سورة الحج": {
+   "id": "monshawiiyat/ma-tayassar-from-surat-al-hajj",
+   "count": 4
+  },
+  "monshawiiyat:ما تيسر من سورة المؤمنون": {
+   "id": "monshawiiyat/ma-tayassar-from-surat-al-mu-minoon",
+   "count": 4
+  },
+  "monshawiiyat:ما تيسر من سورة النور": {
+   "id": "monshawiiyat/ma-tayassar-from-surat-an-nur",
+   "count": 3
+  },
+  "monshawiiyat:ما تيسر من سورة الفرقان": {
+   "id": "monshawiiyat/ma-tayassar-from-surat-al-furqan",
+   "count": 3
+  },
+  "monshawiiyat:ما تيسر من سورة الشعراء": {
+   "id": "monshawiiyat/ma-tayassar-from-surat-ash-shu-ara",
+   "count": 4
+  },
+  "monshawiiyat:ما تيسر من سورة النمل": {
+   "id": "monshawiiyat/ma-tayassar-from-surat-an-naml",
+   "count": 2
+  },
+  "monshawiiyat:ما تيسر من سورة القصص": {
+   "id": "monshawiiyat/ma-tayassar-from-surat-al-qasas",
+   "count": 4
+  },
+  "monshawiiyat:ما تيسر من سورة العنكبوت": {
+   "id": "monshawiiyat/ma-tayassar-from-surat-al-ankaboot",
+   "count": 3
+  },
+  "monshawiiyat:ما تيسر من سورة الروم": {
+   "id": "monshawiiyat/ma-tayassar-from-surat-ar-rum",
+   "count": 2
+  },
+  "monshawiiyat:ما تيسر من سورة لقمان": {
+   "id": "monshawiiyat/ma-tayassar-from-surah-luqman",
+   "count": 3
+  },
+  "monshawiiyat:ما تيسر من سورة السجدة": {
+   "id": "monshawiiyat/ma-tayassar-from-surah-as-sajdah",
+   "count": 2
+  },
+  "monshawiiyat:ما تيسر من سورة الأحزاب": {
+   "id": "monshawiiyat/ma-tayassar-from-surah-al-ahzab",
+   "count": 4
+  },
+  "monshawiiyat:ما تيسر من سورة سبأ": {
+   "id": "monshawiiyat/ma-tayassar-from-surah-saba",
+   "count": 3
+  },
+  "monshawiiyat:ما تيسر من سورة فاطر": {
+   "id": "monshawiiyat/ma-tayassar-from-surah-fatir",
+   "count": 1
+  },
+  "monshawiiyat:ما تيسر من سورة يس": {
+   "id": "monshawiiyat/ma-tayassar-from-surah-ya-sin",
+   "count": 1
+  },
+  "monshawiiyat:ما تيسر من سورة الصافات": {
+   "id": "monshawiiyat/ma-tayassar-from-surah-as-saffat",
+   "count": 1
+  },
+  "monshawiiyat:ما تيسر من سورة ص": {
+   "id": "monshawiiyat/ma-tayassar-from-surah-sad",
+   "count": 1
+  },
+  "monshawiiyat:ما تيسر من سورة الزمر": {
+   "id": "monshawiiyat/ma-tayassar-from-surah-az-zumar",
+   "count": 1
+  },
+  "monshawiiyat:ما تيسر من سورة غافر": {
+   "id": "monshawiiyat/ma-tayassar-from-surah-ghafir",
+   "count": 1
+  },
+  "monshawiiyat:ما تيسر من سورة فصلت": {
+   "id": "monshawiiyat/ma-tayassar-from-surah-fussilat",
+   "count": 1
+  },
+  "monshawiiyat:ما تيسر من سورة الشورى": {
+   "id": "monshawiiyat/ma-tayassar-from-surah-ash-shura",
+   "count": 1
+  },
+  "monshawiiyat:ما تيسر من سورة الزخرف": {
+   "id": "monshawiiyat/ma-tayassar-from-surah-az-zukhruf",
+   "count": 2
+  },
+  "monshawiiyat:ما تيسر من سورة الدخان": {
+   "id": "monshawiiyat/ma-tayassar-from-surah-ad-dukhan",
+   "count": 1
+  },
+  "monshawiiyat:ما تيسر من سورة الجاثية": {
+   "id": "monshawiiyat/ma-tayassar-from-surah-al-jathiya",
+   "count": 1
+  },
+  "monshawiiyat:ما تيسر من سورة الأحقاف": {
+   "id": "monshawiiyat/ma-tayassar-from-surah-al-ahqaf",
+   "count": 1
+  },
+  "monshawiiyat:ما تيسر من سورة محمد": {
+   "id": "monshawiiyat/ma-tayassar-from-surah-muhammad",
+   "count": 1
+  },
+  "monshawiiyat:ما تيسر من سورة الفتح": {
+   "id": "monshawiiyat/ma-tayassar-from-surah-al-fath",
+   "count": 1
+  },
+  "monshawiiyat:ما تيسر من سورة الحجرات": {
+   "id": "monshawiiyat/ma-tayassar-from-surah-al-hujurat",
+   "count": 1
+  },
+  "monshawiiyat:ما تيسر من سورة ق": {
+   "id": "monshawiiyat/ma-tayassar-from-surah-qaf",
+   "count": 1
+  },
+  "monshawiiyat:ما تيسر من سورة الذاريات": {
+   "id": "monshawiiyat/ma-tayassar-from-surah-adh-dhariyat",
+   "count": 1
+  },
+  "monshawiiyat:ما تيسر من سورة الطور": {
+   "id": "monshawiiyat/ma-tayassar-from-surah-at-tur",
+   "count": 1
+  },
+  "monshawiiyat:ما تيسر من سورة النجم": {
+   "id": "monshawiiyat/ma-tayassar-from-surah-an-najm",
+   "count": 1
+  },
+  "monshawiiyat:ما تيسر من سورة القمر": {
+   "id": "monshawiiyat/ma-tayassar-from-surah-al-qamar",
+   "count": 1
+  },
+  "monshawiiyat:ما تيسر من سورة الرحمن": {
+   "id": "monshawiiyat/ma-tayassar-from-surah-ar-rahman",
+   "count": 1
+  },
+  "monshawiiyat:ما تيسر من سورة الواقعة": {
+   "id": "monshawiiyat/ma-tayassar-from-surah-al-waqi-ah",
+   "count": 1
+  },
+  "monshawiiyat:ما تيسر من سورة الحديد": {
+   "id": "monshawiiyat/ma-tayassar-from-surah-al-hadid",
+   "count": 1
+  },
+  "monshawiiyat:ما تيسر من سورة المجادلة": {
+   "id": "monshawiiyat/ma-tayassar-from-surah-al-mujadila",
+   "count": 1
+  },
+  "monshawiiyat:ما تيسر من سورة الحشر": {
+   "id": "monshawiiyat/ma-tayassar-from-surah-al-hashr",
+   "count": 3
+  },
+  "monshawiiyat:ما تيسر من سورة الممتحنة": {
+   "id": "monshawiiyat/ma-tayassar-from-surah-al-mumtahina",
+   "count": 1
+  },
+  "monshawiiyat:ما تيسر من سورة الصف": {
+   "id": "monshawiiyat/ma-tayassar-from-surah-as-saff",
+   "count": 2
+  },
+  "monshawiiyat:ما تيسر من سورة الجمعة": {
+   "id": "monshawiiyat/ma-tayassar-from-surah-al-jumu-ah",
+   "count": 1
+  },
+  "monshawiiyat:ما تيسر من سورة المنافقون": {
+   "id": "monshawiiyat/ma-tayassar-from-surah-al-munafiqun",
+   "count": 1
+  },
+  "monshawiiyat:ما تيسر من سورة التغابن": {
+   "id": "monshawiiyat/ma-tayassar-from-surah-at-taghabun",
+   "count": 1
+  },
+  "monshawiiyat:ما تيسر من سورة الطلاق": {
+   "id": "monshawiiyat/ma-tayassar-from-surah-at-talaq",
+   "count": 2
+  },
+  "monshawiiyat:ما تيسر من سورة التحريم": {
+   "id": "monshawiiyat/ma-tayassar-from-surah-at-tahreem",
+   "count": 2
+  },
+  "monshawiiyat:ما تيسر من سورة الملك": {
+   "id": "monshawiiyat/ma-tayassar-from-surah-al-mulk",
+   "count": 1
+  },
+  "monshawiiyat:ما تيسر من سورة القلم": {
+   "id": "monshawiiyat/ma-tayassar-from-surah-al-qalam",
+   "count": 1
+  },
+  "monshawiiyat:ما تيسر من سورة الحاقة": {
+   "id": "monshawiiyat/ma-tayassar-from-surah-al-haqqah",
+   "count": 2
+  },
+  "monshawiiyat:ما تيسر من سورة المعارج": {
+   "id": "monshawiiyat/ma-tayassar-from-surah-al-ma-arij",
+   "count": 2
+  },
+  "monshawiiyat:ما تيسر من سورة نوح": {
+   "id": "monshawiiyat/ma-tayassar-from-surah-nuh",
+   "count": 1
+  },
+  "monshawiiyat:ما تيسر من سورة الجن": {
+   "id": "monshawiiyat/ma-tayassar-from-surah-al-jinn",
+   "count": 2
+  },
+  "monshawiiyat:ما تيسر من سورة المزمل": {
+   "id": "monshawiiyat/ma-tayassar-from-surah-al-muzzammil",
+   "count": 1
+  },
+  "monshawiiyat:ما تيسر من سورة المدثر": {
+   "id": "monshawiiyat/ma-tayassar-from-surah-al-muddathir",
+   "count": 1
+  },
+  "monshawiiyat:ما تيسر من سورة القيامة": {
+   "id": "monshawiiyat/ma-tayassar-from-surah-al-qiyamah",
+   "count": 1
+  },
+  "monshawiiyat:ما تيسر من سورة الإنسان": {
+   "id": "monshawiiyat/ma-tayassar-from-surah-al-insan",
+   "count": 2
+  },
+  "monshawiiyat:ما تيسر من سورة المرسلات": {
+   "id": "monshawiiyat/ma-tayassar-from-surah-al-mursalat",
+   "count": 2
+  },
+  "monshawiiyat:ما تيسر من جزء عمّ وقصار السور": {
+   "id": "monshawiiyat/ma-tayassar-from-juz-amma-and-short-surahs",
+   "count": 4
+  },
+  "quran-radio-stations-extra:إِنَّ اللَّهَ وَمَلَائِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ ﷺ": {
+   "id": "quran-radio-stations-extra/verse-of-salawat-on-the-prophet",
+   "count": 2
+  },
+  "quran-radio-stations-extra:آيات": {
+   "id": "quran-radio-stations-extra/ayat-selected-recitations",
+   "count": 20
+  },
+  "quran-radio-stations-extra:آيه": {
+   "id": "quran-radio-stations-extra/ayah-selected-recitations",
+   "count": 69
+  },
+  "quran-radio-stations-extra:آيه 2": {
+   "id": "quran-radio-stations-extra/ayah-2-selected-recitations",
+   "count": 5
+  }
+ }
+}
