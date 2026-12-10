@@ -3870,9 +3870,9 @@ const tafsirStations = [
   },
   {
     "category": "tafsir",
-    "station": "تفسير الشعراوي",
-    "ar": "تفسير الشعراوي",
-    "en": "Tafsir Al-Sha'rawi",
+    "station": "إذاعة تفسير الشعراوي",
+    "ar": "إذاعة تفسير الشعراوي",
+    "en": "Tafsir Al-Sha'rawi Radio",
     "url": "https://islamicbulletin.site:8066/stream"
   }
 ];
