@@ -2345,6 +2345,10 @@
   "adhkar:اللهم صل على سيدنا محمد النبي وأزواجه أمهات المؤمنين وذريته وآل بيته": {
    "id": "adhkar/salawat-amjad-azwajuhu-wa-dhurriyyatuhu",
    "count": 1
+  },
+  "adhkar:اللهم صل وسلم وبارك على عبدك ورسولك محمد": {
+   "id": "adhkar/salawat-abdaka-wa-rasulaka",
+   "count": 1
   }
  }
 }
