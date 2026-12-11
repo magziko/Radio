@@ -1388,7 +1388,7 @@
   },
   "adhkar:اللهم صل على محمد وعلى آل محمد...": {
    "id": "adhkar/allahumma-salli-ala-muhammad-wa-ala-aal-muhammad-kama-sallay",
-   "count": 7
+   "count": 21
   },
   "adhkar:اللهم صل وسلم على محمد وآل محمد...": {
    "id": "adhkar/allahumma-salli-wa-sallim-ala-muhammad-wa-aal-muhammad",
@@ -1408,11 +1408,15 @@
   },
   "adhkar:عليه الصلاة والسلام...": {
    "id": "adhkar/alayhi-as-salatu-wa-as-salam",
-   "count": 39
+   "count": 29
   },
   "adhkar:إذاعة الصلاة على النبي ﷺ": {
    "id": "adhkar/salawat-radio",
    "count": 291
+  },
+  "adhkar:صلي على محمد (للمراجعة)": {
+   "id": "adhkar/salawat-review-not-in-station",
+   "count": 33
   },
   "adhkar:صل على النبي": {
    "id": "adhkar/salawat-2",
@@ -1452,7 +1456,7 @@
   },
   "sira:اذاعة الصلاة على النبي ﷺ": {
    "id": "sira/salat-ala-nabi-broadcast",
-   "count": 7
+   "count": 5
   },
   "sira:قصة آدم عليه السلام - د. علي بشير أحمد": {
    "id": "sira/story-of-adam-dr-ali-basheer-ahmed",
