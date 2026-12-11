@@ -11344,7 +11344,11 @@ body.media-theme-glass .sp-dd-empty { color: #ffffff; text-shadow: 0 0 2px rgba(
     }
 }
 @property --tb-prog { syntax: '<percentage>'; inherits: true; initial-value: 0%; }
-/* --tb-prog is driven per-frame by _tbRunProg (js/42); no CSS transition */
+/* --tb-prog: العدّ العادى بيمشى بترانزيشن قصير عشان الحلقة تلف بنعومة بدل القفزات،
+   ومهلة القراءة (.tb-line-running) بتتكتب per-frame من _tbRunProg فى js/42 فبتلغى الترانزيشن */
+.button.has-tasbih .tasbih-box { transition: --tb-prog .2s ease; }
+.button.has-tasbih .tasbih-box.tb-line-running { transition: none; }
+@media (prefers-reduced-motion: reduce) { .button.has-tasbih .tasbih-box { transition: none; } }
 
 /* خط التارجت المتحرك أثناء مهلة قراءة الذكر (أذكار الصباح/المساء بتارجت ١):
    بيتغلّب على شكل "مكتمل" الكامل عشان الخط يزيد تدريجيًا من ٠٪ لـ ١٠٠٪ */
@@ -19443,7 +19447,7 @@ body.dark-mode .sp-fs-val { color: #5DCAA5; }
 
 /* ===== بانر تذكير أذكار الصباح والمساء (#adhkar-reminder-banner) — منقول من index.html ===== */
 #adhkar-reminder-banner {
-  position: fixed; top: calc(env(safe-area-inset-top, 0px) + 70px); left: 0; right: 0; z-index: 99999;
+  position: fixed; top: calc(env(safe-area-inset-top, 0px) + 10px); left: 0; right: 0; z-index: 99999;
   box-sizing: border-box; margin: 0 auto;
   width: max-content; min-width: min(300px, calc(100vw - 20px)); max-width: min(440px, calc(100vw - 20px));
   display: none; grid-template-columns: auto 1fr; column-gap: 12px; align-items: center;
