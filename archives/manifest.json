@@ -2341,6 +2341,10 @@
   "quran-radio-stations-extra:آيه 2": {
    "id": "quran-radio-stations-extra/ayah-2-selected-recitations",
    "count": 5
+  },
+  "adhkar:اللهم صل على سيدنا محمد النبي وأزواجه أمهات المؤمنين وذريته وآل بيته": {
+   "id": "adhkar/salawat-amjad-azwajuhu-wa-dhurriyyatuhu",
+   "count": 1
   }
  }
 }
