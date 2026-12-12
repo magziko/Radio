@@ -1388,7 +1388,7 @@
   },
   "adhkar:اللهم صل على محمد وعلى آل محمد...": {
    "id": "adhkar/allahumma-salli-ala-muhammad-wa-ala-aal-muhammad-kama-sallay",
-   "count": 21
+   "count": 22
   },
   "adhkar:اللهم صل وسلم على محمد وآل محمد...": {
    "id": "adhkar/allahumma-salli-wa-sallim-ala-muhammad-wa-aal-muhammad",
@@ -1404,7 +1404,7 @@
   },
   "adhkar:اللهم صل على سيدنا محمد وعلى آله وصحبه وسلم": {
    "id": "adhkar/salla-allahu-alayhi-wa-aalihi-wa-sallam",
-   "count": 8
+   "count": 4
   },
   "adhkar:صلى الله عليه وسلم": {
    "id": "adhkar/alayhi-as-salatu-wa-as-salam",
@@ -2328,7 +2328,7 @@
   },
   "quran-radio-stations-extra:إِنَّ اللَّهَ وَمَلَائِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ ﷺ": {
    "id": "quran-radio-stations-extra/verse-of-salawat-on-the-prophet",
-   "count": 7
+   "count": 9
   },
   "quran-radio-stations-extra:آيات": {
    "id": "quran-radio-stations-extra/ayat-selected-recitations",
