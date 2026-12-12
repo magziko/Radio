@@ -1340,7 +1340,7 @@
   },
   "adhkar:اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا محمدٍ": {
    "id": "adhkar/allahumma-salli-wa-sallim-ala-nabiyyina-muhammad",
-   "count": 11
+   "count": 10
   },
   "adhkar:لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ": {
    "id": "adhkar/there-is-no-god-but-allah-alone-with-no-partner-to-him-belon",
@@ -1420,7 +1420,7 @@
   },
   "adhkar:منبه الصلاة على النبى": {
    "id": "adhkar/prayer-upon-the-prophet-reminder",
-   "count": 2
+   "count": 0
   },
   "adhkar:تسابيح وأذكار يومية": {
    "id": "adhkar/daily-tasbeeh-and-azkar",
@@ -2328,7 +2328,7 @@
   },
   "quran-radio-stations-extra:إِنَّ اللَّهَ وَمَلَائِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ ﷺ": {
    "id": "quran-radio-stations-extra/verse-of-salawat-on-the-prophet",
-   "count": 9
+   "count": 7
   },
   "quran-radio-stations-extra:آيات": {
    "id": "quran-radio-stations-extra/ayat-selected-recitations",
