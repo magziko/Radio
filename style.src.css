@@ -21420,6 +21420,11 @@ html body #quranVerse#quranVerse #englishVerse > span[style*="border-radius:20px
 }
 /* ثيمات كارتها غامق حتى في الوضع العادي: كان نص الآية كحلي على خلفية غامقة */
 html:is(.wstyle-arabesque,.wstyle-azkarday,.wstyle-fajr,.wstyle-isra) body #quranVerse#quranVerse :is(#arabicVerse,#verseNumber,.basmala-line) { color: #fff6e0 !important; -webkit-text-fill-color: #fff6e0 !important; }
+/* ثيم «أذكار الصباح والمساء»: كارت الصبح فاتح (--ad-card كريمي) وكارت المساء غامق، فالحبر من متغيرات الثيم نفسه */
+html.wstyle-azkarday body #quranVerse#quranVerse #arabicVerse { color: var(--ad-ink) !important; -webkit-text-fill-color: var(--ad-ink) !important; }
+html.wstyle-azkarday body #quranVerse#quranVerse#quranVerse .basmala-line { color: var(--ad-accent) !important; -webkit-text-fill-color: var(--ad-accent) !important; }
+html.wstyle-azkarday body #quranVerse#quranVerse #verseNumber { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+html.wstyle-azkarday body #siteWelcomeText > span:nth-of-type(4) { text-shadow: none !important; }
 html.wstyle-jumuaeve body.dark-mode #quranVerse#quranVerse { background: #151c3a !important; }
 html.wstyle-arabesque body #quranVerse#quranVerse { --ar-b: 22px; padding: 20px 10px !important; }
 
