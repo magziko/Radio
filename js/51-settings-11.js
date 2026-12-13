@@ -20,3 +20,6 @@ function openInstallVideo(){var l=_installVideoLang();var id=INSTALL_VIDEOS[l];i
 document.addEventListener("DOMContentLoaded",function(){try{syncInstallVideoBtn()}catch(e){}});
 try{syncInstallVideoBtn()}catch(e){}
 try{new MutationObserver(function(){try{syncInstallVideoBtn()}catch(e){}}).observe(document.documentElement,{attributes:true,attributeFilter:["lang","data-ui-lang","data-lang"]})}catch(e){}
+
+/* keep the install-video button in step with the UI language and the settings panel */
+(function(){var names=["setSettingsTab","toggleSettingsPanel","openSettingsFromWelcome","setSiteLanguage"];names.forEach(function(n){var f=window[n];if(typeof f!=="function")return;window[n]=function(){var r=f.apply(this,arguments);try{syncInstallVideoBtn()}catch(e){}return r}});setTimeout(function(){try{syncInstallVideoBtn()}catch(e){}},2500)})();
