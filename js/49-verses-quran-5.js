@@ -18,7 +18,7 @@ function markTriggers(root){
       var btn=ic.closest("button");
       if(btn)btn.classList.add("has-surah-pick");
       ic.classList.add("surah-pick-on");
-      ic.textContent="🔢";
+      ic.innerHTML='<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" focusable="false"><rect x="2" y="2" width="20" height="20" rx="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 8.7h9M7.5 12h9M7.5 15.3h9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
       ic.setAttribute("role","button");
       ic.tabIndex=0;
     }
