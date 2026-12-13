@@ -50,5 +50,5 @@ html.lite-mode #adhkar-reminder-banner{background-color:#2f4f3f !important}
 /* سطر عادى، والتقسيم لأسطر وقت التسبيح فقط */
 .button.lines-on-focus:not(.tasbih-focus) br{display:none}
 .button.has-surah-pick{position:relative;padding-left:44px!important}.button.has-surah-pick .multi-icon.surah-pick-on{position:absolute;left:12px;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;justify-content:center;width:29px;height:29px;margin:0;float:none;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:23px;line-height:1;text-shadow:none!important;z-index:2}.button.has-surah-pick .multi-icon.surah-pick-on::before{content:"";position:absolute;inset:-7.5px}
-.button.has-surah-pick .multi-icon.surah-pick-on svg{display:block;width:21px;height:21px;pointer-events:none}.button.has-surah-pick .multi-icon.surah-pick-on:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.button.has-surah-pick .multi-icon.surah-pick-on svg{display:block;width:26px;height:26px;pointer-events:none}.button.has-surah-pick .multi-icon.surah-pick-on:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .button.has-surah-pick.srch-num-card .multi-icon.surah-pick-on{top:auto;bottom:2px;transform:none}
