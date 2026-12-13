@@ -25168,3 +25168,8 @@ body.sp-tools-open { overflow: hidden; }
   #salah-pip-info { grid-area: info; margin: 0; align-self: center; }
   #salah-pip-section .sp-main-controls { grid-area: main; }
 }
+
+/* ===== الوضع الخفيف (Lite mode) ===== */
+html.lite-mode *,html.lite-mode *::before,html.lite-mode *::after{animation-duration:.01ms !important;animation-delay:0s !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;transition-delay:0s !important;scroll-behavior:auto !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+html.lite-mode body.media-theme-glass #settings-toggle-bar,html.lite-mode body.media-theme-glass #settings-toggle-bar-bottom{backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+html.lite-mode #adhkar-reminder-banner{background-color:#2f4f3f !important}

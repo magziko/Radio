@@ -43,3 +43,7 @@ html.wstyle-fajr body #welcomeScreen #unifiedControls.in-welcome #pnb-random { c
 /* التصاميم القديمة اللي شريطها غامق فعلاً: فجر فقط. الباقي (lantern, kiswa, ramadan, isra,
    arabesque) شريطه فاتح ومشكلته لون فاتح على فاتح — محتاج حبر غامق، مش كريمي. */
 
+/* ===== الوضع الخفيف (Lite mode) ===== */
+html.lite-mode *,html.lite-mode *::before,html.lite-mode *::after{animation-duration:.01ms !important;animation-delay:0s !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;transition-delay:0s !important;scroll-behavior:auto !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+html.lite-mode body.media-theme-glass #settings-toggle-bar,html.lite-mode body.media-theme-glass #settings-toggle-bar-bottom{backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+html.lite-mode #adhkar-reminder-banner{background-color:#2f4f3f !important}

@@ -73,7 +73,7 @@
   <link rel="preload" href="stations.js?v=2" as="script">
   <script src="hls-support.js"></script>
   <link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="style.css?v=77">
+<link rel="stylesheet" href="style.css?v=78">
 
   <!-- PWA -->
   <link rel="manifest" href="manifest.json">
@@ -1002,6 +1002,14 @@
         <option value="auto" data-ar="تلقائي (حسب الجهاز والشبكة)" data-en="Auto (device &amp; network)">تلقائي (حسب الجهاز والشبكة)</option>
         <option value="on" data-ar="مفعّل دائمًا (صورة بدل الفيديو)" data-en="Always on (image instead of video)">مفعّل دائمًا (صورة بدل الفيديو)</option>
         <option value="off" data-ar="متوقف (الفيديو دائمًا)" data-en="Off (video always)">متوقف (الفيديو دائمًا)</option>
+      </select>
+    </div>
+    <div class="color-setting-item" id="liteModeGroup" data-stab="look" title="للأجهزة الضعيفة والإنترنت البطيء: يوقف التمويه والحركات وفيديو الخلفية / For weak devices and slow networks: turns off blur, animations and video backgrounds"><span class="st-ic">⚡</span>
+      <label for="liteModeSelect" data-ar="الوضع الخفيف" data-en="Lite mode">الوضع الخفيف</label>
+      <select id="liteModeSelect" class="responsive-select" onchange="setLiteMode(this.value)">
+        <option value="auto" data-ar="تلقائي (حسب الجهاز والشبكة)" data-en="Auto (device &amp; network)">تلقائي (حسب الجهاز والشبكة)</option>
+        <option value="on" data-ar="مفعّل دائمًا" data-en="Always on">مفعّل دائمًا</option>
+        <option value="off" data-ar="متوقف" data-en="Off">متوقف</option>
       </select>
     </div>
     <div id="settings-glassblur-item" data-stab="look" class="welcome-toggle-btn" style="gap:7px;"
