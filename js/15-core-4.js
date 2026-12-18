@@ -1,1 +1,1 @@
-(function(){var _cb=document.getElementById("fullRandomUrlToggle");if(_cb){_cb.checked=localStorage.getItem("fullRandomUrlEnabled")==="true"}})();
+(function(){var _cb=document.getElementById("fullRandomUrlToggle");if(_cb){var _v=localStorage.getItem("fullRandomUrlEnabled");_cb.checked=_v===null?true:_v==="true"}})();
