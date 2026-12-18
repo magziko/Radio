@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
-<script src="js/01-settings.js"></script>
+<script src="js/01-settings.js?v=2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="dns-prefetch" href="https://archive.org">
@@ -14,7 +14,6 @@
   <link rel="dns-prefetch" href="https://audio.islamweb.net">
   <link rel="dns-prefetch" href="https://backup.qurango.net">
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Amiri:wght@400;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <script src="js/02-settings-2.js"></script>
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="preconnect" href="https://service.webvideocore.net" crossorigin>
@@ -95,10 +94,9 @@
   <!-- ملحوظة: قاعدة إخفاء أزرار المحطات افتراضيًا (.button.palestine)
        اتنقلت لملف style.css عشان كل الـ CSS يبقى في مكان واحد. -->
 
-<script src="js/05-core.js"></script>
+<script src="js/05-core.js?v=3"></script>
 
     <!-- Microsoft Clarity -->
-    <script src="js/06-core-2.js"></script>
 
 </head>
 
@@ -856,7 +854,7 @@
     <option data-ar="🌇 أذكار المساء" data-en="🌇 Evening Adhkar" value="adhkar-evening" style="background-color:#2A2250; color:#fff;">🌇 أذكار المساء</option>
     </optgroup>
       </select>
-<script src="js/13-settings-5.js"></script>
+<script src="js/13-settings-5.js?v=2"></script>
     </div>
 <div class="st-bhead" data-bh="font" data-stab="look" data-ar="الخط" data-en="Font">الخط</div>
     <div class="color-setting-item" id="settings-fontsize-item" data-stab="look" style="min-width:150px;"><span class="st-ic"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18l5-12 5 12M5 13.5h6"/><path d="M14.5 18l3-7.5 3 7.5M15.8 15.4h3.4"/></svg></span>
@@ -976,7 +974,6 @@
       <label for="randomSeekToggle" class="wtb-text wtb-click" data-ar="بداية التشغيل من وسط الملف" data-en="Start playback mid-file">بداية التشغيل من وسط الملف</label>
       <input type="checkbox" id="randomSeekToggle" class="wtb-switch" onchange="toggleRandomSeekSetting()">
     </div>
-    <script src="js/14-core-3.js"></script>
     <div id="settings-holdseek-item" data-stab="general" class="welcome-toggle-btn" style="gap:7px;" title="اضغط مطولاً على زر السابق/التالي: ضغطة مطولة قصيرة = 5 ثوانٍ، ضغطة مطولة أطول = 10 ثوانٍ (رجوع / تقديم في المقطع) / Long-press Prev/Next: short hold = 5s, long hold = 10s (rewind / forward)">
       <label for="holdSeekToggle" class="wtb-text wtb-click" data-en="Hold Prev/Next to seek" data-ar="ضغط مطول للتقديم/الرجوع">ضغط مطول للتقديم/الرجوع</label><span class="lbl-tip-btn" role="button" tabindex="0" aria-expanded="false" aria-label="info">i</span>
       <input type="checkbox" id="holdSeekToggle" class="wtb-switch" onchange="toggleHoldSeekSetting()">
@@ -989,17 +986,14 @@
         <button type="button" class="livetv-sub-btn" data-mode="full" data-ar="بلا ترتيب كامل" data-en="Full shuffle" onclick="setLinkOrderModeFromUI('full')">بلا ترتيب كامل</button>
       </div>
     </div>
-    <script src="js/15-core-4.js?v=1"></script>
     <div id="settings-flag-item" data-stab="general" class="welcome-toggle-btn" style="gap:7px;">
       <label for="buttonsFlagToggle" class="wtb-text wtb-click" data-en="🇵🇸 Palestine flag" data-ar="🇵🇸 علم فلسطين">🇵🇸 علم فلسطين</label><span class="lbl-tip-btn" role="button" tabindex="0" aria-expanded="false" aria-label="info">i</span>
       <input type="checkbox" id="buttonsFlagToggle" class="wtb-switch" onchange="toggleButtonsFlagSetting()">
     </div>
-    <script src="js/16-core-5.js"></script>
     <div id="settings-floatplay-item" data-stab="general" class="welcome-toggle-btn" style="gap:7px;">
       <label for="floatPlayBtnToggle" class="wtb-text" data-ar="زر التشغيل العائم" data-en="Floating play button">زر التشغيل العائم</label>
       <input type="checkbox" id="floatPlayBtnToggle" class="wtb-switch" onchange="toggleFloatPlayBtnSetting()">
     </div>
-    <script src="js/17-core-6.js"></script>
     <div class="color-setting-item" id="videoSaverGroup" data-stab="look" title="توفير البيانات: صورة ثابتة بدل فيديو الثيم / Data Saver: a still image instead of the video theme"><span class="st-ic"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.5a13 13 0 0 1 17 0"/><path d="M6.8 12.8a8.5 8.5 0 0 1 10.4 0"/><path d="M10 16a4 4 0 0 1 4 0"/><circle cx="12" cy="19" r="1.1" fill="currentColor" stroke="none"/></svg></span>
       <label for="videoSaverSelect" data-ar="توفير البيانات" data-en="Data Saver">توفير البيانات</label>
       <select id="videoSaverSelect" class="responsive-select" onchange="setVideoSaverMode(this.value)">
@@ -1021,13 +1015,11 @@
       <label for="glassBlurToggle" class="wtb-text" data-ar="تمويه الأزرار الزجاجي" data-en="Glass blur on buttons">تمويه الأزرار الزجاجي</label>
       <input type="checkbox" id="glassBlurToggle" class="wtb-switch" onchange="toggleGlassBlurSetting()">
     </div>
-    <script src="js/18-core-7.js"></script>
     <div id="settings-stopradiomedia-item" data-stab="general" class="welcome-toggle-btn" style="gap:7px;"
          title="عند الضغط على زر يفتح فيديو يوتيوب أو بث في نافذة، يتوقف أي راديو شغّال تلقائيًا / Opening a YouTube video or a stream window stops any playing radio">
       <label for="stopRadioOnMediaToggle" class="wtb-text"  data-en="⏹️ Stop radio for YouTube" data-ar="⏹️ إيقاف الراديو عند يوتيوب">⏹️ إيقاف الراديو عند يوتيوب</label><span class="lbl-tip-btn" role="button" tabindex="0" aria-expanded="false" aria-label="info">i</span>
       <input type="checkbox" id="stopRadioOnMediaToggle" class="wtb-switch" onchange="try{localStorage.setItem('stopRadioOnMedia', this.checked ? 'true' : 'false');}catch(e){}">
     </div>
-    <script src="js/19-core-8.js"></script>
     <div class="gset-head" id="gset-h-alarm" role="heading" aria-level="3"><span data-ar="🔔 المنبه والتذكير" data-en="🔔 Alarm &amp; Reminders">🔔 المنبه والتذكير</span></div>
     <div id="settings-alarm-item" data-stab="general" class="welcome-toggle-btn" style="gap:7px;"
          title="تذكير بالصلاة على النبي ﷺ والأذكار كل فترة (الفترة والذكر من قسم السبحة) / Periodic dhikr reminder (interval and dhikr are set in the tasbeeh section)">
@@ -1038,12 +1030,10 @@
       <label for="alarmPauseAdhanToggle" class="wtb-text"  data-en="🕌 Pause at Adhan" data-ar="🕌 إيقاف مؤقت وقت الأذان">🕌 إيقاف مؤقت وقت الأذان</label><span class="lbl-tip-btn" role="button" tabindex="0" aria-expanded="false" aria-label="info">i</span>
       <input type="checkbox" id="alarmPauseAdhanToggle" class="wtb-switch" onchange="try{localStorage.setItem('alarmPauseOnAdhan', this.checked ? 'true' : 'false');}catch(e){}">
     </div>
-    <script src="js/20-core-9.js"></script>
     <div id="settings-autodark-item" data-stab="look" class="welcome-toggle-btn" style="gap:7px;"><span class="st-ic"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.2 8.2 0 1 1 10.5 4a6.4 6.4 0 0 0 9.5 10.5z"/></svg></span>
       <label for="autoDarkModeToggle" class="wtb-text wtb-click" data-en="Auto dark mode" data-ar="الوضع الداكن التلقائي">الوضع الداكن التلقائي</label><span class="lbl-tip-btn" role="button" tabindex="0" aria-expanded="false" aria-label="info">i</span>
       <input type="checkbox" id="autoDarkModeToggle" class="wtb-switch" onchange="toggleAutoDarkModeSetting()">
     </div>
-    <script src="js/21-core-10.js"></script>
     <div class="gset-head" id="gset-h-filters" role="heading" aria-level="3"><span data-ar="🗂️ الفلاتر" data-en="🗂️ Filters">🗂️ الفلاتر</span></div>
     <button id="filtersReorderToggleBtn" data-stab="general"
             onclick="toggleFiltersReorderMode()"
@@ -1086,7 +1076,6 @@
       <label for="welcomeFallbackToggle" class="wtb-text wtb-click" data-en="Auto backup link" data-ar="تبديل الرابط الاحتياطي">تبديل الرابط الاحتياطي</label><span class="lbl-tip-btn" role="button" tabindex="0" aria-expanded="false" aria-label="info">i</span>
       <input type="checkbox" id="welcomeFallbackToggle" class="wtb-switch" onchange="toggleWelcomeFallbackSetting()">
     </div>
-    <script src="js/22-core-11.js"></script>
     <div class="gset-head" id="gset-h-wcolor" role="heading" aria-level="3"><span class="stab-i18n" data-ar="ألوان الشاشة الترحيبية وخلفيتها" data-en="Welcome Colors &amp; Background">ألوان الشاشة الترحيبية وخلفيتها</span></div>
     <div id="settings-wscolormode-item" data-stab="welcome" class="color-setting-item">
       <label for="wsColorMode" id="wsColorModeLabel" data-ar="🎨 ألوان الشاشة الترحيبية" data-en="🎨 Welcome screen colors">ألوان الشاشة الترحيبية</label>
@@ -1309,7 +1298,7 @@
       <label for="welcomeAutoOccToggle" class="wtb-text wtb-click" data-en="Auto-switch design" data-ar="التبديل التلقائي للتصميم">التبديل التلقائي للتصميم</label><span class="lbl-tip-btn" role="button" tabindex="0" aria-expanded="false" aria-label="info">i</span>
       <input type="checkbox" id="welcomeAutoOccToggle" class="wtb-switch" checked onchange="window.toggleWelcomeAutoOcc && window.toggleWelcomeAutoOcc()">
     </div>
-    <script src="js/26-settings-6.js"></script>
+    <script src="js/26-settings-6.js?v=2"></script>
     <div id="settings-waltrot-item" data-stab="welcome" class="welcome-toggle-btn" style="gap:7px;" title="لو وافقت مناسبة (مثل العيد) يوم الجمعة يتبادل التصميمان عند كل فتح للموقع: مرة المناسبة ومرة الجمعة. لو أوقفته تظهر المناسبة فقط / If an occasion (e.g. Eid) falls on a Friday, the two designs alternate each time you open the site. When off, only the occasion design shows">
       <span class="wtb-icon">🔁</span>
       <label for="welcomeAltRotateToggle" class="wtb-text wtb-click" data-en="Alternate occasion / Friday" data-ar="التناوب بين المناسبة والجمعة">التناوب بين المناسبة والجمعة</label><span class="lbl-tip-btn" role="button" tabindex="0" aria-expanded="false" aria-label="info">i</span>
@@ -1329,7 +1318,6 @@
       <label for="welcomeOrnamentsToggle" class="wtb-text wtb-click" data-en="Ornaments in designs" data-ar="الزخارف في التصاميم">الزخارف في التصاميم</label><span class="lbl-tip-btn" role="button" tabindex="0" aria-expanded="false" aria-label="info">i</span>
       <input type="checkbox" id="welcomeOrnamentsToggle" class="wtb-switch" onchange="toggleWelcomeOrnaments()">
     </div>
-    <script src="js/27-core-15.js"></script>
     <div id="settings-sitebg-item" data-stab="welcome" class="welcome-toggle-btn" style="gap:7px;" title="عرض خلفية الموقع (اللون أو الصورة أو الفيديو) خلف الشاشة الترحيبية بدل خلفية التصميم / Show the site background (color, image or video) behind the welcome screen instead of the design's own background">
       <label for="welcomeSiteBgToggle" class="wtb-text wtb-click" data-en="Site background" data-ar="خلفية الموقع">خلفية الموقع</label><span class="lbl-tip-btn" role="button" tabindex="0" aria-expanded="false" aria-label="info">i</span>
       <input type="checkbox" id="welcomeSiteBgToggle" class="wtb-switch" onchange="toggleWelcomeSiteBg()">
@@ -1857,7 +1845,7 @@
           <div class="sdt-desc rq-note"><span class="stab-i18n rq-t" data-ar="وجّه كاميرا الهاتف إلى الرمز." data-en="Point your phone camera at the code.">وجّه كاميرا الهاتف إلى الرمز.</span></div>
         </div>
         
-        <script src="js/31-core-18.js"></script>
+        <script src="js/31-core-18.js?v=2"></script>
   </div>
   <div class="apps-sec-head stab-i18n" data-stab="videos" data-ar="🎬 فيديوهات الشرح والتعريف" data-en="🎬 Tutorial &amp; intro videos">🎬 فيديوهات الشرح والتعريف</div>
   <div id="app-cards-vid" class="app-cards apps-grid" data-stab="videos">
@@ -2191,7 +2179,6 @@
   <div class="search-wrapper" style="margin-top: 10px; display: none;">
     <div class="gcse-search"></div>
   </div>
-  <script src="js/32-core-19.js"></script>
 
     <div id="link-checker-open-btn" onclick="openLinkCheckerModal()" style="
     display: flex;
@@ -3654,7 +3641,7 @@
   <svg id="togglePlayPauseIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
 </button>
 
-<script src="js/41-settings-9.js?v=6"></script>
+<script src="js/41-settings-9.js?v=5"></script>
 <div id="google_translate_element_init" style="display:none;"></div>
 <script src="js/42-tasbih-adhkar-2.js?v=73"></script>
 
@@ -3704,10 +3691,9 @@
 <script src="js/45-core-23.js"></script>
 
 <!-- تأكيد إجباري قبل إغلاق الصفحة أثناء تشغيل الصوت -->
-<script src="js/46-tasbih-adhkar-3.js?v=70"></script>
+<script src="js/46-tasbih-adhkar-3.js?v=71"></script>
 
 <!-- ===== المصحف الشريف (equran) — ملف مستقل equran-embed.js: لا يُحمَّل إلا بعد اكتمال الصفحة أو عند أول ضغطة على زر المصحف ===== -->
-<script src="js/47-verses-quran-4.js"></script>
 
 <div id="appDlOverlay" role="dialog" aria-modal="true" aria-labelledby="appDlTitle" onclick="if(event.target===this)closeAppDownloadModal()">
   <div id="appDlCard">

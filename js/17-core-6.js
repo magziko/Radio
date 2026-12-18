@@ -1,1 +1,0 @@
-(function(){var _cb=document.getElementById("floatPlayBtnToggle");if(_cb){_cb.checked=localStorage.getItem("showTogglePlayBtn")==="true"}})();

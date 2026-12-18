@@ -1,1 +1,0 @@
-(function(){var _cb=document.getElementById("autoDarkModeToggle");if(_cb){_cb.checked=localStorage.getItem("autoDarkModeEnabled")==="true"}})();

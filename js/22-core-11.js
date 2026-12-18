@@ -1,1 +1,0 @@
-(function(){var _cb=document.getElementById("welcomeFallbackToggle");if(_cb){_cb.checked=localStorage.getItem("welcomeAutoFallback")!=="false"}})();
