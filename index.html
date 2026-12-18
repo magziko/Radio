@@ -981,12 +981,13 @@
       <label for="holdSeekToggle" class="wtb-text wtb-click" data-en="Hold Prev/Next to seek" data-ar="ضغط مطول للتقديم/الرجوع">ضغط مطول للتقديم/الرجوع</label><span class="lbl-tip-btn" role="button" tabindex="0" aria-expanded="false" aria-label="info">i</span>
       <input type="checkbox" id="holdSeekToggle" class="wtb-switch" onchange="toggleHoldSeekSetting()">
     </div>
-    <div id="settings-fullrandom-item" data-stab="general" class="welcome-toggle-btn" style="gap:7px;">
-      <div class="wtb-text wtb-click" style="display:flex;flex-direction:column;align-items:flex-start;line-height:1.25;">
-        <label for="fullRandomUrlToggle" class="wtb-click" data-ar="بلا ترتيب" data-en="Shuffle">بلا ترتيب</label>
-        <span class="wtb-click" style="font-size:11px;opacity:.75" data-ar="تشغيل الروابط بلا ترتيب" data-en="Play the links in no fixed order">تشغيل الروابط بلا ترتيب</span>
+    <div id="settings-fullrandom-item" data-stab="general" class="welcome-toggle-btn" style="gap:8px;flex-wrap:wrap;">
+      <label class="wtb-text" data-ar="ترتيب الروابط" data-en="Link Order">ترتيب الروابط</label>
+      <div id="linkOrderBtns" style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="livetv-sub-btn" data-mode="seq" data-ar="بالترتيب" data-en="Sequential" onclick="setLinkOrderModeFromUI('seq')">بالترتيب</button>
+        <button type="button" class="livetv-sub-btn" data-mode="dyn" data-ar="بلا ترتيب" data-en="Shuffle" onclick="setLinkOrderModeFromUI('dyn')">بلا ترتيب</button>
+        <button type="button" class="livetv-sub-btn" data-mode="full" data-ar="بلا ترتيب كامل" data-en="Full shuffle" onclick="setLinkOrderModeFromUI('full')">بلا ترتيب كامل</button>
       </div>
-      <input type="checkbox" id="fullRandomUrlToggle" class="wtb-switch" onchange="toggleFullRandomUrlSetting()">
     </div>
     <script src="js/15-core-4.js"></script>
     <div id="settings-flag-item" data-stab="general" class="welcome-toggle-btn" style="gap:7px;">
