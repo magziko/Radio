@@ -25179,4 +25179,4 @@ html.lite-mode #adhkar-reminder-banner{background-color:#2f4f3f !important}
 .button.has-surah-pick.srch-num-card .multi-icon.surah-pick-on{top:auto;bottom:2px;transform:none}
 
 #settings-fullrandom-item .livetv-sub-btn.active{background:var(--theme-c1);color:#fff;border-color:var(--theme-c1)}
-@media (max-width:768px){#settings-fullrandom-item{grid-column:1/-1}}
+#settings-fullrandom-item{grid-column:1/-1}
