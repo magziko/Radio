@@ -981,9 +981,13 @@
       <label for="holdSeekToggle" class="wtb-text wtb-click" data-en="Hold Prev/Next to seek" data-ar="ضغط مطول للتقديم/الرجوع">ضغط مطول للتقديم/الرجوع</label><span class="lbl-tip-btn" role="button" tabindex="0" aria-expanded="false" aria-label="info">i</span>
       <input type="checkbox" id="holdSeekToggle" class="wtb-switch" onchange="toggleHoldSeekSetting()">
     </div>
-    <div id="settings-fullrandom-item" data-stab="general" class="welcome-toggle-btn" style="gap:7px;">
-      <label for="fullRandomUrlToggle" class="wtb-text wtb-click" data-ar="روابط ديناميكية" data-en="Dynamic Links">روابط ديناميكية</label>
-      <input type="checkbox" id="fullRandomUrlToggle" class="wtb-switch" onchange="toggleFullRandomUrlSetting()">
+    <div id="settings-fullrandom-item" data-stab="general" class="color-setting-item" style="gap:7px;">
+      <label for="linkOrderMode" class="wtb-text wtb-click" data-ar="ترتيب الروابط" data-en="Link Order">ترتيب الروابط</label>
+      <select id="linkOrderMode" class="responsive-select" onchange="changeLinkOrderMode()">
+        <option value="seq" data-ar="بالترتيب" data-en="Sequential">بالترتيب</option>
+        <option value="dyn" data-ar="ديناميكي" data-en="Dynamic">ديناميكي</option>
+        <option value="full" data-ar="ديناميكي كامل" data-en="Full Dynamic">ديناميكي كامل</option>
+      </select>
     </div>
     <script src="js/15-core-4.js"></script>
     <div id="settings-flag-item" data-stab="general" class="welcome-toggle-btn" style="gap:7px;">

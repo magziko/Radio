@@ -1,1 +1,1 @@
-(function(){var _cb=document.getElementById("fullRandomUrlToggle");if(_cb){var _v=localStorage.getItem("fullRandomUrlEnabled");_cb.checked=_v===null?true:_v==="true"}})();
+(function(){var _sel=document.getElementById("linkOrderMode");if(!_sel)return;var _m=null,_o=null;try{_m=localStorage.getItem("linkOrderMode");_o=localStorage.getItem("fullRandomUrlEnabled")}catch(e){}if(_m!=="seq"&&_m!=="dyn"&&_m!=="full")_m=(_o===null?"dyn":(_o==="true"?"full":"seq"));_sel.value=_m})();
