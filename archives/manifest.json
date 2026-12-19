@@ -2353,6 +2353,14 @@
   "adhkar:الحمد لله (×100)": {
    "id": "adhkar/alhamdulillah-100",
    "count": 1
+  },
+  "adhkar:سبحان الله (×33)": {
+   "id": "adhkar/subhan-allah-33",
+   "count": 1
+  },
+  "adhkar:الله أكبر (×33)": {
+   "id": "adhkar/allahu-akbar-33",
+   "count": 1
   }
  }
 }
