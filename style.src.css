@@ -6204,6 +6204,7 @@ body.dark-mode #radioAutoplayToggleBtn.active .wtb-switch-visual {
     }
 
     #autoSwitchGroup       { grid-area: autoswitch; }
+#settings-autonextstation-item { grid-area: nextstation; }
     #settings-lang-item    { grid-area: lang; }
     #sleepModeGroup        { grid-area: sleep; }
     #settings-shortcuts-item { grid-area: shortcuts; }
@@ -10704,6 +10705,7 @@ body:not(.dark-mode) #unifiedControls.in-welcome #pnb-play.is-loading::before {
   grid-template-areas:
     "h-timers   h-timers"
     "autoswitch sleep"
+    "nextstation nextstation"
     "h-play     h-play"
     "autoplay   soundalert"
     "startfile  holdseek"
