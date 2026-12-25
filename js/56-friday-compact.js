@@ -1,12 +1,18 @@
 /* ============================================================================
    Friday reminder card — compact row on wide desktop screens
    ----------------------------------------------------------------------------
-   From 1200px up the six buttons sit in one row: the two text buttons get a
-   short label, and the four video buttons become icon-only (video/phone glyph +
-   platform glyph). Below 1200px nothing changes: the original labels and the
-   wrapping rows stay exactly as they were.
+   From 1200px up the buttons sit in one row: the two text buttons get a short
+   label, and the video buttons become icon-only (video/phone glyph + platform
+   glyph). Below 1200px nothing changes: the original labels and the wrapping
+   rows stay exactly as they were.
+
    The full label is kept in title/aria-label, and the short labels follow the
    site language (data-ar-short / data-en-short).
+
+   The compact state is kept through any interaction. Other site code rewrites
+   the card text (js/34-core-20.js re-applies data-ar on a 60s timer, the
+   language switcher re-renders the labels), so this script watches the card and
+   puts the compact markup back whenever something replaces it.
    ========================================================================== */
 (function () {
   'use strict';
@@ -27,8 +33,18 @@
     try { return typeof isArabic !== 'undefined' ? !!isArabic : (document.documentElement.lang || '').indexOf('ar') === 0; } catch (e) { return true; }
   }
 
+  // The full label is captured the first time a button is compacted and the
+  // data-ar/data-en attributes are then removed, so the site's language code
+  // (which rewrites every [data-ar] in the card on a 60s timer) no longer
+  // touches these buttons at all. expand() puts the attributes back.
+  function capture(btn) {
+    if (btn.__fcAr === undefined) btn.__fcAr = btn.getAttribute('data-ar') || btn.textContent || '';
+    if (btn.__fcEn === undefined) btn.__fcEn = btn.getAttribute('data-en') || btn.__fcAr || '';
+  }
+
   function fullLabel(btn) {
-    return isAr() ? (btn.getAttribute('data-ar') || btn.textContent || '') : (btn.getAttribute('data-en') || btn.textContent || '');
+    capture(btn);
+    return isAr() ? (btn.__fcAr || '') : (btn.__fcEn || btn.__fcAr || '');
   }
 
   function shortLabel(btn) {
@@ -46,67 +62,111 @@
     'fc-fb-short': [SVG.phone, SVG.facebook]
   };
 
-  function compact(btn) {
-    if (btn.getAttribute('data-fc-compact') === '1') return;
+  function compactHtml(btn) {
     var cls = btn.className || '';
-    var full = fullLabel(btn).replace(/^[^\p{L}\p{N}]+/u, '').trim() || fullLabel(btn);
-    btn.setAttribute('title', fullLabel(btn).trim());
-    btn.setAttribute('aria-label', fullLabel(btn).trim());
-    var html = null;
-    for (var k in ICON_ONLY) {
+    var k;
+    for (k in ICON_ONLY) {
       if (cls.indexOf(k) !== -1) {
-        html = '<span class="fc-ico2" aria-hidden="true">' + ICON_ONLY[k][0] + ICON_ONLY[k][1] + '</span>';
-        btn.classList.add('fc-ico-btn');
-        break;
+        return '<span class="fc-ico2" aria-hidden="true">' + ICON_ONLY[k][0] + ICON_ONLY[k][1] + '</span>';
       }
     }
-    if (html === null) {
-      for (var t in TEXT_ICON) {
-        if (cls.indexOf(t) !== -1) {
-          html = '<span class="fc-ico" aria-hidden="true">' + TEXT_ICON[t] + '</span><span class="fc-short-txt">' + shortLabel(btn) + '</span>';
-          break;
-        }
+    for (k in TEXT_ICON) {
+      if (cls.indexOf(k) !== -1) {
+        return '<span class="fc-ico" aria-hidden="true">' + TEXT_ICON[k] + '</span>' +
+               '<span class="fc-short-txt">' + shortLabel(btn) + '</span>';
       }
     }
-    if (html === null) return;
-    btn.setAttribute('data-fc-compact', '1');
-    btn.innerHTML = html;
+    return '<span class="fc-short-txt">' + shortLabel(btn) + '</span>';
+  }
+
+  function isCompactDom(btn) {
+    return !!(btn.querySelector('.fc-ico2') || btn.querySelector('.fc-short-txt'));
+  }
+
+  function compact(btn) {
+    var full = fullLabel(btn).trim();
+    btn.setAttribute('title', full);
+    btn.setAttribute('aria-label', full);
+    btn.removeAttribute('data-ar');
+    btn.removeAttribute('data-en');
+    if (isCompactDom(btn)) {
+      var txt = btn.querySelector('.fc-short-txt');
+      var want = shortLabel(btn);
+      if (txt && txt.textContent !== want) txt.textContent = want;
+      return;
+    }
+    btn.innerHTML = compactHtml(btn);
   }
 
   function expand(btn) {
-    if (btn.getAttribute('data-fc-compact') !== '1') return;
-    btn.removeAttribute('data-fc-compact');
-    btn.classList.remove('fc-ico-btn');
+    if (!isCompactDom(btn)) return;
+    if (btn.__fcAr !== undefined) btn.setAttribute('data-ar', btn.__fcAr);
+    if (btn.__fcEn !== undefined) btn.setAttribute('data-en', btn.__fcEn);
     btn.textContent = fullLabel(btn);
+  }
+
+  function wide() {
+    return MQ ? MQ.matches : window.innerWidth >= 1200;
   }
 
   function apply() {
     var card = document.getElementById('fridayCard');
     if (!card) return;
     var btns = card.querySelectorAll('.fc-btn');
-    var wide = MQ ? MQ.matches : window.innerWidth >= 1200;
+    var w = wide();
     for (var i = 0; i < btns.length; i++) {
-      if (wide) compact(btns[i]); else expand(btns[i]);
+      if (w) compact(btns[i]); else expand(btns[i]);
     }
+  }
+
+  // Is the card still showing what it should? Cheap check, so the observer can
+  // stay silent while nothing has touched the card.
+  function needsWork() {
+    var card = document.getElementById('fridayCard');
+    if (!card) return false;
+    var btns = card.querySelectorAll('.fc-btn');
+    var w = wide();
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i];
+      var cd = isCompactDom(b);
+      if (w) {
+        if (!cd) return true;
+        var txt = b.querySelector('.fc-short-txt');
+        if (txt && txt.textContent !== shortLabel(b)) return true;
+      } else if (cd) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  var timer = null;
+  function schedule(delay) {
+    if (timer) return;
+    timer = setTimeout(function () {
+      timer = null;
+      if (needsWork()) apply();
+    }, delay || 40);
   }
 
   function start() {
     apply();
     if (MQ) {
-      if (MQ.addEventListener) MQ.addEventListener('change', apply);
-      else if (MQ.addListener) MQ.addListener(apply);
+      if (MQ.addEventListener) MQ.addEventListener('change', function () { apply(); });
+      else if (MQ.addListener) MQ.addListener(function () { apply(); });
     }
-    // the site's language switcher rewrites button text; re-apply after it
-    var card = document.getElementById('fridayCard');
-    if (card && window.MutationObserver) {
-      var guard = false;
-      var mo = new MutationObserver(function () {
-        if (guard) return;
-        guard = true;
-        setTimeout(function () { guard = false; apply(); }, 30);
-      });
-      mo.observe(card, { childList: true, subtree: true, characterData: true });
+    // the card text is rewritten by other site code: language switch,
+    // js/34-core-20.js's 60s tick, and the card being rebuilt
+    if (window.MutationObserver) {
+      new MutationObserver(function () { schedule(40); })
+        .observe(document.documentElement, { childList: true, subtree: true, characterData: true });
     }
+    // a click handler can rewrite the labels after our observer has settled
+    document.addEventListener('click', function () {
+      schedule(60);
+      setTimeout(function () { if (needsWork()) apply(); }, 420);
+    }, true);
+    document.addEventListener('visibilitychange', function () { schedule(80); });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
