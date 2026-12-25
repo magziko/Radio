@@ -25183,3 +25183,32 @@ html.lite-mode #adhkar-reminder-banner{background-color:#2f4f3f !important}
 .button.has-surah-pick.srch-num-card .multi-icon.surah-pick-on{top:auto;bottom:2px;transform:none}
 
 #settings-fullrandom-item .livetv-sub-btn.active{background:var(--theme-c1);color:#fff;border-color:var(--theme-c1)}
+
+/* Friday reminder card: one compact row on wide desktop screens (>=1200px).
+   Below 1200px nothing changes. Labels/icons are applied by js/56-friday-compact.js */
+@media (min-width: 1200px) {
+  #fridayCard { max-width: 980px; }
+  #fridayCard .fc-btns { flex-wrap: nowrap; gap: 8px; justify-content: center; align-items: center; }
+  #fridayCard .fc-btn { font-size: 12.5px; padding: 8px 12px; height: 38px; line-height: 1; white-space: nowrap; flex: 0 0 auto; }
+  #fridayCard .fc-btn.fc-ico-btn { width: 38px; min-width: 38px; height: 38px; padding: 0; display: inline-flex; align-items: center; justify-content: center; gap: 3px; }
+  #fridayCard .fc-btn.fc-ico-btn .fc-ico2 { display: inline-flex; align-items: center; gap: 3px; }
+  #fridayCard .fc-btn svg { width: 15px; height: 15px; flex: 0 0 auto; }
+  #fridayCard .fc-btn .fc-ico { display: inline-flex; align-items: center; margin-inline-end: 4px; }
+}
+
+/* Contact & share: one compact row of icon buttons (labels stay for screen readers
+   and as tooltips). Desktop 40x40 + 28x28 share, mobile 42x42 + 30x30. */
+#fsec-contact .fc-rows { display: block; }
+#fsec-contact .fc-grid { display: flex; flex-wrap: nowrap; align-items: center; gap: 12px; justify-content: center; }
+#fsec-contact .fc-cell { display: flex; align-items: center; gap: 6px; width: auto; flex: 0 0 auto; }
+#fsec-contact .footer-social-btn { position: relative; width: 40px; height: 40px; min-width: 40px; padding: 0; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; gap: 0; }
+#fsec-contact .footer-social-btn svg { width: 20px; height: 20px; margin: 0; flex: 0 0 auto; }
+#fsec-contact .footer-social-btn span { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+#fsec-contact .fc-share-ic { width: 28px; height: 28px; min-width: 28px; border-radius: 9px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+#fsec-contact .fc-share-ic svg { width: 14px; height: 14px; }
+@media (max-width: 768px) {
+  #fsec-contact .fc-grid { gap: 9px; }
+  #fsec-contact .fc-cell { gap: 5px; }
+  #fsec-contact .footer-social-btn { width: 42px; height: 42px; min-width: 42px; border-radius: 13px; }
+  #fsec-contact .fc-share-ic { width: 30px; height: 30px; min-width: 30px; }
+}

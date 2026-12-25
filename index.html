@@ -73,8 +73,9 @@
   <script src="hls-support.js"></script>
   <script src="js/54-archive-proxy.js?v=1"></script>
 <script src="js/55-backup.js?v=1"></script>
+<script src="js/56-friday-compact.js?v=1"></script>
   <link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="style.css?v=90">
+<link rel="stylesheet" href="style.css?v=91">
 
   <!-- PWA -->
   <link rel="manifest" href="manifest.json">
@@ -2350,8 +2351,8 @@
   <p class="fc-verse" data-ar="«إِنَّ اللَّهَ وَمَلَائِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ ۚ يَا أَيُّهَا الَّذِينَ آمَنُوا صَلُّوا عَلَيْهِ وَسَلِّمُوا تَسْلِيمًا» [الأحزاب: ٥٦]" data-en="“Indeed, Allah and His angels send blessings upon the Prophet. O you who believe, send blessings upon him and peace in abundance.” (Al-Ahzab 33:56)">«إِنَّ اللَّهَ وَمَلَائِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ ۚ يَا أَيُّهَا الَّذِينَ آمَنُوا صَلُّوا عَلَيْهِ وَسَلِّمُوا تَسْلِيمًا» [الأحزاب: ٥٦]</p>
   <p class="fc-sub" data-ar="أكثِروا من الصلاة على النبي ﷺ ليلةَ الجمعة ويومَها" data-en="Send abundant salawat upon the Prophet ﷺ on Friday night and Friday day">أكثِروا من الصلاة على النبي ﷺ ليلةَ الجمعة ويومَها</p>
   <div class="fc-btns">
-    <button type="button" class="fc-btn fc-play" data-ar="▶ إذاعة الصلاة على النبي ﷺ" data-en="▶ Salawat Radio" onclick="var b=document.querySelector(&quot;button[data-station='إذاعة الصلاة على النبي ﷺ']&quot;); if(b) playFromNotification(b);">▶ إذاعة الصلاة على النبي ﷺ</button>
-    <button type="button" class="fc-btn fc-tasbih" data-ar="📿 عدّاد الصلاة على النبي" data-en="📿 Salawat counter" onclick="if(typeof window.openTasbihSection==='function')window.openTasbihSection();">📿 عدّاد الصلاة على النبي</button>
+    <button type="button" class="fc-btn fc-play" data-ar="▶ إذاعة الصلاة على النبي ﷺ" data-en="▶ Salawat Radio" data-ar-short="إذاعة الصلاة" data-en-short="Salawat Radio" onclick="var b=document.querySelector(&quot;button[data-station='إذاعة الصلاة على النبي ﷺ']&quot;); if(b) playFromNotification(b);">▶ إذاعة الصلاة على النبي ﷺ</button>
+    <button type="button" class="fc-btn fc-tasbih" data-ar="📿 عدّاد الصلاة على النبي" data-en="📿 Salawat counter" data-ar-short="عدّاد الصلاة" data-en-short="Salawat counter" onclick="if(typeof window.openTasbihSection==='function')window.openTasbihSection();">📿 عدّاد الصلاة على النبي</button>
     <button type="button" class="fc-btn fc-vid" data-ar="🎬 فيديو كامل" data-en="🎬 Full video" onclick="window.stopRadiosForMedia && window.stopRadiosForMedia(); window.open(window._salahNext('cf',['https://www.youtube.com/watch?v=5Z4V74FA2sQ','https://www.youtube.com/watch?v=fyJw2wBGbLA']),'_blank','noopener');">🎬 فيديو كامل</button>
     <button type="button" class="fc-btn fc-fb" data-ar="🎬 فيديو كامل - فيسبوك" data-en="🎬 Full video - Facebook" onclick="window.stopRadiosForMedia && window.stopRadiosForMedia(); window.open('https://www.facebook.com/reel/1675269200730555','_blank','noopener');">🎬 فيديو كامل - فيسبوك</button>
     <button type="button" class="fc-btn fc-short" data-ar="📱 فيديو قصير" data-en="📱 Short" onclick="window.stopRadiosForMedia && window.stopRadiosForMedia(); window.open(window._salahNext('cs',['https://www.youtube.com/shorts/x0bku_mSi7s','https://www.youtube.com/shorts/0rOemHQsGoo']),'_blank','noopener');">📱 فيديو قصير</button>
@@ -3511,7 +3512,7 @@
     <div class="fc-cell">
         <a href="https://www.facebook.com/groups/httpsradiom.tiiny.site"
            class="footer-social-btn fsb-facebook"
-           id="facebookFollowBtn"
+           id="facebookFollowBtn" title="تابعنا على فيسبوك" aria-label="تابعنا على فيسبوك"
            data-ar="تابعنا على فيسبوك"
            data-en="Follow us on Facebook"
           
@@ -3534,7 +3535,7 @@
     <div class="fc-cell">
         <a href="https://t.me/Magziko"
            class="footer-social-btn fsb-telegram"
-           id="footerTelegramBtn"
+           id="footerTelegramBtn" title="تليجرام" aria-label="تليجرام"
            data-ar="تليجرام"
            data-en="Telegram"
           
@@ -3557,7 +3558,7 @@
     <div class="fc-cell">
         <a href="https://web.whatsapp.com/send?phone=201154361888"
            class="footer-social-btn fsb-whatsapp"
-           id="footerWhatsappBtn"
+           id="footerWhatsappBtn" title="تواصل واتساب" aria-label="تواصل واتساب"
            data-ar="تواصل واتساب"
            data-en="WhatsApp Us"
           
@@ -3581,7 +3582,7 @@
     <div class="fc-cell">
         <button onclick="openContactModal()"
            class="footer-social-btn fsb-email"
-           id="footerEmailBtn"
+           id="footerEmailBtn" title="راسلنا" aria-label="راسلنا"
            data-ar="راسلنا"
            data-en="Email Us"
           
