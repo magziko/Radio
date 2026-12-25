@@ -25196,19 +25196,21 @@ html.lite-mode #adhkar-reminder-banner{background-color:#2f4f3f !important}
   #fridayCard .fc-btn .fc-ico { display: inline-flex; align-items: center; margin-inline-end: 4px; }
 }
 
-/* Contact & share: one compact row of icon buttons (labels stay for screen readers
-   and as tooltips). Desktop 40x40 + 28x28 share, mobile 42x42 + 30x30. */
+/* Contact & share: one compact row of icon buttons. Labels stay in the markup
+   (visually hidden) so screen readers and tooltips still get the full text.
+   Desktop: 40x40 buttons, 28x28 share. Mobile: 42x42 buttons, 30x30 share. */
 #fsec-contact .fc-rows { display: block; }
 #fsec-contact .fc-grid { display: flex; flex-wrap: nowrap; align-items: center; gap: 12px; justify-content: center; }
 #fsec-contact .fc-cell { display: flex; align-items: center; gap: 6px; width: auto; flex: 0 0 auto; }
 #fsec-contact .footer-social-btn { position: relative; width: 40px; height: 40px; min-width: 40px; padding: 0; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; gap: 0; }
 #fsec-contact .footer-social-btn svg { width: 20px; height: 20px; margin: 0; flex: 0 0 auto; }
 #fsec-contact .footer-social-btn span { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-#fsec-contact .fc-share-ic { width: 28px; height: 28px; min-width: 28px; border-radius: 9px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+#fsec-contact .fc-share-ic { width: 28px; height: 28px; min-width: 28px; flex: 0 0 28px; border-radius: 9px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
 #fsec-contact .fc-share-ic svg { width: 14px; height: 14px; }
 @media (max-width: 768px) {
   #fsec-contact .fc-grid { gap: 9px; }
   #fsec-contact .fc-cell { gap: 5px; }
-  #fsec-contact .footer-social-btn { width: 42px; height: 42px; min-width: 42px; border-radius: 13px; }
-  #fsec-contact .fc-share-ic { width: 30px; height: 30px; min-width: 30px; }
+  /* 42x42 as approved; overrides the old 44px min-height touch rule for these four buttons only */
+  #fsec-contact .footer-social-btn { width: 42px; height: 42px; min-width: 42px; min-height: 42px; max-height: 42px; flex: 0 0 42px; border-radius: 13px; }
+  #fsec-contact .fc-share-ic { width: 30px; height: 30px; min-width: 30px; min-height: 30px; max-height: 30px; flex: 0 0 30px; }
 }
