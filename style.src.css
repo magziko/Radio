@@ -7802,8 +7802,8 @@ body.dark-mode .radio-sub-btn.active {
 
 @media (min-width: 769px) and (max-width: 1024px) {
   #scrollToTopBtn {
-    right: 40px;
-    bottom: 20px;
+    right: 14px;
+    bottom: 14px;
     width: 36px;
     height: 36px;
   }
@@ -7811,7 +7811,7 @@ body.dark-mode .radio-sub-btn.active {
 
 @media (min-width: 1025px) {
   #scrollToTopBtn {
-    right: 140px;
+    right: 14px;
     bottom: 14px;
   }
 }
