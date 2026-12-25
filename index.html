@@ -75,7 +75,7 @@
 <script src="js/55-backup.js?v=1"></script>
 <script src="js/56-friday-compact.js?v=3"></script>
   <link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="style.css?v=93">
+<link rel="stylesheet" href="style.css?v=94">
 
   <!-- PWA -->
   <link rel="manifest" href="manifest.json">
@@ -2337,15 +2337,7 @@
       <button id="searchOverlayCloseBtn" type="button" onclick="closeMainSearchOverlay()" aria-label="إغلاق البحث" title="إغلاق / Close">✕</button>
       <div id="searchOverlaySlot"></div>
     </div>
-    <div id="mainStationSearchBar" style="width:96%; max-width:460px; margin:10px auto 12px; position:relative;">
-      <span aria-hidden="true" style="position:absolute; top:50%; right:16px; transform:translateY(-50%); font-size:16px; opacity:.55; pointer-events:none;">🔍</span>
-      <input type="text" id="searchInput" class="search-input" data-ar="ابحث عن إذاعة أو اسم القارئ" data-en="Search for a station or reciter name" placeholder="ابحث هنا عن إذاعة أو اسم القارئ">
-      <button type="button" id="micSearchBtn" onclick="startVoiceSearch()" aria-label="بحث أو أمر صوتي" title="بحث صوتي، أو قل: شغّل / أوقف / التالي / السابق / ارفع الصوت / اخفض الصوت / اكتم الصوت / فك الكتم / شغّل قناة كذا" style="display:none; position:absolute; top:50%; left:10px; transform:translateY(-50%); background:none; border:none; cursor:pointer; font-size:16px; opacity:.65; line-height:1; padding:4px;">🎤</button>
-      <button type="button" id="searchInputClearBtn" onclick="(function(){var s=document.getElementById('searchInput');s.value='';s.dispatchEvent(new Event('input'));s.focus();})()" aria-label="مسح البحث" title="مسح البحث" style="display:none; position:absolute; top:50%; left:38px; transform:translateY(-50%); background:none; border:none; cursor:pointer; font-size:16px; opacity:.55; line-height:1; padding:4px;">✕</button>
-    </div>
-
-
-<div id="fridayCard" role="region" aria-label="Friday reminder">
+    <div id="fridayCard" role="region" aria-label="Friday reminder">
   <button type="button" id="fridayCardClose" aria-label="Close" title="إغلاق">✕</button>
   <p class="fc-title" data-ar="🌙 تذكير الجمعة" data-en="🌙 Friday Reminder">🌙 تذكير الجمعة</p>
   <p class="fc-verse" data-ar="«إِنَّ اللَّهَ وَمَلَائِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ ۚ يَا أَيُّهَا الَّذِينَ آمَنُوا صَلُّوا عَلَيْهِ وَسَلِّمُوا تَسْلِيمًا» [الأحزاب: ٥٦]" data-en="“Indeed, Allah and His angels send blessings upon the Prophet. O you who believe, send blessings upon him and peace in abundance.” (Al-Ahzab 33:56)">«إِنَّ اللَّهَ وَمَلَائِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ ۚ يَا أَيُّهَا الَّذِينَ آمَنُوا صَلُّوا عَلَيْهِ وَسَلِّمُوا تَسْلِيمًا» [الأحزاب: ٥٦]</p>
@@ -2360,6 +2352,14 @@
     <button type="button" id="fridayCardThemeBtn" class="fc-btn fc-urge hid" data-ar="🌙 فعّل تصميم الجمعة" data-en="🌙 Enable the Friday theme" data-ar-short="🌙 تصميم الجمعة" data-en-short="🌙 Friday theme">🌙 فعّل تصميم الجمعة</button>
   </div>
 </div>
+<div id="mainStationSearchBar" style="width:96%; max-width:460px; margin:10px auto 12px; position:relative;">
+      <span aria-hidden="true" style="position:absolute; top:50%; right:16px; transform:translateY(-50%); font-size:16px; opacity:.55; pointer-events:none;">🔍</span>
+      <input type="text" id="searchInput" class="search-input" data-ar="ابحث عن إذاعة أو اسم القارئ" data-en="Search for a station or reciter name" placeholder="ابحث هنا عن إذاعة أو اسم القارئ">
+      <button type="button" id="micSearchBtn" onclick="startVoiceSearch()" aria-label="بحث أو أمر صوتي" title="بحث صوتي، أو قل: شغّل / أوقف / التالي / السابق / ارفع الصوت / اخفض الصوت / اكتم الصوت / فك الكتم / شغّل قناة كذا" style="display:none; position:absolute; top:50%; left:10px; transform:translateY(-50%); background:none; border:none; cursor:pointer; font-size:16px; opacity:.65; line-height:1; padding:4px;">🎤</button>
+      <button type="button" id="searchInputClearBtn" onclick="(function(){var s=document.getElementById('searchInput');s.value='';s.dispatchEvent(new Event('input'));s.focus();})()" aria-label="مسح البحث" title="مسح البحث" style="display:none; position:absolute; top:50%; left:38px; transform:translateY(-50%); background:none; border:none; cursor:pointer; font-size:16px; opacity:.55; line-height:1; padding:4px;">✕</button>
+    </div>
+
+
 <script src="js/34-core-20.js"></script>
 
     <div class="buttons-container">
