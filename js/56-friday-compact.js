@@ -70,6 +70,14 @@
         return '<span class="fc-ico2" aria-hidden="true">' + ICON_ONLY[k][0] + ICON_ONLY[k][1] + '</span>';
       }
     }
+    // Below 1200px every button is a symbol only (44px touch size, one row, no labels).
+    if (!wide()) {
+      for (k in TEXT_ICON) {
+        if (cls.indexOf(k) !== -1) {
+          return '<span class="fc-ico2" aria-hidden="true">' + TEXT_ICON[k] + '</span>';
+        }
+      }
+    }
     for (k in TEXT_ICON) {
       if (cls.indexOf(k) !== -1) {
         return '<span class="fc-ico" aria-hidden="true">' + TEXT_ICON[k] + '</span>' +
@@ -84,6 +92,8 @@
   }
 
   function compact(btn) {
+    var card = document.getElementById('fridayCard');
+    if (card) card.classList.toggle('fc-icons', !wide());
     var full = fullLabel(btn).trim();
     btn.setAttribute('title', full);
     btn.setAttribute('aria-label', full);
@@ -113,9 +123,8 @@
     var card = document.getElementById('fridayCard');
     if (!card) return;
     var btns = card.querySelectorAll('.fc-btn');
-    var w = wide();
     for (var i = 0; i < btns.length; i++) {
-      if (w) compact(btns[i]); else expand(btns[i]);
+      compact(btns[i]);
     }
   }
 
@@ -129,11 +138,11 @@
     for (var i = 0; i < btns.length; i++) {
       var b = btns[i];
       var cd = isCompactDom(b);
+      if (!cd) return true;
+      var txt = b.querySelector('.fc-short-txt');
       if (w) {
-        if (!cd) return true;
-        var txt = b.querySelector('.fc-short-txt');
         if (txt && txt.textContent !== shortLabel(b)) return true;
-      } else if (cd) {
+      } else if (txt) {
         return true;
       }
     }
@@ -152,8 +161,18 @@
   function start() {
     apply();
     if (MQ) {
-      if (MQ.addEventListener) MQ.addEventListener('change', function () { apply(); });
-      else if (MQ.addListener) MQ.addListener(function () { apply(); });
+      var rerender = function () {
+        var card = document.getElementById('fridayCard');
+        if (card) {
+          var btns = card.querySelectorAll('.fc-btn');
+          for (var i = 0; i < btns.length; i++) {
+            btns[i].innerHTML = '';
+          }
+        }
+        apply();
+      };
+      if (MQ.addEventListener) MQ.addEventListener('change', rerender);
+      else if (MQ.addListener) MQ.addListener(rerender);
     }
     // the card text is rewritten by other site code: language switch,
     // js/34-core-20.js's 60s tick, and the card being rebuilt

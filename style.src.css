@@ -25214,3 +25214,15 @@ html.lite-mode #adhkar-reminder-banner{background-color:#2f4f3f !important}
   #fsec-contact .footer-social-btn { width: 42px; height: 42px; min-width: 42px; min-height: 42px; max-height: 42px; flex: 0 0 42px; border-radius: 13px; }
   #fsec-contact .fc-share-ic { width: 30px; height: 30px; min-width: 30px; min-height: 30px; max-height: 30px; flex: 0 0 30px; }
 }
+
+/* Phones: the same compact row as the desktop card, symbols only (44px touch size). */
+@media (max-width: 1199px) {
+  #fridayCard { padding: 10px 8px; }
+  #fridayCard .fc-title { font-size: 15px; margin: 0 0 4px; }
+  #fridayCard .fc-verse { font-size: 12px; line-height: 1.45; margin: 0 0 4px; }
+  #fridayCard .fc-sub { font-size: 11px; margin: 0 0 6px; }
+  #fridayCard .fc-btns { flex-wrap: nowrap; gap: 6px; justify-content: center; align-items: center; }
+  #fridayCard .fc-btn { width: 44px; min-width: 44px; height: 44px; padding: 0; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+  #fridayCard .fc-btn svg { width: 18px; height: 18px; }
+  #fridayCard .fc-short-txt { display: none; }
+}
