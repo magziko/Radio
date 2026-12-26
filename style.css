@@ -81,18 +81,3 @@ body.dark-mode #fridayCard .fc-urge{color:#cdd9ff !important;border-color:#8fa6e
 /* Lite mode: no backdrop blur, so the card uses a solid version of the same colours */
 html.lite-mode #fridayCard{-webkit-backdrop-filter:none !important;backdrop-filter:none !important;background:rgba(255,255,255,.94) !important}
 html.lite-mode body.dark-mode #fridayCard{background:rgba(26,37,53,.94) !important}
-
-/* Download cards: one icon tile per link (apps card + videos card) */
-.dl-card{max-width:720px;margin:10px auto;padding:12px;box-sizing:border-box;border-radius:18px;background:rgba(255,255,255,.55);border:1px solid rgba(15,30,60,.14);box-shadow:0 8px 26px rgba(20,40,80,.14);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);color:#16233a}
-body.dark-mode .dl-card{background:rgba(26,37,53,.55);border-color:rgba(255,255,255,.18);box-shadow:0 8px 26px rgba(0,0,0,.35);color:#eaf0ff}
-.dl-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.dl-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:82px;padding:10px 6px;border-radius:14px;background:rgba(255,255,255,.55);border:1px solid rgba(15,30,60,.10);color:inherit;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .16s,box-shadow .2s,background .2s}
-.dl-tile:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(20,40,80,.16);background:rgba(255,255,255,.78)}
-.dl-tile:active{transform:scale(.97)}
-body.dark-mode .dl-tile{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14)}
-body.dark-mode .dl-tile:hover{background:rgba(255,255,255,.13)}
-.dl-ic{font-size:26px;line-height:1}
-.dl-lb{font-size:12.5px;font-weight:700;line-height:1.25;text-align:center}
-html.lite-mode .dl-card{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,255,255,.94)}
-html.lite-mode body.dark-mode .dl-card{background:rgba(26,37,53,.94)}
-@media(min-width:768px){.dl-card{max-width:980px}.dl-apps .dl-grid{grid-template-columns:repeat(4,1fr)}.dl-videos .dl-grid{grid-template-columns:repeat(2,1fr)}.dl-tile{min-height:88px}.dl-lb{font-size:13px}}
