@@ -100,7 +100,7 @@ body.dark-mode .dl-card.button:hover{box-shadow:0 6px 20px rgba(0,0,0,.35);borde
 @media(min-width:768px){.dl-ic{font-size:20px}.dl-lb{font-size:11px}}
 
 /* More section: compact cards replace the original card lists */
-[data-category="more-mushaf"]:not(.dl-card),[data-category="more-azkar"]:not(.dl-card),[data-category="more-translations"]:not(.dl-card),[data-category="more-hadith"]:not(.dl-card),[data-category="more-radio"]:not(.dl-card),[data-category="more-sites"]:not(.dl-card):not([data-en="Al-Qatami Drive"]){display:none !important}
+[data-category="more-mushaf"]:not(.dl-card):not([data-more-secret]),[data-category="more-azkar"]:not(.dl-card):not([data-more-secret]),[data-category="more-translations"]:not(.dl-card):not([data-more-secret]),[data-category="more-hadith"]:not(.dl-card):not([data-more-secret]),[data-category="more-radio"]:not(.dl-card):not([data-more-secret]),[data-category="more-sites"]:not(.dl-card):not([data-en="Al-Qatami Drive"]):not([data-more-secret]){display:none !important}
 .dl-sm .dl-ic{font-size:17px}
 .dl-sm .dl-lb{font-size:9.5px;line-height:1.1}
 @media(min-width:768px){.dl-sm .dl-ic{font-size:18px}.dl-sm .dl-lb{font-size:10px}}
@@ -112,6 +112,11 @@ body.dark-mode .dl-card.button:hover{box-shadow:0 6px 20px rgba(0,0,0,.35);borde
 button.button[data-en="Al-Qatami Drive"]{height:63px;min-height:63px;padding:0 !important;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
 /* كارت درايف القطامي: عرض كامل زي أي كارت في المزيد + الرموز الأربعة متوزعة بالتساوي والاسم في النص */
 button.button[data-en="Al-Qatami Drive"]{width:100%;float:none !important;min-width:0}
+/* كارت الرموز السرّي (📡 ♟️ 📜 🧾 🍽️): نفس مقاس الكروت المختصرة وسطر رموز واحد موزّع بالتساوي — من غير أي تغيير في الشرط أو الروابط أو الباسوردات */
+button.button[data-more-secret]{width:100%;height:63px;min-height:63px;padding:0 2px !important;box-sizing:border-box;white-space:nowrap;overflow:hidden;text-align:center;position:relative}
+button.button[data-more-secret]>.triple-icon{display:inline-flex;width:19%;align-items:center;justify-content:center;font-size:24px !important;padding:0 !important;height:61px;line-height:1;vertical-align:middle;cursor:pointer}
+button.button[data-more-secret]>.favorite-icon{position:absolute;inset-inline-end:3px;top:50%;transform:translateY(-50%);font-size:12px}
+
 button.button[data-en="Al-Qatami Drive"]>div{width:100%;gap:0 !important}
 button.button[data-en="Al-Qatami Drive"]>div>div{display:flex;align-items:center;justify-content:space-between;width:100%;gap:0}
 button.button[data-en="Al-Qatami Drive"] .qat-link{flex:1 1 0;margin:0;min-width:0}
