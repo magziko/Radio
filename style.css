@@ -110,6 +110,15 @@ body.dark-mode .dl-card.button:hover{box-shadow:0 6px 20px rgba(0,0,0,.35);borde
 .qat-link .qat-svg{width:17px;height:17px;display:block}
 .qat-link .qat-num{font-size:10px;font-weight:700;color:#16233a;line-height:1}
 button.button[data-en="Al-Qatami Drive"]{height:63px;min-height:63px;padding:0 !important;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+/* كارت درايف القطامي: عرض كامل زي أي كارت في المزيد + الرموز الأربعة متوزعة بالتساوي والاسم في النص */
+button.button[data-en="Al-Qatami Drive"]{width:100%;float:none !important;min-width:0}
+button.button[data-en="Al-Qatami Drive"]>div{width:100%;gap:0 !important}
+button.button[data-en="Al-Qatami Drive"]>div>div{display:flex;align-items:center;justify-content:space-between;width:100%;gap:0}
+button.button[data-en="Al-Qatami Drive"] .qat-link{flex:1 1 0;margin:0;min-width:0}
+button.button[data-en="Al-Qatami Drive"] .station-text{flex:0 0 auto;padding:0 10px;text-align:center;white-space:nowrap}
+@media(max-width:600px){button.button[data-en="Al-Qatami Drive"]{height:auto;min-height:63px;padding:8px 2px !important}
+button.button[data-en="Al-Qatami Drive"] .station-text{padding:0 6px;font-size:11.5px;white-space:normal}}
+
 body.dark-mode .qat-link .qat-num{color:#eaf0ff}
 .dl-sm .dl-lb{white-space:normal;word-break:break-word;overflow-wrap:anywhere}
 .dl-sm .dl-lb.s{font-size:8.5px;line-height:1.05}
