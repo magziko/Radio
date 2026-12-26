@@ -104,3 +104,10 @@ body.dark-mode .dl-card.button:hover{box-shadow:0 6px 20px rgba(0,0,0,.35);borde
 .dl-sm .dl-ic{font-size:17px}
 .dl-sm .dl-lb{font-size:9.5px;line-height:1.1}
 @media(min-width:768px){.dl-sm .dl-ic{font-size:18px}.dl-sm .dl-lb{font-size:10px}}
+
+/* Al-Qatami Drive card: Drive logo + small number caption per link */
+.qat-link{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;margin:0 4px;text-decoration:none;line-height:1;vertical-align:middle}
+.qat-link .qat-svg{width:17px;height:17px;display:block}
+.qat-link .qat-num{font-size:10px;font-weight:700;color:#16233a;line-height:1}
+button.button[data-en="Al-Qatami Drive"]{height:63px;min-height:63px;padding:0 !important;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+body.dark-mode .qat-link .qat-num{color:#eaf0ff}
