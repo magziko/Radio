@@ -98,3 +98,9 @@ html.lite-mode body.dark-mode .dl-card{background:rgba(26,37,53,.94) !important}
 body.dark-mode .dl-card.button:hover{box-shadow:0 6px 20px rgba(0,0,0,.35);border-color:rgba(255,255,255,.18) !important;background:rgba(26,37,53,.55) !important}
 @media(max-width:599.98px){.dl-windows{display:none !important}}
 @media(min-width:768px){.dl-ic{font-size:20px}.dl-lb{font-size:11px}}
+
+/* More section: compact cards replace the original card lists */
+[data-category="more-mushaf"]:not(.dl-card),[data-category="more-azkar"]:not(.dl-card),[data-category="more-translations"]:not(.dl-card),[data-category="more-hadith"]:not(.dl-card),[data-category="more-radio"]:not(.dl-card),[data-category="more-sites"]:not(.dl-card):not([data-en="Al-Qatami Drive"]){display:none !important}
+.dl-sm .dl-ic{font-size:17px}
+.dl-sm .dl-lb{font-size:9.5px;line-height:1.1}
+@media(min-width:768px){.dl-sm .dl-ic{font-size:18px}.dl-sm .dl-lb{font-size:10px}}
