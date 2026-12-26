@@ -116,6 +116,7 @@ button.button[data-en="Al-Qatami Drive"]{width:100%;float:none !important;min-wi
 button.button[data-more-secret]{width:100%;grid-column:1/-1;height:63px;min-height:63px;padding:0 2px !important;box-sizing:border-box;white-space:nowrap;overflow:hidden;text-align:center;position:relative}
 button.button[data-more-secret]>.triple-icon{display:inline-flex;width:19%;align-items:center;justify-content:center;font-size:24px !important;padding:0 !important;height:61px;line-height:1;vertical-align:middle;cursor:pointer}
 button.button[data-more-secret]>.favorite-icon{position:absolute;inset-inline-end:3px;top:50%;transform:translateY(-50%);font-size:12px}
+.pl-check-wrap:has(>button[data-en="Al-Qatami Drive"]),.pl-check-wrap:has(>button[data-more-secret]){grid-column:1/-1;width:100%}
 
 button.button[data-en="Al-Qatami Drive"]>div{width:100%;gap:0 !important}
 button.button[data-en="Al-Qatami Drive"]>div>div{display:flex;align-items:center;justify-content:space-between;width:100%;gap:0}
