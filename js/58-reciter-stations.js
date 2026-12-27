@@ -20,8 +20,7 @@
   function lastSeg(u){try{var p=new URL(u).pathname.replace(/\/+$/,"").split("/");return decodeURIComponent(p[p.length-1]||"")}catch(e){return ""}}
   function sourceLabel(u){
     var h=hostName(u);
-    if(/^backup\.qurango\.net$/.test(h))return "الإذاعة الرسمية";
-    if(/qurango\.net$/.test(h))return "qurango.net";
+    if(/qurango\.net$/.test(h))return "الإذاعة الرسمية";
     if(/quran-uni\.com$/.test(h))return "quran-uni";
     if(/zeno\.fm$/.test(h))return "zeno";
     if(/archive\.org$/.test(h))return "أرشيف";
@@ -62,15 +61,23 @@
     var raw=group.cards.map(function(c){
       return {card:c,url:c.getAttribute("data-url")||"",label:sourceLabel(c.getAttribute("data-url")||"")};
     }).filter(function(s){return !!s.url});
-    var seen={};
-    raw.forEach(function(s){seen[s.label]=(seen[s.label]||0)+1});
-    var used={};
+    var count={},segCount={};
     raw.forEach(function(s){
-      if(seen[s.label]>1){
-        used[s.label]=(used[s.label]||0)+1;
+      count[s.label]=(count[s.label]||0)+1;
+      var k=s.label+"#"+lastSeg(s.url);
+      segCount[k]=(segCount[k]||0)+1;
+    });
+    var taken={};
+    raw.forEach(function(s){
+      var base=s.label;
+      if(count[base]>1){
         var seg=lastSeg(s.url);
-        s.label=(seg?seg:s.label+" "+arNum(used[s.label]));
+        if(seg&&segCount[base+"#"+seg]===1){s.label=seg;return}
+        var h=hostName(s.url);
+        if(/^backup\./.test(h)&&!taken[base+"#b"]){taken[base+"#b"]=1;s.label=base+" (احتياطي)";return}
       }
+      taken[base+"#"+s.label]=(taken[base+"#"+s.label]||0)+1;
+      if(taken[base+"#"+s.label]>1)s.label=base+" "+arNum(taken[base+"#"+s.label]);
     });
     return raw;
   }
