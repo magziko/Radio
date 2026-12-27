@@ -43,6 +43,18 @@
   function sync(){ if(curSub==="rewaya-warsh"){applyWarsh()}else{restore()} }
   window.__rsWarshOrder=function(sub){curSub=sub||null;sync()};
 
+
+  function tick(){
+    var act=document.querySelector(".quransciences-sub-btn.active");
+    var sub=act?act.getAttribute("data-sub"):null;
+    var rw=document.querySelector('.button[data-category="rewayat"]');
+    var vis=rw&&rw.getBoundingClientRect().height>0;
+    curSub=(sub==="rewaya-warsh"&&vis)?"rewaya-warsh":null;
+    sync();
+  }
+  document.addEventListener("click",function(){setTimeout(tick,80)},true);
+  document.addEventListener("keyup",function(){setTimeout(tick,80)},true);
+
   var oSub=window.filterQuranSciencesSub;
   if(typeof oSub==="function"){
     window.filterQuranSciencesSub=function(sub){
