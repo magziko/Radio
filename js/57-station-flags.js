@@ -83,18 +83,35 @@
     }
     return null;
   }
+  var FLAG = {EN:'us',UR:'pk',BS:'ba',FR:'fr',PT:'pt',HU:'hu',TR:'tr',ES:'es',FA:'ir',SQ:'al',DE:'de',RU:'ru',ZH:'cn',KY:'kg'};
+  var SVGNS = 'http://www.w3.org/2000/svg';
   function inject(){
     var cards = document.querySelectorAll('button[data-category="Translation"]');
     for (var i = 0; i < cards.length; i++) {
       var b = cards[i];
-      if (b.querySelector('.station-lang') || b.querySelector('.station-flag')) continue;
+      if (b.querySelector('.station-lang-col') || b.querySelector('.station-flag')) continue;
       var name = b.getAttribute('data-station') || '';
       var code = codeFor(name);
       if (!code) continue;
+      var col = document.createElement('span');
+      col.className = 'station-lang-col';
+      var cc = FLAG[code];
+      if (cc) {
+        var svg = document.createElementNS(SVGNS, 'svg');
+        svg.setAttribute('class', 'station-flag');
+        svg.setAttribute('aria-hidden', 'true');
+        svg.setAttribute('focusable', 'false');
+        var use = document.createElementNS(SVGNS, 'use');
+        use.setAttribute('href', '#sf-' + cc);
+        use.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', '#sf-' + cc);
+        svg.appendChild(use);
+        col.appendChild(svg);
+      }
       var sp = document.createElement('span');
       sp.className = 'station-lang';
       sp.textContent = code;
-      b.appendChild(sp);
+      col.appendChild(sp);
+      b.appendChild(col);
       b.classList.add('has-lang');
     }
   }
