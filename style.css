@@ -140,3 +140,7 @@ body.dark-mode #adhan-toggle-label{color:#eaf0ff}
 body.dark-mode #hijri-date-display{color:#9fb4e8}
 body.lite-mode #adhan-toggle-wrap{-webkit-backdrop-filter:none !important;backdrop-filter:none !important;background:rgba(255,255,255,.94) !important}
 body.lite-mode.dark-mode #adhan-toggle-wrap{background:rgba(26,37,53,.94) !important}
+
+/* More › Translations: a label breaks only between words — never inside a word, and «(هولندي)» stays whole — and the tiles keep one size */
+[data-category="more-translations"] .dl-lb{word-break:normal;overflow-wrap:break-word;hyphens:none;white-space:normal}
+[data-category="more-translations"] .dl-tile{min-height:58px}
