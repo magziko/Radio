@@ -1,13 +1,14 @@
-/* زر «محطات الشيخ» + التايتل — تجربة على كروت الشيخ عبدالباسط في فلتر «قراء» فقط.
-   المجموعة الواحدة = كروت نفس الشيخ بمصادر مختلفة. مفيش أي تغيير على أي كارت أو فلتر تاني. */
+/* زر «محطات الشيخ» + التايتل — في فلتر «قراء» فقط.
+   كل قارئ ليه أكتر من محطة (بأسماء زي «الشيخ X»، «الشيخ X 2»، «إذاعة الشيخ X») بيتجمع في كارت واحد
+   وعليه زر بيفتح تايتل بمحطاته. القارئ اللي ليه محطة واحدة بيفضل زي ما هو بالظبط.
+   مفيش أي تغيير على أي فلتر أو تبويب تاني. */
 (function(){
   "use strict";
   if(window.__reciterStationsInit)return;
   window.__reciterStationsInit=true;
 
-  var TRIAL_KEYS=["عبدالباسط"];        // مفاتيح المجموعات المفعّلة في التجربة
   var OPEN_CAT="reciters";             // الزر والتايتل في فلتر «قراء» بس
-  var stripEl=null, stripOwner=null, hideTimer=null;
+  var stripEl=null, stripOwner=null, hideTimer=null, selfPlay=false;
   var BTN_SVG='<svg viewBox="0 0 48 48" width="26" height="26" aria-hidden="true" focusable="false">'+
     '<rect x="1" y="1" width="46" height="46" rx="13" fill="#E8F1FB" stroke="rgba(21,101,192,.22)" stroke-width="1.5"></rect>'+
     '<circle cx="24" cy="28" r="3.2" fill="#1565C0"></circle>'+
@@ -16,9 +17,11 @@
 
   function dark(){return document.body.classList.contains("dark-mode")}
   function hostName(u){try{return new URL(u).hostname}catch(e){return ""}}
+  function lastSeg(u){try{var p=new URL(u).pathname.replace(/\/+$/,"").split("/");return decodeURIComponent(p[p.length-1]||"")}catch(e){return ""}}
   function sourceLabel(u){
     var h=hostName(u);
-    if(/qurango\.net$/.test(h))return "الإذاعة الرسمية";
+    if(/^backup\.qurango\.net$/.test(h))return "الإذاعة الرسمية";
+    if(/qurango\.net$/.test(h))return "qurango.net";
     if(/quran-uni\.com$/.test(h))return "quran-uni";
     if(/zeno\.fm$/.test(h))return "zeno";
     if(/archive\.org$/.test(h))return "أرشيف";
@@ -26,16 +29,72 @@
     return h.replace(/^www\./,"").split(".")[0];
   }
   function arNum(n){return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d]})}
-  function isTrialCard(b){
-    if(!b||b.getAttribute("data-category")!=="reciters")return false;
-    if((b.getAttribute("data-reciter-type")||"")!=="radio")return false;
-    var n=b.getAttribute("data-station")||"";
-    for(var i=0;i<TRIAL_KEYS.length;i++){if(n.indexOf(TRIAL_KEYS[i])>=0)return true}
-    return false;
+  function normName(s){
+    s=(s||"").replace(/\s+/g," ").trim();
+    s=s.replace(/^إذاعة\s+/,"").replace(/^الشيخ\s+/,"");
+    s=s.replace(/^الشيخ\s+/,"");
+    s=s.replace(/\s*\d+\s*$/,"");
+    s=s.replace(/[ىي]/g,"ي").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه");
+    return s.trim();
   }
-  function groupCards(){
-    return [].slice.call(document.querySelectorAll('.button[data-category="reciters"]')).filter(isTrialCard);
+  function reciterCards(){
+    return [].slice.call(document.querySelectorAll('.button[data-category="reciters"]')).filter(function(b){
+      return (b.getAttribute("data-reciter-type")||"")==="radio";
+    });
   }
+  function groups(){
+    var map={},order=[];
+    reciterCards().forEach(function(b){
+      var k=normName(b.getAttribute("data-station")||"");
+      if(!k)return;
+      if(!map[k]){map[k]={key:k,cards:[]};order.push(map[k])}
+      map[k].cards.push(b);
+    });
+    return order;
+  }
+  function groupOf(card){
+    var gs=groups();
+    for(var i=0;i<gs.length;i++){if(gs[i].cards.indexOf(card)>=0)return gs[i]}
+    return null;
+  }
+  function stationsOf(group){
+    var raw=group.cards.map(function(c){
+      return {card:c,url:c.getAttribute("data-url")||"",label:sourceLabel(c.getAttribute("data-url")||"")};
+    }).filter(function(s){return !!s.url});
+    var seen={};
+    raw.forEach(function(s){seen[s.label]=(seen[s.label]||0)+1});
+    var used={};
+    raw.forEach(function(s){
+      if(seen[s.label]>1){
+        used[s.label]=(used[s.label]||0)+1;
+        var seg=lastSeg(s.url);
+        s.label=(seg?seg:s.label+" "+arNum(used[s.label]));
+      }
+    });
+    return raw;
+  }
+  function activeIdx(card){return parseInt(card.getAttribute("data-rs-active")||"0",10)||0}
+  function syncChips(idx){
+    if(!stripEl)return;
+    [].slice.call(stripEl.querySelectorAll(".rs-chip")).forEach(function(c,i){
+      if(i===idx)c.classList.add("rs-active");else c.classList.remove("rs-active");
+    });
+  }
+  function playStation(st,group,idx){
+    try{
+      var card=group.cards[0];
+      var name=card.getAttribute("data-ar")||card.getAttribute("data-station")||"";
+      var nameEn=card.getAttribute("data-en")||name;
+      card.setAttribute("data-rs-active",String(idx||0));
+      if(typeof window.playNewAudio==="function"){
+        selfPlay=true;
+        try{window.playNewAudio(st.url,name,nameEn,true)}finally{selfPlay=false}
+      }
+      card.classList.add("playing");
+      syncChips(activeIdx(card));
+    }catch(e){console.warn("rs play:",e&&e.message)}
+  }
+
   function injectStyle(){
     if(document.getElementById("rsStyle"))return;
     var st=document.createElement("style");st.id="rsStyle";
@@ -67,40 +126,26 @@
     if(stripOwner){var b=stripOwner.querySelector(".rs-btn");if(b)b.classList.remove("rs-on");stripOwner=null}
     clearTimeout(hideTimer);
   }
-  function stationsOf(card){
-    var g=groupCards();
-    return g.map(function(c){
-      var u=c.getAttribute("data-url")||"";
-      return {card:c,url:u,label:sourceLabel(u)};
-    }).filter(function(s){return !!s.url});
-  }
-  function playStation(st,card,idx){
-    try{
-      var name=card.getAttribute("data-ar")||card.getAttribute("data-station")||"";
-      var nameEn=card.getAttribute("data-en")||name;
-      if(typeof window.playNewAudio==="function"){window.playNewAudio(st.url,name,nameEn,true)}
-      card.classList.add("playing");
-      card.setAttribute("data-rs-active",String(idx||0));
-    }catch(e){console.warn("rs play:",e&&e.message)}
-  }
   function buildStrip(card){
     injectStyle();
+    var group=groupOf(card);
+    if(!group)return;
     closeStrip();
-    var list=stationsOf(card);
+    var list=stationsOf(group);
     if(list.length<2)return;
+    var cur=activeIdx(card);
+    if(cur>=list.length||cur<0)cur=0;
     var strip=document.createElement("div");
     strip.className="rs-strip";strip.setAttribute("data-theme",dark()?"dark":"light");strip.setAttribute("role","menu");
     list.forEach(function(st,i){
       var chip=document.createElement("button");
-      chip.type="button";chip.className="rs-chip"+(i===0?" rs-active":"");chip.setAttribute("role","menuitem");
+      chip.type="button";chip.className="rs-chip"+(i===cur?" rs-active":"");chip.setAttribute("role","menuitem");
       var n=document.createElement("b");n.textContent="المحطة "+arNum(i+1);
       var s=document.createElement("i");s.textContent=st.label;
       chip.appendChild(n);chip.appendChild(s);
       chip.addEventListener("click",function(ev){
         ev.preventDefault();ev.stopPropagation();
-        [].slice.call(strip.querySelectorAll(".rs-chip")).forEach(function(c){c.classList.remove("rs-active")});
-        chip.classList.add("rs-active");
-        playStation(st,card,i);
+        playStation(st,group,i);
         closeStrip();
       });
       strip.appendChild(chip);
@@ -163,8 +208,10 @@
     });
     var prev=card.onclick;
     card.onclick=function(ev){
-      var act=parseInt(card.getAttribute("data-rs-active")||"0",10);
-      if(act>0){var list=stationsOf(card);if(list[0]){playStation(list[0],card,0);return}}
+      if(activeIdx(card)>0){
+        var g=groupOf(card);
+        if(g){var list=stationsOf(g);if(list[0]){playStation(list[0],g,0);return}}
+      }
       if(typeof prev==="function")return prev.call(this,ev);
     };
   }
@@ -175,23 +222,42 @@
     if(stripOwner===card)closeStrip();
   }
   function apply(){
-    var cards=groupCards();
+    var cards=reciterCards();
     if(!cards.length)return;
-    var cat=window._lastActiveCategory;
-    var inOpen=(cat===OPEN_CAT);
-    if(!inOpen){
-      cards.forEach(function(c){c.classList.remove("rs-hidden");undecorate(c)});
-      closeStrip();
-      return;
-    }
-    var primary=cards[0];
-    cards.forEach(function(c,i){
-      if(i===0){c.classList.remove("rs-hidden");decorate(c)}
-      else{c.classList.add("rs-hidden");undecorate(c)}
+    var inOpen=(window._lastActiveCategory===OPEN_CAT);
+    groups().forEach(function(g){
+      if(!inOpen||g.cards.length<2){
+        g.cards.forEach(function(c){c.classList.remove("rs-hidden");undecorate(c)});
+        return;
+      }
+      g.cards.forEach(function(c,i){
+        if(i===0){c.classList.remove("rs-hidden");decorate(c)}
+        else{c.classList.add("rs-hidden");undecorate(c)}
+      });
     });
-    if(stripEl&&stripOwner&&stripOwner!==primary)closeStrip();
+    if(!inOpen){closeStrip();return}
+    if(stripEl&&stripOwner&&stripOwner.classList.contains("rs-hidden"))closeStrip();
   }
   window.__reciterStationsApply=apply;
+
+  var origPlay=window.playNewAudio;
+  if(typeof origPlay==="function"){
+    window.playNewAudio=function(src){
+      var out;
+      try{
+        if(!selfPlay){
+          groups().forEach(function(g){
+            var c=g.cards[0];
+            var i=activeIdx(c);
+            if(i>0){var l=stationsOf(g);if(!l[i]||l[i].url!==src)c.setAttribute("data-rs-active","0")}
+          });
+        }
+      }catch(e){}
+      out=origPlay.apply(this,arguments);
+      try{setTimeout(apply,350)}catch(e){}
+      return out;
+    };
+  }
 
   var orig=window.filterStations;
   if(typeof orig==="function"){
