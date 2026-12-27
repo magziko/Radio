@@ -27,6 +27,7 @@
     if(/archive\.org$/.test(h))return "أرشيف";
     if(/mp3quran\.net$/.test(h))return "mp3quran";
     if(/mp3islam\.com$/.test(h))return "mp3islam";
+    if(/xecod\.com$/.test(h))return "OmniRadio";
     var parts=h.replace(/^www\./,"").split(".");
     if(parts.length>2&&/^(radio|stream|stream-\d+|backup|serverkw|listen|live|cdn|audio)$/.test(parts[0]))parts=parts.slice(1);
     return parts[0]||h;
@@ -104,6 +105,9 @@
     markedKey=keyOf(card);isPlaying=true;
     applyIndicator();
     hookAudio();
+    [200,600,1200,2200].forEach(function(ms){
+      setTimeout(function(){try{if(isPlaying)applyIndicator()}catch(e){}},ms);
+    });
   }
   function hookAudio(){
     var a=window.mainAudio||window.audio||window.customAudioPlayer;
@@ -111,6 +115,7 @@
     hookedAudio=a;
     a.addEventListener("pause",clearMark);
     a.addEventListener("ended",clearMark);
+    a.addEventListener("playing",function(){try{if(isPlaying)applyIndicator()}catch(e){}});
   }
   function syncChips(idx){
     if(!stripEl)return;
@@ -124,12 +129,12 @@
       var name=card.getAttribute("data-ar")||card.getAttribute("data-station")||"";
       var nameEn=card.getAttribute("data-en")||name;
       card.setAttribute("data-rs-active",String(idx||0));
-      if(typeof window.playNewAudio==="function"){
-        selfPlay=true;
-        try{window.playNewAudio(st.url,name,nameEn,true)}finally{selfPlay=false}
-      }
       markPlaying(card);
       syncChips(activeIdx(card));
+      if(typeof window.playNewAudio==="function"){
+        selfPlay=true;
+        try{window.playNewAudio(st.url,name,nameEn,true)}catch(e){console.warn("rs play:",e&&e.message)}finally{selfPlay=false}
+      }
     }catch(e){console.warn("rs play:",e&&e.message)}
   }
 
