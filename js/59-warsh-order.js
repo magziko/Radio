@@ -44,12 +44,29 @@
   window.__rsWarshOrder=function(sub){curSub=sub||null;sync()};
 
 
+  var loading=false;
+  function ensureReciters(){
+    if(loading)return;
+    if(document.querySelectorAll('.button[data-category="reciters"]').length)return;
+    if(typeof window.__loadStations!=="function")return;
+    loading=true;
+    try{
+      window.__loadStations(["reciters"]).then(function(){
+        setTimeout(function(){
+          loading=false;
+          var act=document.querySelector(".quransciences-sub-btn.active");
+          if(act&&String(act.getAttribute("data-sub")||"").indexOf("rewaya-")===0){try{act.click()}catch(e){}}
+        },80);
+      },function(){loading=false});
+    }catch(e){loading=false}
+  }
   function tick(){
     var act=document.querySelector(".quransciences-sub-btn.active");
     var sub=act?act.getAttribute("data-sub"):null;
     var rw=document.querySelector('.button[data-category="rewayat"]');
     var vis=rw&&rw.getBoundingClientRect().height>0;
     curSub=(sub==="rewaya-warsh"&&vis)?"rewaya-warsh":null;
+    if(sub&&sub.indexOf("rewaya-")===0)ensureReciters();
     sync();
   }
   document.addEventListener("click",function(){setTimeout(tick,80)},true);
