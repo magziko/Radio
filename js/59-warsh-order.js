@@ -49,6 +49,9 @@
           loading=false;
           var act=document.querySelector(".quransciences-sub-btn.active");
           if(act&&String(act.getAttribute("data-sub")||"").indexOf("rewaya-")===0){try{act.click()}catch(e){}}
+          [150,500,1000,1800].forEach(function(ms){
+            setTimeout(function(){try{if(typeof window.__reciterStationsApply==="function")window.__reciterStationsApply()}catch(e){}},ms);
+          });
         },80);
       },function(){loading=false});
     }catch(e){loading=false}
