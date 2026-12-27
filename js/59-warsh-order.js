@@ -61,6 +61,7 @@
     curSub=(sub&&vis)?sub:null;
     if(sub&&sub.indexOf("rewaya-")===0)ensureReciters();
     if(curSub==="rewaya-warsh"){applyWarsh()}else{restore()}
+    if(curSub&&typeof window.__reciterStationsApply==="function"){try{window.__reciterStationsApply()}catch(e){}}
   }
   document.addEventListener("click",function(){setTimeout(tick,90)},true);
   document.addEventListener("keyup",function(){setTimeout(tick,90)},true);
