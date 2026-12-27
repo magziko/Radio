@@ -8,7 +8,7 @@
   window.__reciterStationsInit=true;
 
   var OPEN_CAT="reciters";             // الزر والتايتل في فلتر «قراء» بس
-  var stripEl=null, stripOwner=null, hideTimer=null, selfPlay=false;
+  var stripEl=null, stripOwner=null, hideTimer=null, selfPlay=false, markedCard=null, hookedAudio=null;
   var BTN_SVG='<svg viewBox="0 0 48 48" width="26" height="26" aria-hidden="true" focusable="false">'+
     '<rect x="1" y="1" width="46" height="46" rx="13" stroke-width="1.5"></rect>'+
     '<circle cx="24" cy="28" r="3.2" fill="currentColor"></circle>'+
@@ -20,8 +20,7 @@
   function lastSeg(u){try{var p=new URL(u).pathname.replace(/\/+$/,"").split("/");return decodeURIComponent(p[p.length-1]||"")}catch(e){return ""}}
   function sourceLabel(u){
     var h=hostName(u);
-    if(/^backup\.qurango\.net$/.test(h))return "الإذاعة الرسمية";
-    if(/qurango\.net$/.test(h))return "qurango.net";
+    if(/qurango\.net$/.test(h))return "الإذاعة الرسمية";
     if(/quran-uni\.com$/.test(h))return "quran-uni";
     if(/zeno\.fm$/.test(h))return "zeno";
     if(/archive\.org$/.test(h))return "أرشيف";
@@ -61,19 +60,41 @@
     var raw=group.cards.map(function(c){
       return {card:c,url:c.getAttribute("data-url")||"",label:sourceLabel(c.getAttribute("data-url")||"")};
     }).filter(function(s){return !!s.url});
-    var seen={};
-    raw.forEach(function(s){seen[s.label]=(seen[s.label]||0)+1});
-    var used={};
+    var count={},segCount={};
     raw.forEach(function(s){
-      if(seen[s.label]>1){
-        used[s.label]=(used[s.label]||0)+1;
+      count[s.label]=(count[s.label]||0)+1;
+      var k=s.label+"#"+lastSeg(s.url);
+      segCount[k]=(segCount[k]||0)+1;
+    });
+    var taken={};
+    raw.forEach(function(s){
+      var base=s.label;
+      if(count[base]>1){
         var seg=lastSeg(s.url);
-        s.label=(seg?seg:s.label+" "+arNum(used[s.label]));
+        if(seg&&segCount[base+"#"+seg]===1){s.label=seg;return}
+        var h=hostName(s.url);
+        if(/^backup\./.test(h)&&!taken[base+"#b"]){taken[base+"#b"]=1;s.label=base+" (احتياطي)";return}
       }
+      taken[base+"#"+s.label]=(taken[base+"#"+s.label]||0)+1;
+      if(taken[base+"#"+s.label]>1)s.label=base+" "+arNum(taken[base+"#"+s.label]);
     });
     return raw;
   }
   function activeIdx(card){return parseInt(card.getAttribute("data-rs-active")||"0",10)||0}
+  function clearMark(){if(markedCard){markedCard.classList.remove("playing");markedCard=null}}
+  function markPlaying(card){
+    if(markedCard&&markedCard!==card)markedCard.classList.remove("playing");
+    markedCard=card;
+    if(card)card.classList.add("playing");
+    hookAudio();
+  }
+  function hookAudio(){
+    var a=window.mainAudio||window.audio||window.customAudioPlayer;
+    if(!a||typeof a.addEventListener!=="function"||a===hookedAudio)return;
+    hookedAudio=a;
+    a.addEventListener("pause",clearMark);
+    a.addEventListener("ended",clearMark);
+  }
   function syncChips(idx){
     if(!stripEl)return;
     [].slice.call(stripEl.querySelectorAll(".rs-chip")).forEach(function(c,i){
@@ -90,7 +111,8 @@
         selfPlay=true;
         try{window.playNewAudio(st.url,name,nameEn,true)}finally{selfPlay=false}
       }
-      card.classList.add("playing");
+      reciterCards().forEach(function(c){if(c!==card)c.classList.remove("playing")});
+      markPlaying(card);
       syncChips(activeIdx(card));
     }catch(e){console.warn("rs play:",e&&e.message)}
   }
@@ -251,10 +273,20 @@
       var out;
       try{
         if(!selfPlay){
+          var mine=false;
           groups().forEach(function(g){
             var c=g.cards[0];
             var i=activeIdx(c);
-            if(i>0){var l=stationsOf(g);if(!l[i]||l[i].url!==src)c.setAttribute("data-rs-active","0")}
+            if(i>0){
+              var l=stationsOf(g);
+              if(!l[i]||l[i].url!==src)c.setAttribute("data-rs-active","0");
+              else mine=true;
+            }
+            if(i===0&&c.getAttribute("data-url")===src)mine=true;
+          });
+          if(!mine)clearMark();
+          reciterCards().forEach(function(c){
+            if(c.getAttribute("data-url")!==src&&c!==markedCard)c.classList.remove("playing");
           });
         }
       }catch(e){}
@@ -282,6 +314,7 @@
   window.addEventListener("scroll",function(){if(stripEl&&stripOwner)positionStrip(stripEl,stripOwner,stripEl.querySelector(".rs-arrow"))},{passive:true});
   window.addEventListener("resize",function(){if(stripEl&&stripOwner)positionStrip(stripEl,stripOwner,stripEl.querySelector(".rs-arrow"))});
 
+  try{hookAudio()}catch(e){}
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(apply,300)});
   else setTimeout(apply,300);
 })();
