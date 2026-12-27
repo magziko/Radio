@@ -27,7 +27,9 @@
     if(/archive\.org$/.test(h))return "أرشيف";
     if(/mp3quran\.net$/.test(h))return "mp3quran";
     if(/mp3islam\.com$/.test(h))return "mp3islam";
-    return h.replace(/^www\./,"").split(".")[0];
+    var parts=h.replace(/^www\./,"").split(".");
+    if(parts.length>2&&/^(radio|stream|stream-\d+|backup|serverkw|listen|live|cdn|audio)$/.test(parts[0]))parts=parts.slice(1);
+    return parts[0]||h;
   }
   function arNum(n){return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d]})}
   function normName(s){
@@ -69,23 +71,14 @@
         else s.label="qurango.net";
       }
     });
-    var count={},segCount={};
+    var counts={};
+    raw.forEach(function(s){counts[s.label]=(counts[s.label]||0)+1});
+    var seq={};
     raw.forEach(function(s){
-      count[s.label]=(count[s.label]||0)+1;
-      var k=s.label+"#"+lastSeg(s.url);
-      segCount[k]=(segCount[k]||0)+1;
-    });
-    var taken={};
-    raw.forEach(function(s){
-      var base=s.label;
-      if(count[base]>1){
-        var seg=lastSeg(s.url);
-        if(seg&&segCount[base+"#"+seg]===1){s.label=seg;return}
-        var h=hostName(s.url);
-        if(/^backup\./.test(h)&&!taken[base+"#b"]){taken[base+"#b"]=1;s.label=base+" (احتياطي)";return}
+      if(counts[s.label]>1){
+        seq[s.label]=(seq[s.label]||0)+1;
+        s.label=s.label+" "+arNum(seq[s.label]);
       }
-      taken[base+"#"+s.label]=(taken[base+"#"+s.label]||0)+1;
-      if(taken[base+"#"+s.label]>1)s.label=base+" "+arNum(taken[base+"#"+s.label]);
     });
     return raw;
   }
