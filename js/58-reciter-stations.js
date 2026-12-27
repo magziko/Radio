@@ -20,7 +20,8 @@
   function lastSeg(u){try{var p=new URL(u).pathname.replace(/\/+$/,"").split("/");return decodeURIComponent(p[p.length-1]||"")}catch(e){return ""}}
   function sourceLabel(u){
     var h=hostName(u);
-    if(/qurango\.net$/.test(h))return "الإذاعة الرسمية";
+    if(/^backup\.qurango\.net$/.test(h))return "الإذاعة الرسمية";
+    if(/qurango\.net$/.test(h))return "qurango.net";
     if(/quran-uni\.com$/.test(h))return "quran-uni";
     if(/zeno\.fm$/.test(h))return "zeno";
     if(/archive\.org$/.test(h))return "أرشيف";
@@ -61,6 +62,13 @@
     var raw=group.cards.map(function(c){
       return {card:c,url:c.getAttribute("data-url")||"",label:sourceLabel(c.getAttribute("data-url")||"")};
     }).filter(function(s){return !!s.url});
+    var qSeen=false;
+    raw.forEach(function(s){
+      if(/qurango\.net$/.test(hostName(s.url))){
+        if(!qSeen){qSeen=true;s.label="الإذاعة الرسمية"}
+        else s.label="qurango.net";
+      }
+    });
     var count={},segCount={};
     raw.forEach(function(s){
       count[s.label]=(count[s.label]||0)+1;
