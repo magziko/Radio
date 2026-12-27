@@ -59,9 +59,7 @@
   function tick(){
     var act=document.querySelector(".quransciences-sub-btn.active");
     var sub=act?act.getAttribute("data-sub"):null;
-    var rw=document.querySelector('.button[data-category="rewayat"]');
-    var vis=rw&&rw.getBoundingClientRect().height>0;
-    curSub=(sub&&vis)?sub:null;
+    curSub=(sub&&window._lastActiveCategory!=="reciters")?sub:null;
     if(sub&&sub.indexOf("rewaya-")===0)ensureReciters();
     if(curSub==="rewaya-warsh"){applyWarsh()}else{restore()}
     if(curSub&&typeof window.__reciterStationsApply==="function"){try{window.__reciterStationsApply()}catch(e){}}

@@ -284,7 +284,8 @@
     var inRew=(window._lastActiveCategory==="rewayat");
     var actSub=document.querySelector(".quransciences-sub-btn.active");
     var sub=actSub?String(actSub.getAttribute("data-sub")||""):"";
-    scopeSub=(inRew&&sub.indexOf("rewaya-")===0)?sub:null;
+    var notReciters=(window._lastActiveCategory!=="reciters");
+    scopeSub=(notReciters&&sub.indexOf("rewaya-")===0)?sub:null;
     if(scopeSub){allCards.forEach(function(c){c.classList.remove("rs-hidden")})}
     var cards=reciterCards();
     var merge=(inOpen||!!scopeSub);
