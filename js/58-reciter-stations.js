@@ -8,7 +8,7 @@
   window.__reciterStationsInit=true;
 
   var OPEN_CAT="reciters";             // الزر والتايتل في فلتر «قراء» بس
-  var stripEl=null, stripOwner=null, hideTimer=null, selfPlay=false, markedCard=null, hookedAudio=null;
+  var stripEl=null, stripOwner=null, hideTimer=null, selfPlay=false, markedCard=null, markedKey=null, isPlaying=false, hookedAudio=null;
   var BTN_SVG='<svg viewBox="0 0 48 48" width="26" height="26" aria-hidden="true" focusable="false">'+
     '<rect x="1" y="1" width="46" height="46" rx="13" stroke-width="1.5"></rect>'+
     '<circle cx="24" cy="28" r="3.2" fill="currentColor"></circle>'+
@@ -82,12 +82,23 @@
     return raw;
   }
   function activeIdx(card){return parseInt(card.getAttribute("data-rs-active")||"0",10)||0}
-  function clearMark(){if(markedCard){markedCard.classList.remove("playing");markedCard=null}}
+  function keyOf(card){return normName(card&&card.getAttribute("data-station")||"")}
   function clearIndicator(c){if(c)c.classList.remove("playing","selected")}
+  function clearMark(){isPlaying=false;if(markedCard){markedCard.classList.remove("playing");markedCard=null}}
+  function applyIndicator(){
+    if(!markedKey)return;
+    reciterCards().forEach(function(c){if(keyOf(c)!==markedKey)clearIndicator(c)});
+    var gs=groups(),g=null;
+    for(var i=0;i<gs.length;i++){if(gs[i].key===markedKey){g=gs[i];break}}
+    if(g&&g.cards[0]){
+      markedCard=g.cards[0];
+      markedCard.classList.add("selected");
+      if(isPlaying)markedCard.classList.add("playing");
+    }
+  }
   function markPlaying(card){
-    reciterCards().forEach(function(c){if(c!==card)clearIndicator(c)});
-    markedCard=card;
-    if(card)card.classList.add("playing","selected");
+    markedKey=keyOf(card);isPlaying=true;
+    applyIndicator();
     hookAudio();
   }
   function hookAudio(){
@@ -263,6 +274,7 @@
         else{c.classList.add("rs-hidden");undecorate(c)}
       });
     });
+    try{applyIndicator()}catch(e){}
     if(!inOpen){closeStrip();return}
     if(stripEl&&stripOwner&&stripOwner.classList.contains("rs-hidden"))closeStrip();
   }
@@ -285,11 +297,10 @@
             }
             if(i===0&&c.getAttribute("data-url")===src)mine=true;
           });
-          if(!mine)clearMark();
-          reciterCards().forEach(function(c){
-            if(c.getAttribute("data-url")!==src)clearIndicator(c);
-            else{markedCard=c;c.classList.add("playing","selected")}
-          });
+          var hit=null;
+          reciterCards().forEach(function(c){if(c.getAttribute("data-url")===src)hit=c});
+          if(hit){markedKey=keyOf(hit);isPlaying=true;applyIndicator()}
+          else{markedKey=null;clearMark();reciterCards().forEach(clearIndicator)}
         }
       }catch(e){}
       out=origPlay.apply(this,arguments);
