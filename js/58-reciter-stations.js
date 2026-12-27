@@ -41,9 +41,12 @@
     s=s.replace(/[ىي]/g,"ي").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه");
     return s.trim();
   }
+  var scopeSub=null;
   function reciterCards(){
     return [].slice.call(document.querySelectorAll('.button[data-category="reciters"]')).filter(function(b){
-      return (b.getAttribute("data-reciter-type")||"")==="radio";
+      if((b.getAttribute("data-reciter-type")||"")!=="radio")return false;
+      if(scopeSub&&b.getAttribute("data-rewaya")!==scopeSub)return false;
+      return true;
     });
   }
   function groups(){
@@ -275,11 +278,18 @@
     if(stripOwner===card)closeStrip();
   }
   function apply(){
-    var cards=reciterCards();
-    if(!cards.length)return;
+    var allCards=reciterCards();
+    if(!allCards.length)return;
     var inOpen=(window._lastActiveCategory===OPEN_CAT);
+    var inRew=(window._lastActiveCategory==="rewayat");
+    var actSub=document.querySelector(".quransciences-sub-btn.active");
+    var sub=actSub?String(actSub.getAttribute("data-sub")||""):"";
+    scopeSub=(inRew&&sub.indexOf("rewaya-")===0)?sub:null;
+    if(scopeSub){allCards.forEach(function(c){c.classList.remove("rs-hidden")})}
+    var cards=reciterCards();
+    var merge=(inOpen||!!scopeSub);
     groups().forEach(function(g){
-      if(!inOpen||g.cards.length<2){
+      if(!merge||g.cards.length<2){
         g.cards.forEach(function(c){c.classList.remove("rs-hidden");undecorate(c)});
         return;
       }
@@ -289,7 +299,7 @@
       });
     });
     try{applyIndicator()}catch(e){}
-    if(!inOpen){closeStrip();return}
+    if(!merge){closeStrip();return}
     if(stripEl&&stripOwner&&stripOwner.classList.contains("rs-hidden"))closeStrip();
   }
   window.__reciterStationsApply=apply;
