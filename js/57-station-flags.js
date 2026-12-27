@@ -37,3 +37,76 @@
     });
   } catch (e) {}
 })();
+
+/* translation cards: the same slot as the flag, but the language's two letters (EN, FR, DE…) */
+(function(){
+  'use strict';
+  var MAP = {
+    'ترجمة معاني القرآن باللغة الأوردية - المنشاوي':'UR',
+    'القرآن باللغة الأوردية - عبدالرحمن و سعود الشريم':'UR',
+    'ترجمة معاني القرآن باللغة الفرنسية - على الحذيفى':'FR',
+    'المختصر في تفسير القرآن الكريم باللغة الفرنسية':'FR',
+    'ترجمة معاني القرآن باللغة البرتغالية - على الحذيفى':'PT',
+    'ترجمة معاني القرآن باللغة المجرية على الحذيفى':'HU',
+    'ترجمة معاني القرآن باللغة التركية - سعد الغامدى':'TR',
+    'ترجمة معاني القرآن باللغة الكردية - سعد الغامدى':'KU',
+    'ترجمة معاني القرآن باللغة الأسبانية':'ES',
+    'ترجمة معاني القرآن باللغة الفارسية - سعد الغامدى':'FA',
+    'ترجمه معانی قرآن به زبان فارسی - اهل قرآن':'FA',
+    'ترجمة معاني القرآن باللغة الإنجليزية - عبدالله بصفر':'EN',
+    'Përkthimi i kuptimeve të Kur\'anit në gjuhën shqipe – Abdullah Basfar':'SQ',
+    'Μετάφραση των σημασιών του Κορανίου στα ελληνικά – Τζιχάντ Χαλίλ':'EL',
+    'Asuqel n inumak n Leqran ɣer tutlayt tamaziɣt – Jihadi Al-Hussein':'BER',
+    'Übersetzung der Bedeutungen des Korans ins Deutsche':'DE',
+    'Перевод смыслов Корана на русский язык':'RU',
+    '将《古兰经》的含义翻译成中文':'ZH',
+    'إذاعة ترجمة معاني القرآن - الألمانية':'DE',
+    'إذاعة ترجمة معاني القرآن - التركية':'TR',
+    'المختصر في تفسير القرآن الكريم باللغة القيرقيزية':'KY',
+    'المختصر في تفسير القرآن الكريم باللغة الهوساوية':'HA'
+  };
+  var KEYS = [
+    ['أوردي|اردو|urdu','UR'],['فرنسي|français|francais','FR'],['برتغالي|português|portugues','PT'],
+    ['مجري|macar','HU'],['تركي|türkçe|turkce','TR'],['كردي|kurd','KU'],['أسباني|اسباني|español|espanol','ES'],
+    ['فارسي|farsi|persian','FA'],['إنجليزي|انجليزي|english','EN'],['ألباني|shqipe|alban','SQ'],
+    ['يوناني|ελληνικά','EL'],['أمازيغي|tamaziɣt|tamazight|berber','BER'],['ألماني|deutsch|german','DE'],
+    ['روسي|русский|russian','RU'],['صيني|中文|chinese','ZH'],['قيرقيزي|kyrgyz','KY'],['هوساوي|hausa','HA'],
+    ['بنغالي|bengali','BN'],['سواحيلي|swahili','SW'],['هندي|hindi','HI'],['تاميلي|tamil','TA'],
+    ['أمهر|amharic','AM'],['ياباني|japanese','JA'],['كوري|korean','KO'],['تايلاند|thai','TH'],
+    ['سندي|sindhi','SD'],['ملايو|malay','MS'],['إندونيسي|اندونيسي|indones','ID'],['تتاري|tatar','TT'],
+    ['هولندي|dutch','NL'],['إيطالي|italian','IT'],['بوسني|bosnian','BS'],['أذري|azer','AZ'],['كازاخ|kazakh','KK']
+  ];
+  function codeFor(name){
+    if (MAP[name]) return MAP[name];
+    for (var i = 0; i < KEYS.length; i++) {
+      if (new RegExp(KEYS[i][0], 'i').test(name)) return KEYS[i][1];
+    }
+    return null;
+  }
+  function inject(){
+    var cards = document.querySelectorAll('button[data-category="Translation"]');
+    for (var i = 0; i < cards.length; i++) {
+      var b = cards[i];
+      if (b.querySelector('.station-lang') || b.querySelector('.station-flag')) continue;
+      var name = b.getAttribute('data-station') || '';
+      var code = codeFor(name);
+      if (!code) continue;
+      var sp = document.createElement('span');
+      sp.className = 'station-lang';
+      sp.textContent = code;
+      b.appendChild(sp);
+      b.classList.add('has-lang');
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', inject);
+  else inject();
+  window.addEventListener('load', inject);
+  try {
+    var obs = new MutationObserver(function(muts){
+      for (var i = 0; i < muts.length; i++) {
+        if (muts[i].addedNodes && muts[i].addedNodes.length) { inject(); return; }
+      }
+    });
+    document.addEventListener('DOMContentLoaded', function(){ obs.observe(document.body, { childList: true, subtree: true }); });
+  } catch (e) {}
+})();

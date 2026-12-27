@@ -150,3 +150,8 @@ body.lite-mode.dark-mode #adhan-toggle-wrap{background:rgba(26,37,53,.94) !impor
 .station-flag{position:absolute;left:3px;top:50%;transform:translateY(-50%);width:14px;height:10.5px;border-radius:2px;overflow:hidden;pointer-events:none;box-shadow:0 0 0 .5px rgba(0,0,0,.22);display:block}
 .button.has-flag .favorite-icon{position:absolute !important;right:3px;left:auto !important;top:50%;transform:translateY(-50%);margin:0;float:none}
 @media (max-width:360px){.station-flag{left:2px;width:12px;height:9px}.button.has-flag .favorite-icon{right:2px}}
+
+/* translation cards: language letters in the flag's slot (no flags on translation cards) */
+.button.has-lang{position:relative}
+.station-lang{position:absolute;left:3px;top:50%;transform:translateY(-50%);min-width:14px;height:10.5px;padding:0 2px;box-sizing:border-box;border-radius:2px;display:inline-flex;align-items:center;justify-content:center;font:800 7px/1 Cairo,Arial,sans-serif;letter-spacing:.02em;color:#16324a;background:rgba(255,255,255,.72);box-shadow:0 0 0 .5px rgba(0,0,0,.22);pointer-events:none}
+body.dark-mode .station-lang{color:#eaf0ff;background:rgba(26,37,53,.75);box-shadow:0 0 0 .5px rgba(255,255,255,.25)}
