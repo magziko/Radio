@@ -128,3 +128,15 @@ button.button[data-en="Al-Qatami Drive"] .station-text{padding:0 6px;font-size:1
 body.dark-mode .qat-link .qat-num{color:#eaf0ff}
 .dl-sm .dl-lb{white-space:normal;word-break:break-word;overflow-wrap:anywhere}
 .dl-sm .dl-lb.s{font-size:8.5px;line-height:1.05}
+
+/* Adhan row: the same glass as #fridayCard above — light with light themes, dark with dark themes */
+#adhan-toggle-wrap{background:rgba(255,255,255,.55) !important;border:1px solid rgba(15,30,60,.14) !important;box-shadow:0 8px 26px rgba(20,40,80,.18) !important;border-radius:16px;-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%)}
+#adhan-toggle-wrap:hover{background:rgba(255,255,255,.62) !important}
+#adhan-toggle-label{color:#1f2b3d}
+#hijri-date-display{color:#4a6b88}
+body.dark-mode #adhan-toggle-wrap{background:rgba(26,37,53,.55) !important;border-color:rgba(255,255,255,.18) !important;box-shadow:0 8px 26px rgba(0,0,0,.35) !important}
+body.dark-mode #adhan-toggle-wrap:hover{background:rgba(26,37,53,.62) !important}
+body.dark-mode #adhan-toggle-label{color:#eaf0ff}
+body.dark-mode #hijri-date-display{color:#9fb4e8}
+body.lite-mode #adhan-toggle-wrap{-webkit-backdrop-filter:none !important;backdrop-filter:none !important;background:rgba(255,255,255,.94) !important}
+body.lite-mode.dark-mode #adhan-toggle-wrap{background:rgba(26,37,53,.94) !important}
