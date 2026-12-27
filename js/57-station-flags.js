@@ -84,7 +84,7 @@
     }
     return null;
   }
-  var FLAG = {EN:'us',UR:'pk',BS:'ba',FR:'fr',PT:'pt',HU:'hu',TR:'tr',ES:'es',FA:'ir',SQ:'al',DE:'de',RU:'ru',ZH:'cn',KY:'kg',BN:'bd'};
+  var FLAG = {EN:'us',UR:'pk',BS:'ba',FR:'fr',PT:'pt',HU:'hu',TR:'tr',ES:'es',FA:'ir',SQ:'al',DE:'de',RU:'ru',ZH:'cn',KY:'kg',BN:'bd',EL:'el'};
   var SVGNS = 'http://www.w3.org/2000/svg';
   function inject(){
     var cards = document.querySelectorAll('button[data-category="Translation"]');
