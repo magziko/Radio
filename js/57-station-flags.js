@@ -89,10 +89,12 @@
     var cards = document.querySelectorAll('button[data-category="Translation"]');
     for (var i = 0; i < cards.length; i++) {
       var b = cards[i];
-      if (b.querySelector('.station-lang-col') || b.querySelector('.station-flag')) continue;
+      if (b.querySelector('.station-lang-col')) continue;
       var name = b.getAttribute('data-station') || '';
       var code = codeFor(name);
       if (!code) continue;
+      var plain = b.querySelector('.station-flag');
+      if (plain) plain.parentNode.removeChild(plain);
       var col = document.createElement('span');
       col.className = 'station-lang-col';
       var cc = FLAG[code];
