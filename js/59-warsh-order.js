@@ -1,0 +1,63 @@
+/* ترتيب أزواج ورش — في تبويب «روايات» › ورش بس.
+   كل كارت قديم («إذاعة الشيخ …») بيتحط بعد كارت الروايات الجديد بتاع نفس الشيخ.
+   أي فلتر/تبويب تاني ما بيتأثرش: الكروت بترجع لمكانها الأصلي في الحاوية بتاعتها. */
+(function(){
+  "use strict";
+  if(window.__rsWarshOrderInit)return;
+  window.__rsWarshOrderInit=true;
+
+  var PAIRS=[
+    ["ابراهيم الدوسري - رواية ورش عن نافع","إذاعة الشيخ إبراهيم الدوسري"],
+    ["عمر القزابري - رواية ورش عن نافع","إذاعة الشيخ عمر القزابري"]
+  ];
+  var moved=[];
+
+  function sel(cat,name){
+    return '.button[data-category="'+cat+'"][data-station="'+String(name).replace(/"/g,'\\"')+'"]';
+  }
+  function restore(){
+    for(var i=moved.length-1;i>=0;i--){
+      var m=moved[i];
+      try{
+        var h=m.home;
+        if(h&&h.parentNode){
+          var before=(h.next&&h.next.parentNode===h.parentNode)?h.next:null;
+          h.parentNode.insertBefore(m.el,before);
+        }
+      }catch(e){}
+    }
+    moved=[];
+  }
+  function applyWarsh(){
+    restore();
+    for(var i=0;i<PAIRS.length;i++){
+      var n=document.querySelector(sel("rewayat",PAIRS[i][0]));
+      var o=document.querySelector(sel("reciters",PAIRS[i][1]));
+      if(!n||!o||!n.parentNode)continue;
+      moved.push({el:o,home:{parentNode:o.parentNode,next:o.nextSibling}});
+      n.parentNode.insertBefore(o,n.nextSibling);
+    }
+  }
+
+  var curSub=null;
+  function sync(){ if(curSub==="rewaya-warsh"){applyWarsh()}else{restore()} }
+  window.__rsWarshOrder=function(sub){curSub=sub||null;sync()};
+
+  var oSub=window.filterQuranSciencesSub;
+  if(typeof oSub==="function"){
+    window.filterQuranSciencesSub=function(sub){
+      var r=oSub.apply(this,arguments);
+      try{window.__rsWarshOrder(sub)}catch(e){}
+      return r;
+    };
+  }
+  var oFilter=window.filterStations;
+  if(typeof oFilter==="function"){
+    window.filterStations=function(cat){
+      if(cat!=="rewayat"){curSub=null;try{restore()}catch(e){}}
+      var r=oFilter.apply(this,arguments);
+      try{if(cat==="rewayat"&&curSub==="rewaya-warsh")sync()}catch(e){}
+      return r;
+    };
+  }
+})();
