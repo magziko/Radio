@@ -83,8 +83,9 @@
   }
   function activeIdx(card){return parseInt(card.getAttribute("data-rs-active")||"0",10)||0}
   function keyOf(card){return normName(card&&card.getAttribute("data-station")||"")}
-  function clearIndicator(c){if(c)c.classList.remove("playing","selected")}
-  function clearMark(){isPlaying=false;if(markedCard){markedCard.classList.remove("playing");markedCard=null}}
+  function eqOf(c){return c?c.querySelector(".equalizer"):null}
+  function clearIndicator(c){if(!c)return;c.classList.remove("playing","selected");var e=eqOf(c);if(e)e.style.display="none"}
+  function clearMark(){isPlaying=false;if(markedCard){markedCard.classList.remove("playing");var e=eqOf(markedCard);if(e)e.style.display="none";markedCard=null}}
   function applyIndicator(){
     if(!markedKey)return;
     reciterCards().forEach(function(c){if(keyOf(c)!==markedKey)clearIndicator(c)});
@@ -93,7 +94,9 @@
     if(g&&g.cards[0]){
       markedCard=g.cards[0];
       markedCard.classList.add("selected");
-      if(isPlaying)markedCard.classList.add("playing");
+      var e=eqOf(markedCard);
+      if(isPlaying){markedCard.classList.add("playing");if(e)e.style.display="inline-block"}
+      else if(e)e.style.display="none";
     }
   }
   function markPlaying(card){
