@@ -25,6 +25,7 @@
     if(/zeno\.fm$/.test(h))return "zeno";
     if(/archive\.org$/.test(h))return "أرشيف";
     if(/mp3quran\.net$/.test(h))return "mp3quran";
+    if(/mp3islam\.com$/.test(h))return "mp3islam";
     return h.replace(/^www\./,"").split(".")[0];
   }
   function arNum(n){return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d]})}
@@ -82,10 +83,11 @@
   }
   function activeIdx(card){return parseInt(card.getAttribute("data-rs-active")||"0",10)||0}
   function clearMark(){if(markedCard){markedCard.classList.remove("playing");markedCard=null}}
+  function clearIndicator(c){if(c)c.classList.remove("playing","selected")}
   function markPlaying(card){
-    if(markedCard&&markedCard!==card)markedCard.classList.remove("playing");
+    reciterCards().forEach(function(c){if(c!==card)clearIndicator(c)});
     markedCard=card;
-    if(card)card.classList.add("playing");
+    if(card)card.classList.add("playing","selected");
     hookAudio();
   }
   function hookAudio(){
@@ -111,7 +113,6 @@
         selfPlay=true;
         try{window.playNewAudio(st.url,name,nameEn,true)}finally{selfPlay=false}
       }
-      reciterCards().forEach(function(c){if(c!==card)c.classList.remove("playing")});
       markPlaying(card);
       syncChips(activeIdx(card));
     }catch(e){console.warn("rs play:",e&&e.message)}
@@ -286,7 +287,8 @@
           });
           if(!mine)clearMark();
           reciterCards().forEach(function(c){
-            if(c.getAttribute("data-url")!==src&&c!==markedCard)c.classList.remove("playing");
+            if(c.getAttribute("data-url")!==src)clearIndicator(c);
+            else{markedCard=c;c.classList.add("playing","selected")}
           });
         }
       }catch(e){}
