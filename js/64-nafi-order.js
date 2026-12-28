@@ -228,6 +228,18 @@
     });
   }
 
+  function placeButtons() {
+    // الزر بيتحط جوّه حدود الشاشة: بعض الكروت بتطلع حافتها الشمال بره الشاشة،
+    // فكان الزر بيتقص. بنحسب إزاحته من موضع الكارت الفعلي.
+    [].slice.call(document.querySelectorAll(".rs-btn2")).forEach(function (b) {
+      var card = b.parentElement;
+      if (!card) return;
+      var cr = card.getBoundingClientRect();
+      var left = 8;
+      if (cr.left < 6) left = Math.round(8 - cr.left);
+      b.style.left = left + "px";
+    });
+  }
   function dedupeButtons() {
     // لو js/58 حط زر «محطات الشيخ» على نفس الكارت، منسيبش زر تاني فوقه
     [].slice.call(document.querySelectorAll(".rs-btn2")).forEach(function (b) {
@@ -245,6 +257,7 @@
     try { order(); } catch (e) {}
     try { merge(); } catch (e) {}
     try { dedupeButtons(); } catch (e) {}
+    try { placeButtons(); } catch (e) {}
   }
 
   setInterval(run, 350);
