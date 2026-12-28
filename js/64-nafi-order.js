@@ -33,14 +33,9 @@
       ".rs-btn2 svg{pointer-events:none}" +
       ".rs-btn2 svg rect{fill:rgba(var(--theme-c1-rgb,30,144,255),.12);stroke:rgba(var(--theme-c2-rgb,21,101,192),.22)}" +
       ".rs-btn2.rs-on{box-shadow:0 0 0 2px var(--theme-c1,#1E90FF)}" +
-      ".rs-panel2{position:relative;display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:8px;margin:9px 2px 12px;padding:10px;border-radius:16px;background:rgba(255,255,255,.93);border:1px solid rgba(0,0,0,.07);box-shadow:0 6px 18px rgba(0,0,0,.10);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}" +
-      ".rs-panel2::before{content:'';position:absolute;top:-6px;left:30px;width:12px;height:12px;background:rgba(255,255,255,.93);border-left:1px solid rgba(0,0,0,.07);border-top:1px solid rgba(0,0,0,.07);transform:rotate(45deg)}" +
-      ".rs-panel2::-webkit-scrollbar{display:none}" +
-      ".rs-chip2{flex:0 0 auto;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:104px;padding:7px 14px;border-radius:14px;font-family:inherit;cursor:pointer;touch-action:manipulation;background:#fff;color:#16324A;border:1px solid rgba(0,0,0,.08);box-shadow:0 1px 2px rgba(0,0,0,.05)}" +
-      ".rs-chip2 .rs-l1{font-size:12.5px;font-weight:800;line-height:1.25}" +
-      ".rs-chip2 .rs-l2{font-size:11px;font-weight:600;line-height:1.2;opacity:.7}" +
-      ".rs-chip2.rs-active{background:linear-gradient(135deg,#C9A227,#8A6D1B);color:#fff;border-color:transparent;box-shadow:0 2px 6px rgba(138,109,27,.35)}" +
-      ".rs-chip2.rs-active .rs-l2{opacity:.92}";
+      ".rs-strip-title{display:inline-block;margin:0 4px 4px;padding:2px 8px;border-radius:8px;background:rgba(255,255,255,.92);color:#16324A;font-size:11px;font-weight:800;box-shadow:0 1px 2px rgba(0,0,0,.08)}" +
+      ".rs-strip-inline{position:relative !important;z-index:5 !important;margin:8px 2px 12px;width:auto !important}" +
+      ".rs-strip-inline .rs-arrow{left:28px}";
     document.head.appendChild(st);
   }
 
@@ -202,62 +197,111 @@
     })[0] || null;
   }
   function paintPanel() {
-    var panel = document.querySelector(".rs-panel2");
+    var panel = document.querySelector(".rs-strip-inline");
     if (!panel) return;
-    [].slice.call(panel.querySelectorAll(".rs-chip2")).forEach(function (x, i) {
+    [].slice.call(panel.querySelectorAll(".rs-chip")).forEach(function (x, i) {
       if (i === panelState.idx) x.classList.add("rs-active");
       else x.classList.remove("rs-active");
     });
   }
   function closePanel() {
-    [].slice.call(document.querySelectorAll(".rs-panel2")).forEach(function (p) { p.remove() });
+    [].slice.call(document.querySelectorAll(".rs-strip-inline")).forEach(function (p) { p.remove() });
+    [].slice.call(document.querySelectorAll(".rs-strip-title")).forEach(function (t) { t.remove() });
     [].slice.call(document.querySelectorAll(".rs-btn2.rs-on")).forEach(function (b) { b.classList.remove("rs-on") });
     panelState.open = false;
     panelState.key = "";
     panelState.idx = -1;
   }
+  function isDark() { return document.body.classList.contains("dark-mode"); }
+  function sourceLabel(u, seen) {
+    var h = host(u);
+    if (/qurango\.net$/.test(h)) {
+      if (!seen.q) { seen.q = true; return "الإذاعة الرسمية"; }
+      return "qurango.net";
+    }
+    if (/quran-uni\.com$/.test(h)) return "quran-uni";
+    if (/zeno\.fm$/.test(h)) return "zeno";
+    if (/mp3islam\.com$/.test(h)) return "mp3islam";
+    if (/xecod\.com$/.test(h)) return "OmniRadio";
+    if (/mp3quran\.net$/.test(h)) return "mp3quran";
+    if (/archive\.org$/.test(h)) return "أرشيف";
+    return h.replace(/^www\./, "");
+  }
+  function stripStations(group) {
+    var seen = {};
+    return group.map(function (c) {
+      var u = c.getAttribute("data-url") || "";
+      return { url: u, label: u ? sourceLabel(u, seen) : "" };
+    }).filter(function (s) { return !!s.url });
+  }
   function buildPanel(card, group) {
-    var panel = document.createElement("div");
-    panel.className = "rs-panel2";
-    stationsOf(group).forEach(function (st, idx) {
+    var list = stripStations(group);
+    var strip = document.createElement("div");
+    strip.className = "rs-strip rs-strip-inline";
+    strip.setAttribute("data-theme", isDark() ? "dark" : "light");
+    strip.setAttribute("role", "menu");
+    strip.setAttribute("data-count", String(list.length));
+    if (list.length <= 4) strip.style.gridTemplateColumns = "repeat(" + list.length + ",1fr)";
+    else if (list.length === 5) { strip.style.gridTemplateColumns = "repeat(6,1fr)"; strip.classList.add("rs-five"); }
+    else strip.style.gridTemplateColumns = "repeat(" + Math.ceil(list.length / 2) + ",1fr)";
+    list.forEach(function (st, idx) {
       var chip = document.createElement("button");
       chip.type = "button";
-      chip.className = "rs-chip2";
-      var l1 = document.createElement("span");
-      l1.className = "rs-l1";
-      l1.textContent = "المحطة " + arNum(idx + 1);
-      var l2 = document.createElement("span");
-      l2.className = "rs-l2";
-      l2.textContent = st.label;
-      chip.appendChild(l1);
-      chip.appendChild(l2);
-      if (idx === panelState.idx) chip.classList.add("rs-active");
+      chip.className = "rs-chip" + (idx === panelState.idx ? " rs-active" : "");
+      chip.setAttribute("role", "menuitem");
+      var b = document.createElement("b");
+      b.textContent = "المحطة " + arNum(idx + 1);
+      var i = document.createElement("i");
+      i.textContent = st.label;
+      chip.appendChild(b);
+      chip.appendChild(i);
       chip.__play = function () {
         panelState.idx = idx;
         paintPanel();
         play(st.url, card);
       };
-      panel.appendChild(chip);
+      strip.appendChild(chip);
     });
-    panel.__owner = card;
-    return panel;
+    var arrow = document.createElement("div");
+    arrow.className = "rs-arrow";
+    arrow.innerHTML = '<svg width="18" height="9" viewBox="0 0 18 9"><path d="M0 9 L9 0 L18 9" stroke-width="1" stroke-linejoin="round"/></svg>';
+    strip.appendChild(arrow);
+    strip.__owner = card;
+    return strip;
   }
+
   // يتأكد إن البانل موجود وملزوق بصاحب كارتّه، ويعيد بناءه لو القايمة اتعيد رسمها
   function ensurePanel() {
     if (!panelState.open) return;
     var card = findCard(panelState.key);
     if (!card) { closePanel(); return; }
     var btn = card.querySelector(".rs-btn2");
-    var cur = document.querySelector(".rs-panel2");
+    var cur = document.querySelector(".rs-strip-inline");
+    var title = document.querySelector(".rs-strip-title");
     if (cur && cur.__owner === card && cur.parentNode) {
       if (cur.previousSibling !== card) card.parentNode.insertBefore(cur, card.nextSibling);
+      if (!title) {
+        title = document.createElement("div");
+        title.className = "rs-strip-title";
+        title.textContent = "محطات الشيخ";
+        card.parentNode.insertBefore(title, cur);
+      } else if (title.nextSibling !== cur) {
+        card.parentNode.insertBefore(title, cur);
+      }
       paintPanel();
       if (btn) btn.classList.add("rs-on");
       return;
     }
     if (cur) cur.remove();
+    if (title) title.remove();
     var panel = buildPanel(card, groupFor(card));
-    if (card.parentNode) card.parentNode.insertBefore(panel, card.nextSibling);
+    var t = document.createElement("div");
+    t.className = "rs-strip-title";
+    t.textContent = "محطات الشيخ";
+    if (card.parentNode) {
+      card.parentNode.insertBefore(panel, card.nextSibling);
+      card.parentNode.insertBefore(t, panel);
+    }
     if (btn) btn.classList.add("rs-on");
   }
 
@@ -281,7 +325,8 @@
   }
 
   function restoreAll() {
-    [].slice.call(document.querySelectorAll(".rs-panel2")).forEach(function (p) { p.remove() });
+    [].slice.call(document.querySelectorAll(".rs-strip-inline")).forEach(function (p) { p.remove() });
+    [].slice.call(document.querySelectorAll(".rs-strip-title")).forEach(function (t) { t.remove() });
     panelState.open = false; panelState.key = ""; panelState.idx = -1;
     [].slice.call(document.querySelectorAll(".rs-btn2")).forEach(function (b) { b.remove() });
     [].slice.call(document.querySelectorAll(".rs-hidden2")).forEach(function (c) { c.classList.remove("rs-hidden2") });
@@ -369,7 +414,7 @@
         if (type === "touchend" || type === "click") { ev.preventDefault(); actBtn(b); }
         return;
       }
-      var ch = t.closest(".rs-chip2");
+      var ch = t.closest(".rs-chip");
       if (ch) {
         ev.stopPropagation();
         if (type === "touchend" || type === "click") { ev.preventDefault(); actChip(ch); }
