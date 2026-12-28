@@ -169,7 +169,7 @@
     return (c.getAttribute("data-station") || "").replace(/\s+/g, " ").trim();
   }
   function restoreAll() {
-    [].slice.call(document.querySelectorAll(".rs-hidden2")).forEach(function (c) { c.classList.remove("rs-hidden2"); c.style.display = "" });
+    [].slice.call(document.querySelectorAll(".rs-hidden2")).forEach(function (c) { c.classList.remove("rs-hidden2") });
     [].slice.call(document.querySelectorAll(".rs-btn2")).forEach(function (b) { b.remove() });
     [].slice.call(document.querySelectorAll(".rs-panel2")).forEach(function (p) { p.remove() });
   }
@@ -195,12 +195,12 @@
     orderKeys.forEach(function (k) {
       var g = groups[k];
       if (g.length < 2) {
-        g.forEach(function (c) { c.classList.remove("rs-hidden2"); c.style.display = "" });
+        g.forEach(function (c) { c.classList.remove("rs-hidden2") });
         return;
       }
       g.forEach(function (c, i) {
-        if (i === 0) { c.classList.remove("rs-hidden2"); c.style.display = ""; decorate(c, g) }
-        else { c.classList.add("rs-hidden2"); c.style.display = "none" }
+        if (i === 0) { c.classList.remove("rs-hidden2"); decorate(c, g) }
+        else { c.classList.add("rs-hidden2") }
       });
     });
   }
