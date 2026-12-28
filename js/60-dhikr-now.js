@@ -186,12 +186,13 @@
       box.appendChild(vir);
     }
     var foot = document.createElement("div");
-    foot.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:8px";
+    foot.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap";
     var counter = document.createElement("button");
     counter.type = "button";
-    counter.style.cssText = "display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;" +
+    counter.style.cssText = "display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:12px;font-weight:800;" +
       "color:var(--theme-c2);background:rgba(var(--theme-c1-rgb),0.10);border:1px solid rgba(var(--theme-c1-rgb),0.20);" +
-      "border-radius:999px;padding:5px 11px;font-family:inherit;cursor:pointer";
+      "border-radius:999px;padding:6px 13px;min-width:74px;white-space:nowrap;flex:0 0 auto;line-height:1.5;" +
+      "font-family:inherit;cursor:pointer";
     counter.textContent = target > 0 ? "٠ / " + arNum(target) : "٠";
     foot.appendChild(counter);
     var btns = document.createElement("span");
