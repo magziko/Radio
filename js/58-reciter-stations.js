@@ -235,7 +235,26 @@
       "@media (hover:hover) and (pointer:fine){.rs-strip{pointer-events:auto}}";
     document.head.appendChild(st);
   }
+  function isTouchUi(){
+    try{
+      if(window.matchMedia&&window.matchMedia("(pointer:coarse)").matches)return true;
+      if("ontouchstart" in window&&navigator.maxTouchPoints>0)return true;
+    }catch(e){}
+    return false;
+  }
+  var openTime=0;
+  function outsideClose(ev){
+    if(!stripEl)return;
+    if(Date.now()-openTime<350)return;
+    var t=ev&&ev.target;
+    if(t&&stripEl.contains(t))return;
+    if(t&&stripOwner&&stripOwner.contains(t))return;
+    closeStrip();
+  }
+  ["pointerdown","touchstart","click"].forEach(function(t){document.addEventListener(t,outsideClose,true)});
+  function detachOutside(){}
   function closeStrip(){
+    detachOutside();
     if(stripEl){stripEl.remove();stripEl=null}
     if(stripOwner){var b=stripOwner.querySelector(".rs-btn");if(b)b.classList.remove("rs-on");stripOwner=null}
     clearTimeout(hideTimer);
@@ -278,10 +297,15 @@
     strip.appendChild(arrow);
     document.body.appendChild(strip);
     positionStrip(strip,card,arrow);
-    stripEl=strip;stripOwner=card;
+    stripEl=strip;stripOwner=card;openTime=Date.now();
     var b=card.querySelector(".rs-btn");if(b)b.classList.add("rs-on");
-    strip.addEventListener("mouseenter",function(){clearTimeout(hideTimer)});
-    strip.addEventListener("mouseleave",scheduleHide);
+    if(!isTouchUi()){
+      strip.addEventListener("mouseenter",function(){clearTimeout(hideTimer)});
+      strip.addEventListener("mouseleave",scheduleHide);
+    }else{
+      // لمس: البانل يفضل مفتوح لحد ما المستخدم يدوس بره (أو يختار محطة)
+      openTime=Date.now();
+    }
   }
   function positionStrip(strip,card,arrow){
     var r=card.getBoundingClientRect();
@@ -320,6 +344,8 @@
     card.appendChild(b);
     card.addEventListener("pointerenter",function(ev){
       if(!ev||ev.pointerType!=="mouse")return;
+      // على اللمس مفيش فتح بالهوفر (اللمس بيولّد pointerenter بمؤشر «mouse»)
+      if(isTouchUi())return;
       clearTimeout(hideTimer);
       // لو البانل مفتوح على كارت تاني، نبنيه للكارت ده (وإلا كان بيقفل وما بيفتحش)
       if(!stripEl||stripOwner!==card)buildStrip(card);
@@ -439,4 +465,6 @@
   };
   window.__rsStripClose = closeStrip;
   window.__rsStripOpenFor = function (card) { return !!(stripEl && stripOwner === card); };
+  // البانل مثبت بإحداثيات الشاشة — مع أي scroll يتقفل بدل ما يبعد عن كارتـه
+  window.addEventListener("scroll", function () { if (stripEl) closeStrip() }, { passive: true });
 })();
