@@ -156,14 +156,28 @@
     card.appendChild(b);
   }
 
+  // مجموعة = نفس الفئة + نفس الرواية + نفس الاسم بعد شيل الرقم في الآخر بس.
+  // كده أي كارت اسمه مختلف (زي «(ورش)» و«(قالون)») أو اسمه مش نسخة مرقّمة مش بيتخفي.
+  function baseName(c) {
+    var n = (c.getAttribute("data-station") || "").replace(/\s+/g, " ").trim();
+    return n.replace(/\s+\d{1,2}$/, "");
+  }
   function merge() {
     var list = cards();
     if (!list.length) return;
     var groups = {}, orderKeys = [];
     list.forEach(function (c) {
-      var k = (c.getAttribute("data-rewaya") || "") + "|" + norm(c.getAttribute("data-station"));
+      var k = (c.getAttribute("data-category") || "") + "|" + (c.getAttribute("data-rewaya") || "") + "|" + baseName(c);
       if (!groups[k]) { groups[k] = []; orderKeys.push(k) }
       groups[k].push(c);
+    });
+    // الأصل (اسمه من غير رقم) يبقى الأول في المجموعة
+    orderKeys.forEach(function (k) {
+      groups[k].sort(function (a, b) {
+        var an = /\s\d{1,2}$/.test((a.getAttribute("data-station") || "")) ? 1 : 0;
+        var bn = /\s\d{1,2}$/.test((b.getAttribute("data-station") || "")) ? 1 : 0;
+        return an - bn;
+      });
     });
     orderKeys.forEach(function (k) {
       var g = groups[k];
