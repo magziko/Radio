@@ -86,15 +86,12 @@
   function applyGroup(g, btn) {
     // نفس منطق فلاتر «ترجمات معاني القرآن» في إخفاء/إظهار الكروت،
     // لكن من غير ما نغيّر التبويب المختار (نفضل في «القرآن الكريم» ← «قراءات»).
-    ["Translation", "tafsir", "tajweed"].forEach(function (cat) {
-      document.querySelectorAll('button[data-category="' + cat + '"]').forEach(function (b) {
-        b.style.display = "none";
-        var w = b.parentElement;
-        if (w && w.classList.contains("pl-check-wrap")) w.style.display = "none";
-      });
-    });
-    document.querySelectorAll('button[data-category="rewayat"], button[data-category="reciters"][data-rewaya]').forEach(function (b) {
-      var show = g.ids.indexOf(b.getAttribute("data-rewaya")) !== -1;
+    // قاعدة عامة: أي كارت مش من روايات المجموعة المختارة يتخفي (بدل قايمة أنواع محددة)
+    document.querySelectorAll(".buttons-container .button").forEach(function (b) {
+      if (b.hasAttribute("data-more-secret") || b.hasAttribute("data-hidden-sub") || b.classList.contains("rs-hidden")) return;
+      var cat = b.getAttribute("data-category") || "";
+      var rew = b.getAttribute("data-rewaya") || "";
+      var show = (cat === "rewayat" || cat === "reciters") && g.ids.indexOf(rew) !== -1;
       b.style.display = show ? "block" : "none";
       var w = b.parentElement;
       if (w && w.classList.contains("pl-check-wrap")) w.style.display = show ? "inline-block" : "none";
