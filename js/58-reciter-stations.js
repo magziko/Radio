@@ -235,6 +235,11 @@
       chip.appendChild(n);chip.appendChild(s);
       chip.addEventListener("click",function(ev){
         ev.preventDefault();ev.stopPropagation();
+        // Ctrl/Cmd + ضغط على شريحة = فتح لينك المحطة دي لوحده في تاب جديد (من غير تشغيل)
+        if(ev&&(ev.ctrlKey||ev.metaKey)){
+          try{ if(st&&st.url) window.open(st.url,"_blank","noopener") }catch(e){}
+          return;
+        }
         playStation(st,group,i);
         // البانل يفضل مفتوح بعد اختيار شريحة عشان الشريحة الشغالة تبان
         try{syncChips(activeIdx(card))}catch(e){}
