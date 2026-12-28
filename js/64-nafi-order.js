@@ -1,0 +1,187 @@
+/* فلتر «نافع» (وكذلك أي فلتر قارئ): ترتيب + تجميع.
+   - الترتيب: ورش كله الأول، بعده قالون، وجوه كل رواية نفس ترتيب قايمة «القراء».
+   - التجميع: كارت واحد لكل شيخ، والكروت المرقّمة («… 2») بتختفي لكن لينكاتها
+     بتفضل موجودة جوه زر «كروت القراء» على الكارت الأصلي — مفيش لينك بيتشال. */
+(function () {
+  "use strict";
+  if (window.__nafiOrderInit) return;
+  window.__nafiOrderInit = true;
+
+  var SVG = '<svg viewBox="0 0 48 48" width="26" height="26" aria-hidden="true" focusable="false">' +
+    '<rect x="1" y="1" width="46" height="46" rx="13" stroke-width="1.5"></rect>' +
+    '<circle cx="24" cy="28" r="3.2" fill="currentColor"></circle>' +
+    '<path d="M17.8 21.6a8.8 8.8 0 0 0 0 12.8M30.2 21.6a8.8 8.8 0 0 1 0 12.8M14 17.8a13.6 13.6 0 0 0 0 20.4M34 17.8a13.6 13.6 0 0 1 0 20.4" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"></path>' +
+    '</svg>';
+
+  function style() {
+    if (document.getElementById("rsStyle2")) return;
+    var st = document.createElement("style");
+    st.id = "rsStyle2";
+    st.textContent =
+      ".rs-hidden2{display:none !important}" +
+      ".rs-btn2{position:absolute;left:8px;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;z-index:3;cursor:pointer;border-radius:13px;line-height:0;color:var(--theme-c2,#1565C0)}" +
+      ".rs-btn2 svg rect{fill:rgba(var(--theme-c1-rgb,30,144,255),.12);stroke:rgba(var(--theme-c2-rgb,21,101,192),.22)}" +
+      ".rs-btn2.rs-on{box-shadow:0 0 0 2px var(--theme-c1,#1E90FF)}" +
+      ".rs-panel2{display:flex;flex-wrap:wrap;gap:7px;margin:6px 2px 12px;padding:9px 10px;border-radius:16px;" +
+      "background:rgba(var(--theme-c1-rgb,30,144,255),.10);border:1px solid rgba(var(--theme-c1-rgb,30,144,255),.22)}" +
+      ".rs-chip2{border:none;border-radius:999px;padding:6px 12px;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;" +
+      "background:#fff;color:#16324A;border:1px solid rgba(var(--theme-c1-rgb,30,144,255),.25)}" +
+      ".rs-chip2.rs-active{background:linear-gradient(135deg,var(--theme-c1,#1E90FF),var(--theme-c2,#1565C0));color:#fff}";
+    document.head.appendChild(st);
+  }
+
+  function norm(s) {
+    s = (s || "").replace(/\s+/g, " ").trim();
+    s = s.replace(/^إذاعة\s+/, "").replace(/^الشيخ\s+/, "").replace(/^الشيخ\s+/, "");
+    s = s.replace(/\s*\d+\s*$/, "");
+    s = s.replace(/[ىي]/g, "ي").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه");
+    return s.trim();
+  }
+  function host(u) { try { return new URL(u).hostname } catch (e) { return "" } }
+  function label(u) {
+    var h = host(u);
+    if (/^backup\.qurango\.net$/.test(h)) return "الإذاعة الرسمية";
+    if (/qurango\.net$/.test(h)) return "qurango.net";
+    if (/quran-uni\.com$/.test(h)) return "quran-uni";
+    if (/zeno\.fm$/.test(h)) return "zeno";
+    if (/archive\.org$/.test(h)) return "أرشيف";
+    if (/mp3quran\.net$/.test(h)) return "mp3quran";
+    if (/mp3islam\.com$/.test(h)) return "mp3islam";
+    if (/xecod\.com$/.test(h)) return "OmniRadio";
+    var p = h.replace(/^www\./, "").split(".");
+    if (p.length > 2 && /^(radio|stream|stream-\d+|backup|serverkw|listen|live|cdn|audio)$/.test(p[0])) p = p.slice(1);
+    return p[0] || h;
+  }
+  function arNum(n) { return String(n).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d] }) }
+
+  function inRewayat() {
+    var q = document.querySelector(".qurankarim-sub-btn.active");
+    return !!(q && q.getAttribute("data-sub") === "rewayat");
+  }
+  function cards() { return [].slice.call(document.querySelectorAll('.button[data-category="rewayat"]')) }
+  function rank(c) {
+    var r = c.getAttribute("data-rewaya") || "";
+    return r === "rewaya-warsh" ? 0 : (r === "rewaya-qalun" ? 1 : 2);
+  }
+  function reciterOrder() {
+    var m = {};
+    [].slice.call(document.querySelectorAll('.button[data-category="reciters"]')).forEach(function (c, i) {
+      var k = norm(c.getAttribute("data-station"));
+      if (k && !(k in m)) m[k] = i;
+    });
+    return m;
+  }
+
+  function order() {
+    var list = cards();
+    if (!list.length) return;
+    var box = list[0].parentNode;
+    if (!box) return;
+    var ord = reciterOrder();
+    var idx = list.map(function (c, i) { return { c: c, i: i }; });
+    idx.sort(function (a, b) {
+      var ra = rank(a.c), rb = rank(b.c);
+      if (ra !== rb) return ra - rb;
+      var ka = norm(a.c.getAttribute("data-station")), kb = norm(b.c.getAttribute("data-station"));
+      var ia = (ka in ord) ? ord[ka] : 9999, ib = (kb in ord) ? ord[kb] : 9999;
+      if (ia !== ib) return ia - ib;
+      return a.i - b.i;
+    });
+    var sorted = idx.map(function (x) { return x.c; });
+    if (sorted.every(function (c, i) { return c === list[i] })) return;
+    var ref = list[0].nextSibling;
+    sorted.forEach(function (c) { box.insertBefore(c, ref) });
+  }
+
+  function stationsOf(group) {
+    var raw = group.map(function (c) {
+      return { card: c, url: c.getAttribute("data-url") || "", label: label(c.getAttribute("data-url") || "") };
+    }).filter(function (s) { return !!s.url });
+    var counts = {};
+    raw.forEach(function (s) { counts[s.label] = (counts[s.label] || 0) + 1 });
+    var seq = {};
+    raw.forEach(function (s) {
+      if (counts[s.label] > 1) { seq[s.label] = (seq[s.label] || 0) + 1; s.label = s.label + " " + arNum(seq[s.label]) }
+    });
+    return raw;
+  }
+
+  function play(url, card) {
+    var name = card.getAttribute("data-ar") || card.getAttribute("data-station") || "";
+    var en = card.getAttribute("data-en") || name;
+    try { if (typeof window.playNewAudio === "function") { window.playNewAudio(url, name, en, true); return } } catch (e) {}
+    try { if (typeof window.toggleRadio === "function") { card.setAttribute("data-url", url); window.toggleRadio(card) } } catch (e) {}
+  }
+
+  function togglePanel(card, group, btn) {
+    var old = card.parentNode.querySelector(".rs-panel2");
+    var on = btn.classList.contains("rs-on");
+    if (old) old.remove();
+    [].slice.call(document.querySelectorAll(".rs-btn2.rs-on")).forEach(function (b) { b.classList.remove("rs-on") });
+    if (on) return;
+    btn.classList.add("rs-on");
+    var panel = document.createElement("div");
+    panel.className = "rs-panel2";
+    stationsOf(group).forEach(function (st) {
+      var chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "rs-chip2";
+      chip.textContent = st.label;
+      chip.addEventListener("click", function (ev) {
+        ev.preventDefault(); ev.stopPropagation();
+        [].slice.call(panel.querySelectorAll(".rs-chip2")).forEach(function (x) { x.classList.remove("rs-active") });
+        chip.classList.add("rs-active");
+        play(st.url, card);
+      });
+      panel.appendChild(chip);
+    });
+    card.parentNode.insertBefore(panel, card.nextSibling);
+  }
+
+  function decorate(card, group) {
+    if (card.querySelector(".rs-btn2")) return;
+    if (getComputedStyle(card).position === "static") card.style.position = "relative";
+    var b = document.createElement("span");
+    b.className = "rs-btn2";
+    b.setAttribute("role", "button");
+    b.tabIndex = 0;
+    b.innerHTML = SVG;
+    b.addEventListener("click", function (ev) {
+      ev.preventDefault(); ev.stopPropagation();
+      togglePanel(card, group, b);
+    });
+    card.appendChild(b);
+  }
+
+  function merge() {
+    var list = cards();
+    if (!list.length) return;
+    var groups = {}, orderKeys = [];
+    list.forEach(function (c) {
+      var k = (c.getAttribute("data-rewaya") || "") + "|" + norm(c.getAttribute("data-station"));
+      if (!groups[k]) { groups[k] = []; orderKeys.push(k) }
+      groups[k].push(c);
+    });
+    orderKeys.forEach(function (k) {
+      var g = groups[k];
+      if (g.length < 2) {
+        g.forEach(function (c) { c.classList.remove("rs-hidden2"); c.style.display = "" });
+        return;
+      }
+      g.forEach(function (c, i) {
+        if (i === 0) { c.classList.remove("rs-hidden2"); c.style.display = ""; decorate(c, g) }
+        else { c.classList.add("rs-hidden2"); c.style.display = "none" }
+      });
+    });
+  }
+
+  function run() {
+    if (!inRewayat()) return;
+    style();
+    try { order(); } catch (e) {}
+    try { merge(); } catch (e) {}
+  }
+
+  setInterval(run, 700);
+  document.addEventListener("click", function () { setTimeout(run, 60); setTimeout(run, 500); }, true);
+})();
