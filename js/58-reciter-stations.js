@@ -368,9 +368,19 @@
     card.style.removeProperty("position");
     if(stripOwner===card)closeStrip();
   }
+  var applyRetry=null, applyTries=0;
+  function retryApply(){
+    if(applyRetry)return;
+    applyTries=0;
+    applyRetry=setInterval(function(){
+      applyTries++;
+      if(reciterCards().length){clearInterval(applyRetry);applyRetry=null;try{apply()}catch(e){};return}
+      if(applyTries>=33){clearInterval(applyRetry);applyRetry=null}
+    },300);
+  }
   function apply(){
     var allCards=reciterCards();
-    if(!allCards.length)return;
+    if(!allCards.length){retryApply();return}
     var inOpen=(window._lastActiveCategory===OPEN_CAT);
     var inRew=(window._lastActiveCategory==="rewayat");
     var actSub=document.querySelector(".quransciences-sub-btn.active");
@@ -396,6 +406,14 @@
         else{c.classList.add("rs-hidden");undecorate(c)}
       });
     });
+    // التلميح يتبع لغة الواجهة حتى لو اتغيرت من غير إعادة تحميل
+    try{
+      var lbl=t("btn");
+      [].slice.call(document.querySelectorAll(".rs-btn")).forEach(function(bb){
+        if(bb.getAttribute("title")!==lbl)bb.setAttribute("title",lbl);
+        if(bb.getAttribute("aria-label")!==lbl)bb.setAttribute("aria-label",lbl);
+      });
+    }catch(e){}
     try{applyIndicator()}catch(e){}
     if(!merge){
       // البانل يقفل بس لو الكارت صاحبه بقى مخفي؛ غير كده يفضل مفتوح
