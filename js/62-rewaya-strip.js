@@ -34,6 +34,9 @@
   }
 
   function rewayatPicked() {
+    // التبويب الحالي لازم يكون «القرآن الكريم» — غير كده شريط الروايات ميظهرش
+    // (زي تبويب «ترجمات معاني القرآن» اللي بيستخدم نفس حاوية الشرائح).
+    if (window._lastActiveCategory && window._lastActiveCategory !== "QuranKarim") return false;
     var qk = [].slice.call(document.querySelectorAll(".qurankarim-sub-btn"))
       .filter(function (b) { return b.getAttribute("data-sub") === "rewayat"; })[0];
     return !!(qk && qk.classList.contains("active"));
