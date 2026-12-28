@@ -61,9 +61,20 @@
     return true;
   }
 
-  var tries = 0;
+  // الشريط بيتبني أول ما تبويب «القرآن الكريم» يفتح، فبنحاول مع كل فتح تبويب
+  // ومع فحص خفيف مستمر (رخيص: بيقف أول ما الشريط يتبني).
   var timer = setInterval(function () {
-    tries++;
-    if (build() || tries > 80) clearInterval(timer);
-  }, 250);
+    if (build()) clearInterval(timer);
+  }, 400);
+  var origFilter = window.filterStations;
+  if (typeof origFilter === "function" && !origFilter.__rewayaStrip) {
+    var wrappedFilter = function () {
+      var out = origFilter.apply(this, arguments);
+      setTimeout(build, 0);
+      setTimeout(build, 120);
+      return out;
+    };
+    wrappedFilter.__rewayaStrip = true;
+    window.filterStations = wrappedFilter;
+  }
 })();
