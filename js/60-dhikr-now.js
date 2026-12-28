@@ -99,6 +99,24 @@
     null
   ];
 
+  // الصلاة الإبراهيمية: الذكر الـ15 في اللف. صيغتها المختصرة متخزنة هنا
+  // ومش بتتعرض لحد ما العميل يختار شكل عرضها.
+  var IBRAHIMIYYA = {
+    name: "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ، اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ",
+    short: "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ",
+    virtue: { v: "من صلّى عليّ صلاةً صلّى الله عليه بها عشرًا", s: "مسلم ٤٠٨ — ولفظها ما علّمه النبي ﷺ (البخاري ٣٣٧٠ و٦٣٥٧ · مسلم ٤٠٦)" },
+    target: 0
+  };
+
+  // اللف = الـ14 ذكر + الصلاة الإبراهيمية = 15
+  function rotation() {
+    var items = generalCards().map(function (c) {
+      return { name: c.getAttribute("data-station") || "", target: targetOf(c), card: c };
+    });
+    items.push({ name: IBRAHIMIYYA.name, target: IBRAHIMIYYA.target, virtue: IBRAHIMIYYA.virtue, card: null });
+    return items;
+  }
+
   function arNum(n) {
     return String(n).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d]; });
   }
@@ -128,10 +146,10 @@
     try { localStorage.setItem(KEY, String(i)); } catch (e) {}
   }
 
-  function cardHtml(card, idx, len) {
-    var name = card.getAttribute("data-station") || "";
-    var target = targetOf(card);
-    var virtue = VIRTUE_LIST[idx] || null;
+  function cardHtml(item, idx, len) {
+    var name = item.name;
+    var target = item.target;
+    var virtue = item.virtue || VIRTUE_LIST[idx] || null;
     var box = document.createElement("div");
     box.id = "dhikr-now-card";
     box.style.cssText = "margin:6px 0 18px;padding:13px 14px 11px;border-radius:18px;background:#fff;" +
@@ -192,7 +210,7 @@
     again.onclick = function (ev) {
       ev.preventDefault();
       ev.stopPropagation();
-      var list = generalCards();
+      var list = rotation();
       if (!list.length) return;
       var next = (readIdx(list.length) + 1) % list.length;
       saveIdx(next);
@@ -229,7 +247,7 @@
   function attach() {
     var modal = document.getElementById("adhkar-done-modal");
     if (!modal || document.getElementById("dhikr-now-card")) return;
-    var list = generalCards();
+    var list = rotation();
     if (!list.length) return;
     var box = modal.firstElementChild;
     if (!box) return;
