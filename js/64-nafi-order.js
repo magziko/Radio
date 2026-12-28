@@ -81,24 +81,27 @@
     return [].slice.call(document.querySelectorAll('.button[data-category="rewayat"], .button[data-category="reciters"]'));
   }
   function rewayatCards() { return [].slice.call(document.querySelectorAll('.button[data-category="rewayat"]')) }
-  function nafiCards() {
-    return cards().filter(function (c) {
-      var r = c.getAttribute("data-rewaya");
-      return r === WARSH || r === QALUN;
-    });
-  }
-
-  // النطاق: شريحة «نافع» مختارة، أو مفيش شريحة والمقصود كله ورش/قالون.
-  function nafiActive() {
-    if (!inRewayat()) return false;
+  // النطاق الحالي: نافع (ورش+قالون، بترتيب) ثم عاصم (حفص، من غير ترتيب).
+  var SCOPE = {
+    "rewaya-g-nafi": { ids: [WARSH, QALUN], order: true },
+    "rewaya-g-asim": { ids: ["rewaya-hafs"], order: false }
+  };
+  function activeScope() {
+    if (!inRewayat()) return null;
     var chip = document.querySelector("#rewaya-subfilter .quransciences-sub-btn.active");
-    if (chip) return chip.getAttribute("data-sub") === "rewaya-g-nafi";
+    if (chip) return SCOPE[chip.getAttribute("data-sub")] || null;
     var vis = rewayatCards().filter(visible);
-    if (!vis.length) return false;
-    return vis.every(function (c) {
+    if (!vis.length) return null;
+    var only = vis.every(function (c) {
       var r = c.getAttribute("data-rewaya");
       return r === WARSH || r === QALUN;
     });
+    return only ? SCOPE["rewaya-g-nafi"] : null;
+  }
+  function scopeCards() {
+    var s = activeScope();
+    if (!s) return [];
+    return cards().filter(function (c) { return s.ids.indexOf(c.getAttribute("data-rewaya")) !== -1 });
   }
 
   // اسم الشيخ للمطابقة: شيل «إذاعة/الشيخ»، الرقم الأخير، وعلامة الرواية «(ورش)/(قالون)»،
@@ -139,7 +142,7 @@
     var box = anchors[0].parentNode;
     if (!box) return;
     snapshot(box);
-    var list = nafiCards().filter(function (c) {
+    var list = scopeCards().filter(function (c) {
       return c.parentNode === box && visible(c);
     });
     if (list.length < 2) return;
@@ -221,7 +224,7 @@
 
   function groupFor(card) {
     var k = groupKey(card);
-    var g = nafiCards().filter(function (c) {
+    var g = scopeCards().filter(function (c) {
       return c.parentNode === card.parentNode && groupKey(c) === k;
     });
     return g.length ? g : [card];
@@ -247,7 +250,7 @@
   }
 
   function mergeNafi() {
-    var list = nafiCards();
+    var list = scopeCards();
     if (!list.length) return;
     var groups = {}, keys = [];
     list.forEach(function (c) {
@@ -330,12 +333,16 @@
     }, true);
   });
 
+  var lastScopeKey = null;
   function run() {
     var anchors = rewayatCards();
     if (anchors.length && anchors[0].parentNode) snapshot(anchors[0].parentNode);
-    if (!nafiActive()) { restoreAll(); return; }
+    var sc = activeScope();
+    var key = sc ? sc.ids.join(",") : "";
+    if (key !== lastScopeKey) { restoreAll(); lastScopeKey = key; }
+    if (!sc) return;
     style();
-    try { orderNafi() } catch (e) {}
+    if (sc.order) { try { orderNafi() } catch (e) {} }
     try { mergeNafi() } catch (e) {}
     try { dedupeButtons() } catch (e) {}
     try { placeButtons() } catch (e) {}
