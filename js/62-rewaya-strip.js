@@ -20,13 +20,9 @@
     outer.id = "rewaya-subfilter";
     outer.className = "subfilter-scroll-wrap";
     outer.style.display = "none";
-    outer.style.flexWrap = "wrap";
     var strip = document.createElement("div");
     strip.className = "subfilter-scroll-strip";
-    strip.style.flexWrap = "wrap";
-    strip.style.rowGap = "6px";
     list.forEach(function (b) {
-      b.style.flex = "0 0 auto";
       b.addEventListener("click", function () {
         setTimeout(function () {
           try { if (typeof _highlightParentFilter === "function") _highlightParentFilter("QuranKarim"); } catch (e) {}
