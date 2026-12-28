@@ -228,11 +228,23 @@
     });
   }
 
+  function dedupeButtons() {
+    // لو js/58 حط زر «محطات الشيخ» على نفس الكارت، منسيبش زر تاني فوقه
+    [].slice.call(document.querySelectorAll(".rs-btn2")).forEach(function (b) {
+      var card = b.parentElement;
+      if (card && card.querySelector(".rs-btn")) b.remove();
+    });
+    [].slice.call(document.querySelectorAll("button[data-station]")).forEach(function (c) {
+      var bs = c.querySelectorAll(".rs-btn2");
+      for (var i = 1; i < bs.length; i++) bs[i].remove();
+    });
+  }
   function run() {
     if (!inRewayat()) { restoreAll(); return; }
     style();
     try { order(); } catch (e) {}
     try { merge(); } catch (e) {}
+    try { dedupeButtons(); } catch (e) {}
   }
 
   setInterval(run, 350);
