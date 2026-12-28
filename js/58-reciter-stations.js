@@ -64,10 +64,20 @@
     for(var i=0;i<gs.length;i++){if(gs[i].cards.indexOf(card)>=0)return gs[i]}
     return null;
   }
+  function urlsOf(card){
+    var out=[];
+    try{out=JSON.parse(card.getAttribute("data-urls")||"[]")||[]}catch(e){out=[]}
+    if(!out.length){var u=card.getAttribute("data-url")||"";if(u)out=[u]}
+    return out;
+  }
   function stationsOf(group){
-    var raw=group.cards.map(function(c){
-      return {card:c,url:c.getAttribute("data-url")||"",label:sourceLabel(c.getAttribute("data-url")||"")};
-    }).filter(function(s){return !!s.url});
+    var raw=[];
+    group.cards.forEach(function(c){
+      urlsOf(c).forEach(function(u){
+        raw.push({card:c,url:u,label:sourceLabel(u)});
+      });
+    });
+    raw=raw.filter(function(s){return !!s.url});
     var qSeen=false;
     raw.forEach(function(s){
       if(/qurango\.net$/.test(hostName(s.url))){
@@ -92,6 +102,15 @@
   function clearIndicator(c){if(!c)return;c.classList.remove("playing","selected");var e=eqOf(c);if(e)e.style.display="none"}
   function clearMark(){isPlaying=false;if(markedCard){markedCard.classList.remove("playing");var e=eqOf(markedCard);if(e)e.style.display="none";markedCard=null}}
   function applyIndicator(){
+    // الكارت الشغال ممكن يكون من «قراءات» (مش في reciterCards) — نستخدم المرجع المحفوظ مباشرة
+    try{
+      if(markedCard && markedCard.isConnected && !reciterCards().some(function(c){return c===markedCard})){
+        markedCard.classList.add("selected");
+        var em=eqOf(markedCard);
+        if(isPlaying){markedCard.classList.add("playing");if(em)em.style.display="inline-block"}
+        return;
+      }
+    }catch(e){}
     if(!markedKey)return;
     reciterCards().forEach(function(c){if(keyOf(c)!==markedKey)clearIndicator(c)});
     var gs=groups(),g=null;
@@ -105,7 +124,7 @@
     }
   }
   function markPlaying(card){
-    markedKey=keyOf(card);isPlaying=true;
+    markedKey=keyOf(card);markedCard=card||null;isPlaying=true;
     applyIndicator();
     hookAudio();
     [200,600,1200,2200].forEach(function(ms){
@@ -133,6 +152,16 @@
       var nameEn=card.getAttribute("data-en")||name;
       card.setAttribute("data-rs-active",String(idx||0));
       markPlaying(card);
+      // المؤشر على الكارت يظهر طول ما أي مصدر من مصادر الكارت شغال (مش المحطة ١ بس)
+      try{
+        [].slice.call(document.querySelectorAll(".button.playing")).forEach(function(b){
+          if(b===card)return;
+          b.classList.remove("playing");
+          var e0=b.querySelector(".equalizer"); if(e0)e0.style.display="none";
+        });
+        card.classList.add("playing");
+        var eq=card.querySelector(".equalizer"); if(eq)eq.style.display="inline-block";
+      }catch(e){}
       syncChips(activeIdx(card));
       if(typeof window.playNewAudio==="function"){
         selfPlay=true;
@@ -204,7 +233,8 @@
       chip.addEventListener("click",function(ev){
         ev.preventDefault();ev.stopPropagation();
         playStation(st,group,i);
-        if(!(opt&&opt.stayOpen))closeStrip();
+        // البانل يفضل مفتوح بعد اختيار شريحة عشان الشريحة الشغالة تبان
+        try{syncChips(activeIdx(card))}catch(e){}
       });
       strip.appendChild(chip);
     });
@@ -256,7 +286,8 @@
     card.addEventListener("pointerenter",function(ev){
       if(!ev||ev.pointerType!=="mouse")return;
       clearTimeout(hideTimer);
-      if(!stripEl)buildStrip(card);
+      // لو البانل مفتوح على كارت تاني، نبنيه للكارت ده (وإلا كان بيقفل وما بيفتحش)
+      if(!stripEl||stripOwner!==card)buildStrip(card);
     });
     card.addEventListener("pointerleave",function(ev){
       if(!ev||ev.pointerType!=="mouse")return;
@@ -289,8 +320,13 @@
     if(scopeSub){allCards.forEach(function(c){c.classList.remove("rs-hidden")})}
     var cards=reciterCards();
     var merge=(inOpen||!!scopeSub);
+    function multiCard(g){
+      if(g.cards.length>1)return true;
+      if(g.cards.length!==1)return false;
+      return urlsOf(g.cards[0]).length>1;
+    }
     groups().forEach(function(g){
-      if(!merge||g.cards.length<2){
+      if(!merge||!multiCard(g)){
         g.cards.forEach(function(c){c.classList.remove("rs-hidden");undecorate(c)});
         return;
       }
@@ -300,7 +336,12 @@
       });
     });
     try{applyIndicator()}catch(e){}
-    if(!merge){closeStrip();return}
+    if(!merge){
+      // كروت «قراءات» مش داخلة في merge بتاع «قراء» — البانل بتاعها يفضل مفتوح
+      var rwOwner=stripOwner&&stripOwner.getAttribute&&stripOwner.getAttribute("data-category")==="rewayat";
+      if(!rwOwner)closeStrip();
+      return;
+    }
     if(stripEl&&stripOwner&&stripOwner.classList.contains("rs-hidden"))closeStrip();
   }
   window.__reciterStationsApply=apply;
