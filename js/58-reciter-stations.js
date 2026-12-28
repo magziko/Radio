@@ -151,6 +151,9 @@
       var name=card.getAttribute("data-ar")||card.getAttribute("data-station")||"";
       var nameEn=card.getAttribute("data-en")||name;
       card.setAttribute("data-rs-active",String(idx||0));
+      // نزامن خصائص الكارت مع المصدر الشغال عشان أي مقارنة (إكولايزر/تشغيل) تلاقي تطابق
+      card.setAttribute("data-current-index",String(idx||0));
+      try{ if(st&&st.url) card.setAttribute("data-url",st.url); }catch(e){}
       markPlaying(card);
       // المؤشر على الكارت يظهر طول ما أي مصدر من مصادر الكارت شغال (مش المحطة ١ بس)
       try{
