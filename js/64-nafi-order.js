@@ -231,9 +231,11 @@
   function placeButtons() {
     // الزر بيتحط جوّه حدود الشاشة: بعض الكروت بتطلع حافتها الشمال بره الشاشة،
     // فكان الزر بيتقص. بنحسب إزاحته من موضع الكارت الفعلي.
-    [].slice.call(document.querySelectorAll(".rs-btn2")).forEach(function (b) {
+    [].slice.call(document.querySelectorAll(".rs-btn2, .rs-btn")).forEach(function (b) {
       var card = b.parentElement;
       if (!card) return;
+      // الكارت لازم يكون positioned، وإلا الزر بيتعلّق على الكونتينر ويطلع على حرف الشاشة
+      if (getComputedStyle(card).position === "static") card.style.position = "relative";
       var cr = card.getBoundingClientRect();
       var left = 8;
       if (cr.left < 6) left = Math.round(8 - cr.left);
