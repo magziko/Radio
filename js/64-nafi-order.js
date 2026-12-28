@@ -58,7 +58,10 @@
     var q = document.querySelector(".qurankarim-sub-btn.active");
     return !!(q && q.getAttribute("data-sub") === "rewayat");
   }
-  function cards() { return [].slice.call(document.querySelectorAll('.button[data-category="rewayat"]')) }
+  function cards() {
+    return [].slice.call(document.querySelectorAll('.button[data-category="rewayat"], .button[data-category="reciters"][data-rewaya]'));
+  }
+  function rewayatCards() { return [].slice.call(document.querySelectorAll('.button[data-category="rewayat"]')) }
   function rank(c) {
     var r = c.getAttribute("data-rewaya") || "";
     return r === "rewaya-warsh" ? 0 : (r === "rewaya-qalun" ? 1 : 2);
@@ -73,7 +76,7 @@
   }
 
   function order() {
-    var list = cards();
+    var list = rewayatCards();
     if (!list.length) return;
     var box = list[0].parentNode;
     if (!box) return;
