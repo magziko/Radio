@@ -244,6 +244,7 @@
   }
   // يتأكد إن البانل موجود وملزوق بصاحب كارتّه، ويعيد بناءه لو القايمة اتعيد رسمها
   function ensurePanel() {
+    return; // الزر والبانل بقوا من js/58 (نفس نظام «قراء») — js/64 للترتيب/الدمج بس
     if (!panelState.open) return;
     var card = findCard(panelState.key);
     if (!card) { closePanel(); return; }
@@ -297,6 +298,7 @@
     return out;
   }
   function openRsStrip(card) {
+    return; // الزر والبانل بقوا من js/58 (نفس نظام «قراء») — js/64 للترتيب/الدمج بس
     if (!window.__rsStrip) return false;
     if (window.__rsStripOpenFor && window.__rsStripOpenFor(card)) return true;
     window.__rsStrip(card, stripSources(groupFor(card)), { stayOpen: true });
@@ -311,6 +313,7 @@
   }
 
   function decorate(card) {
+    return; // الزر والبانل بقوا من js/58 (نفس نظام «قراء») — js/64 للترتيب/الدمج بس
     if (card.querySelector(".rs-btn2") || card.querySelector(".rs-btn")) return;
     if (getComputedStyle(card).position === "static") card.style.position = "relative";
     if (!card.getAttribute("data-rs-pad")) { card.setAttribute("data-rs-pad", "1"); card.style.paddingInlineEnd = "42px" }
@@ -363,6 +366,7 @@
   }
 
   function placeButtons() {
+    return; // الزر والبانل بقوا من js/58 (نفس نظام «قراء») — js/64 للترتيب/الدمج بس
     [].slice.call(document.querySelectorAll(".rs-btn2, .rs-btn")).forEach(function (b) {
       var card = b.parentElement;
       if (!card) return;
@@ -445,6 +449,7 @@
   // نفس بانل «قراء» لكن يفتح بالهوفر على الديسكتوب (مؤشر دقيق) — زي ما العميل طلب.
   var hoverTimer = null;
   document.addEventListener("pointerover", function (ev) {
+    return; // js/58 بيفتح البانل بالهوفر — مفيش نسخة تانية هنا
     if (!window.__rsStrip) return;
     if (!(window.matchMedia && window.matchMedia("(hover:hover) and (pointer:fine)").matches)) return;
     var t = ev.target && ev.target.closest ? ev.target.closest('button[data-station]') : null;
