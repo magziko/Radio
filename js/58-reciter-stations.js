@@ -8,7 +8,7 @@
   window.__reciterStationsInit=true;
 
   var OPEN_CAT="reciters";             // الزر والتايتل في فلتر «قراء» بس
-  var stripEl=null, stripOwner=null, hideTimer=null, selfPlay=false, markedCard=null, markedKey=null, isPlaying=false, hookedAudio=null;
+  var stripEl=null, stripOwner=null, hideTimer=null, selfPlay=false, markedCard=null, markedKey=null, isPlaying=false, hookedAudio=null;var stripArrow=null;
   var BTN_SVG='<svg viewBox="0 0 48 48" width="26" height="26" aria-hidden="true" focusable="false">'+
     '<rect x="1" y="1" width="46" height="46" rx="13" stroke-width="1.5"></rect>'+
     '<circle cx="24" cy="28" r="3.2" fill="currentColor"></circle>'+
@@ -298,7 +298,7 @@
     strip.appendChild(arrow);
     document.body.appendChild(strip);
     positionStrip(strip,card,arrow);
-    stripEl=strip;stripOwner=card;openTime=Date.now();
+    stripEl=strip;stripOwner=card;stripArrow=arrow;openTime=Date.now();
     var b=card.querySelector(".rs-btn");if(b)b.classList.add("rs-on");
     if(!isTouchUi()){
       strip.addEventListener("mouseenter",function(){clearTimeout(hideTimer)});
@@ -400,9 +400,8 @@
     });
     try{applyIndicator()}catch(e){}
     if(!merge){
-      // كروت «قراءات» مش داخلة في merge بتاع «قراء» — البانل بتاعها يفضل مفتوح
-      var rwOwner=stripOwner&&stripOwner.getAttribute&&stripOwner.getAttribute("data-category")==="rewayat";
-      if(!rwOwner)closeStrip();
+      // البانل يقفل بس لو الكارت صاحبه بقى مخفي؛ غير كده يفضل مفتوح
+      if(stripOwner && stripOwner.classList && stripOwner.classList.contains("rs-hidden")) closeStrip();
       return;
     }
     if(stripEl&&stripOwner&&stripOwner.classList.contains("rs-hidden"))closeStrip();
@@ -466,6 +465,8 @@
   };
   window.__rsStripClose = closeStrip;
   window.__rsStripOpenFor = function (card) { return !!(stripEl && stripOwner === card); };
-  // البانل مثبت بإحداثيات الشاشة — مع أي scroll يتقفل بدل ما يبعد عن كارتـه
-  window.addEventListener("scroll", function () { if (stripEl) closeStrip() }, { passive: true });
+  // البانل مثبت بإحداثيات الشاشة — مع أي scroll نعيد تموضعه جنب كارتـه بدل ما يقفل
+  window.addEventListener("scroll", function () {
+    if (stripEl && stripOwner) { try { positionStrip(stripEl, stripOwner, stripArrow) } catch (e) {} }
+  }, { passive: true });
 })();
