@@ -14,12 +14,12 @@
     { k: "nafi",     ar: "نافع",       ids: ["rewaya-warsh", "rewaya-qalun"] },
     { k: "ibnkathir",ar: "ابن كثير",   ids: ["rewaya-bazzi"] },
     { k: "abuamr",   ar: "أبو عمرو",   ids: ["rewaya-duri-amr", "rewaya-susi"] },
-    { k: "ibnamir",  ar: "ابن عامر",   ids: ["rewaya-ibndhakwan"] },
-    { k: "asim",     ar: "عاصم",       ids: ["rewaya-hafs"] },
-    { k: "hamza",    ar: "حمزة",       ids: ["rewaya-khalaf"] },
+    { k: "ibnamir",  ar: "ابن عامر",   ids: ["rewaya-ibndhakwan", "rewaya-hisham"] },
+    { k: "asim",     ar: "عاصم",       ids: ["rewaya-hafs", "rewaya-shubah"] },
+    { k: "hamza",    ar: "حمزة",       ids: ["rewaya-khalaf", "rewaya-khallad"] },
     { k: "kisai",    ar: "الكسائي",    ids: ["rewaya-duri-kis", "rewaya-abuharith"] },
-    { k: "abujafar", ar: "أبو جعفر",   ids: ["rewaya-ibnjammaz"] },
-    { k: "yaqub",    ar: "يعقوب",      ids: ["rewaya-yaqub"] },
+    { k: "abujafar", ar: "أبو جعفر",   ids: ["rewaya-ibnjammaz", "rewaya-ibnwardan"] },
+    { k: "yaqub",    ar: "يعقوب",      ids: ["rewaya-yaqub", "rewaya-ruh"] },
     { k: "khalaf10", ar: "خلف العاشر", ids: ["rewaya-khalaf10"] }
   ];
 
