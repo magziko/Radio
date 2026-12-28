@@ -84,22 +84,22 @@
     return [].slice.call(document.querySelectorAll('.button[data-category="rewayat"], .button[data-category="reciters"]'));
   }
   function rewayatCards() { return [].slice.call(document.querySelectorAll('.button[data-category="rewayat"]')) }
-  // النطاق الحالي: نافع (ورش+قالون، بترتيب) ثم عاصم (حفص، من غير ترتيب).
-  var SCOPE = {
-    "rewaya-g-nafi": { ids: [WARSH, QALUN], order: true },
-    "rewaya-g-asim": { ids: ["rewaya-hafs"], order: false }
-  };
+  // النطاق = أي شريحة رواية مختارة (نافع/الدوري/خلف/يعقوب... إلخ).
+  // الترتيب (ورش ثم قالون) لنافع بس؛ الباقي دمج من غير ترتيب.
   function activeScope() {
     if (!inRewayat()) return null;
     var chip = document.querySelector("#rewaya-subfilter .quransciences-sub-btn.active");
-    if (chip) return SCOPE[chip.getAttribute("data-sub")] || null;
-    var vis = rewayatCards().filter(visible);
-    if (!vis.length) return null;
-    var only = vis.every(function (c) {
-      var r = c.getAttribute("data-rewaya");
-      return r === WARSH || r === QALUN;
-    });
-    return only ? SCOPE["rewaya-g-nafi"] : null;
+    var vis = cards().filter(visible).map(function (c) { return c.getAttribute("data-rewaya"); })
+      .filter(function (r) { return !!r; });
+    var uniq = vis.filter(function (v, i) { return vis.indexOf(v) === i; });
+    if (chip) {
+      if (!uniq.length) return null;
+      var onlyNafi = uniq.every(function (r) { return r === WARSH || r === QALUN; });
+      return { ids: uniq, order: onlyNafi };
+    }
+    if (!uniq.length) return null;
+    var n = uniq.every(function (r) { return r === WARSH || r === QALUN; });
+    return n ? { ids: [WARSH, QALUN], order: true } : null;
   }
   function scopeCards() {
     var s = activeScope();
@@ -261,6 +261,47 @@
     if (btn) btn.classList.add("rs-on");
   }
 
+  function sourceLabel(u, seen) {
+    var h = host(u);
+    if (/qurango\.net$/.test(h)) {
+      if (!seen.q) { seen.q = true; return "الإذاعة الرسمية"; }
+      return "qurango.net";
+    }
+    if (/quran-uni\.com$/.test(h)) return "quran-uni";
+    if (/zeno\.fm$/.test(h)) return "zeno";
+    if (/mp3islam\.com$/.test(h)) return "mp3islam";
+    if (/xecod\.com$/.test(h)) return "OmniRadio";
+    if (/mp3quran\.net$/.test(h)) return "mp3quran";
+    if (/archive\.org$/.test(h)) return "أرشيف";
+    return h.replace(/^www\./, "");
+  }
+  function cardUrls(c) {
+    var out = [];
+    var u = c.getAttribute("data-url") || "";
+    if (u) out.push(u);
+    var raw = c.getAttribute("data-urls") || "";
+    if (raw) {
+      try {
+        JSON.parse(raw).forEach(function (x) { if (x && out.indexOf(x) < 0) out.push(x); });
+      } catch (e) {}
+    }
+    return out;
+  }
+  function stripSources(group) {
+    var seen = {}, out = [];
+    group.forEach(function (c) {
+      cardUrls(c).forEach(function (u) {
+        out.push({ url: u, label: sourceLabel(u, seen) });
+      });
+    });
+    return out;
+  }
+  function openRsStrip(card) {
+    if (!window.__rsStrip) return false;
+    if (window.__rsStripOpenFor && window.__rsStripOpenFor(card)) return true;
+    window.__rsStrip(card, stripSources(groupFor(card)), { stayOpen: true });
+    return true;
+  }
   function groupFor(card) {
     var k = groupKey(card);
     var g = scopeCards().filter(function (c) {
@@ -272,6 +313,7 @@
   function decorate(card) {
     if (card.querySelector(".rs-btn2") || card.querySelector(".rs-btn")) return;
     if (getComputedStyle(card).position === "static") card.style.position = "relative";
+    if (!card.getAttribute("data-rs-pad")) { card.setAttribute("data-rs-pad", "1"); card.style.paddingInlineEnd = "42px" }
     var b = document.createElement("span");
     b.className = "rs-btn2";
     b.setAttribute("role", "button");
@@ -284,6 +326,7 @@
     [].slice.call(document.querySelectorAll(".rs-panel2")).forEach(function (p) { p.remove() });
     panelState.open = false; panelState.key = ""; panelState.idx = -1;
     [].slice.call(document.querySelectorAll(".rs-btn2")).forEach(function (b) { b.remove() });
+    [].slice.call(document.querySelectorAll("[data-rs-pad]")).forEach(function (c) { c.style.removeProperty("padding-inline-end"); c.removeAttribute("data-rs-pad") });
     [].slice.call(document.querySelectorAll(".rs-hidden2")).forEach(function (c) { c.classList.remove("rs-hidden2") });
     try { restoreOrder() } catch (e) {}
   }
@@ -300,7 +343,10 @@
     keys.forEach(function (k) {
       var g = groups[k];
       if (g.length < 2) {
-        g.forEach(function (c) { c.classList.remove("rs-hidden2") });
+        g.forEach(function (c) {
+          c.classList.remove("rs-hidden2");
+          if (cardUrls(c).length > 1) decorate(c);
+        });
         return;
       }
       // صاحب الكارت = الكارت اللي اسمه فيه الرواية «(ورش)/(قالون)»، وإلا كارت الروايات، وإلا الأول
@@ -346,6 +392,8 @@
     lastAct = now;
     var card = b.parentElement;
     if (!card) return;
+    if (window.__rsStripOpenFor && window.__rsStripOpenFor(card)) { window.__rsStripClose(); return; }
+    if (openRsStrip(card)) return;
     var key = cardKey(card);
     if (panelState.open && panelState.key === key) { closePanel(); return; }
     panelState.open = true;
@@ -392,6 +440,25 @@
     try { placeButtons() } catch (e) {}
     try { ensurePanel() } catch (e) {}
   }
+
+
+  // نفس بانل «قراء» لكن يفتح بالهوفر على الديسكتوب (مؤشر دقيق) — زي ما العميل طلب.
+  var hoverTimer = null;
+  document.addEventListener("pointerover", function (ev) {
+    if (!window.__rsStrip) return;
+    if (!(window.matchMedia && window.matchMedia("(hover:hover) and (pointer:fine)").matches)) return;
+    var t = ev.target && ev.target.closest ? ev.target.closest('button[data-station]') : null;
+    if (!t) return;
+    clearTimeout(hoverTimer);
+    hoverTimer = setTimeout(function () {
+      try {
+        if (!activeScope()) return;
+        if (!t.querySelector(".rs-btn2")) return;
+        if (window.__rsStripOpenFor && window.__rsStripOpenFor(t)) return;
+        openRsStrip(t);
+      } catch (e) {}
+    }, 180);
+  }, true);
 
   setInterval(run, 350);
   document.addEventListener("click", function () { setTimeout(run, 60); setTimeout(run, 500); }, true);
