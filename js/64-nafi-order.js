@@ -72,6 +72,7 @@
   // «قراءات» فعليًا: التبويب الفرعي المختار rewayat وظاهر (مش مجرد كلاس active
   // على تبويب مخفي — ده اللي كان بيخلي السكربت يشتغل في «قراء» ويلخبط ترتيبها).
   function inRewayat() {
+    if (window._lastActiveCategory && window._lastActiveCategory !== "QuranKarim") return false;
     var q = document.querySelector(".qurankarim-sub-btn.active");
     if (!q || q.getAttribute("data-sub") !== "rewayat") return false;
     if (!visible(q)) return false;
