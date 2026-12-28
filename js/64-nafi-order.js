@@ -110,12 +110,13 @@
       return a.i - b.i;
     });
     var sorted = idx.map(function (x) { return x.c; });
-    var ref = anchors[0].nextSibling;
+    // نلزقهم كلهم بالترتيب في آخر الكونتينر — كده مفيش كارت بيفضل في مكانه القديم
+    // (كان بيحصل مع كروت محطات القراء اللي ملهاش رواية في الاسم فتفضل آخر القايمة).
     sorted.forEach(function (c) {
       if (c.parentNode !== box) {
         movedBack.push({ el: c, home: { parentNode: c.parentNode, next: c.nextSibling } });
       }
-      box.insertBefore(c, ref);
+      box.appendChild(c);
     });
   }
 
