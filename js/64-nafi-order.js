@@ -33,9 +33,10 @@
       ".rs-btn2 svg{pointer-events:none}" +
       ".rs-btn2 svg rect{fill:rgba(var(--theme-c1-rgb,30,144,255),.12);stroke:rgba(var(--theme-c2-rgb,21,101,192),.22)}" +
       ".rs-btn2.rs-on{box-shadow:0 0 0 2px var(--theme-c1,#1E90FF)}" +
-      ".rs-panel2{display:flex;flex-wrap:wrap;gap:7px;margin:6px 2px 12px;padding:9px 10px;border-radius:16px;" +
+      ".rs-panel2{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:7px;margin:6px 2px 12px;padding:9px 10px;border-radius:16px;" +
       "background:rgba(var(--theme-c1-rgb,30,144,255),.10);border:1px solid rgba(var(--theme-c1-rgb,30,144,255),.22)}" +
-      ".rs-chip2{border:none;border-radius:999px;padding:6px 12px;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;" +
+      ".rs-panel2::-webkit-scrollbar{display:none}" +
+      ".rs-chip2{flex:0 0 auto;white-space:nowrap;border:none;border-radius:999px;padding:6px 12px;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;" +
       "background:#fff;color:#16324A;border:1px solid rgba(var(--theme-c1-rgb,30,144,255),.25);touch-action:manipulation}" +
       ".rs-chip2.rs-active{background:linear-gradient(135deg,var(--theme-c1,#1E90FF),var(--theme-c2,#1565C0));color:#fff}";
     document.head.appendChild(st);
@@ -44,8 +45,8 @@
   function host(u) { try { return new URL(u).hostname } catch (e) { return "" } }
   function label(u) {
     var h = host(u);
-    if (/^backup\.qurango\.net$/.test(h)) return "الإذاعة الرسمية";
-    if (/qurango\.net$/.test(h)) return "qurango.net";
+    if (/^backup\.qurango\.net$/.test(h)) return "الرسمية";
+    if (/qurango\.net$/.test(h)) return "qurango";
     if (/quran-uni\.com$/.test(h)) return "quran-uni";
     if (/zeno\.fm$/.test(h)) return "zeno";
     if (/archive\.org$/.test(h)) return "أرشيف";
