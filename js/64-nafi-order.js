@@ -56,7 +56,10 @@
 
   function inRewayat() {
     var q = document.querySelector(".qurankarim-sub-btn.active");
-    return !!(q && q.getAttribute("data-sub") === "rewayat");
+    if (q && q.getAttribute("data-sub") === "rewayat") return true;
+    // أو لو شريط فلاتر القراء العشرة ظاهر — ده نفس معنى إننا في «قراءات»
+    var s = document.getElementById("rewaya-subfilter");
+    return !!(s && getComputedStyle(s).display !== "none");
   }
   function cards() {
     return [].slice.call(document.querySelectorAll('.button[data-category="rewayat"], .button[data-category="reciters"][data-rewaya]'));
@@ -162,12 +165,22 @@
     var n = (c.getAttribute("data-station") || "").replace(/\s+/g, " ").trim();
     return n.replace(/\s+\d{1,2}$/, "");
   }
+  function exactName(c) {
+    return (c.getAttribute("data-station") || "").replace(/\s+/g, " ").trim();
+  }
+  function restoreAll() {
+    [].slice.call(document.querySelectorAll(".rs-hidden2")).forEach(function (c) { c.classList.remove("rs-hidden2"); c.style.display = "" });
+    [].slice.call(document.querySelectorAll(".rs-btn2")).forEach(function (b) { b.remove() });
+    [].slice.call(document.querySelectorAll(".rs-panel2")).forEach(function (p) { p.remove() });
+  }
   function merge() {
     var list = cards();
     if (!list.length) return;
     var groups = {}, orderKeys = [];
     list.forEach(function (c) {
-      var k = (c.getAttribute("data-category") || "") + "|" + (c.getAttribute("data-rewaya") || "") + "|" + baseName(c);
+      // نفس الفئة + نفس الاسم بعد شيل الرقم الأخير: بيغطي «… 2» وكمان النسخ المتطابقة
+      // (اللي اسمها بالظبط زي الأصل) لأن الاتنين ليهم نفس الاسم الأساسي.
+      var k = (c.getAttribute("data-category") || "") + "|" + baseName(c);
       if (!groups[k]) { groups[k] = []; orderKeys.push(k) }
       groups[k].push(c);
     });
@@ -193,7 +206,7 @@
   }
 
   function run() {
-    if (!inRewayat()) return;
+    if (!inRewayat()) { restoreAll(); return; }
     style();
     try { order(); } catch (e) {}
     try { merge(); } catch (e) {}
