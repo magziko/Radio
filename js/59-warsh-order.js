@@ -5,10 +5,9 @@
   if(window.__rsWarshOrderInit)return;
   window.__rsWarshOrderInit=true;
 
-  var PAIRS=[
-    ["إذاعة الشيخ ابراهيم الدوسري (ورش)","إذاعة الشيخ إبراهيم الدوسري"],
-    ["إذاعة الشيخ عمر القزابري (ورش)","إذاعة الشيخ عمر القزابري"]
-  ];
+  // الترتيب الكامل بقى في js/64 (ورش كله ثم قالون، وجوه كل رواية ترتيب قايمة «القراء»)،
+  // فمفيش أزواج يدوية هنا.
+  var PAIRS=[];
   var moved=[];
 
   function sel(cat,name){return '.button[data-category="'+cat+'"][data-station="'+String(name).replace(/"/g,'\\"')+'"]'}
