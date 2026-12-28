@@ -287,8 +287,9 @@
           return;
         }
         playStation(st,group,i);
-        // البانل يفضل مفتوح بعد اختيار شريحة عشان الشريحة الشغالة تبان
         try{syncChips(activeIdx(card))}catch(e){}
+        // على اللمس: البانل يقفل بعد اختيار المحطة؛ على الديسكتوب يفضل لحد ما المؤشر يبعد
+        if(isTouchUi()){ setTimeout(function(){ try{closeStrip()}catch(e){} }, 450); }
       });
       strip.appendChild(chip);
     });
