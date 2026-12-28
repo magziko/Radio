@@ -18,9 +18,21 @@
   function dark(){return document.body.classList.contains("dark-mode")}
   function hostName(u){try{return new URL(u).hostname}catch(e){return ""}}
   function lastSeg(u){try{var p=new URL(u).pathname.replace(/\/+$/,"").split("/");return decodeURIComponent(p[p.length-1]||"")}catch(e){return ""}}
+  function uiLang(){
+    try{ if(typeof isArabic!=="undefined") return isArabic?"ar":"en" }catch(e){}
+    try{ var l=localStorage.getItem("siteLang"); if(l==="en"||l==="ar") return l }catch(e){}
+    return (document.documentElement.lang==="en")?"en":"ar";
+  }
+  function t(key,n){
+    var en=uiLang()==="en";
+    if(key==="btn")return en?"Sheikh stations":"محطات الشيخ";
+    if(key==="station")return en?("Station "+n):("المحطة "+n);
+    if(key==="official")return en?"Official station":"الإذاعة الرسمية";
+    return "";
+  }
   function sourceLabel(u){
     var h=hostName(u);
-    if(/^backup\.qurango\.net$/.test(h))return "الإذاعة الرسمية";
+    if(/^backup\.qurango\.net$/.test(h))return t("official");
     if(/qurango\.net$/.test(h))return "qurango.net";
     if(/quran-uni\.com$/.test(h))return "quran-uni";
     if(/zeno\.fm$/.test(h))return "zeno";
@@ -96,7 +108,7 @@
     var qSeen=false;
     raw.forEach(function(s){
       if(/qurango\.net$/.test(hostName(s.url))){
-        if(!qSeen){qSeen=true;s.label="الإذاعة الرسمية"}
+        if(!qSeen){qSeen=true;s.label=t("official")}
         else s.label="qurango.net";
       }
     });
@@ -245,7 +257,7 @@
     list.forEach(function(st,i){
       var chip=document.createElement("button");
       chip.type="button";chip.className="rs-chip"+(i===cur?" rs-active":"");chip.setAttribute("role","menuitem");
-      var n=document.createElement("b");n.textContent="المحطة "+arNum(i+1);
+      var n=document.createElement("b");n.textContent=t("station",uiLang()==="en"?String(i+1):arNum(i+1));
       var s=document.createElement("i");s.textContent=st.label;
       chip.appendChild(n);chip.appendChild(s);
       chip.addEventListener("click",function(ev){
@@ -294,7 +306,7 @@
     if(!card.getAttribute("data-rs-pad")){card.setAttribute("data-rs-pad","1");card.style.paddingInlineEnd="42px"}
     var b=document.createElement("span");
     b.className="rs-btn";b.setAttribute("role","button");b.tabIndex=0;
-    b.setAttribute("aria-label","محطات الشيخ");b.setAttribute("title","محطات الشيخ");
+    b.setAttribute("aria-label",t("btn"));b.setAttribute("title",t("btn"));
     b.innerHTML=BTN_SVG;
     b.addEventListener("click",function(ev){
       ev.preventDefault();ev.stopPropagation();
