@@ -191,15 +191,32 @@
     try { if (typeof window.toggleRadio === "function") { card.setAttribute("data-url", url); window.toggleRadio(card) } } catch (e) {}
   }
 
-  var openPanel = null;
-  function togglePanel(card, group, btn) {
-    var old = document.querySelector(".rs-panel2");
-    var on = btn.classList.contains("rs-on");
-    if (old) old.remove();
-    openPanel = null;
+  // حالة البانل مستقلة عن الـDOM: عشان يتعاد بناؤه بعد أي إعادة رسم للقايمة.
+  var panelState = { open: false, key: "", idx: -1 };
+  function cardKey(card) {
+    return (card.getAttribute("data-station") || "") + "|" + (card.getAttribute("data-category") || "");
+  }
+  function findCard(key) {
+    return cards().filter(function (c) {
+      return cardKey(c) === key && c.parentNode && visible(c) && !c.classList.contains("rs-hidden2");
+    })[0] || null;
+  }
+  function paintPanel() {
+    var panel = document.querySelector(".rs-panel2");
+    if (!panel) return;
+    [].slice.call(panel.querySelectorAll(".rs-chip2")).forEach(function (x, i) {
+      if (i === panelState.idx) x.classList.add("rs-active");
+      else x.classList.remove("rs-active");
+    });
+  }
+  function closePanel() {
+    [].slice.call(document.querySelectorAll(".rs-panel2")).forEach(function (p) { p.remove() });
     [].slice.call(document.querySelectorAll(".rs-btn2.rs-on")).forEach(function (b) { b.classList.remove("rs-on") });
-    if (on) return;
-    btn.classList.add("rs-on");
+    panelState.open = false;
+    panelState.key = "";
+    panelState.idx = -1;
+  }
+  function buildPanel(card, group) {
     var panel = document.createElement("div");
     panel.className = "rs-panel2";
     stationsOf(group).forEach(function (st, idx) {
@@ -214,22 +231,34 @@
       l2.textContent = st.label;
       chip.appendChild(l1);
       chip.appendChild(l2);
+      if (idx === panelState.idx) chip.classList.add("rs-active");
       chip.__play = function () {
-        [].slice.call(panel.querySelectorAll(".rs-chip2")).forEach(function (x) { x.classList.remove("rs-active") });
-        chip.classList.add("rs-active");
+        panelState.idx = idx;
+        paintPanel();
         play(st.url, card);
       };
       panel.appendChild(chip);
     });
     panel.__owner = card;
-    openPanel = panel;
-    if (card.parentNode) card.parentNode.insertBefore(panel, card.nextSibling);
+    return panel;
   }
-  function keepPanel() {
-    if (!openPanel || !openPanel.__owner) return;
-    var card = openPanel.__owner;
-    if (!card.parentNode) return;
-    if (openPanel.previousSibling !== card) card.parentNode.insertBefore(openPanel, card.nextSibling);
+  // يتأكد إن البانل موجود وملزوق بصاحب كارتّه، ويعيد بناءه لو القايمة اتعيد رسمها
+  function ensurePanel() {
+    if (!panelState.open) return;
+    var card = findCard(panelState.key);
+    if (!card) { closePanel(); return; }
+    var btn = card.querySelector(".rs-btn2");
+    var cur = document.querySelector(".rs-panel2");
+    if (cur && cur.__owner === card && cur.parentNode) {
+      if (cur.previousSibling !== card) card.parentNode.insertBefore(cur, card.nextSibling);
+      paintPanel();
+      if (btn) btn.classList.add("rs-on");
+      return;
+    }
+    if (cur) cur.remove();
+    var panel = buildPanel(card, groupFor(card));
+    if (card.parentNode) card.parentNode.insertBefore(panel, card.nextSibling);
+    if (btn) btn.classList.add("rs-on");
   }
 
   function groupFor(card) {
@@ -253,7 +282,7 @@
 
   function restoreAll() {
     [].slice.call(document.querySelectorAll(".rs-panel2")).forEach(function (p) { p.remove() });
-    openPanel = null;
+    panelState.open = false; panelState.key = ""; panelState.idx = -1;
     [].slice.call(document.querySelectorAll(".rs-btn2")).forEach(function (b) { b.remove() });
     [].slice.call(document.querySelectorAll(".rs-hidden2")).forEach(function (c) { c.classList.remove("rs-hidden2") });
     try { restoreOrder() } catch (e) {}
@@ -317,7 +346,12 @@
     lastAct = now;
     var card = b.parentElement;
     if (!card) return;
-    togglePanel(card, groupFor(card), b);
+    var key = cardKey(card);
+    if (panelState.open && panelState.key === key) { closePanel(); return; }
+    panelState.open = true;
+    panelState.key = key;
+    panelState.idx = -1;
+    ensurePanel();
   }
   function actChip(chip) {
     var now = Date.now();
@@ -356,7 +390,7 @@
     try { mergeNafi() } catch (e) {}
     try { dedupeButtons() } catch (e) {}
     try { placeButtons() } catch (e) {}
-    try { keepPanel() } catch (e) {}
+    try { ensurePanel() } catch (e) {}
   }
 
   setInterval(run, 350);
