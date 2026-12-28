@@ -78,11 +78,27 @@
     return m;
   }
 
+  var movedBack = [];
+  function restoreMoved() {
+    for (var i = movedBack.length - 1; i >= 0; i--) {
+      var m = movedBack[i];
+      try {
+        if (m.home && m.home.parentNode) {
+          var before = (m.home.next && m.home.next.parentNode === m.home.parentNode) ? m.home.next : null;
+          m.home.parentNode.insertBefore(m.el, before);
+        }
+      } catch (e) {}
+    }
+    movedBack = [];
+  }
   function order() {
-    var list = rewayatCards();
-    if (!list.length) return;
-    var box = list[0].parentNode;
+    var anchors = rewayatCards();
+    if (!anchors.length) return;
+    var box = anchors[0].parentNode;
     if (!box) return;
+    // كل الكروت في النطاق (قراءات + محطات القراء اللي لها رواية) — الكارت اللي اسمه
+    // من غير رواية بيدخل مع روايته الأساسية (ورش/قالون) زي أي كارت تاني.
+    var list = cards().filter(function (c) { return !c.classList.contains("rs-hidden2") });
     var ord = reciterOrder();
     var idx = list.map(function (c, i) { return { c: c, i: i }; });
     idx.sort(function (a, b) {
@@ -94,9 +110,13 @@
       return a.i - b.i;
     });
     var sorted = idx.map(function (x) { return x.c; });
-    if (sorted.every(function (c, i) { return c === list[i] })) return;
-    var ref = list[0].nextSibling;
-    sorted.forEach(function (c) { box.insertBefore(c, ref) });
+    var ref = anchors[0].nextSibling;
+    sorted.forEach(function (c) {
+      if (c.parentNode !== box) {
+        movedBack.push({ el: c, home: { parentNode: c.parentNode, next: c.nextSibling } });
+      }
+      box.insertBefore(c, ref);
+    });
   }
 
   function stationsOf(group) {
@@ -145,7 +165,8 @@
   }
 
   function decorate(card, group) {
-    if (card.querySelector(".rs-btn2")) return;
+    if (card.querySelector(".rs-btn2") || card.querySelector(".rs-btn")) return;
+    [].slice.call(card.querySelectorAll(".rs-btn2")).forEach(function (x) { x.remove() });
     if (getComputedStyle(card).position === "static") card.style.position = "relative";
     var b = document.createElement("span");
     b.className = "rs-btn2";
@@ -169,6 +190,7 @@
     return (c.getAttribute("data-station") || "").replace(/\s+/g, " ").trim();
   }
   function restoreAll() {
+    try { restoreMoved(); } catch (e) {}
     [].slice.call(document.querySelectorAll(".rs-hidden2")).forEach(function (c) { c.classList.remove("rs-hidden2") });
     [].slice.call(document.querySelectorAll(".rs-btn2")).forEach(function (b) { b.remove() });
     [].slice.call(document.querySelectorAll(".rs-panel2")).forEach(function (p) { p.remove() });
