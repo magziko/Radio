@@ -181,13 +181,13 @@
     if(stripOwner){var b=stripOwner.querySelector(".rs-btn");if(b)b.classList.remove("rs-on");stripOwner=null}
     clearTimeout(hideTimer);
   }
-  function buildStrip(card){
+  function buildStrip(card,opt){
     injectStyle();
     var group=groupOf(card);
-    if(!group)return;
+    if(!group){ if(opt&&opt.list&&opt.list.length) group={cards:[card]}; else return; }
     closeStrip();
-    var list=stationsOf(group);
-    if(list.length<2)return;
+    var list=(opt&&opt.list&&opt.list.length)?opt.list:stationsOf(group);
+    if(list.length<((opt&&opt.list)?1:2))return;
     var cur=activeIdx(card);
     if(cur>=list.length||cur<0)cur=0;
     var strip=document.createElement("div");
@@ -204,7 +204,7 @@
       chip.addEventListener("click",function(ev){
         ev.preventDefault();ev.stopPropagation();
         playStation(st,group,i);
-        closeStrip();
+        if(!(opt&&opt.stayOpen))closeStrip();
       });
       strip.appendChild(chip);
     });
@@ -355,4 +355,11 @@
   try{hookAudio()}catch(e){}
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(apply,300)});
   else setTimeout(apply,300);
+
+  // واجهة للاستخدام من بره: نفس البانل بالحرف، الفرق البيانات بس.
+  window.__rsStrip = function (card, list, opts) {
+    buildStrip(card, { list: list, stayOpen: !!(opts && opts.stayOpen) });
+  };
+  window.__rsStripClose = closeStrip;
+  window.__rsStripOpenFor = function (card) { return !!(stripEl && stripOwner === card); };
 })();
