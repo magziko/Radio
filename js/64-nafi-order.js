@@ -33,12 +33,14 @@
       ".rs-btn2 svg{pointer-events:none}" +
       ".rs-btn2 svg rect{fill:rgba(var(--theme-c1-rgb,30,144,255),.12);stroke:rgba(var(--theme-c2-rgb,21,101,192),.22)}" +
       ".rs-btn2.rs-on{box-shadow:0 0 0 2px var(--theme-c1,#1E90FF)}" +
-      ".rs-panel2{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:7px;margin:6px 2px 12px;padding:9px 10px;border-radius:16px;" +
-      "background:rgba(var(--theme-c1-rgb,30,144,255),.10);border:1px solid rgba(var(--theme-c1-rgb,30,144,255),.22)}" +
+      ".rs-panel2{position:relative;display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:8px;margin:9px 2px 12px;padding:10px;border-radius:16px;background:rgba(255,255,255,.93);border:1px solid rgba(0,0,0,.07);box-shadow:0 6px 18px rgba(0,0,0,.10);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}" +
+      ".rs-panel2::before{content:'';position:absolute;top:-6px;left:30px;width:12px;height:12px;background:rgba(255,255,255,.93);border-left:1px solid rgba(0,0,0,.07);border-top:1px solid rgba(0,0,0,.07);transform:rotate(45deg)}" +
       ".rs-panel2::-webkit-scrollbar{display:none}" +
-      ".rs-chip2{flex:0 0 auto;white-space:nowrap;border:none;border-radius:999px;padding:6px 12px;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;" +
-      "background:#fff;color:#16324A;border:1px solid rgba(var(--theme-c1-rgb,30,144,255),.25);touch-action:manipulation}" +
-      ".rs-chip2.rs-active{background:linear-gradient(135deg,var(--theme-c1,#1E90FF),var(--theme-c2,#1565C0));color:#fff}";
+      ".rs-chip2{flex:0 0 auto;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:104px;padding:7px 14px;border-radius:14px;font-family:inherit;cursor:pointer;touch-action:manipulation;background:#fff;color:#16324A;border:1px solid rgba(0,0,0,.08);box-shadow:0 1px 2px rgba(0,0,0,.05)}" +
+      ".rs-chip2 .rs-l1{font-size:12.5px;font-weight:800;line-height:1.25}" +
+      ".rs-chip2 .rs-l2{font-size:11px;font-weight:600;line-height:1.2;opacity:.7}" +
+      ".rs-chip2.rs-active{background:linear-gradient(135deg,#C9A227,#8A6D1B);color:#fff;border-color:transparent;box-shadow:0 2px 6px rgba(138,109,27,.35)}" +
+      ".rs-chip2.rs-active .rs-l2{opacity:.92}";
     document.head.appendChild(st);
   }
 
@@ -200,11 +202,18 @@
     btn.classList.add("rs-on");
     var panel = document.createElement("div");
     panel.className = "rs-panel2";
-    stationsOf(group).forEach(function (st) {
+    stationsOf(group).forEach(function (st, idx) {
       var chip = document.createElement("button");
       chip.type = "button";
       chip.className = "rs-chip2";
-      chip.textContent = st.label;
+      var l1 = document.createElement("span");
+      l1.className = "rs-l1";
+      l1.textContent = "المحطة " + arNum(idx + 1);
+      var l2 = document.createElement("span");
+      l2.className = "rs-l2";
+      l2.textContent = st.label;
+      chip.appendChild(l1);
+      chip.appendChild(l2);
       chip.__play = function () {
         [].slice.call(panel.querySelectorAll(".rs-chip2")).forEach(function (x) { x.classList.remove("rs-active") });
         chip.classList.add("rs-active");
