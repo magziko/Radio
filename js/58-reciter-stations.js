@@ -42,12 +42,27 @@
     return s.trim();
   }
   var scopeSub=null;
+  function hasMultiUrl(b){
+    try{
+      var u=JSON.parse(b.getAttribute("data-urls")||"[]");
+      if(!u||!u.length)return false;
+      var uniq=[];u.forEach(function(x){if(x&&uniq.indexOf(x)<0)uniq.push(x)});
+      return uniq.length>1;
+    }catch(e){return false}
+  }
   function reciterCards(){
-    return [].slice.call(document.querySelectorAll('.button[data-category="reciters"]')).filter(function(b){
+    var list=[].slice.call(document.querySelectorAll('.button[data-category="reciters"]')).filter(function(b){
       if((b.getAttribute("data-reciter-type")||"")!=="radio")return false;
       if(scopeSub&&b.getAttribute("data-rewaya")!==scopeSub)return false;
       return true;
     });
+    // أي كارت في أي فئة عنده أكتر من مصدر: ياخد زر المحطات والبانل برضه
+    [].slice.call(document.querySelectorAll('.button[data-urls]')).forEach(function(b){
+      if(b.getAttribute("data-category")==="reciters")return;
+      if(!hasMultiUrl(b))return;
+      if(list.indexOf(b)<0)list.push(b);
+    });
+    return list;
   }
   function groups(){
     var map={},order=[];
@@ -334,7 +349,8 @@
       return urlsOf(g.cards[0]).length>1;
     }
     groups().forEach(function(g){
-      if(!merge||!multiCard(g)){
+      var soloMulti=(g.cards.length===1 && urlsOf(g.cards[0]).length>1);
+      if((!merge&&!soloMulti)||!multiCard(g)){
         g.cards.forEach(function(c){c.classList.remove("rs-hidden");undecorate(c)});
         return;
       }
