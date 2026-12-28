@@ -234,6 +234,6 @@
     try { merge(); } catch (e) {}
   }
 
-  setInterval(run, 700);
+  setInterval(run, 350);
   document.addEventListener("click", function () { setTimeout(run, 60); setTimeout(run, 500); }, true);
 })();
