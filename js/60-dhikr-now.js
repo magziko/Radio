@@ -108,12 +108,13 @@
     target: 0
   };
 
-  // اللف = الـ14 ذكر + الصلاة الإبراهيمية = 15
+  // اللف = الـ14 ذكر + الصلاة الإبراهيمية الكاملة + المختصرة = 16
   function rotation() {
     var items = generalCards().map(function (c) {
       return { name: c.getAttribute("data-station") || "", target: targetOf(c), card: c };
     });
     items.push({ name: IBRAHIMIYYA.name, target: IBRAHIMIYYA.target, virtue: IBRAHIMIYYA.virtue, card: null });
+    items.push({ name: IBRAHIMIYYA.short, target: 0, virtue: IBRAHIMIYYA.virtue, card: null });
     return items;
   }
 
