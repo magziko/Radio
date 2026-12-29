@@ -485,4 +485,34 @@
   window.addEventListener("scroll", function () {
     if (stripEl && stripOwner) { try { positionStrip(stripEl, stripOwner, stripArrow) } catch (e) {} }
   }, { passive: true });
+
+  // لغة الواجهة: تلميح زرار المحطات وعناوين البانل يتبعوا التغيير من غير إعادة تحميل
+  function relabelLive(){
+    try{
+      var lbl=t("btn");
+      [].slice.call(document.querySelectorAll(".rs-btn")).forEach(function(bb){
+        if(bb.getAttribute("title")!==lbl)bb.setAttribute("title",lbl);
+        if(bb.getAttribute("aria-label")!==lbl)bb.setAttribute("aria-label",lbl);
+      });
+    }catch(e){}
+    try{
+      if(stripEl && stripOwner){ var owner=stripOwner; closeStrip(); buildStrip(owner); }
+    }catch(e){}
+  }
+  window.__rsRelabel = relabelLive;
+  (function hookLangLive(){
+    try{
+      if(window.__rsLangHooked) return;
+      window.__rsLangHooked = true;
+      var origToggle = window.toggleLanguage;
+      if(typeof origToggle === "function"){
+        window.toggleLanguage = function(){ var r = origToggle.apply(this, arguments); try{ relabelLive() }catch(e){} return r; };
+      }
+      var origApply = window.__siteLangApply;
+      if(typeof origApply === "function"){
+        window.__siteLangApply = function(){ var r = origApply.apply(this, arguments); try{ relabelLive() }catch(e){} return r; };
+      }
+    }catch(e){}
+  })();
+
 })();
