@@ -11,17 +11,26 @@
   window.__rewayaStripInit = true;
 
   var GROUPS = [
-    { k: "nafi",     ar: "نافع",       rw: "ورش - قالون", ids: ["rewaya-warsh", "rewaya-qalun"] },
-    { k: "ibnkathir",ar: "ابن كثير",   rw: "البزي - قنبل", ids: ["rewaya-bazzi"] },
-    { k: "abuamr",   ar: "أبو عمرو",   rw: "الدوري - السوسي", ids: ["rewaya-duri-amr", "rewaya-susi"] },
-    { k: "ibnamir",  ar: "ابن عامر",   rw: "ابن ذكوان - هشام", ids: ["rewaya-ibndhakwan", "rewaya-hisham"] },
-    { k: "asim",     ar: "عاصم",       rw: "حفص - شعبة", ids: ["rewaya-hafs", "rewaya-shubah"] },
-    { k: "hamza",    ar: "حمزة",       rw: "خلف - خلاد", ids: ["rewaya-khalaf", "rewaya-khallad"] },
-    { k: "kisai",    ar: "الكسائي",    rw: "أبو الحارث - الدوري", ids: ["rewaya-duri-kis", "rewaya-abuharith"] },
-    { k: "abujafar", ar: "أبو جعفر",   rw: "ابن وردان - ابن جماز", ids: ["rewaya-ibnjammaz", "rewaya-ibnwardan"] },
-    { k: "yaqub",    ar: "يعقوب",      rw: "رويس - روح", ids: ["rewaya-yaqub", "rewaya-ruh"] },
-    { k: "khalaf10", ar: "خلف العاشر", rw: "إسحاق - إدريس", ids: ["rewaya-khalaf10"] }
+    { k: "nafi",     ar: "نافع",       rw: "ورش - قالون", en: "Nafi",          rwEn: "Warsh · Qalun", ids: ["rewaya-warsh", "rewaya-qalun"] },
+    { k: "ibnkathir",ar: "ابن كثير",   rw: "البزي - قنبل", en: "Ibn Kathir",   rwEn: "Al-Bazzi · Qunbul", ids: ["rewaya-bazzi"] },
+    { k: "abuamr",   ar: "أبو عمرو",   rw: "الدوري - السوسي", en: "Abu Amr",    rwEn: "Al-Duri · Al-Susi", ids: ["rewaya-duri-amr", "rewaya-susi"] },
+    { k: "ibnamir",  ar: "ابن عامر",   rw: "ابن ذكوان - هشام", en: "Ibn Amir",  rwEn: "Ibn Dhakwan · Hisham", ids: ["rewaya-ibndhakwan", "rewaya-hisham"] },
+    { k: "asim",     ar: "عاصم",       rw: "حفص - شعبة", en: "Asim",          rwEn: "Hafs · Shubah", ids: ["rewaya-hafs", "rewaya-shubah"] },
+    { k: "hamza",    ar: "حمزة",       rw: "خلف - خلاد", en: "Hamza",         rwEn: "Khalaf · Khallad", ids: ["rewaya-khalaf", "rewaya-khallad"] },
+    { k: "kisai",    ar: "الكسائي",    rw: "أبو الحارث - الدوري", en: "Al-Kisai", rwEn: "Abu al-Harith · Al-Duri", ids: ["rewaya-duri-kis", "rewaya-abuharith"] },
+    { k: "abujafar", ar: "أبو جعفر",   rw: "ابن وردان - ابن جماز", en: "Abu Jafar", rwEn: "Ibn Wardan · Ibn Jammaz", ids: ["rewaya-ibnjammaz", "rewaya-ibnwardan"] },
+    { k: "yaqub",    ar: "يعقوب",      rw: "رويس - روح", en: "Yaqub",         rwEn: "Ruways · Rawh", ids: ["rewaya-yaqub", "rewaya-ruh"] },
+    { k: "khalaf10", ar: "خلف العاشر", rw: "إسحاق - إدريس", en: "Khalaf al-Ashir", rwEn: "Ishaq · Idris", ids: ["rewaya-khalaf10"] }
   ];
+
+  /* اللغة: نفس قاعدة الموقع — العربي عربي، وأي لغة تانية إنجليزي (مفيش عربي في الوضع الإنجليزي) */
+  function langIsArabic() {
+    try { if (typeof isArabic !== "undefined" && isArabic !== null) return !!isArabic; } catch (e) {}
+    var l = (document.documentElement.getAttribute("lang") || "").toLowerCase();
+    if (l) return l.indexOf("ar") === 0;
+    try { var s = localStorage.getItem("siteLang"); if (s) return s === "ar"; } catch (e) {}
+    return true;
+  }
 
   var outer = null;
   var recitersLoaded = false;
@@ -80,6 +89,11 @@
       var n = countFor(g);
       b.style.display = n ? "" : "none";
       b.setAttribute("data-count", String(n));
+      var ar = langIsArabic();
+      var lbl = b.querySelector(".filter-label-text");
+      if (lbl && lbl.textContent !== (ar ? g.ar : g.en)) lbl.textContent = ar ? g.ar : g.en;
+      var rw = b.querySelector(".rw-line");
+      if (rw && rw.textContent !== (ar ? g.rw : g.rwEn)) rw.textContent = ar ? g.rw : g.rwEn;
     });
   }
 
@@ -115,18 +129,18 @@
     b.className = "quransciences-sub-btn";
     b.setAttribute("data-sub", "rewaya-g-" + g.k);
     b.setAttribute("data-ar", g.ar);
-    b.setAttribute("data-en", g.ar);
+    b.setAttribute("data-en", g.en);
     b.setAttribute("data-count", String(countFor(g)));
     var sp = document.createElement("span");
     sp.className = "filter-label-text";
     sp.setAttribute("data-filter-default-label", g.ar);
-    sp.textContent = g.ar;
+    sp.textContent = langIsArabic() ? g.ar : g.en;
     b.appendChild(sp);
     var sp2 = document.createElement("span");
     sp2.className = "rw-line";
     sp2.setAttribute("data-ar", g.rw);
-    sp2.setAttribute("data-en", g.rw);
-    sp2.textContent = g.rw;
+    sp2.setAttribute("data-en", g.rwEn);
+    sp2.textContent = langIsArabic() ? g.rw : g.rwEn;
     b.appendChild(sp2);
     b.addEventListener("click", function (ev) {
       if (ev) { ev.preventDefault(); ev.stopPropagation(); }
