@@ -74,9 +74,6 @@
       if(!hasMultiUrl(b))return;
       if(list.indexOf(b)<0)list.push(b);
     });
-    [].slice.call(document.querySelectorAll('.button[data-category="rewayat-mushaf"][data-arch]')).forEach(function(b){
-      if(list.indexOf(b)<0)list.push(b);
-    });
     return list;
   }
   function groups(){
@@ -208,7 +205,7 @@
     var st=document.createElement("style");st.id="rsStyle";
     st.textContent=
       ".rs-hidden{display:none !important}"+
-      ".rs-btn{position:absolute;left:8px;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;justify-content:center;"+
+      ".rs-btn{position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;justify-content:center;"+
       "width:26px;height:26px;z-index:3;cursor:pointer;border-radius:13px;line-height:0}"+
       ".rs-btn{color:var(--theme-c2,#1565C0)}"+
       ".rs-btn svg rect{fill:rgba(var(--theme-c1-rgb,30,144,255),.12);stroke:rgba(var(--theme-c2-rgb,21,101,192),.22)}"+
@@ -327,6 +324,7 @@
   function scheduleHide(){clearTimeout(hideTimer);hideTimer=setTimeout(closeStrip,140)}
   function decorate(card){
     if(card.querySelector(".rs-btn"))return;
+    if(card.querySelector(".multi-icon.surah-pick-on")||card.hasAttribute("data-pick-limit"))return;
     injectStyle();
     card.style.position="relative";
     if(!card.getAttribute("data-rs-pad")){card.setAttribute("data-rs-pad","1");card.style.paddingInlineEnd="42px"}
