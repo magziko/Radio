@@ -155,22 +155,12 @@
       var k = sheikhKey(c);
       if (k && !(k in ord)) ord[k] = i;
     });
-    var ordRew = {};
-    [].slice.call(document.querySelectorAll('.button[data-category="rewayat"]')).forEach(function (c, i) {
-      var k = sheikhKey(c);
-      if (k && !(k in ordRew)) ordRew[k] = i;
-    });
-    function anchorOf(c) {
-      var k = sheikhKey(c);
-      if (k in ord) return ord[k];
-      if (k in ordRew) return ordRew[k];
-      return 9999;
-    }
     var idx = list.map(function (c, i) { return { c: c, i: i } });
     idx.sort(function (a, b) {
       var ra = rank(a.c), rb = rank(b.c);
       if (ra !== rb) return ra - rb;
-      var ia = anchorOf(a.c), ib = anchorOf(b.c);
+      var ka = sheikhKey(a.c), kb = sheikhKey(b.c);
+      var ia = (ka in ord) ? ord[ka] : 9999, ib = (kb in ord) ? ord[kb] : 9999;
       if (ia !== ib) return ia - ib;
       return a.i - b.i;
     });
