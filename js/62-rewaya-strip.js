@@ -11,16 +11,16 @@
   window.__rewayaStripInit = true;
 
   var GROUPS = [
-    { k: "nafi",     ar: "نافع",       ids: ["rewaya-warsh", "rewaya-qalun"] },
-    { k: "ibnkathir",ar: "ابن كثير",   ids: ["rewaya-bazzi"] },
-    { k: "abuamr",   ar: "أبو عمرو",   ids: ["rewaya-duri-amr", "rewaya-susi"] },
-    { k: "ibnamir",  ar: "ابن عامر",   ids: ["rewaya-ibndhakwan", "rewaya-hisham"] },
-    { k: "asim",     ar: "عاصم",       ids: ["rewaya-hafs", "rewaya-shubah"] },
-    { k: "hamza",    ar: "حمزة",       ids: ["rewaya-khalaf", "rewaya-khallad"] },
-    { k: "kisai",    ar: "الكسائي",    ids: ["rewaya-duri-kis", "rewaya-abuharith"] },
-    { k: "abujafar", ar: "أبو جعفر",   ids: ["rewaya-ibnjammaz", "rewaya-ibnwardan"] },
-    { k: "yaqub",    ar: "يعقوب",      ids: ["rewaya-yaqub", "rewaya-ruh"] },
-    { k: "khalaf10", ar: "خلف العاشر", ids: ["rewaya-khalaf10"] }
+    { k: "nafi",     ar: "نافع",       rw: "ورش - قالون", ids: ["rewaya-warsh", "rewaya-qalun"] },
+    { k: "ibnkathir",ar: "ابن كثير",   rw: "البزي - قنبل", ids: ["rewaya-bazzi"] },
+    { k: "abuamr",   ar: "أبو عمرو",   rw: "الدوري - السوسي", ids: ["rewaya-duri-amr", "rewaya-susi"] },
+    { k: "ibnamir",  ar: "ابن عامر",   rw: "ابن ذكوان - هشام", ids: ["rewaya-ibndhakwan", "rewaya-hisham"] },
+    { k: "asim",     ar: "عاصم",       rw: "حفص - شعبة", ids: ["rewaya-hafs", "rewaya-shubah"] },
+    { k: "hamza",    ar: "حمزة",       rw: "خلف - خلاد", ids: ["rewaya-khalaf", "rewaya-khallad"] },
+    { k: "kisai",    ar: "الكسائي",    rw: "أبو الحارث - الدوري", ids: ["rewaya-duri-kis", "rewaya-abuharith"] },
+    { k: "abujafar", ar: "أبو جعفر",   rw: "ابن وردان - ابن جماز", ids: ["rewaya-ibnjammaz", "rewaya-ibnwardan"] },
+    { k: "yaqub",    ar: "يعقوب",      rw: "رويس - روح", ids: ["rewaya-yaqub", "rewaya-ruh"] },
+    { k: "khalaf10", ar: "خلف العاشر", rw: "إسحاق - إدريس", ids: ["rewaya-khalaf10"] }
   ];
 
   var outer = null;
@@ -122,6 +122,12 @@
     sp.setAttribute("data-filter-default-label", g.ar);
     sp.textContent = g.ar;
     b.appendChild(sp);
+    var sp2 = document.createElement("span");
+    sp2.className = "rw-line";
+    sp2.setAttribute("data-ar", g.rw);
+    sp2.setAttribute("data-en", g.rw);
+    sp2.textContent = g.rw;
+    b.appendChild(sp2);
     b.addEventListener("click", function (ev) {
       if (ev) { ev.preventDefault(); ev.stopPropagation(); }
       applyGroup(g, b);
