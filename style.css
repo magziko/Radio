@@ -159,3 +159,7 @@ body.lite-mode.dark-mode #adhan-toggle-wrap{background:rgba(26,37,53,.94) !impor
 .button.has-lang{position:relative;padding-left:26px}
 .station-lang-col{position:absolute;left:3px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none;z-index:1}.station-lang-col .station-flag{position:static;left:auto;top:auto;transform:none;width:20px;height:14px;border-radius:2px;overflow:hidden;display:block;box-shadow:0 0 0 .5px rgba(0,0,0,.22)}.station-lang{position:static;left:auto;top:auto;transform:none;min-width:20px;height:14px;padding:0 3px;box-sizing:border-box;border-radius:2px;display:inline-flex;align-items:center;justify-content:center;font:800 10px/1 Cairo,Arial,sans-serif;letter-spacing:.02em;color:#16324a;background:rgba(255,255,255,.78);box-shadow:0 0 0 .5px rgba(0,0,0,.22);pointer-events:none;white-space:nowrap}@media (max-width:360px){.station-lang-col{left:2px;gap:1.5px}.station-lang-col .station-flag{width:18px;height:12.5px}.station-lang{min-width:18px;height:12.5px;font-size:9px;padding:0 2.5px}}
 body.dark-mode .station-lang{color:#eaf0ff;background:rgba(26,37,53,.75);box-shadow:0 0 0 .5px rgba(255,255,255,.25)}
+
+/* سطر الروايات تحت اسم الإمام في شرائح «قراءات» — سطر صغير تحت الاسم، الشريحة تفضل أفقية */
+#rewaya-subfilter .quransciences-sub-btn{white-space:nowrap;line-height:1.2}
+#rewaya-subfilter .quransciences-sub-btn .rw-line{display:block;font-size:10px;line-height:1.15;font-weight:600;opacity:.72;margin-top:1px;white-space:nowrap}
