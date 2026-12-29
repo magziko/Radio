@@ -89,6 +89,8 @@ var __SRCH_LIVE_CATS=["Radio","Quran","Translation","mix","sira","Adhkar","reway
     if(_clearBtn) _clearBtn.style.display = input.value ? "block" : "none";
     var query = __srchNormSt(input.value);
     if(__srchIsPlayNumberPhrase(input.value)) return;
+    if(!query && window.__srchSnapArr){ if(__srchRestore()){ __srchScheduleIdx(); return; } }
+    if(query && !window.__srchSnapArr){ window.__srchSnapArr = __srchSnapshot(); }
     var _grpRun = __srchGrpWillRun(query);
     var _srchWasVisible = null;
     if(query && !__srchGrp.on && !(__srchGrp.tabSet && __srchGrp.tabKey === ((typeof window._lastActiveCategory !== "undefined" && window._lastActiveCategory) || "all"))){
@@ -128,6 +130,30 @@ var __SRCH_LIVE_CATS=["Radio","Quran","Translation","mix","sira","Adhkar","reway
     __srchScheduleIdx();
     __srchNumberApply(query, _shownOk);
   }
+  function __srchSnapshot(){
+    var arr = [];
+    for(var i = 0; i < buttons.length; i++){
+      var b = buttons[i], w = b.parentElement;
+      var isWrap = !!(w && w.classList && w.classList.contains("pl-check-wrap"));
+      arr.push([b, b.style.display, isWrap ? w.style.display : null, b.style.order, isWrap ? w.style.order : null]);
+    }
+    return arr;
+  }
+  function __srchRestore(){
+    var arr = window.__srchSnapArr;
+    if(!arr || !arr.length) return false;
+    window.__srchSnapArr = null;
+    for(var i = 0; i < arr.length; i++){
+      var r = arr[i], b = r[0], w = b.parentElement;
+      b.style.display = r[1];
+      b.style.order = r[3];
+      if(r[2] !== null && w){ w.style.display = r[2]; w.style.order = r[4]; }
+    }
+    try{ __srchGroupReset(); }catch(e){}
+    try{ __srchNumberClear(); }catch(e){}
+    window.__srchPostVis = null;
+    return true;
+  }
   var __srchChunkToken = 0;
   function __srchRunChunked(input){
     var token = ++__srchChunkToken;
@@ -144,6 +170,8 @@ var __SRCH_LIVE_CATS=["Radio","Quran","Translation","mix","sira","Adhkar","reway
     }
     var query = __srchNormSt(input.value);
     if(__srchIsPlayNumberPhrase(input.value)) return;
+    if(!query && window.__srchSnapArr){ if(__srchRestore()){ __srchScheduleIdx(); return; } }
+    if(query && !window.__srchSnapArr){ window.__srchSnapArr = __srchSnapshot(); }
     var _srchWasVisible = null;
     if(query && !__srchGrp.on && !(__srchGrp.tabSet && __srchGrp.tabKey === ((typeof window._lastActiveCategory !== "undefined" && window._lastActiveCategory) || "all"))){
       var _visSet = __srchVisSet();
@@ -257,6 +285,7 @@ var __SRCH_LIVE_CATS=["Radio","Quran","Translation","mix","sira","Adhkar","reway
     if(!t || !t.closest) return;
     if(t.closest(".filter-button, .reciters-sub-btn, .qurankarim-sub-btn, .quransciences-sub-btn, .adhkar-sub-btn, .sira-sub-btn, .more-sub-btn, .livetv-sub-btn, .banna-sub-btn, .hussary-sub-btn, .basit-sub-btn, .minshawi-sub-btn, .mix-sub-btn, .radio-sub-btn, .scholars-sub-btn, #viewFavoritesButton, [data-rewaya-group], .srch-other-tabs-heading")){
       __srchInvalidateVis();
+      window.__srchSnapArr = null;
     }
   }, true);
   (function(){
