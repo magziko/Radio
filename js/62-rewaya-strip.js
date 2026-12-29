@@ -44,7 +44,7 @@
 
   function cards() {
     return [].slice.call(document.querySelectorAll(
-      'button[data-category="rewayat"], button[data-category="reciters"][data-rewaya], button[data-category="rewayat-mushaf"]'));
+      'button[data-category="rewayat"], button[data-category="reciters"][data-rewaya]'));
   }
 
   function countFor(g) {
@@ -91,7 +91,7 @@
       if (b.hasAttribute("data-more-secret") || b.hasAttribute("data-hidden-sub") || b.classList.contains("rs-hidden")) return;
       var cat = b.getAttribute("data-category") || "";
       var rew = b.getAttribute("data-rewaya") || "";
-      var show = (cat === "rewayat" || cat === "reciters" || cat === "rewayat-mushaf") && g.ids.indexOf(rew) !== -1;
+      var show = (cat === "rewayat" || cat === "reciters") && g.ids.indexOf(rew) !== -1;
       b.style.display = show ? "block" : "none";
       var w = b.parentElement;
       if (w && w.classList.contains("pl-check-wrap")) w.style.display = show ? "inline-block" : "none";
