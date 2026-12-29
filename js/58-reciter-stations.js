@@ -324,7 +324,7 @@
   function scheduleHide(){clearTimeout(hideTimer);hideTimer=setTimeout(closeStrip,140)}
   function decorate(card){
     if(card.querySelector(".rs-btn"))return;
-    if(card.querySelector(".multi-icon.surah-pick-on")||card.hasAttribute("data-pick-limit"))return;
+    if(card.querySelector(".multi-icon.surah-pick-on")||card.hasAttribute("data-pick-limit")||card.hasAttribute("data-arch"))return;
     injectStyle();
     card.style.position="relative";
     if(!card.getAttribute("data-rs-pad")){card.setAttribute("data-rs-pad","1");card.style.paddingInlineEnd="42px"}
