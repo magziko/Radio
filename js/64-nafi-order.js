@@ -81,7 +81,7 @@
   }
 
   function cards() {
-    return [].slice.call(document.querySelectorAll('.button[data-category="rewayat"], .button[data-category="reciters"]'));
+    return [].slice.call(document.querySelectorAll('.button[data-category="rewayat"], .button[data-category="reciters"], .button[data-category="rewayat-mushaf"]'));
   }
   function rewayatCards() { return [].slice.call(document.querySelectorAll('.button[data-category="rewayat"]')) }
   // النطاق = أي شريحة رواية مختارة (نافع/الدوري/خلف/يعقوب... إلخ).
