@@ -74,6 +74,9 @@
       if(!hasMultiUrl(b))return;
       if(list.indexOf(b)<0)list.push(b);
     });
+    [].slice.call(document.querySelectorAll('.button[data-category="rewayat-mushaf"][data-arch]')).forEach(function(b){
+      if(list.indexOf(b)<0)list.push(b);
+    });
     return list;
   }
   function groups(){
