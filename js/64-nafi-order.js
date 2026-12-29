@@ -438,7 +438,8 @@
     if (key !== lastScopeKey) { restoreAll(); lastScopeKey = key; }
     if (!sc) return;
     style();
-    if (sc.order) { try { orderNafi() } catch (e) {} }
+    // ترتيب «قراءات» بقى من ترتيب المصفوفة في stations.js — الترتيب الآلي اتوقف
+    // if (sc.order) { try { orderNafi() } catch (e) {} }
     try { mergeNafi() } catch (e) {}
     try { dedupeButtons() } catch (e) {}
     try { placeButtons() } catch (e) {}
