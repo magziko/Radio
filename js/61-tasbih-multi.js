@@ -67,6 +67,53 @@
     if (typeof v === 'string' && sel.querySelector('option[value="' + v.replace(/"/g, '') + '"]')) sel.value = v;
   }
 
+  /* ---------- أكتر من صوت منبه + التناوب ---------- */
+  function soundsList() {
+    var p = readPrefs() || {};
+    var a = p.sounds;
+    return Array.isArray(a) ? a.map(String) : [];
+  }
+  function orderedSounds() {
+    var sel = soundSel(); if (!sel) return soundsList();
+    var set = {}, out = [];
+    soundsList().forEach(function (v) { set[v] = 1; });
+    Array.prototype.forEach.call(sel.querySelectorAll('option'), function (o) { if (set[o.value]) out.push(o.value); });
+    return out;
+  }
+  function toggleSound(v) {
+    v = String(v);
+    var list = soundsList(), i = list.indexOf(v);
+    if (i === -1) list.push(v); else list.splice(i, 1);
+    writePrefs({ sounds: list });
+    var sel = soundSel();
+    if (sel) {
+      if (list.length) {
+        if (list.indexOf(sel.value) === -1) { sel.value = list[0]; sel.dispatchEvent(new Event('change')); }
+      }
+    }
+    refreshSoundMarks();
+  }
+  function refreshSoundMarks() {
+    var pan = document.getElementById('sp-alarm-sound-panel'); if (!pan) return;
+    var list = soundsList();
+    Array.prototype.forEach.call(pan.querySelectorAll('.sp-as-item'), function (it) {
+      var on = list.indexOf(it.getAttribute('data-value')) !== -1;
+      it.classList.toggle('sp-as-multi', on);
+      var box = it.querySelector('.sp-as-chk');
+      if (box) box.textContent = on ? '✓' : '';
+    });
+  }
+  window._spNextAlarmSound = function () {
+    var list = orderedSounds();
+    if (list.length < 2) return;                    // صوت واحد = زي دلوقتي بالحرف
+    var p = readPrefs() || {};
+    var idx = parseInt(p.soundIdx, 10); if (!(idx >= 0)) idx = -1;
+    var next = list[(idx + 1) % list.length];
+    writePrefs({ soundIdx: list.indexOf(next), sound: next });
+    var sel = soundSel();
+    if (sel) { sel.value = next; sel.dispatchEvent(new Event('change')); }
+  };
+
   /* ---------- قايمة صوت المنبه: منسدلة بعرض الكومبو نفسه ---------- */
   function buildSoundDd() {
     var sel = soundSel();
@@ -97,6 +144,16 @@
       it.className = 'sp-as-item' + (o.selected ? ' sp-as-on' : '');
       it.setAttribute('data-value', o.value);
       it.textContent = o.textContent;
+      var chk = document.createElement('span');
+      chk.className = 'sp-as-chk';
+      chk.setAttribute('role', 'button');
+      chk.setAttribute('tabindex', '0');
+      chk.setAttribute('data-value', o.value);
+      chk.addEventListener('click', function (ev) {
+        ev.preventDefault(); ev.stopPropagation();
+        toggleSound(o.value);
+      });
+      it.appendChild(chk);
       it.addEventListener('click', function (ev) {
         ev.preventDefault(); ev.stopPropagation();
         sel.value = o.value;
@@ -137,7 +194,7 @@
     }
 
     function open() {
-      rebuild(); place();
+      rebuild(); place(); refreshSoundMarks();
       panel.style.display = 'block';
       btn.setAttribute('aria-expanded', 'true');
       var on = panel.querySelector('.sp-as-on');
