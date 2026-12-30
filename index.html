@@ -69,13 +69,14 @@
 </script>
 
 <link rel="preload" href="favicon.png" as="image">
-  <link rel="preload" href="stations.js?v=120" as="script">
+  <link rel="preload" href="stations.js?v=121" as="script">
   <script src="hls-support.js"></script>
   <script src="js/54-archive-proxy.js?v=1"></script>
 <script src="js/55-backup.js?v=1"></script>
 <script src="js/56-friday-compact.js?v=3"></script>
+  <script src="js/61-tasbih-multi.js?v=1"></script>
   <link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="style.css?v=115">
+<link rel="stylesheet" href="style.css?v=116">
 
   <!-- PWA -->
   <link rel="manifest" href="manifest.json">
@@ -288,7 +289,7 @@
 
 <script src="js/09-settings-4.js?v=7"></script>
 <script src="archive-loader.js?v=3"></script>
-<script src="stations.js?v=120"></script>
+<script src="stations.js?v=121"></script>
 <script src="js/12-verses-quran.js?v=2"></script>
 <body>
 
@@ -3056,14 +3057,7 @@
             <option value="ts19" data-ar="أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ" data-en="I seek Allah&#x27;s forgiveness and repent to Him" data-target="100" data-src="الفضل: كَانَ النَّبِيُّ ﷺ يَسْتَغْفِرُ اللَّهَ وَيَتُوبُ إِلَيْهِ أَكْثَرَ مِنْ سَبْعِينَ مَرَّةً فِي الْيَوْمِ (البخاري) · البخاري" data-grade="صحيح (أصله في الصحيحين)" data-grade-en="Sahih (its basis is in the Two Sahihs)">أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ</option>
             <option value="ts20" data-ar="سُبْحَانَ اللَّهِ (×100) — الْحَمْدُ لِلَّهِ (×100) — اللَّهُ أَكْبَرُ (×100) — لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ (×100)" data-en="SubhanAllah (×100) — Alhamdulillah (×100) — Allahu Akbar (×100) — There is no god but Allah alone, with no partner. To Him belongs the dominion and to Him belongs all praise, and He is over all things capable (×100)" data-target="100" data-src="الترمذي">سُبْحَانَ اللَّهِ (×100) — الْحَمْدُ لِل...</option>
             </optgroup>
-                    <optgroup label="─── 🔔 أصوات الصلاة على النبي ───">
-                <option value="sp1" data-ar="صلِّ على النبي" data-en="Send blessings upon the Prophet ﷺ" data-target="100">صلِّ على النبي</option>
-                <option value="sp2" data-ar="يا عم صلِّ على النبي" data-en="Come on, send blessings upon the Prophet ﷺ" data-target="100">يا عم صلِّ على النبي</option>
-                <option value="sp3" data-ar="صلِّي على الرسول بقى… زيد النبي صلا" data-en="Send blessings on the Messenger" data-target="100">صلِّي على الرسول بقى… زيد النبي صلا</option>
-                <option value="sp4" data-ar="يا عم صلِّ على سيدنا النبي" data-en="Come on, send blessings upon our Prophet ﷺ" data-target="100">يا عم صلِّ على سيدنا النبي</option>
-                <option value="sp5" data-ar="طيب صلِّ على النبي" data-en="Good — send blessings upon the Prophet ﷺ" data-target="100">طيب صلِّ على النبي</option>
-            </optgroup>
-        </select>
+                </select>
     </div>
     <!-- Custom dropdown — full width row like search bar -->
     <div class="sp-athkar-search-row">
@@ -3221,6 +3215,21 @@
                 data-ar="🔔 تفعيل المنبه" data-en="🔔 Enable Alarm"
                 onclick="spToggleAlarm()">🔔 تفعيل المنبه</button>
     </div>
+
+    <!-- صوت المنبه -->
+    <div class="sp-alarm-row">
+        <label class="sp-alarm-label" id="sp-alarm-sound-label" data-ar="🔔 صوت المنبه:" data-en="🔔 Alarm sound:">🔔 صوت المنبه:</label>
+        <select id="sp-alarm-sound-sel">
+            <option value="" data-ar="صوت الذكر المختار" data-en="The chosen dhikr's sound" selected>صوت الذكر المختار</option>
+            <optgroup label="─── أصوات الصلاة على النبي ───">
+            <option value="sp1" data-ar="صلِّ على النبي" data-en="Blessings upon the Prophet ﷺ">صلِّ على النبي</option>
+            <option value="sp2" data-ar="يا عم صلِّ على النبي" data-en="Come on, bless the Prophet ﷺ">يا عم صلِّ على النبي</option>
+            <option value="sp3" data-ar="صلِّي على الرسول بقى… زيد النبي صلا" data-en="Bless the Messenger — more blessings">صلِّي على الرسول بقى… زيد النبي صلا</option>
+            <option value="sp4" data-ar="يا عم صلِّ على سيدنا النبي" data-en="Come on, bless our Prophet ﷺ">يا عم صلِّ على سيدنا النبي</option>
+            <option value="sp5" data-ar="طيب صلِّ على النبي" data-en="Good — bless the Prophet ﷺ">طيب صلِّ على النبي</option>
+                    </optgroup>
+        </select>
+    </div>
     <p id="sp-alarm-status"></p>
     <div id="sp-alarm-today-bar"></div>
 
@@ -3245,7 +3254,7 @@
 <canvas id="spCanvas" width="400" height="280" style="display:none;"></canvas>
 <video id="spVideo" style="display:none;" muted playsinline></video>
 
-<script src="js/37-tasbih-adhkar.js?v=83"></script>
+<script src="js/37-tasbih-adhkar.js?v=84"></script>
 <script src="js/49-tasbih-tools-sheet.js"></script>
 
 <div id="prayerWidgetWrapper" style="display: none; justify-content: center; align-items: center;">
