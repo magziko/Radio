@@ -744,7 +744,7 @@
   },
   "reciters:الشيخ طه الفشني (MP3)": {
    "id": "reciters/sheikh-taha-al-fashni-mp3",
-   "count": 65
+   "count": 120
   },
   "reciters:الشيخ محمد حامد جازية (MP3)": {
    "id": "reciters/sheikh-mohamed-hamed-gazya-mp3",
@@ -2380,7 +2380,7 @@
   },
   "reciters:الشيخ محمود رمضان (MP3)": {
    "id": "reciters/sheikh-mahmoud-ramadan-mp3",
-   "count": 120
+   "count": 160
   },
   "reciters:الشيخ كامل يوسف البهتيمي (MP3)": {
    "id": "reciters/sheikh-kamel-yousef-al-buthimi-mp3",
@@ -2388,7 +2388,7 @@
   },
   "reciters:الشيخ محمد عمران (MP3)": {
    "id": "reciters/sheikh-mohamed-omran-mp3",
-   "count": 141
+   "count": 156
   }
  }
 }
