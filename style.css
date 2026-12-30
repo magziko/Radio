@@ -233,3 +233,9 @@ body.dark-mode .sp-alarm-sound-panel .sp-as-item:hover,body.dark-mode .sp-alarm-
 .sp-alarm-sound-panel .sp-as-item.sp-as-multi .sp-as-chk{opacity:1;background:rgba(47,125,92,.18)}
 body.dark-mode .sp-alarm-sound-panel .sp-as-chk{border-color:rgba(143,227,198,.55);color:#8FE3C6}
 body.dark-mode .sp-alarm-sound-panel .sp-as-item.sp-as-multi .sp-as-chk{background:rgba(143,227,198,.2)}
+
+/* ---- اختيار أكتر من ذكر: ✓ جنب كل ذكر في قايمة الأذكار ---- */
+#sp-custom-dd-items .spm-chk{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin-inline-end:6px;border-radius:6px;border:1.5px solid rgba(23,58,46,.4);font-size:13px;font-weight:700;color:#2f7d5c;opacity:.65;cursor:pointer;vertical-align:middle}
+#sp-custom-dd-items .spm-chk.spm-on{opacity:1;background:rgba(47,125,92,.18);border-color:#2f7d5c}
+body.dark-mode #sp-custom-dd-items .spm-chk{border-color:rgba(143,227,198,.55);color:#8FE3C6}
+body.dark-mode #sp-custom-dd-items .spm-chk.spm-on{background:rgba(143,227,198,.2)}
