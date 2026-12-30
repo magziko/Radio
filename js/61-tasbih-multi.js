@@ -67,6 +67,97 @@
     if (typeof v === 'string' && sel.querySelector('option[value="' + v.replace(/"/g, '') + '"]')) sel.value = v;
   }
 
+  /* ---------- قايمة صوت المنبه: منسدلة بعرض الكومبو نفسه ---------- */
+  function buildSoundDd() {
+    var sel = soundSel();
+    if (!sel || document.getElementById('sp-alarm-sound-btn')) return;
+    sel.style.display = 'none';
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'sp-alarm-sound-btn';
+    btn.className = 'sp-alarm-sound-btn';
+    btn.setAttribute('aria-haspopup', 'listbox');
+    btn.setAttribute('aria-expanded', 'false');
+    var panel = document.createElement('div');
+    panel.id = 'sp-alarm-sound-panel';
+    panel.className = 'sp-alarm-sound-panel';
+    panel.setAttribute('role', 'listbox');
+    panel.style.display = 'none';
+    sel.parentNode.insertBefore(btn, sel);
+    document.body.appendChild(panel);
+
+    function label() {
+      var o = sel.options[sel.selectedIndex];
+      return o ? o.textContent : '';
+    }
+    function syncBtn() { btn.textContent = label() + ' ▾'; }
+    function addItem(o) {
+      var it = document.createElement('button');
+      it.type = 'button';
+      it.className = 'sp-as-item' + (o.selected ? ' sp-as-on' : '');
+      it.setAttribute('data-value', o.value);
+      it.textContent = o.textContent;
+      it.addEventListener('click', function (ev) {
+        ev.preventDefault(); ev.stopPropagation();
+        sel.value = o.value;
+        sel.dispatchEvent(new Event('change'));
+        syncBtn(); close();
+      });
+      panel.appendChild(it);
+    }
+    function rebuild() {
+      panel.innerHTML = '';
+      Array.prototype.forEach.call(sel.children, function (child) {
+        if (child.tagName === 'OPTGROUP') {
+          var h = document.createElement('div');
+          h.className = 'sp-as-group';
+          h.textContent = child.label;
+          panel.appendChild(h);
+          Array.prototype.forEach.call(child.children, function (o) { if (o.tagName === 'OPTION') addItem(o); });
+        } else if (child.tagName === 'OPTION') {
+          addItem(child);
+        }
+      });
+    }
+    function place() {
+      var r = btn.getBoundingClientRect();
+      var vh = window.innerHeight || 800, vw = window.innerWidth || 400;
+      var w = Math.max(160, Math.min(r.width, vw - 16));
+      panel.style.width = Math.round(w) + 'px';
+      var below = vh - r.bottom - 10;
+      var above = r.top - 10;
+      var openBelow = below >= 200 || below >= above;
+      var space = openBelow ? below : above;
+      var maxH = Math.min(Math.round(vh * 0.6), Math.max(120, space));
+      panel.style.maxHeight = Math.round(maxH) + 'px';
+      var top = openBelow ? (r.bottom + 4) : Math.max(8, r.top - Math.min(maxH, above) - 4);
+      var left = Math.min(Math.max(8, r.left), Math.max(8, vw - w - 8));
+      panel.style.left = Math.round(left) + 'px';
+      panel.style.top = Math.round(top) + 'px';
+    }
+
+    function open() {
+      rebuild(); place();
+      panel.style.display = 'block';
+      btn.setAttribute('aria-expanded', 'true');
+      var on = panel.querySelector('.sp-as-on');
+      if (on && on.scrollIntoView) { try { on.scrollIntoView({ block: 'nearest' }); } catch (e) {} }
+    }
+    function close() { panel.style.display = 'none'; btn.setAttribute('aria-expanded', 'false'); }
+    function toggle() { if (panel.style.display === 'none') open(); else close(); }
+    btn.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); toggle(); });
+    document.addEventListener('click', function (e) {
+      if (panel.style.display === 'none') return;
+      if (panel.contains(e.target) || btn.contains(e.target)) return;
+      close();
+    }, true);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    window.addEventListener('resize', function () { if (panel.style.display !== 'none') place(); });
+    sel.addEventListener('change', syncBtn);
+    syncBtn();
+    window.spAlarmSoundDd = { open: open, close: close, place: place };
+  }
+
   /* ---------- التناوب بين النجوم ---------- */
   function readFavs() {
     try { var a = JSON.parse(localStorage.getItem(FAV_KEY) || '[]'); return Array.isArray(a) ? a.map(String) : []; } catch (e) { return []; }
@@ -113,31 +204,60 @@
     var bar = document.getElementById('sp-dd-tabs');
     if (!bar || bar._spmDrag) return;
     bar._spmDrag = true;
-    try { bar.style.touchAction = 'pan-x'; } catch (e) {}
-    var down = false, startX = 0, startScroll = 0, moved = 0;
-    bar.addEventListener('pointerdown', function (e) {
-      if (e.pointerType === 'mouse' && e.button !== 0) return;
-      down = true; moved = 0; startX = e.clientX; startScroll = bar.scrollLeft;
-    }, true);
-    bar.addEventListener('pointermove', function (e) {
-      if (!down) return;
+    try {
+      bar.style.touchAction = 'pan-y';        // نسحب أفقيًا بإيدينا، ونسيب السكرول الرأسي للصفحة
+      bar.style.webkitUserSelect = 'none';
+      bar.style.userSelect = 'none';
+      bar.style.cursor = 'grab';
+    } catch (e) {}
+
+    var dragging = false, startX = 0, startScroll = 0, moved = 0, pid = null, rtl = false;
+
+    function maxScroll() { return Math.max(0, bar.scrollWidth - bar.clientWidth); }
+    function setScroll(v) {
+      var m = maxScroll();
+      var lo = rtl ? -m : 0, hi = rtl ? 0 : m;
+      if (v < lo) v = lo;
+      if (v > hi) v = hi;
+      bar.scrollLeft = v;
+    }
+    function onMove(e) {
+      if (!dragging) return;
       var dx = e.clientX - startX;
-      if (Math.abs(dx) > 4) {
-        moved = 1;
-        var rtl = false;
-        try { rtl = getComputedStyle(bar).direction === 'rtl'; } catch (e) {}
-        bar.scrollLeft = startScroll + (rtl ? dx : -dx);
+      if (Math.abs(dx) > 3) moved = 1;
+      if (moved) {
+        setScroll(startScroll + (rtl ? dx : -dx));
         if (e.cancelable) e.preventDefault();
       }
-    }, { passive: false });
-    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) {
-      bar.addEventListener(ev, function () { down = false; }, true);
-    });
+    }
+    function onUp() {
+      if (!dragging) return;
+      dragging = false;
+      bar.style.cursor = 'grab';
+      window.removeEventListener('pointermove', onMove, true);
+      window.removeEventListener('pointerup', onUp, true);
+      window.removeEventListener('pointercancel', onUp, true);
+      pid = null;
+    }
+    bar.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      dragging = true; moved = 0; startX = e.clientX; startScroll = bar.scrollLeft; pid = e.pointerId;
+      try { rtl = getComputedStyle(bar).direction === 'rtl'; } catch (x) { rtl = false; }
+      bar.style.cursor = 'grabbing';
+      window.addEventListener('pointermove', onMove, { passive: false, capture: true });
+      window.addEventListener('pointerup', onUp, true);
+      window.addEventListener('pointercancel', onUp, true);
+    }, true);
+    bar.addEventListener('dragstart', function (e) { e.preventDefault(); });
     bar.addEventListener('click', function (e) {
       if (moved) { e.stopPropagation(); e.preventDefault(); moved = 0; }
     }, true);
     bar.addEventListener('wheel', function (e) {
-      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { bar.scrollLeft -= e.deltaY; e.preventDefault(); }
+      var d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      if (!d) return;
+      try { rtl = getComputedStyle(bar).direction === 'rtl'; } catch (x) { rtl = false; }
+      setScroll(bar.scrollLeft + (rtl ? -d : d));
+      e.preventDefault();
     }, { passive: false });
   }
 
@@ -146,6 +266,7 @@
     applySoundLang();
     restoreSound();
     enableTabsDrag();
+    buildSoundDd();
     var sel = soundSel();
     if (sel && !sel._spmBound) {
       sel._spmBound = true;
@@ -160,7 +281,7 @@
       document.addEventListener(ev, function () { buildDhikrSoundGroup(); applySoundLang(); });
       window.addEventListener(ev, function () { buildDhikrSoundGroup(); applySoundLang(); });
     });
-    var n = 0, iv = setInterval(function () { buildDhikrSoundGroup(); applySoundLang(); enableTabsDrag(); if (++n > 8) clearInterval(iv); }, 800);
+    var n = 0, iv = setInterval(function () { buildDhikrSoundGroup(); applySoundLang(); enableTabsDrag(); buildSoundDd(); if (++n > 8) clearInterval(iv); }, 800);
   }
 
   window.spTasbihMulti = { rotate: rotate, favs: orderedFavs, tabsDrag: enableTabsDrag };

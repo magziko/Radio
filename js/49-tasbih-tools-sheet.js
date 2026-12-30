@@ -120,13 +120,22 @@
     if (!sr.width || !hr.width || !a.width) return;
     var size = gear.offsetWidth || 32, gap = 9;
     var rtl = getComputedStyle(sec).direction === 'rtl';
-    var left = rtl ? (a.right - sr.left + gap) : (a.left - sr.left - gap - size);
-    var top = hr.top - sr.top + (hr.height - size) / 2;
-    var sig = Math.round(left) + '|' + Math.round(top);
+    /* الزر position:absolute — لازم ناقيس بالنسبة للعنصر اللي هو فعلاً offsetParent بتاعه،
+       وإلا الرقم بيتفسّر من حد تاني والزر يطلع بره الكارت. */
+    var op = gear.offsetParent || sec;
+    var opr = op.getBoundingClientRect();
+    if (!opr.width) { op = sec; opr = sr; }
+    var left = rtl ? (a.right - opr.left + gap) : (a.left - opr.left - gap - size);
+    var top = hr.top - opr.top + (hr.height - size) / 2;
+    var maxLeft = Math.max(4, opr.width - size - 4);
+    if (!(left >= 4)) left = 4;
+    if (left > maxLeft) left = maxLeft;
+    if (!(top >= 0)) top = 0;
+    var sig = Math.round(left) + '|' + Math.round(top) + '|' + (op.id || op.className || '');
     if (sig === _gearLast) return;
     _gearLast = sig;
-    sec.style.setProperty('--sp-gear-left', Math.round(left) + 'px');
-    sec.style.setProperty('--sp-gear-top', Math.round(top) + 'px');
+    op.style.setProperty('--sp-gear-left', Math.round(left) + 'px');
+    op.style.setProperty('--sp-gear-top', Math.round(top) + 'px');
   }
   window.spPlaceGear = spPlaceGear;
   spPlaceGear();
