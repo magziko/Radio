@@ -1,13 +1,14 @@
 /* كارت «ذكر الآن» في شاشة «أحسنت» بعد إتمام الأذكار.
-   ذكر واحد من «أذكار عامة»، بيلف على القايمة كلها بالترتيب قبل أي تكرار (الموضع محفوظ في
-   التخزين المحلي)، ومعاه عدّاد بهدف الذكر وزرّين: «التفاصيل» يفتح الذكر في تبويب الأذكار،
-   و«ذكر آخر» يبدّل للي بعده. سطر الفضل بيتكتب بس للأذكار اللي ليها فضل ثابت في الصحيحين. */
+   ذكر واحد عشوائي من «أذكار عامة»: القايمة بتتخلط مرة واحدة وبتلف كلها قبل أي تكرار (الترتيب
+   المخلوط محفوظ في التخزين المحلي)، ولما تخلص بتتخلط من جديد — وما بيكررش نفس الذكر ورا
+   بعضه. ومعاه عدّاد بهدف الذكر وزرّين: «التفاصيل» يفتح الذكر في تبويب الأذكار، و«ذكر آخر»
+   يبدّل لواحد عشوائي تاني. سطر الفضل بيتكتب بس للأذكار اللي ليها فضل ثابت في الصحيحين. */
 (function () {
   "use strict";
   if (window.__dhikrNowInit) return;
   window.__dhikrNowInit = true;
 
-  var KEY = "dhikrNowIdx";
+  var KEY = "dhikrNowBag";
   var FALLBACK_KEY = "dhikrNowSeen";
   // الأذكار الـ14 الفعلية في «أذكار عامة» (غير كروت الصلاة على النبي والإذاعات).
   var GENERAL14 = [
@@ -136,15 +137,59 @@
     return parseInt(m[1].replace(/[٠-٩]/g, function (d) { return String("٠١٢٣٤٥٦٧٨٩".indexOf(d)); }), 10) || 0;
   }
 
-  function readIdx(len) {
-    var i = 0;
-    try { i = parseInt(localStorage.getItem(KEY) || "0", 10) || 0; } catch (e) { i = 0; }
-    if (i < 0 || i >= len) i = 0;
-    return i;
+  // ترتيب مخلوط محفوظ: q = الذكور اللي لسه ما ظهرتش في اللفة الحالية، last = آخر واحد ظهر.
+  function readBag() {
+    var o = null;
+    try { o = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { o = null; }
+    return {
+      q: o && o.q && typeof o.q.length === "number" ? o.q : [],
+      last: o && typeof o.last === "number" ? o.last : -1
+    };
   }
 
-  function saveIdx(i) {
-    try { localStorage.setItem(KEY, String(i)); } catch (e) {}
+  function saveBag(bag) {
+    try { localStorage.setItem(KEY, JSON.stringify(bag)); } catch (e) {}
+  }
+
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function allIdx(len) {
+    var a = [];
+    for (var i = 0; i < len; i++) a.push(i);
+    return a;
+  }
+
+  // اختيار عشوائي: بنمشي على ترتيب مخلوط لحد ما يخلص، بعدها بنخلط من جديد.
+  // ولو أول واحد في اللفة الجديدة هو نفسه آخر واحد ظهر، بنقدّمه وناخد اللي بعده.
+  function pickRandom(len) {
+    if (len < 1) return 0;
+    var bag = readBag();
+    var last = bag.last;
+    var q = [];
+    for (var i = 0; i < bag.q.length; i++) {
+      var v = bag.q[i];
+      if (typeof v === "number" && v >= 0 && v < len && q.indexOf(v) < 0) q.push(v);
+    }
+    if (!q.length) q = shuffle(allIdx(len));
+    if (len > 1 && q[0] === last && q.length > 1) {
+      var t = q[0]; q[0] = q[1]; q[1] = t;
+    }
+    var idx = q.shift();
+    if (len > 1 && idx === last) {
+      q = shuffle(allIdx(len));
+      for (var j = 0; j < q.length; j++) {
+        if (q[j] === last) { var u = q[j]; q[j] = q[q.length - 1]; q[q.length - 1] = u; break; }
+      }
+      idx = q.shift();
+    }
+    saveBag({ q: q, last: idx });
+    return idx;
   }
 
   function cardHtml(item, idx, len) {
@@ -214,8 +259,7 @@
       ev.stopPropagation();
       var list = rotation();
       if (!list.length) return;
-      var next = (readIdx(list.length) + 1) % list.length;
-      saveIdx(next);
+      var next = pickRandom(list.length);
       var old = document.getElementById("dhikr-now-card");
       if (old && old.parentNode) old.parentNode.replaceChild(cardHtml(list[next], next, list.length), old);
     };
@@ -253,7 +297,7 @@
     if (!list.length) return;
     var box = modal.firstElementChild;
     if (!box) return;
-    var idx = readIdx(list.length);
+    var idx = pickRandom(list.length);
     var card = cardHtml(list[idx], idx, list.length);
     var btns = [].slice.call(box.querySelectorAll("button"));
     var last = btns[btns.length - 1];
