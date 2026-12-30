@@ -45,8 +45,7 @@
       opt.textContent = t(opt.getAttribute('data-ar'), opt.getAttribute('data-en'));
       g.appendChild(opt);
     });
-    var first = sel.querySelector('optgroup');
-    if (first && first.parentNode === sel) sel.insertBefore(g, first); else sel.appendChild(g);
+    sel.appendChild(g);   // أصوات أذكار المسبحة بعد أصوات الصلاة على النبي
   }
 
   function applySoundLang() {
