@@ -744,7 +744,7 @@
   },
   "reciters:الشيخ طه الفشني (MP3)": {
    "id": "reciters/sheikh-taha-al-fashni-mp3",
-   "count": 15
+   "count": 65
   },
   "reciters:الشيخ محمد حامد جازية (MP3)": {
    "id": "reciters/sheikh-mohamed-hamed-gazya-mp3",
@@ -2000,7 +2000,7 @@
   },
   "mix:المبتهل الشيخ محمد عمران": {
    "id": "mix/almubathil-sheikh-mohamed-omran",
-   "count": 15
+   "count": 14
   },
   "mix:المنشد رامى الرفاعى": {
    "id": "mix/munshid-rami-al-rifaai",
@@ -2361,6 +2361,34 @@
   "adhkar:الحمد لله (×33)": {
    "id": "adhkar/alhamdulillah-100",
    "count": 2
+  },
+  "reciters:الشيخ علي محمود (MP3)": {
+   "id": "reciters/sheikh-ali-mahmoud-mp3",
+   "count": 37
+  },
+  "reciters:الشيخ عبد الفتاح الشعشاعي (MP3)": {
+   "id": "reciters/sheikh-abdel-fattah-al-sheshai-mp3",
+   "count": 152
+  },
+  "reciters:الشيخ محمد الصيفي (MP3)": {
+   "id": "reciters/sheikh-mohamed-al-saifi-mp3",
+   "count": 87
+  },
+  "reciters:الشيخ عبد العظيم زاهر (MP3)": {
+   "id": "reciters/sheikh-abdel-azeem-zaher-mp3",
+   "count": 197
+  },
+  "reciters:الشيخ محمود رمضان (MP3)": {
+   "id": "reciters/sheikh-mahmoud-ramadan-mp3",
+   "count": 120
+  },
+  "reciters:الشيخ كامل يوسف البهتيمي (MP3)": {
+   "id": "reciters/sheikh-kamel-yousef-al-buthimi-mp3",
+   "count": 471
+  },
+  "reciters:الشيخ محمد عمران (MP3)": {
+   "id": "reciters/sheikh-mohamed-omran-mp3",
+   "count": 141
   }
  }
 }
