@@ -11,7 +11,7 @@ var scholarsStations=null;var recitersStations=null;var radioStations=[
 {category:"Radio",station:"إذاعة القرآن الكريم المنصورة",pdfUrl:"https://app.quranflash.com/book/Medina3?ar#/reader/chapter/2",hasFlag:false,ar:"إذاعة القرآن الكريم المنصورة",en:"Mansoura Quran Radio",url:"https://stream.zeno.fm/awkn71iarz0vv",urls:["https://stream.zeno.fm/awkn71iarz0vv"]},
 {category:"Radio",station:"إذاعة القرآن الكريم نابلس ❤️ فــلــســطــيــن",ar:"إذاعة القرآن الكريم - نابلس (96.9) ❤️",en:"Holy Quran Radio - Nablus (96.9) ❤️",url:"http://quran-radio.org:8002/stream",fallbacks:["http://islamicbulletin.site:8108/stream"]},
 {category:"Radio",station:"إذاعة الغد قرآن كريم رام الله ❤️ فــلــســطــيــن",ar:"إذاعة القرآن الكريم - رام الله (88.4) ❤️",en:"Holy Quran Radio - Ramallah (88.4) ❤️",url:"https://sawtelghad.org:8888/;"},
-{category:"Radio",station:"اذاعة القران الكريم مكة",ar:"اذاعة القران الكريم مكة",en:"Makkah Quran Radio",url:"https://stream.radiojar.com/0tpy1h0kxtzuv",fallbacks:["https://stream.radiojar.com/4wqre23fytzuv"]},
+{category:"Radio",station:"اذاعة القران الكريم مكة",ar:"اذاعة القران الكريم مكة",en:"Makkah Quran Radio",url:"https://stream.radiojar.com/4wqre23fytzuv"},
 {category:"Radio",station:"اذاعة القران الكريم الرياض",ar:"إذاعة القرآن الكريم - الرياض (100.0)",en:"Holy Quran Radio - Riyadh (100.0)",url:"http://stream.radiojar.com/0tpy1h0kxtzuv"},
 {category:"Radio",station:"اذاعة القرآن الكريم الحرم المكي",ar:"اذاعة القرآن الكريم الحرم المكي",en:"Makkah Quran Radio",url:"https://r7.tarat.com:8004/stream?type=http&nocache=129"},
 {category:"Radio",station:"إذاعة القرآن الكريم - ترتيل، السعودية",ar:"إذاعة القرآن الكريم - ترتيل، السعودية",en:"Holy Quran Radio - Tartil, Saudi Arabia",url:"https://live.trtel.vip/live"},
