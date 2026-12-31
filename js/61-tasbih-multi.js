@@ -388,7 +388,7 @@
     bar.addEventListener('wheel', function (e) {
       var d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
       if (!d) return;
-      setScroll(bar.scrollLeft - dirFactor() * d);
+      setScroll(bar.scrollLeft + dirFactor() * d);
       e.preventDefault();
     }, { passive: false });
   }
