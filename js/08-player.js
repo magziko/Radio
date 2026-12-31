@@ -14,6 +14,7 @@ window.openCardVideos=function(el){
   v.src=list[i];v.controls=true;v.autoplay=true;v.loop=true;v.playsInline=true;v.setAttribute("playsinline","");v.preload="auto";
   v.style.cssText="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;";
   h.appendChild(v);
+  var ext=document.createElement("a");ext.target="_blank";ext.rel="noopener";ext.style.cssText="position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:10px;background:#0b1220;color:#fff;text-decoration:none;font:700 15px Cairo,Arial,sans-serif;text-align:center;padding:20px;";ext.innerHTML='<span style="font-size:34px">&#9654;</span><span>فتح الفيديو على فيسبوك</span><span style="font-size:11px;opacity:.75;font-weight:600">يفتح في تاب جديد</span>';h.appendChild(ext);
   var wide=!!(window.matchMedia&&window.matchMedia("(min-width:700px)").matches);
   var side=wide?"-50px":"10px";
   var pill="background:rgba(15,23,42,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.28);color:#fff;border-radius:999px;";
@@ -32,8 +33,10 @@ window.openCardVideos=function(el){
   function alive(){return m.style.display!=="none"&&document.body.contains(nav)}
   function show(n){
     i=((n%list.length)+list.length)%list.length;
-    v.src=list[i];
-    try{v.currentTime=0;v.play()}catch(e){}
+    var u=list[i]||"";
+    var isFile=/\.(mp4|webm|m4v|mov|ogv)(\?|#|$)/i.test(u);
+    if(isFile){v.style.display="";ext.style.display="none";v.src=u;try{v.currentTime=0;v.play()}catch(e){}}
+    else{try{v.pause()}catch(e){};v.removeAttribute("src");try{v.load()}catch(e){};v.style.display="none";ext.href=u;ext.style.display="flex";}
     count.textContent=(i+1)+" / "+list.length;
   }
   nav.querySelector("#cardVidNext").addEventListener("click",function(e){e.stopPropagation();show(i+1)});
@@ -49,5 +52,6 @@ window.openCardVideos=function(el){
   b.addEventListener("touchend",function(e){if(sy===null)return;var t=e.changedTouches&&e.changedTouches[0];if(!t)return;var dy=t.clientY-sy,dx=t.clientX-sx;sy=null;if(Math.abs(dy)>40&&Math.abs(dy)>Math.abs(dx)){if(dy<0)show(i+1);else show(i-1)}},{passive:true});
   if(hint)setTimeout(function(){hint.style.opacity="0"},5000);
   m.style.display="flex";
+  try{show(i)}catch(e){}
   try{v.play()}catch(e){}
 };
