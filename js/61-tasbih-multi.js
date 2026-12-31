@@ -359,7 +359,7 @@
       var dx = e.clientX - startX;
       if (Math.abs(dx) > 3) moved = 1;
       if (moved) {
-        setScroll(startScroll + dirFactor() * dx);
+        setScroll(startScroll - dirFactor() * dx);
         if (e.cancelable) e.preventDefault();
       }
     }
