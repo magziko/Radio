@@ -441,18 +441,19 @@ try{
 }catch(e){}
 /* ----- settings UI inside the prayer section ----- */
 function _el(tag,attrs,html){var e=document.createElement(tag);if(attrs)for(var k in attrs){if(k==="style")e.setAttribute("style",attrs[k]);else e.setAttribute(k,attrs[k])}if(html!=null)e.innerHTML=html;return e}
-function _build(){
-  var wrap=_el("div",{id:"iqama-settings-block",style:"margin:14px 0 6px;padding:12px;border:1px solid rgba(255,255,255,.16);border-radius:14px;background:rgba(255,255,255,.04)"});
+function _build(sfx){
+  sfx=sfx||"";
+  var wrap=_el("div",{id:"iqama-settings-block"+sfx,style:"margin:14px 0 6px;padding:12px;border:1px solid rgba(255,255,255,.16);border-radius:14px;background:rgba(255,255,255,.04)"});
   var ar=_isAr();
   var head=_el("div",{style:"display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px"});
   head.appendChild(_el("div",{style:"font-weight:700"},ar?"🕌 الإقامة":"🕌 Iqama"));
-  var sw=_el("input",{type:"checkbox",id:"iqama-enabled-toggle"});
+  var sw=_el("input",{type:"checkbox",id:"iqama-enabled-toggle"+sfx,class:"iqama-toggle"});
   sw.checked=window.iqamaEnabled();
   head.appendChild(sw);
   wrap.appendChild(head);
   var note=_el("div",{style:"font-size:12px;opacity:.75;margin-bottom:10px"},ar?"بتشتغل بس والموقع مفتوح.":"Works only while the site is open.");
   wrap.appendChild(note);
-  var body=_el("div",{id:"iqama-settings-body"});
+  var body=_el("div",{id:"iqama-settings-body"+sfx});
   wrap.appendChild(body);
   function rows(){
     body.innerHTML="";
@@ -466,7 +467,7 @@ function _build(){
     function numRow(label,val,onch){
       var r=_el("div",{style:"display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0"});
       r.appendChild(_el("span",{},label));
-      var i=_el("input",{type:"number",min:"0",max:"60",value:String(val),style:"width:72px;padding:6px;border-radius:8px;border:1px solid rgba(255,255,255,.2);text-align:center"});
+      var i=_el("input",{type:"number",min:"0",max:"60",class:"iqama-num",value:String(val),style:"width:72px;padding:6px;border-radius:8px;border:1px solid rgba(255,255,255,.2);text-align:center"});
       i.onchange=function(){onch(i.value)};
       r.appendChild(i);return r;
     }
@@ -511,21 +512,23 @@ function _build(){
   rows();
   return wrap;
 }
-function _mount(){
-  var host=document.getElementById("prayer-adhan-settings-body")||document.getElementById("prayerAdhanInlineContent");
+function _mountInto(host,sfx){
   if(!host)return;
-  if(document.getElementById("iqama-settings-block"))return;
-  var blk=_build();
+  if(host.querySelector("#iqama-settings-block"+sfx))return;
+  var blk=_build(sfx);
   var acts=host.querySelector?host.querySelector("#pcm-actions"):null;
   if(acts&&acts.parentNode){acts.parentNode.insertBefore(blk,acts)}else{host.appendChild(blk)}
+}
+function _mount(){
+  _mountInto(document.getElementById("prayer-adhan-settings-body")||document.getElementById("prayerAdhanInlineContent"),"");
+  _mountInto(document.getElementById("prayerCalcModal"),"-m");
 }
 window.__iqamaSaveFromDom=function(scope){
   try{
     var root=(scope&&scope.querySelector)?scope:document;
-    var en=root.querySelector("#iqama-enabled-toggle");
+    var en=root.querySelector(".iqama-toggle");
     if(en)window.setIqamaEnabled(!!en.checked);
-    var modePer=root.querySelector("#iqama-settings-body input[type=number]");
-    var nums=[].slice.call(root.querySelectorAll("#iqama-settings-body input[type=number]"));
+    var nums=[].slice.call(root.querySelectorAll(".iqama-num"));
     if(nums.length===1){window.setIqamaSingleMinutes(nums[0].value)}
     else if(nums.length===5){var order=["fajr","dhuhr","asr","maghrib","isha"];nums.forEach(function(inp,i){if(order[i])window.setIqamaMinutes(order[i],inp.value)})}
     var rs=[].slice.call(root.querySelectorAll('input[name="iqama-sound"]'));
