@@ -515,8 +515,25 @@ function _mount(){
   var host=document.getElementById("prayer-adhan-settings-body")||document.getElementById("prayerAdhanInlineContent");
   if(!host)return;
   if(document.getElementById("iqama-settings-block"))return;
-  host.appendChild(_build());
+  var blk=_build();
+  var acts=host.querySelector?host.querySelector("#pcm-actions"):null;
+  if(acts&&acts.parentNode){acts.parentNode.insertBefore(blk,acts)}else{host.appendChild(blk)}
 }
+window.__iqamaSaveFromDom=function(scope){
+  try{
+    var root=(scope&&scope.querySelector)?scope:document;
+    var en=root.querySelector("#iqama-enabled-toggle");
+    if(en)window.setIqamaEnabled(!!en.checked);
+    var modePer=root.querySelector("#iqama-settings-body input[type=number]");
+    var nums=[].slice.call(root.querySelectorAll("#iqama-settings-body input[type=number]"));
+    if(nums.length===1){window.setIqamaSingleMinutes(nums[0].value)}
+    else if(nums.length===5){var order=["fajr","dhuhr","asr","maghrib","isha"];nums.forEach(function(inp,i){if(order[i])window.setIqamaMinutes(order[i],inp.value)})}
+    var rs=[].slice.call(root.querySelectorAll('input[name="iqama-sound"]'));
+    for(var i=0;i<rs.length;i++){if(rs[i].checked&&window.IQAMA_SOUND_OPTIONS&&window.IQAMA_SOUND_OPTIONS[i]){window.setIqamaSound(window.IQAMA_SOUND_OPTIONS[i].id);break}}
+    var ts=[].slice.call(root.querySelectorAll('input[name="iqama-text"]'));
+    for(var j=0;j<ts.length;j++){if(ts[j].checked){window.setIqamaText(j===1?"hayya":"qad");break}}
+  }catch(e){}
+};
 try{
   var mo=new MutationObserver(function(){_mount()});
   document.addEventListener("DOMContentLoaded",function(){mo.observe(document.body,{childList:true,subtree:true});setTimeout(_mount,800)});
