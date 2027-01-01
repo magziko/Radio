@@ -365,3 +365,161 @@ window.__stAutoNextStation=function(btn){
   }catch(e){ return false; }
 };
 (function(){function init(){var cb=document.getElementById("autoNextStationToggle");if(!cb)return;try{cb.checked=localStorage.getItem("autoNextStation")==="true"}catch(e){}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init()})();
+/* ===== إقامة الصلاة (iqama) — site-only, runs while the page is open ===== */
+(function(){
+if(window.__iqamaInstalled)return;window.__iqamaInstalled=true;
+var IQ_BASE='https://archive.org/download/iqama-sounds/';
+window.IQAMA_SOUND_OPTIONS=[
+ {id:"jazi",ar:"محمد جازي",en:"Mohamed Jazi",url:(typeof window.ADHAN_URL_SHORT==="string"&&window.ADHAN_URL_SHORT)?window.ADHAN_URL_SHORT:"https://archive.org/download/20260602_20260602_0726/%D8%AD%D9%89%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%B5%D9%84%D8%A7%D8%A9.mp3"},
+ {id:"gibreel",ar:"الشيخ محمد جبريل",en:"Sheikh Mohamed Gibreel",url:IQ_BASE+"iqama-mohamed-gibreel.mp3"},
+ {id:"ali-salah",ar:"القارئ علي صلاح عمر",en:"Reciter Ali Salah Omar",url:IQ_BASE+"iqama-ali-salah-omar.mp3"},
+ {id:"hashem",ar:"الشيخ هاشم السقاف",en:"Sheikh Hashem Al-Saqqaf",url:IQ_BASE+"iqama-hashem-alsaqqaf.mp3"},
+ {id:"nabawi",ar:"إقامة المسجد النبوي سنة ١٤٣٦",en:"Masjid An-Nabawi iqama 1436",url:IQ_BASE+"iqama-masjid-alnabawi-1436.mp3"},
+ {id:"tone",ar:"نغمة الجهاز",en:"Device tone",url:""},
+ {id:"silent",ar:"صامت — إشعار نصي فقط",en:"Silent — text notice only",url:""}
+];
+var K_EN="iqamaEnabled",K_MODE="iqamaMode",K_SINGLE="iqamaSingleMinutes",K_MIN="iqamaMinutes",K_SOUND="iqamaSound",K_TEXT="iqamaText";
+var DEF_MIN={fajr:20,dhuhr:10,asr:10,maghrib:5,isha:10};
+function _b(k,d){try{var v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}}
+function _n(k,d){var v=parseInt(_b(k,String(d)),10);return isFinite(v)&&v>=0?v:d}
+window.iqamaEnabled=function(){return _b(K_EN,"0")==="1"};
+window.setIqamaEnabled=function(on){try{localStorage.setItem(K_EN,on?"1":"0")}catch(e){}};
+window.iqamaMode=function(){return _b(K_MODE,"single")==="single"?"single":"per"};
+window.setIqamaMode=function(m){try{localStorage.setItem(K_MODE,m==="per"?"per":"single")}catch(e){}};
+window.iqamaSingleMinutes=function(){return _n(K_SINGLE,15)};
+window.setIqamaSingleMinutes=function(v){try{localStorage.setItem(K_SINGLE,String(Math.max(0,Math.min(60,parseInt(v,10)||0))))}catch(e){}};
+window.iqamaMinutes=function(p){var m={};try{m=JSON.parse(_b(K_MIN,"{}")||"{}")}catch(e){m={}}var k=String(p||"").toLowerCase();var v=parseInt(m[k],10);return isFinite(v)&&v>=0?v:(DEF_MIN[k]!==undefined?DEF_MIN[k]:15)};
+window.setIqamaMinutes=function(p,v){var m={};try{m=JSON.parse(_b(K_MIN,"{}")||"{}")}catch(e){m={}}m[String(p||"").toLowerCase()]=Math.max(0,Math.min(60,parseInt(v,10)||0));try{localStorage.setItem(K_MIN,JSON.stringify(m))}catch(e){}};
+window.iqamaSound=function(){return _b(K_SOUND,"jazi")};
+window.setIqamaSound=function(id){try{localStorage.setItem(K_SOUND,String(id||"jazi"))}catch(e){}};
+window.iqamaText=function(){return _b(K_TEXT,"qad")==="hayya"?"hayya":"qad"};
+window.setIqamaText=function(v){try{localStorage.setItem(K_TEXT,v==="hayya"?"hayya":"qad")}catch(e){}};
+function _isAr(){return typeof isArabic==="undefined"?true:!!isArabic}
+function _tx(){return window.iqamaText()==="hayya"?(_isAr()?"حي على الصلاة":"Hayya 'ala as-salah"):(_isAr()?"قد قامت الصلاة":"Qad qamat as-salah")}
+function _notify(){
+  var body=_tx();
+  try{
+    if(window.Notification&&Notification.permission==="granted"){
+      new Notification("🕌 "+( _isAr()?"الإقامة":"Iqama"),{body:body,icon:"/Radio/icon-192.png",tag:"iqama-"+(new Date).toDateString()});
+      return;
+    }
+    if(window.Notification&&Notification.permission==="default"){Notification.requestPermission().catch(function(){});}
+  }catch(e){}
+  if(typeof queueToast==="function"){try{queueToast(body,body,null,null,null)}catch(e){}}
+}
+function _tone(){try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;var ctx=new C();var o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.value=880;g.gain.value=0.0001;o.connect(g);g.connect(ctx.destination);o.start();g.gain.exponentialRampToValueAtTime(0.25,ctx.currentTime+0.05);g.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+1.6);o.stop(ctx.currentTime+1.7)}catch(e){}}
+window.playIqama=function(prayerName){
+  var id=window.iqamaSound();
+  _notify();
+  if(id==="silent")return;
+  if(id==="tone"){_tone();return}
+  var opt=(window.IQAMA_SOUND_OPTIONS||[]).filter(function(o){return o.id===id})[0];
+  if(!opt||!opt.url)return;
+  try{
+    if(typeof window.stopAllOtherAudios==="function")window.stopAllOtherAudios("iqama");
+    var a=new Audio(opt.url);a.preload="auto";
+    try{a.volume=(typeof getAdhanVolume==="function")?Math.max(0,Math.min(1,getAdhanVolume())):1}catch(e){}
+    var p=a.play();if(p&&p.catch)p.catch(function(){});
+    window._iqamaAudio=a;
+  }catch(e){}
+};
+var _iqTimer=null;
+window.scheduleIqama=function(prayerName){
+  try{if(_iqTimer){clearTimeout(_iqTimer);_iqTimer=null}}catch(e){}
+  if(!window.iqamaEnabled())return;
+  var key=String(prayerName||"").toLowerCase();
+  var mins=window.iqamaMode()==="per"?window.iqamaMinutes(key):window.iqamaSingleMinutes();
+  if(!(mins>=0))return;
+  _iqTimer=setTimeout(function(){_iqTimer=null;try{window.playIqama(prayerName)}catch(e){}},mins*60000);
+};
+/* hook the adhan trigger so iqama is scheduled right after the adhan */
+try{
+  var _origSw=window._swPlayAdhan;
+  if(typeof _origSw==="function"){
+    window._swPlayAdhan=function(prayerName,scheduledTs){_origSw(prayerName,scheduledTs);try{window.scheduleIqama(prayerName)}catch(e){}};
+  }
+}catch(e){}
+/* ----- settings UI inside the prayer section ----- */
+function _el(tag,attrs,html){var e=document.createElement(tag);if(attrs)for(var k in attrs){if(k==="style")e.setAttribute("style",attrs[k]);else e.setAttribute(k,attrs[k])}if(html!=null)e.innerHTML=html;return e}
+function _build(){
+  var wrap=_el("div",{id:"iqama-settings-block",style:"margin:14px 0 6px;padding:12px;border:1px solid rgba(255,255,255,.16);border-radius:14px;background:rgba(255,255,255,.04)"});
+  var ar=_isAr();
+  var head=_el("div",{style:"display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px"});
+  head.appendChild(_el("div",{style:"font-weight:700"},ar?"🕌 الإقامة":"🕌 Iqama"));
+  var sw=_el("input",{type:"checkbox",id:"iqama-enabled-toggle"});
+  sw.checked=window.iqamaEnabled();
+  head.appendChild(sw);
+  wrap.appendChild(head);
+  var note=_el("div",{style:"font-size:12px;opacity:.75;margin-bottom:10px"},ar?"بتشتغل بس والموقع مفتوح.":"Works only while the site is open.");
+  wrap.appendChild(note);
+  var body=_el("div",{id:"iqama-settings-body"});
+  wrap.appendChild(body);
+  function rows(){
+    body.innerHTML="";
+    if(!window.iqamaEnabled())return;
+    var modeRow=_el("div",{style:"display:flex;gap:8px;margin-bottom:10px"});
+    var b1=_el("button",{type:"button",style:"flex:1;padding:8px;border-radius:10px;border:1px solid rgba(255,255,255,.2);"+(window.iqamaMode()==="single"?"background:#4b5cc4;color:#fff":"" )},ar?"مدة واحدة للكل":"One duration");
+    var b2=_el("button",{type:"button",style:"flex:1;padding:8px;border-radius:10px;border:1px solid rgba(255,255,255,.2);"+(window.iqamaMode()==="per"?"background:#4b5cc4;color:#fff":"" )},ar?"مدة لكل صلاة":"Per prayer");
+    b1.onclick=function(){window.setIqamaMode("single");rows()};
+    b2.onclick=function(){window.setIqamaMode("per");rows()};
+    modeRow.appendChild(b1);modeRow.appendChild(b2);body.appendChild(modeRow);
+    function numRow(label,val,onch){
+      var r=_el("div",{style:"display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0"});
+      r.appendChild(_el("span",{},label));
+      var i=_el("input",{type:"number",min:"0",max:"60",value:String(val),style:"width:72px;padding:6px;border-radius:8px;border:1px solid rgba(255,255,255,.2);text-align:center"});
+      i.onchange=function(){onch(i.value)};
+      r.appendChild(i);return r;
+    }
+    if(window.iqamaMode()==="single"){
+      body.appendChild(numRow(ar?"الدقائق بين الأذان والإقامة":"Minutes between adhan and iqama",window.iqamaSingleMinutes(),function(v){window.setIqamaSingleMinutes(v)}));
+    }else{
+      var names={fajr:ar?"الفجر":"Fajr",dhuhr:ar?"الظهر":"Dhuhr",asr:ar?"العصر":"Asr",maghrib:ar?"المغرب":"Maghrib",isha:ar?"العشاء":"Isha"};
+      ["fajr","dhuhr","asr","maghrib","isha"].forEach(function(p){
+        body.appendChild(numRow(names[p],window.iqamaMinutes(p),function(v){window.setIqamaMinutes(p,v)}));
+      });
+    }
+    var sr=_el("div",{style:"margin:10px 0 6px;font-weight:600"},ar?"صوت الإقامة":"Iqama sound");
+    body.appendChild(sr);
+    (window.IQAMA_SOUND_OPTIONS||[]).forEach(function(o){
+      var row=_el("label",{style:"display:flex;align-items:center;gap:8px;padding:6px 0;cursor:pointer"});
+      var r=_el("input",{type:"radio",name:"iqama-sound"});
+      r.checked=window.iqamaSound()===o.id;
+      r.onchange=function(){window.setIqamaSound(o.id)};
+      row.appendChild(r);row.appendChild(_el("span",{},ar?o.ar:o.en));
+      if(o.url){
+        var pv=_el("button",{type:"button",style:"margin-inline-start:auto;padding:2px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.25);font-size:12px"},ar?"🔊 استمع":"🔊 Listen");
+        pv.onclick=function(ev){ev.preventDefault();ev.stopPropagation();try{var a=new Audio(o.url);a.play().catch(function(){})}catch(e){}};
+        row.appendChild(pv);
+      }
+      body.appendChild(row);
+    });
+    var tr=_el("div",{style:"margin:10px 0 6px;font-weight:600"},ar?"نص الإشعار":"Notice text");
+    body.appendChild(tr);
+    [["qad",ar?"قد قامت الصلاة":"Qad qamat as-salah"],["hayya",ar?"حي على الصلاة":"Hayya 'ala as-salah"]].forEach(function(pair){
+      var row=_el("label",{style:"display:flex;align-items:center;gap:8px;padding:6px 0;cursor:pointer"});
+      var r=_el("input",{type:"radio",name:"iqama-text"});
+      r.checked=window.iqamaText()===pair[0];
+      r.onchange=function(){window.setIqamaText(pair[0])};
+      row.appendChild(r);row.appendChild(_el("span",{},pair[1]));
+      body.appendChild(row);
+    });
+    var test=_el("button",{type:"button",style:"margin-top:10px;padding:8px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.25)"},ar?"🔔 تجربة الإقامة":"🔔 Test iqama");
+    test.onclick=function(){try{window.playIqama("test")}catch(e){}};
+    body.appendChild(test);
+  }
+  sw.onchange=function(){window.setIqamaEnabled(sw.checked);rows()};
+  rows();
+  return wrap;
+}
+function _mount(){
+  var host=document.getElementById("prayer-adhan-settings-body")||document.getElementById("prayerAdhanInlineContent");
+  if(!host)return;
+  if(document.getElementById("iqama-settings-block"))return;
+  host.appendChild(_build());
+}
+try{
+  var mo=new MutationObserver(function(){_mount()});
+  document.addEventListener("DOMContentLoaded",function(){mo.observe(document.body,{childList:true,subtree:true});setTimeout(_mount,800)});
+}catch(e){}
+window.renderIqamaSettings=_mount;
+})();
