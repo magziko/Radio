@@ -11,6 +11,17 @@ setTimeout(function(){try{
       var host=isInline?document.getElementById("prayer-adhan-settings-body"):document.getElementById("prayerCalcModal");
       var vis=!!host&&host.offsetParent!==null&&getComputedStyle(host).display!=="none"&&getComputedStyle(host).visibility!=="hidden";
       _bar.style.display=vis?"":"none";
+      if(vis){
+        var ref=host;
+        if(!isInline){var _box=host.querySelector('div[style*="border-radius:18px"]');if(_box)ref=_box;}
+        var _r=ref.getBoundingClientRect();
+        var _w=Math.max(220,Math.round(_r.width));
+        var _l=Math.round(_r.left+(_r.width-_w)/2);
+        if(_l<4)_l=4;
+        if(_l+_w>window.innerWidth-4)_w=window.innerWidth-8;
+        _bar.style.left=_l+"px";_bar.style.width=_w+"px";_bar.style.right="auto";
+        _bar.style.borderRadius="14px 14px 0 0";
+      }
     };
     _pcmSyncBar();
     window.addEventListener("resize",_pcmSyncBar);
