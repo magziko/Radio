@@ -20,7 +20,13 @@ setTimeout(function(){try{
         if(_l<4)_l=4;
         if(_l+_w>window.innerWidth-4)_w=window.innerWidth-8;
         _bar.style.left=_l+"px";_bar.style.width=_w+"px";_bar.style.right="auto";
-        _bar.style.borderRadius="14px 14px 0 0";
+        _bar.style.borderRadius="14px";
+        var _vref=isInline?(document.getElementById("settings-panel")||ref):ref;
+        var _vr=_vref.getBoundingClientRect();
+        var _h=_bar.offsetHeight||64;
+        var _top=Math.min(_vr.bottom,window.innerHeight)-_h-6;
+        _bar.style.top=Math.max(4,Math.round(_top))+"px";
+        _bar.style.bottom="auto";
       }
     };
     _pcmSyncBar();
